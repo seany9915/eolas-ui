@@ -222,7 +222,7 @@ html {
 html:has([data-app-shell="viewport"]),
 body:has([data-app-shell="viewport"]) {
   overscroll-behavior: none;
-  overflow: hidden;
+  overflow: clip;
 }
 
 @media (prefers-reduced-motion: no-preference) {

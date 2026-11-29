@@ -24,10 +24,10 @@ Standardizes on **Base UI** (`@base-ui/react`) across 3 strict one-way layers: `
 
 ## Upstream Synchronization
 ```bash
-npx @seany9915/eolas-ui sync --dry-run
-npx @seany9915/eolas-ui sync
-npx @seany9915/eolas-ui add dialog combobox data-table --overwrite
+npx shadcn@latest add @eolas/theme --overwrite
+npx shadcn@latest add @eolas/dialog @eolas/combobox @eolas/data-table --overwrite
 ```
+- Repos configured with GitHub Packages (`.npmrc` + `GITHUB_TOKEN`) can also batch-sync installed items with `npx @seany9915/eolas-ui sync --dry-run` / `npx @seany9915/eolas-ui sync`.
 
 ## Navigation & Action Taxonomy
 
@@ -69,6 +69,7 @@ In the Eolas UI authoring repo, see `src/components/playground/registry/registry
 8. **Single Tab-Stop Roving Focus:** Expose a single `Tab` stop with Arrow-key navigation (`Toolbar` or roving `tabIndex`) on chip bars and action strips.
 9. **Collapsed Panel Accessibility:** Use `hidden="until-found"` (with `beforematch` auto-expand) or `hidden`/`inert` — never `opacity-0` or `max-h-0` alone.
 10. **Keyboard Parity for Reorder & Multi-Select:** Support keyboard reordering (`Space`/`Enter` + Arrows or Move Up/Down buttons) with `aria-live` announcements.
+11. **Touch-Accessible Hover Previews:** Use `<Popover openOnHover>` instead of hover-only `<PreviewCard>` whenever iPad or touch-only users must be able to access the content (e.g. clinical guidance, cueing notes, suitability guides).
 
 ## Reference
 - Base UI docs: https://base-ui.com/react/overview/quick-start

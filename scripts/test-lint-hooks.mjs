@@ -138,6 +138,12 @@ try {
     'export const NavigationMenuContent = (_p: { className?: string }) => null;\n'
   );
   fs.writeFileSync(
+    path.join(lintTmp, 'src', 'components', 'ui', 'scroll-area.tsx'),
+    'const ScrollAreaContent = (_p: { className?: string }) => null;\n' +
+      'export const ScrollArea = Object.assign((_p: { className?: string; contentClassName?: string }) => null, { Content: ScrollAreaContent });\n' +
+      'export { ScrollAreaContent };\n'
+  );
+  fs.writeFileSync(
     path.join(lintTmp, 'components.json'),
     JSON.stringify(
       {
@@ -355,6 +361,24 @@ try {
             <NavigationMenuContent className="w-72 bg-surface rounded-xl shadow-lg" />
           </div>
         );
+      }
+    `,
+    'src/scroll-area-restyle-ok.tsx': `
+      import { ScrollArea, ScrollAreaContent } from '@/components/ui/scroll-area';
+      export function GoodScrollAreas() {
+        return (
+          <div>
+            <ScrollArea contentClassName="pe-3 p-4 flex flex-col gap-2" />
+            <ScrollArea.Content className="pe-3 p-4" />
+            <ScrollAreaContent className="pe-3 gap-2" />
+          </div>
+        );
+      }
+    `,
+    'src/scroll-area-restyle-bad.tsx': `
+      import { ScrollArea } from '@/components/ui/scroll-area';
+      export function BadScrollArea() {
+        return <ScrollArea className="bg-primary" />;
       }
     `,
     'src/features/ConsumerShowcase.tsx': `
@@ -710,6 +734,17 @@ try {
     assert.ok(
       restyleDiags.every((d) => /Tier B overlay popups/.test(d.message || '')),
       'expected custom Tier B overlay contract message on all 12 diagnostics'
+    );
+  });
+
+  test('ScrollArea and ScrollArea.Content allow spacing (pe-3, p-4, gap-2) while blocking surface restyle', () => {
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/scroll-area-restyle-ok.tsx').includes('shadcn(no-restyle)'),
+      'expected ScrollArea contentClassName and ScrollArea.Content padding/gap to pass shadcn/no-restyle'
+    );
+    assert.ok(
+      rulesForFile(diagnostics, 'src/scroll-area-restyle-bad.tsx').includes('shadcn(no-restyle)'),
+      'expected ScrollArea bg-primary surface override to be flagged by shadcn/no-restyle'
     );
   });
 

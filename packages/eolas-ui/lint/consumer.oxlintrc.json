@@ -328,6 +328,14 @@
             "message": "CardContent permits internal spacing adjustments (e.g. p-0 for full-bleed media or custom padding)."
           },
           {
+            "pattern": "^(ScrollArea|ScrollAreaContent|ScrollArea\\.Content)$",
+            "allow": [
+              "layout",
+              "spacing"
+            ],
+            "message": "ScrollArea and ScrollArea.Content permit layout and internal spacing (padding/gap) on scrollable content. Surface colors, borders, and radius are managed by ScrollArea."
+          },
+          {
             "pattern": "^(TableCell|TableHead|Table\\.Cell|Table\\.Head)$",
             "allow": [
               "layout",

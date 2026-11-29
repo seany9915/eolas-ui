@@ -1,5 +1,14 @@
 'use client';
 
+/**
+ * Hover-triggered preview card primitive (@base-ui/react/preview-card).
+ *
+ * TAXONOMY & USAGE:
+ * - Use PreviewCard only for supplemental, non-essential pointer-hover previews.
+ * - Because PreviewCard is hover-only, use `<Popover openOnHover>` instead whenever iPad
+ *   or touch-only users must be able to access the content.
+ */
+
 import * as React from 'react';
 import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card';
 import { cn, composeClassName, sanitizeUrl } from '@/lib/utils';

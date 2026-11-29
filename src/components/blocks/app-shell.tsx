@@ -320,8 +320,8 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
         data-app-shell={!embedded ? 'viewport' : undefined}
         className={cn(
           embedded
-            ? 'relative overflow-hidden h-full min-h-0'
-            : 'w-full h-dvh min-h-0 overflow-hidden',
+            ? 'relative overflow-clip h-full min-h-0'
+            : 'w-full h-dvh min-h-0 overflow-clip',
           className
         )}
         {...props}
@@ -505,7 +505,7 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
                 data-slot="app-shell-main"
                 className={cn(
                   '@container flex-1 flex flex-col min-h-0 bg-background focus:outline-none',
-                  scrollArea ? 'overflow-hidden' : 'overflow-y-auto overscroll-contain',
+                  scrollArea ? 'overflow-clip' : 'overflow-y-auto overscroll-contain',
                   hasDockedSidebar && 'rounded-ss-lg border-t border-s border-outline-variant',
                   !scrollArea && mobileScrollPbClass
                 )}

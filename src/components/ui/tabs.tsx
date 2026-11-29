@@ -164,7 +164,7 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
       effectiveVariant === 'segmented' ||
       effectiveVariant === 'segment';
     const enableScrollFade =
-      effectiveVariant !== 'unstyled' && !isPills && !isContained && parentContext.orientation === 'horizontal';
+      effectiveVariant !== 'unstyled' && !isContained && parentContext.orientation === 'horizontal';
     const { ref: listRef } = useHorizontalScrollFade<HTMLDivElement>(ref, {
       disabled: !enableScrollFade,
     });
@@ -215,7 +215,10 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
                 : isContained
                   ? 'p-1 rounded bg-surface-container-high border border-outline-variant gap-1 w-max max-w-full overflow-x-auto scrollbar-none select-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:w-max data-[orientation=vertical]:items-stretch'
                   : isPills
-                    ? 'p-1 -m-1 gap-1.5 w-max max-w-full overflow-x-auto scrollbar-none select-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:w-max data-[orientation=vertical]:items-stretch'
+                    ? cn(
+                        'p-1 -m-1 gap-1.5 w-max max-w-full overflow-x-auto scrollbar-none select-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:w-max data-[orientation=vertical]:items-stretch',
+                        enableScrollFade && 'scroll-fade-x'
+                      )
                     : cn(
                         'gap-1 overflow-x-auto overflow-y-hidden scrollbar-none select-none',
                         enableScrollFade && 'scroll-fade-x',

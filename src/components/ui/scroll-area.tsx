@@ -14,8 +14,8 @@
  *   high-contrast / forced-colors overrides, inverted surface support, and calibrated motion restraint.
  * - Place internal padding on `contentClassName` (or `viewportClassName`), not on `Root`,
  *   so scrolling content reaches the container edges cleanly without detaching the scrollbar.
- * - When using `scrollbarVisibility="always"`, add matching end-padding (e.g. `pe-3`) on
- *   `contentClassName` because overlay scrollbars do not reserve layout gutter space.
+ * - When using `scrollbarVisibility="always"`, set `scrollbarGutter` (or add matching end-padding
+ *   on `contentClassName`) so overlay scrollbars do not cover trailing badges or controls.
  */
 import * as React from 'react';
 import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area';
@@ -35,7 +35,7 @@ function getFadeMaskClass(orientation: ScrollAreaOrientation): string {
 }
 
 const ROOT_BASE_CLASSES =
-  'relative flex flex-col overflow-hidden w-full has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-2 has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-offset-2 has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-primary';
+  'relative flex flex-col overflow-clip w-full has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-2 has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-offset-2 has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-primary';
 
 const VIEWPORT_BASE_CLASSES =
   'isolate min-h-0 flex-auto size-full rounded-[inherit] outline-none';
@@ -64,10 +64,16 @@ export interface ScrollAreaProps
   /**
    * Controls scrollbar visibility:
    * - `'auto'` (default): fades in on pointer hover or active scrolling.
-   * - `'always'`: stays visible whenever content overflows. Add matching end-padding
-   *   (e.g. `pe-3`) on `contentClassName` so the overlay thumb does not cover trailing controls.
+   * - `'always'`: stays visible whenever content overflows. Pair with `scrollbarGutter`
+   *   (or matching end-padding on `contentClassName`) so the overlay thumb does not cover trailing controls.
    */
   scrollbarVisibility?: ScrollAreaScrollbarVisibility;
+  /**
+   * Reserves end/bottom padding on the inner content wrapper matching the overlay scrollbar track
+   * (`pe-3.5` for vertical, `pb-3.5` for horizontal, both for `'both'`) so persistent or hovered
+   * scrollbars do not overlap trailing badges or controls.
+   */
+  scrollbarGutter?: boolean;
   /** Keeps scrollbar tracks mounted in the DOM even when the viewport does not overflow. */
   scrollbarKeepMounted?: boolean;
   viewportClassName?: React.ComponentPropsWithoutRef<typeof BaseScrollArea.Viewport>['className'];
@@ -93,6 +99,7 @@ const ScrollAreaComponent = React.forwardRef<HTMLDivElement, ScrollAreaProps>(({
   variant = 'default',
   fade = false,
   scrollbarVisibility = 'auto',
+  scrollbarGutter = false,
   scrollbarKeepMounted,
   className,
   viewportClassName,
@@ -109,6 +116,13 @@ const ScrollAreaComponent = React.forwardRef<HTMLDivElement, ScrollAreaProps>(({
   const fadeMaskClass = fade ? getFadeMaskClass(orientation) : undefined;
   const scrollbarVisibilityClass =
     scrollbarVisibility === 'always' ? SCROLLBAR_ALWAYS_CLASSES : SCROLLBAR_AUTO_CLASSES;
+  const gutterClass = scrollbarGutter
+    ? orientation === 'horizontal'
+      ? 'pb-3.5'
+      : orientation === 'both'
+        ? 'pe-3.5 pb-3.5'
+        : 'pe-3.5'
+    : undefined;
 
   const resolvedRootStyle: React.ComponentPropsWithoutRef<typeof BaseScrollArea.Root>['style'] =
     maxHeight !== undefined
@@ -173,7 +187,7 @@ const ScrollAreaComponent = React.forwardRef<HTMLDivElement, ScrollAreaProps>(({
           {...contentProps}
           style={resolvedContentStyle}
           className={composeClassName(
-            orientation === 'vertical' ? 'w-full min-w-0' : undefined,
+            cn(orientation === 'vertical' && 'w-full min-w-0', gutterClass),
             contentClassName
           )}
         >

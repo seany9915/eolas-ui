@@ -1250,6 +1250,10 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "tier": "primitive",
     "basePrimitive": "@base-ui/react/preview-card",
     "sourcePath": "src/components/ui/preview-card.tsx",
+    "taxonomy": [
+      "Use PreviewCard only for supplemental, non-essential pointer-hover previews.",
+      "Because PreviewCard is hover-only, use `<Popover openOnHover>` instead whenever iPad or touch-only users must be able to access the content."
+    ],
     "dependencies": [
       "@base-ui/react"
     ],
@@ -1438,7 +1442,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Supports vertical, horizontal, or dual-axis scrolling with optional overflow fade masks.",
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring (scoped to direct-child viewport so nested ScrollAreas never double-highlight), slim 6px passive overlay thumb that expands to 8px with >=3:1 contrast on track hover/active drag, high-contrast / forced-colors overrides, inverted surface support, and calibrated motion restraint.",
       "Place internal padding on `contentClassName` (or `viewportClassName`), not on `Root`, so scrolling content reaches the container edges cleanly without detaching the scrollbar.",
-      "When using `scrollbarVisibility=\"always\"`, add matching end-padding (e.g. `pe-3`) on `contentClassName` because overlay scrollbars do not reserve layout gutter space."
+      "When using `scrollbarVisibility=\"always\"`, set `scrollbarGutter` (or add matching end-padding on `contentClassName`) so overlay scrollbars do not cover trailing badges or controls."
     ],
     "dependencies": [
       "@base-ui/react"

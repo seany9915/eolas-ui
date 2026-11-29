@@ -303,13 +303,28 @@ ItemContent.displayName = 'ItemContent';
 // ItemTitle
 // ============================================================================
 
+export type ItemTitleLines = 1 | 2 | 'none';
+
 export interface ItemTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
   render?: useRender.RenderProp;
   as?: 'h3' | 'h4' | 'h5' | 'h6' | 'div' | 'span';
+  /**
+   * Controls line clamping on the title:
+   * - `1` (default): single-line `truncate` with ellipsis.
+   * - `2`: two-line `line-clamp-2` for narrower catalog tiles.
+   * - `'none'`: natural multi-line wrapping with no truncation.
+   */
+  lines?: ItemTitleLines;
 }
 
+const titleLinesStyles: Record<ItemTitleLines, string> = {
+  1: 'truncate',
+  2: 'line-clamp-2',
+  none: '',
+};
+
 export const ItemTitle = React.forwardRef<HTMLHeadingElement, ItemTitleProps>(
-  ({ className, as: Tag = 'div', render, children, ...props }, ref) => {
+  ({ className, as: Tag = 'div', lines = 1, render, children, ...props }, ref) => {
     return useRender({
       render,
       ref,
@@ -317,7 +332,8 @@ export const ItemTitle = React.forwardRef<HTMLHeadingElement, ItemTitleProps>(
       props: {
         'data-slot': 'item-title',
         className: cn(
-          'font-label text-sm group-data-[size=lg]/item:text-base font-semibold text-on-surface truncate leading-snug',
+          'font-label text-sm group-data-[size=lg]/item:text-base font-semibold text-on-surface leading-snug',
+          titleLinesStyles[lines],
           className
         ),
         children,
