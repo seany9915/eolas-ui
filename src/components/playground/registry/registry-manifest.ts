@@ -2338,7 +2338,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Canonical supporting pane layout for focused tasks (audio drill canvas, exercise workspace) paired with an auxiliary side inspector (clinician tips, phonetic targets, session notes).",
       "Implements responsive container queries (`@container`):",
       "On large containers (`@3xl:` / `>=768px`): Side-by-side layout with docked pane (left or right).",
-      "On compact containers (`<768px`): Full-width stacked layout below the primary workspace.",
+      "On compact containers (`<768px`): Full-width stacked layout below the primary workspace (`compactBehavior=\"stack\"`, default), or levitated bottom sheet (`compactBehavior=\"sheet\"`) via `Drawer` so mobile workspaces keep full height.",
       "On compact height (`short:`): Tightens top bar height while preserving 44px touch target focus rings.",
       "Targeted opacity transition (`duration-quick`, zero `transition-all`) with reduced-motion fallback.",
       "Restores keyboard focus cleanly when closed from inside the pane and marks closed panes inert.",

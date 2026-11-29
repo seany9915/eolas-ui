@@ -209,6 +209,7 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
     const collapseButtonRef = React.useRef<HTMLButtonElement | null>(null);
     const emptyCollapseButtonRef = React.useRef<HTMLButtonElement | null>(null);
     const searchInputRef = React.useRef<HTMLInputElement | null>(null);
+    const detailViewportRef = React.useRef<HTMLDivElement | null>(null);
     const focusRafRef = React.useRef<number | null>(null);
 
     React.useEffect(() => {
@@ -221,6 +222,12 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
 
     const isControlledSelect = selectedId !== undefined;
     const currentSelectedId = isControlledSelect ? selectedId : internalSelectedId;
+
+    React.useEffect(() => {
+      if (detailViewportRef.current) {
+        detailViewportRef.current.scrollTop = 0;
+      }
+    }, [currentSelectedId]);
 
     const isControlledSearch = searchQuery !== undefined;
     const currentSearch = isControlledSearch ? searchQuery : internalSearch;
@@ -807,7 +814,11 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
                   </div>
                 </div>
               ) : (
-                <ScrollArea className="flex-1 min-h-0" viewportClassName="overscroll-contain">
+                <ScrollArea
+                  className="flex-1 min-h-0"
+                  viewportRef={detailViewportRef}
+                  viewportClassName="overscroll-contain"
+                >
                   <div
                     data-slot="detail-body"
                     className={cn('@container w-full', !density && '@max-md:p-4')}

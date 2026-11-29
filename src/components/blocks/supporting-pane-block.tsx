@@ -8,13 +8,17 @@
  * - `Button` (`src/components/ui/button.tsx`)
  * - `Icon` (`src/components/ui/icon.tsx`)
  * - `Badge` (`src/components/ui/badge.tsx`)
+ * - `Drawer` (`src/components/ui/drawer.tsx`)
+ * - `ScrollArea` (`src/components/ui/scroll-area.tsx`)
+ * - `Tooltip` (`src/components/ui/tooltip.tsx`)
  *
  * TAXONOMY & USAGE:
  * - Canonical supporting pane layout for focused tasks (audio drill canvas, exercise workspace)
  *   paired with an auxiliary side inspector (clinician tips, phonetic targets, session notes).
  * - Implements responsive container queries (`@container`):
  *   - On large containers (`@3xl:` / `>=768px`): Side-by-side layout with docked pane (left or right).
- *   - On compact containers (`<768px`): Full-width stacked layout below the primary workspace.
+ *   - On compact containers (`<768px`): Full-width stacked layout below the primary workspace (`compactBehavior="stack"`, default),
+ *     or levitated bottom sheet (`compactBehavior="sheet"`) via `Drawer` so mobile workspaces keep full height.
  *   - On compact height (`short:`): Tightens top bar height while preserving 44px touch target focus rings.
  * - Targeted opacity transition (`duration-quick`, zero `transition-all`) with reduced-motion fallback.
  * - Restores keyboard focus cleanly when closed from inside the pane and marks closed panes inert.
@@ -24,11 +28,16 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Badge, type BadgeColorRole } from '@/components/ui/badge';
+import { Drawer } from '@/components/ui/drawer';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tooltip } from '@/components/ui/tooltip';
-import { cn } from '@/lib/utils';
+import { cn, useMergedRefs } from '@/lib/utils';
 
 export type SupportingPaneVariant = 'flush' | 'card';
+export type SupportingPaneCompactBehavior = 'stack' | 'sheet';
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
 
 export interface SupportingPaneBlockProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
@@ -54,9 +63,11 @@ export interface SupportingPaneBlockProps
   side?: 'left' | 'right';
   /** Container presentation: 'flush' (default edge-to-edge) or 'card' (rounded bordered standalone shell) */
   variant?: SupportingPaneVariant;
+  /** Compact (<768px container) presentation: 'stack' (default stacked below canvas) or 'sheet' (levitated bottom Drawer). */
+  compactBehavior?: SupportingPaneCompactBehavior;
   /** Controlled open state for the supporting pane */
   open?: boolean;
-  /** Default open state if uncontrolled */
+  /** Default open state if uncontrolled (defaults to true on wide containers; closes automatically on compact mount in 'sheet' mode unless explicitly passed) */
   defaultOpen?: boolean;
   /** Callback fired when the supporting pane open state changes */
   onOpenChange?: (open: boolean) => void;
@@ -85,8 +96,9 @@ export const SupportingPaneBlock = React.forwardRef<HTMLDivElement, SupportingPa
       supportingBadgeColorRole = 'neutral',
       side = 'right',
       variant = 'flush',
+      compactBehavior = 'stack',
       open: controlledOpen,
-      defaultOpen = true,
+      defaultOpen,
       onOpenChange,
       actions,
       canvasToolbar,
@@ -97,21 +109,59 @@ export const SupportingPaneBlock = React.forwardRef<HTMLDivElement, SupportingPa
     },
     ref
   ) => {
-    const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
+    const hasExplicitDefaultOpen = defaultOpen !== undefined;
+    const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen ?? true);
+    const [isCompactContainer, setIsCompactContainer] = React.useState(false);
     const paneId = React.useId();
     const supportingHeadingId = React.useId();
+    const rootRef = React.useRef<HTMLDivElement | null>(null);
+    const mergedRef = useMergedRefs(rootRef, ref);
+    const prevCompactRef = React.useRef<boolean | null>(null);
     const asideRef = React.useRef<HTMLElement | null>(null);
     const toggleButtonRef = React.useRef<HTMLButtonElement | null>(null);
     const isControlled = controlledOpen !== undefined;
     const isOpen = isControlled ? controlledOpen : uncontrolledOpen;
 
+    useIsomorphicLayoutEffect(() => {
+      if (compactBehavior !== 'sheet') {
+        setIsCompactContainer(false);
+        prevCompactRef.current = null;
+        return;
+      }
+
+      const node = rootRef.current;
+      if (!node) return;
+
+      const updateFromWidth = (width: number) => {
+        const compact = width < 768;
+        setIsCompactContainer(compact);
+        if (compact && prevCompactRef.current !== true && !isControlled && !hasExplicitDefaultOpen) {
+          setUncontrolledOpen(false);
+        }
+        prevCompactRef.current = compact;
+      };
+
+      updateFromWidth(node.getBoundingClientRect().width);
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          updateFromWidth(entry.contentRect.width);
+        }
+      });
+      observer.observe(node);
+      return () => observer.disconnect();
+    }, [compactBehavior, isControlled, hasExplicitDefaultOpen]);
+
+    const isSheetMode = compactBehavior === 'sheet' && isCompactContainer;
+
     React.useEffect(() => {
+      if (isSheetMode) return;
       const aside = asideRef.current;
       if (!aside) return;
       if (!isOpen && aside.contains(document.activeElement)) {
         toggleButtonRef.current?.focus();
       }
-    }, [isOpen]);
+    }, [isOpen, isSheetMode]);
 
     const updateOpen = (next: boolean) => {
       if (!isControlled) {
@@ -141,7 +191,8 @@ export const SupportingPaneBlock = React.forwardRef<HTMLDivElement, SupportingPa
         aria-label={typeof title === 'string' ? title : 'Workspace'}
         className={cn(
           'flex-1 flex flex-col min-w-0 min-h-0 bg-surface',
-          isOpen &&
+          !isSheetMode &&
+            isOpen &&
             (side === 'left'
               ? 'border-t border-outline-variant @3xl:border-t-0 @3xl:border-s'
               : 'border-b border-outline-variant @3xl:border-b-0 @3xl:border-e')
@@ -229,9 +280,10 @@ export const SupportingPaneBlock = React.forwardRef<HTMLDivElement, SupportingPa
 
     return (
       <div
-        ref={ref}
+        ref={mergedRef}
         data-slot="supporting-pane-block"
         data-variant={variant}
+        data-compact-behavior={compactBehavior}
         className={cn(
           '@container size-full bg-surface flex flex-col min-w-0',
           variant === 'card' && 'rounded-lg border border-outline-variant overflow-hidden',
@@ -259,7 +311,7 @@ export const SupportingPaneBlock = React.forwardRef<HTMLDivElement, SupportingPa
                 size="sm"
                 onClick={handleToggle}
                 aria-expanded={isOpen}
-                aria-controls={paneId}
+                aria-controls={isSheetMode && !isOpen ? undefined : paneId}
                 aria-label={isOpen ? resolvedHideLabel : resolvedShowLabel}
                 className="min-w-11"
               >
@@ -280,7 +332,9 @@ export const SupportingPaneBlock = React.forwardRef<HTMLDivElement, SupportingPa
 
         {/* Main Container Split: Primary Canvas + Supporting Pane */}
         <div className="flex-1 flex flex-col @3xl:flex-row min-h-0 overflow-hidden relative">
-          {side === 'left' ? (
+          {isSheetMode ? (
+            primaryCanvas
+          ) : side === 'left' ? (
             <>
               {supportingAside}
               {primaryCanvas}
@@ -292,6 +346,40 @@ export const SupportingPaneBlock = React.forwardRef<HTMLDivElement, SupportingPa
             </>
           )}
         </div>
+
+        {isSheetMode && (
+          <Drawer open={isOpen} onOpenChange={updateOpen} swipeDirection="down">
+            <Drawer.Portal>
+              <Drawer.Backdrop />
+              <Drawer.Viewport>
+                <Drawer.Popup id={paneId} finalFocus={toggleButtonRef}>
+                  <Drawer.Content className="flex flex-col h-full min-h-0">
+                    <Drawer.HandlePill className="mt-0 mb-2" />
+                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-outline-variant shrink-0">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <Drawer.Title>
+                          {supportingTitle || 'Details'}
+                        </Drawer.Title>
+                        {supportingBadge && (
+                          <Badge variant="soft" colorRole={supportingBadgeColorRole} size="sm">
+                            {supportingBadge}
+                          </Badge>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        {supportingActions}
+                        <Drawer.CloseButton aria-label={resolvedHideLabel} className="-me-2" />
+                      </div>
+                    </div>
+                    <Drawer.Body>
+                      <div className="pt-4">{supportingContent}</div>
+                    </Drawer.Body>
+                  </Drawer.Content>
+                </Drawer.Popup>
+              </Drawer.Viewport>
+            </Drawer.Portal>
+          </Drawer>
+        )}
       </div>
     );
   }
