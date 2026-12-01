@@ -554,12 +554,9 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
     }
 
     const handleCopy = async () => {
+      if (!onCopy) return;
       try {
-        if (onCopy) {
-          await onCopy();
-        } else if (typeof content === 'string') {
-          await navigator.clipboard.writeText(content);
-        }
+        await onCopy();
       } catch {
         return;
       }
@@ -599,13 +596,7 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
             </div>
           )}
 
-          {plan && (
-            <div className="mb-3">
-              {React.isValidElement(plan) && (plan.props as { variant?: string }).variant === undefined
-                ? React.cloneElement(plan as React.ReactElement<{ variant?: string }>, { variant: 'ghost' })
-                : plan}
-            </div>
-          )}
+          {plan && <div className="mb-3">{plan}</div>}
 
           {(trace || (thoughtSteps && thoughtSteps.length > 0)) && (
             <div className="mb-3">
@@ -643,11 +634,7 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
           <div className="typeset typeset-chat min-w-0 max-w-full break-words">{content}</div>
 
           {citations && (
-            <div className="mt-3 pt-2.5 border-t border-outline-variant/50">
-              {React.isValidElement(citations) && (citations.props as { variant?: string }).variant === undefined
-                ? React.cloneElement(citations as React.ReactElement<{ variant?: string }>, { variant: 'ghost' })
-                : citations}
-            </div>
+            <div className="mt-3 pt-2.5 border-t border-outline-variant/50">{citations}</div>
           )}
         </ChatMessageBubble>
 

@@ -335,7 +335,7 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(
               if (!disabled) onRemove();
             }}
             disabled={disabled}
-            className="relative ms-0.5 -me-1.5 size-6 min-w-[24px] min-h-[24px] hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer touch-manipulation inline-flex items-center justify-center rounded-full text-current shrink-0 after:absolute after:-inset-y-2.5 after:inset-x-0 after:content-['']"
+            className="relative ms-0.5 -me-1.5 size-6 min-w-[24px] min-h-[24px] hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer touch-manipulation inline-flex items-center justify-center rounded-full text-current shrink-0 after:absolute after:-inset-y-2.5 after:-inset-s-4 after:-inset-e-1 after:content-['']"
             aria-label={removeLabel ?? (labelText ? `Remove ${labelText}` : 'Remove')}
           >
             <span className="material-symbols-outlined text-[14px] leading-none font-bold" aria-hidden="true">

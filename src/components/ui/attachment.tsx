@@ -31,7 +31,7 @@
 
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
-import { cn } from '@/lib/utils';
+import { cn, sanitizeUrl } from '@/lib/utils';
 import { useHorizontalScrollFade } from '@/lib/use-horizontal-scroll-fade';
 import { Button, type ButtonProps } from './button';
 import { ShimmerText } from './shimmer-text';
@@ -433,15 +433,32 @@ export interface AttachmentTriggerProps
 }
 
 export const AttachmentTrigger = React.forwardRef<HTMLElement, AttachmentTriggerProps>(
-  ({ className, render, href, type, children, ...props }, ref) => {
-    const isAnchor = Boolean(href);
+  ({ className, render, href, target, rel, type, children, ...props }, ref) => {
+    const safeHref = sanitizeUrl(href);
+    const isAnchor = Boolean(safeHref);
+    const resolvedRel =
+      isAnchor && target?.trim().toLowerCase() === '_blank'
+        ? Array.from(
+            new Set([
+              ...(rel ? rel.split(/\s+/).filter(Boolean) : []),
+              'noopener',
+              'noreferrer',
+            ])
+          ).join(' ')
+        : rel;
     return useRender({
       render,
       ref,
       defaultTagName: isAnchor ? 'a' : 'button',
       props: {
         'data-slot': 'attachment-trigger',
-        ...(isAnchor ? { href } : { type: type ?? 'button' }),
+        ...(isAnchor
+          ? {
+              href: safeHref,
+              ...(target ? { target } : {}),
+              ...(resolvedRel ? { rel: resolvedRel } : {}),
+            }
+          : { type: type ?? 'button' }),
         className: cn(
           'absolute inset-0 z-0 rounded-lg cursor-pointer transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
           className

@@ -228,7 +228,7 @@ const ButtonComponent = React.forwardRef<HTMLButtonElement, ButtonProps>(
               <Icon
                 name="progress_activity"
                 size="sm"
-                className="motion-safe:animate-spin motion-reduce:animate-pulse shrink-0"
+                className="motion-safe:animate-spin shrink-0"
                 aria-hidden="true"
               />
             </span>
@@ -239,7 +239,7 @@ const ButtonComponent = React.forwardRef<HTMLButtonElement, ButtonProps>(
               <Icon
                 name="progress_activity"
                 size="sm"
-                className="motion-safe:animate-spin motion-reduce:animate-pulse shrink-0"
+                className="motion-safe:animate-spin shrink-0"
                 aria-hidden="true"
               />
             )}

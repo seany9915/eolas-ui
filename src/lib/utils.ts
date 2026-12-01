@@ -109,6 +109,8 @@ export function assetUrl(path: string): string {
 }
 
 const SAFE_URL_PROTOCOLS = new Set(['http:', 'https:', 'mailto:', 'tel:']);
+const SAFE_IMAGE_URL_PROTOCOLS = new Set(['http:', 'https:', 'blob:']);
+const SAFE_DATA_IMAGE_URL_RE = /^data:image\/(?:png|jpeg|jpg|gif|webp|avif);base64,[a-z0-9+/=]+$/i;
 
 function stripControlChars(value: string): string {
   let out = '';
@@ -149,6 +151,43 @@ export function sanitizeUrl(url?: string | null): string | undefined {
   if (colonIdx !== -1) {
     const scheme = beforeDelimiter.slice(0, colonIdx + 1).toLowerCase();
     return SAFE_URL_PROTOCOLS.has(scheme) ? cleaned : undefined;
+  }
+
+  return cleaned;
+}
+
+/**
+ * Validates image URLs before rendering them in `<img>` elements.
+ * Allows HTTP(S), blob, relative paths, and base64-encoded raster `data:image/*` URIs
+ * while rejecting executable/SVG/protocol-relative URLs.
+ */
+export function sanitizeImageUrl(url?: string | null): string | undefined {
+  if (typeof url !== 'string') return undefined;
+  const cleaned = stripControlChars(url).trim();
+  if (!cleaned) return undefined;
+
+  const collapsed = cleaned.replace(/\s+/g, '');
+  if (collapsed.startsWith('//') || collapsed.startsWith('/\\') || collapsed.startsWith('\\')) {
+    return undefined;
+  }
+
+  if (
+    collapsed.startsWith('/') ||
+    collapsed.startsWith('./') ||
+    collapsed.startsWith('../') ||
+    collapsed.startsWith('#') ||
+    collapsed.startsWith('?')
+  ) {
+    return cleaned;
+  }
+
+  const beforeDelimiter = collapsed.split(/[/?#]/, 1)[0];
+  const colonIdx = beforeDelimiter.indexOf(':');
+  if (colonIdx !== -1) {
+    const scheme = beforeDelimiter.slice(0, colonIdx + 1).toLowerCase();
+    if (SAFE_IMAGE_URL_PROTOCOLS.has(scheme)) return cleaned;
+    if (scheme === 'data:' && SAFE_DATA_IMAGE_URL_RE.test(collapsed)) return cleaned;
+    return undefined;
   }
 
   return cleaned;

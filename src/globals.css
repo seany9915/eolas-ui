@@ -17,6 +17,26 @@
   }
 }
 @custom-variant short (@media (max-height: 480px));
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    &:where(:root:not([data-motion="no-preference"]), :root:not([data-motion="no-preference"]) *) {
+      @slot;
+    }
+  }
+  &:where(:root[data-motion="reduce"], :root[data-motion="reduce"] *) {
+    @slot;
+  }
+}
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:root:not([data-motion="reduce"]), :root:not([data-motion="reduce"]) *) {
+      @slot;
+    }
+  }
+  &:where(:root[data-motion="no-preference"], :root[data-motion="no-preference"] *) {
+    @slot;
+  }
+}
 
 @theme {
   --font-heading: "Atkinson Hyperlegible Next", "Atkinson Fallback", sans-serif;
@@ -231,32 +251,36 @@ body:has([data-app-shell="viewport"]) {
   }
 }
 
+html[data-motion="no-preference"] {
+  scroll-behavior: smooth;
+}
+
 /* Global reduced-motion guard: collapses CSS transition durations & one-shot keyframes (preserving end-states/animationend) and disables infinite decorative sweeps */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :root:not([data-motion="no-preference"]) *,
+  :root:not([data-motion="no-preference"]) *::before,
+  :root:not([data-motion="no-preference"]) *::after {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
 
-  .animate-badge-pop,
-  .animate-error-shake,
-  .animate-text-reveal,
-  .animate-step-forward,
-  .animate-step-backward,
-  .animate-roll-up,
-  .animate-roll-down,
-  .animate-check-pop,
-  .animate-success-check,
-  .animate-check-draw,
-  .animate-digit-pop {
+  :root:not([data-motion="no-preference"]) .animate-badge-pop,
+  :root:not([data-motion="no-preference"]) .animate-error-shake,
+  :root:not([data-motion="no-preference"]) .animate-text-reveal,
+  :root:not([data-motion="no-preference"]) .animate-step-forward,
+  :root:not([data-motion="no-preference"]) .animate-step-backward,
+  :root:not([data-motion="no-preference"]) .animate-roll-up,
+  :root:not([data-motion="no-preference"]) .animate-roll-down,
+  :root:not([data-motion="no-preference"]) .animate-check-pop,
+  :root:not([data-motion="no-preference"]) .animate-success-check,
+  :root:not([data-motion="no-preference"]) .animate-check-draw,
+  :root:not([data-motion="no-preference"]) .animate-digit-pop {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
   }
 
-  .animate-shimmer-sweep {
+  :root:not([data-motion="no-preference"]) .animate-shimmer-sweep {
     animation: none !important;
   }
 }
@@ -404,7 +428,7 @@ body:has([data-app-shell="viewport"]) {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .material-symbols-outlined {
+    :root:not([data-motion="no-preference"]) .material-symbols-outlined {
       transition: none;
     }
   }
@@ -537,11 +561,11 @@ select:autofill {
 
 /* Reduced motion preference: disable smooth page scroll while preserving calm opacity transitions and Floating UI positioner transforms */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-motion="no-preference"]) {
     scroll-behavior: auto !important;
   }
 
-  .transition-opacity {
+  :root:not([data-motion="no-preference"]) .transition-opacity {
     transition-property: opacity !important;
     transition-duration: var(--duration-quick, 150ms) !important;
   }
@@ -602,7 +626,7 @@ select:autofill {
 }
 
 @utility animate-badge-pop {
-  animation: badge-pop-in var(--duration-quick, 150ms) cubic-bezier(0.34, 1.36, 0.64, 1) backwards;
+  animation: badge-pop-in var(--duration-quick, 150ms) var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
 }
 
 @utility animate-error-shake {
@@ -645,7 +669,7 @@ select:autofill {
 }
 
 @utility animate-digit-pop {
-  animation: digit-pop-in var(--digit-dur, 500ms) var(--ease-spring, cubic-bezier(0.34, 1.45, 0.64, 1)) backwards;
+  animation: digit-pop-in var(--digit-dur, 500ms) var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
 }
 
 @utility animate-shimmer-sweep {
@@ -654,14 +678,9 @@ select:autofill {
 
 @keyframes badge-pop-in {
   0% {
-    transform: translate(var(--badge-pop-x, -4px), 4px) scale(0);
+    transform: translate(var(--badge-pop-x, -4px), 4px) scale(0.85);
     filter: blur(var(--blur-small, 2px));
     opacity: 0;
-  }
-  60% {
-    transform: translate(0, 0) scale(1.15);
-    filter: blur(0);
-    opacity: 1;
   }
   100% {
     transform: translate(0, 0) scale(1);
@@ -1314,8 +1333,23 @@ select:autofill {
   }
 }
 
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  :root[data-motion="no-preference"] .reading-progress-root-driven {
+    transform-origin: left center;
+    animation: reading-progress-scale auto linear;
+    animation-timeline: scroll(root block);
+    animation-range: 0% 100%;
+    will-change: transform;
+  }
+
+  :root[data-motion="no-preference"][dir="rtl"] .reading-progress-root-driven,
+  :root[data-motion="no-preference"] :dir(rtl) .reading-progress-root-driven {
+    transform-origin: right center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reading-progress-root-driven {
+  :root:not([data-motion="no-preference"]) .reading-progress-root-driven {
     display: none;
   }
 }
@@ -1326,9 +1360,9 @@ select:autofill {
 
 /* View Transitions API (MWG: same-document-transitions) */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
+  :root:not([data-motion="no-preference"])::view-transition-group(*),
+  :root:not([data-motion="no-preference"])::view-transition-old(*),
+  :root:not([data-motion="no-preference"])::view-transition-new(*) {
     animation: none !important;
   }
 }
@@ -1494,8 +1528,8 @@ select:autofill {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-lift::before,
-  .card-lift::after {
+  :root:not([data-motion="no-preference"]) .card-lift::before,
+  :root:not([data-motion="no-preference"]) .card-lift::after {
     transition: none !important;
   }
 }

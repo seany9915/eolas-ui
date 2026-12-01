@@ -321,7 +321,7 @@ export const OTPFieldRoot = React.forwardRef<
   <BaseOTPField.Root
     ref={ref}
     data-slot="otp-field"
-    className={composeClassName('flex flex-wrap max-w-full gap-1 @xs:gap-1.5 @sm:gap-2 items-center', className)}
+    className={composeClassName('@container w-full flex flex-wrap max-w-full gap-1 @xs:gap-1.5 @sm:gap-2 items-center', className)}
     {...props}
   />
 ));
@@ -330,26 +330,31 @@ OTPFieldRoot.displayName = 'OTPFieldRoot';
 export const OTPFieldInput = React.forwardRef<
   HTMLInputElement,
   Omit<React.ComponentPropsWithoutRef<typeof BaseOTPField.Input>, 'size'> & { size?: OTPFieldSize; error?: boolean }
->(({ className, size = 'md', error, ...props }, ref) => (
-  <BaseOTPField.Input
-    ref={ref}
-    data-slot="otp-field-input"
-    className={composeClassName(
-      cn(
-        'text-center font-mono font-bold tabular-nums rounded shrink-0',
-        otpSizeClasses[size].single,
-        'border bg-surface text-on-surface transition-[border-color,box-shadow] motion-reduce:transition-none',
-        error
-          ? 'border-error focus-visible:border-error focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-error'
-          : 'border-outline hover:border-on-surface-variant/80 focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary',
-        'disabled:bg-surface-container-low disabled:border-outline-variant disabled:text-on-surface-variant/60 disabled:cursor-not-allowed',
-        'data-[invalid]:border-error data-[invalid]:focus-visible:border-error data-[invalid]:focus-visible:outline-error'
-      ),
-      className
-    )}
-    {...props}
-  />
-));
+>(({ className, size = 'md', error, ...props }, ref) => {
+  const sizeConfig = otpSizeClasses[size] || otpSizeClasses.md;
+  const responsiveWidthClass = size === 'md' ? '@sm:w-12' : sizeConfig.wide;
+  return (
+    <BaseOTPField.Input
+      ref={ref}
+      data-slot="otp-field-input"
+      className={composeClassName(
+        cn(
+          'text-center font-mono font-bold tabular-nums rounded shrink-0',
+          sizeConfig.single,
+          responsiveWidthClass,
+          'border bg-surface text-on-surface transition-[border-color,box-shadow] motion-reduce:transition-none',
+          error
+            ? 'border-error focus-visible:border-error focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-error'
+            : 'border-outline hover:border-on-surface-variant/80 focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary',
+          'disabled:bg-surface-container-low disabled:border-outline-variant disabled:text-on-surface-variant/60 disabled:cursor-not-allowed',
+          'data-[invalid]:border-error data-[invalid]:focus-visible:border-error data-[invalid]:focus-visible:outline-error'
+        ),
+        className
+      )}
+      {...props}
+    />
+  );
+});
 OTPFieldInput.displayName = 'OTPFieldInput';
 
 export const OTPFieldSeparator = React.forwardRef<

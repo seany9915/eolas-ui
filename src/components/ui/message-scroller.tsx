@@ -457,7 +457,7 @@ const MessageScrollerContainer = React.forwardRef<HTMLDivElement, MessageScrolle
         ref={ref}
         data-slot="message-scroller"
         className={cn(
-          'relative flex flex-col size-full overflow-hidden',
+          'relative flex flex-col size-full overflow-clip',
           variant === 'container' && 'bg-surface-container-low',
           variant === 'canvas' && 'bg-background',
           className

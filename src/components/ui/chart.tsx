@@ -2,13 +2,16 @@
 
 import * as React from 'react';
 import * as RechartsPrimitive from 'recharts';
-import { cn } from '@/lib/utils';
+import { cn, sanitizeImageUrl } from '@/lib/utils';
 import { usePrefersReducedMotion } from '@/lib/use-reduced-motion';
 
 export { usePrefersReducedMotion };
 
 // Format: { THEME_NAME: CSS_SELECTOR }
-const THEMES = { light: '', inverted: '[data-surface="inverted"]' } as const;
+const THEMES = {
+  light: '',
+  inverted: ':is([data-surface="inverted"], [data-prominence="inverted"])',
+} as const;
 
 export type ChartConfig = {
   [k in string]: {
@@ -92,11 +95,12 @@ export const ChartContainer = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<'div'> & {
     config: ChartConfig;
+    styleNonce?: string;
     children: React.ComponentProps<
       typeof RechartsPrimitive.ResponsiveContainer
     >['children'];
   }
->(({ id, className, children, config, role, ...props }, ref) => {
+>(({ id, className, children, config, styleNonce, role, ...props }, ref) => {
   const uniqueId = React.useId();
   const chartId = `chart-${id || uniqueId.replace(/:/g, '')}`;
   const resolvedRole =
@@ -117,7 +121,7 @@ export const ChartContainer = React.forwardRef<
         )}
         {...props}
       >
-        <ChartStyle id={chartId} config={config} />
+        <ChartStyle id={chartId} config={config} nonce={styleNonce} />
         <RechartsPrimitive.ResponsiveContainer width="100%" height="100%">
           {children}
         </RechartsPrimitive.ResponsiveContainer>
@@ -142,7 +146,15 @@ function isSafeCssColor(color: string): boolean {
 const escapeSelectorValue = (value: string) =>
   value.replace(/[^a-zA-Z0-9_-]/g, '');
 
-export const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
+export const ChartStyle = ({
+  id,
+  config,
+  nonce,
+}: {
+  id: string;
+  config: ChartConfig;
+  nonce?: string;
+}) => {
   const safeId = escapeSelectorValue(id);
   const colorConfig = Object.entries(config).filter(
     ([key, itemConfig]) => SAFE_CSS_KEY_RE.test(key) && (itemConfig.theme || itemConfig.color)
@@ -173,13 +185,7 @@ export const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) 
     return null;
   }
 
-  return (
-    <style
-      dangerouslySetInnerHTML={{
-        __html: cssRules,
-      }}
-    />
-  );
+  return <style nonce={nonce}>{cssRules}</style>;
 };
 
 /**
@@ -348,6 +354,7 @@ export const ChartTooltipContent = React.forwardRef<
           {payload.map((item, index) => {
             const key = `${nameKey || item.name || item.dataKey || 'value'}`;
             const itemConfig = getPayloadConfigFromPayload(config, item, key);
+            const safeAvatar = sanitizeImageUrl(itemConfig?.avatar);
             const indicatorColor = color || item.payload?.fill || item.color;
 
             return (
@@ -362,9 +369,9 @@ export const ChartTooltipContent = React.forwardRef<
                   formatter(item.value, item.name, item, index, item.payload)
                 ) : (
                   <>
-                    {itemConfig?.avatar ? (
+                    {safeAvatar ? (
                       <img
-                        src={itemConfig.avatar}
+                        src={safeAvatar}
                         alt=""
                         className="size-4 rounded-full object-cover shrink-0 ring-1 ring-outline-variant/40"
                       />
@@ -524,10 +531,11 @@ export const ChartLegendContent = React.forwardRef<
         {payload.map((item, index) => {
           const key = `${nameKey || item.dataKey || 'value'}`;
           const itemConfig = getPayloadConfigFromPayload(config, item, key);
+          const safeAvatar = sanitizeImageUrl(itemConfig?.avatar);
           const iconNode = !hideIcon && (
-            itemConfig?.avatar ? (
+            safeAvatar ? (
               <img
-                src={itemConfig.avatar}
+                src={safeAvatar}
                 alt=""
                 aria-hidden="true"
                 className="size-3.5 rounded-full object-cover shrink-0 border border-outline-variant/40"

@@ -425,7 +425,7 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
         data-variant={variant}
         data-density={density}
         className={cn(
-          '@container size-full bg-surface overflow-hidden flex flex-col',
+          '@container size-full bg-surface overflow-clip flex flex-col',
           variant === 'flush'
             ? 'min-h-0'
             : 'min-h-80 short:min-h-0 rounded-lg border border-outline-variant',
@@ -445,7 +445,7 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
           data-state={isListOpen ? 'open' : 'closed'}
           inert={collapsible && !isListOpen}
           className={cn(
-            'w-full flex-1 @2xl:flex-initial flex-col bg-surface shrink-0 min-h-0 min-w-0 overflow-hidden ease-standard motion-reduce:transition-none',
+            'w-full flex-1 @2xl:flex-initial flex-col bg-surface shrink-0 min-h-0 min-w-0 overflow-clip ease-standard motion-reduce:transition-none',
             collapsible && '@2xl:transition-[opacity,width,visibility]',
             isListOpen
               ? cn(listWidthClassName, 'border-e-0 @2xl:border-e border-outline-variant opacity-100 visible @2xl:duration-fast')
@@ -799,7 +799,7 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
                 <div
                   data-slot="detail-body"
                   data-flush="true"
-                  className="flex-1 flex flex-col min-h-0 overflow-hidden p-0"
+                  className="flex-1 flex flex-col min-h-0 overflow-clip p-0"
                 >
                   <div className="@container flex-1 flex flex-col min-h-0 w-full">
                     {renderDetail ? (

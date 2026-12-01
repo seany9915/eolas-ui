@@ -207,7 +207,11 @@ export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderP
         if (shouldPersist) {
           try {
             localStorage.setItem(storageKey, String(nextOpen));
-            document.cookie = `${storageKey}=${nextOpen}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}; SameSite=Lax`;
+            const secureAttr =
+              typeof window !== 'undefined' && window.location.protocol === 'https:'
+                ? '; Secure'
+                : '';
+            document.cookie = `${storageKey}=${nextOpen}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}; SameSite=Lax${secureAttr}`;
           } catch {
             // ignore
           }
@@ -814,7 +818,7 @@ export const SidebarGroupAction = React.forwardRef<HTMLButtonElement, SidebarGro
     const isNativeButton = resolveNativeButton(render);
     const resolvedType = type ?? (isNativeButton !== false ? ('button' as const) : undefined);
     const classes = cn(
-      'absolute end-3 top-2.5 flex size-7 items-center justify-center rounded p-0 text-on-surface-variant outline-none transition-transform motion-reduce:transition-none hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary after:absolute after:-inset-2 after:content-[\'\']',
+      'absolute end-3 top-2.5 flex size-7 items-center justify-center rounded p-0 text-on-surface-variant transition-transform motion-reduce:transition-none hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary after:absolute after:-inset-2 after:content-[\'\']',
       'group-data-[collapsible=icon]:hidden',
       className
     );
@@ -920,7 +924,7 @@ export function sidebarMenuButtonVariants({
   }[variant];
 
   return cn(
-    'peer/menu-button relative flex w-full items-center rounded font-label transition-[background-color,color] duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none outline-none select-none touch-manipulation active:bg-state-hover cursor-pointer',
+    'peer/menu-button relative flex w-full items-center rounded font-label transition-[background-color,color] duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none select-none touch-manipulation active:bg-state-hover cursor-pointer',
     // Focus indicator: Floating 2px outer outline (WCAG 2.2 SC 2.4.7)
     'focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2',
     'disabled:pointer-events-none disabled:opacity-50',
@@ -1023,7 +1027,7 @@ export interface SidebarMenuActionProps
 export const SidebarMenuAction = React.forwardRef<HTMLButtonElement, SidebarMenuActionProps>(
   ({ className, showOnHover = false, render, nativeButton, children, ...props }, ref) => {
     const baseClasses = cn(
-      'absolute end-1 top-2 flex aspect-square w-7 items-center justify-center rounded p-0 text-on-surface-variant outline-none touch-manipulation transition-transform motion-reduce:transition-none hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-primary',
+      'absolute end-1 top-2 flex aspect-square w-7 items-center justify-center rounded p-0 text-on-surface-variant touch-manipulation transition-transform motion-reduce:transition-none hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
       'after:absolute after:-inset-2 after:content-[\'\']',
       'peer-data-[size=sm]/menu-button:top-1',
       'peer-data-[size=default]/menu-button:top-1.5',
@@ -1173,7 +1177,7 @@ export const SidebarMenuSubButton = React.forwardRef<
     }[size];
 
     const baseClasses = cn(
-      'relative flex w-full min-w-0 items-center gap-2 rounded font-label text-start outline-none transition-[background-color,color] duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none select-none cursor-pointer',
+      'relative flex w-full min-w-0 items-center gap-2 rounded font-label text-start transition-[background-color,color] duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none select-none cursor-pointer',
       'focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2',
       '[&>span:last-child]:truncate',
       isActive

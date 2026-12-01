@@ -400,10 +400,21 @@ const ActiveToastItem: React.FC<{
         : actionOption
       : undefined;
 
+  const horizontalAnchorClass = position.includes('left')
+    ? 'left-0 right-auto'
+    : position.includes('right')
+      ? 'right-0 left-auto'
+      : position.includes('start')
+        ? 'start-0 end-auto'
+        : position.includes('end')
+          ? 'end-0 start-auto'
+          : 'inset-x-0 mx-auto';
+
   // Exact Base UI Tailwind stacked deck tokens & calculations
   const bottomDeckClasses = cn(
     '[--gap:0.75rem] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.05)))] [--shrink:calc(1-var(--scale))] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))]',
-    'absolute end-0 bottom-0 start-auto z-[calc(1000-var(--toast-index))] me-0 w-full origin-bottom',
+    'absolute bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom',
+    horizontalAnchorClass,
     '[transform:translateX(var(--toast-swipe-movement-x,0px))_translateY(calc(var(--toast-swipe-movement-y,0px)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))]',
     'data-[expanded]:[transform:translateX(var(--toast-swipe-movement-x,0px))_translateY(calc(var(--offset-y)))]',
     'h-[var(--height)] data-[expanded]:h-[var(--toast-height)]',
@@ -414,7 +425,8 @@ const ActiveToastItem: React.FC<{
 
   const topDeckClasses = cn(
     '[--gap:0.75rem] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.05)))] [--shrink:calc(1-var(--scale))] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)+calc(var(--toast-index)*var(--gap))+var(--toast-swipe-movement-y))]',
-    'absolute end-0 top-0 start-auto z-[calc(1000-var(--toast-index))] me-0 w-full origin-top',
+    'absolute top-0 z-[calc(1000-var(--toast-index))] w-full origin-top',
+    horizontalAnchorClass,
     '[transform:translateX(var(--toast-swipe-movement-x,0px))_translateY(calc(var(--toast-swipe-movement-y,0px)+(var(--toast-index)*var(--peek))+(var(--shrink)*var(--height))))_scale(var(--scale))]',
     'data-[expanded]:[transform:translateX(var(--toast-swipe-movement-x,0px))_translateY(calc(var(--offset-y)))]',
     'h-[var(--height)] data-[expanded]:h-[var(--toast-height)]',
@@ -546,8 +558,12 @@ const ActiveToastItem: React.FC<{
 export type ToasterPosition =
   | 'bottom-right'
   | 'bottom-left'
+  | 'bottom-end'
+  | 'bottom-start'
   | 'top-right'
   | 'top-left'
+  | 'top-end'
+  | 'top-start'
   | 'top-center'
   | 'bottom-center';
 
@@ -566,9 +582,13 @@ export interface ToasterProps {
 const positionClasses: Record<ToasterPosition, string> = {
   'bottom-right': 'bottom-4 right-4 sm:bottom-6 sm:right-6',
   'bottom-left': 'bottom-4 left-4 sm:bottom-6 sm:left-6',
+  'bottom-end': 'bottom-4 end-4 sm:bottom-6 sm:end-6',
+  'bottom-start': 'bottom-4 start-4 sm:bottom-6 sm:start-6',
   'bottom-center': 'bottom-4 inset-x-0 mx-auto sm:bottom-6',
   'top-right': 'top-4 right-4 sm:top-6 sm:right-6',
   'top-left': 'top-4 left-4 sm:top-6 sm:left-6',
+  'top-end': 'top-4 end-4 sm:top-6 sm:end-6',
+  'top-start': 'top-4 start-4 sm:top-6 sm:start-6',
   'top-center': 'top-4 inset-x-0 mx-auto sm:top-6',
 };
 
@@ -588,7 +608,7 @@ const ToasterViewportContent: React.FC<{
         {...viewportProps}
         className={composeClassName(
           [
-            'fixed z-[60] max-w-sm w-[calc(100vw-2rem)] sm:w-90 pointer-events-none p-0 pb-[env(safe-area-inset-bottom,0px)] pt-[env(safe-area-inset-top,0px)] ps-[env(safe-area-inset-left,0px)] pe-[env(safe-area-inset-right,0px)] focus:outline-none',
+            'fixed z-[60] max-w-sm w-[calc(100vw-2rem)] sm:w-90 pointer-events-none p-0 pb-[env(safe-area-inset-bottom,0px)] pt-[env(safe-area-inset-top,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] focus:outline-none',
             positionClasses[position],
           ],
           className
@@ -741,7 +761,7 @@ export const ToastViewport = React.forwardRef<
     ref={ref}
     data-slot="toast-viewport"
     className={composeClassName(
-      'fixed z-[60] max-w-sm w-[calc(100vw-2rem)] sm:w-90 pointer-events-none p-0 pb-[env(safe-area-inset-bottom,0px)] pt-[env(safe-area-inset-top,0px)] ps-[env(safe-area-inset-left,0px)] pe-[env(safe-area-inset-right,0px)] focus:outline-none',
+      'fixed z-[60] max-w-sm w-[calc(100vw-2rem)] sm:w-90 pointer-events-none p-0 pb-[env(safe-area-inset-bottom,0px)] pt-[env(safe-area-inset-top,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] focus:outline-none',
       className
     )}
     {...props}

@@ -551,7 +551,7 @@ function ComboboxComponentInner<
                     'flex-1 min-w-0 self-stretch h-auto bg-transparent border-0 text-on-surface font-sans text-sm placeholder:text-on-surface-variant/80 outline-none',
                     multiple && 'min-w-24',
                     size === 'sm' && 'py-1.5 ps-3 pe-1 text-base sm:text-sm',
-                    size === 'md' && 'py-2 ps-3.5 pe-1 text-sm',
+                    size === 'md' && 'py-2 ps-3.5 pe-1 text-base',
                     size === 'lg' && 'py-2.5 ps-5 pe-1 text-base',
                     'disabled:cursor-not-allowed',
                   ],
@@ -679,7 +679,7 @@ export const ComboboxInput = React.forwardRef<
       [
         'w-full rounded border border-outline bg-surface text-on-surface font-sans text-sm placeholder:text-on-surface-variant/80 transition-colors motion-reduce:transition-none',
         size === 'sm' && 'h-11 px-3 min-h-[44px] text-base sm:text-sm',
-        size === 'md' && 'h-12 px-3.5 min-h-[48px] text-sm',
+        size === 'md' && 'h-12 px-3.5 min-h-[48px] text-base',
         size === 'lg' && 'h-14 px-5 min-h-[56px] text-base',
         'hover:border-on-surface-variant/80',
         'focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary',
@@ -1152,7 +1152,7 @@ export const ComboboxChipRemove = React.forwardRef<
       render
         ? className
         : composeClassName(
-            'size-6 shrink-0 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer transition-colors motion-reduce:transition-none',
+            'relative size-6 shrink-0 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer transition-colors motion-reduce:transition-none after:absolute after:-inset-y-2.5 after:inset-x-0 after:content-[\'\']',
             className
           )
     }

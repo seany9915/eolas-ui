@@ -18,11 +18,15 @@ export function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined') {
     return false;
   }
-  if (
-    typeof document !== 'undefined' &&
-    document.documentElement?.getAttribute('data-motion') === 'reduce'
-  ) {
+  const motionOverride =
+    typeof document !== 'undefined'
+      ? document.documentElement?.getAttribute('data-motion')
+      : null;
+  if (motionOverride === 'reduce') {
     return true;
+  }
+  if (motionOverride === 'no-preference') {
+    return false;
   }
   if (typeof window.matchMedia === 'function') {
     return window.matchMedia(REDUCED_MOTION_QUERY).matches;

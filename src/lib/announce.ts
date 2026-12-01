@@ -55,15 +55,29 @@ function getOrCreateRegion(priority: AnnouncePriority): {
   return { node, isNew: true };
 }
 
-function promoteToTopLayer(node: HTMLElement): void {
-  if (typeof node.showPopover !== 'function') return;
+function hasOpenModalDialog(): boolean {
   try {
-    if (node.matches(':popover-open')) {
+    return Boolean(document.querySelector('dialog:modal'));
+  } catch {
+    return Boolean(document.querySelector('dialog[open]'));
+  }
+}
+
+function promoteToTopLayer(node: HTMLElement): boolean {
+  if (typeof node.showPopover !== 'function') return false;
+  try {
+    const isOpen = node.matches(':popover-open');
+    if (isOpen && !hasOpenModalDialog()) {
+      return false;
+    }
+    if (isOpen) {
       node.hidePopover?.();
     }
     node.showPopover();
+    return true;
   } catch {
     // Ignore when Popover API is unsupported or blocked.
+    return false;
   }
 }
 
@@ -77,7 +91,7 @@ export function announce(
   if (clearTimer) clearTimeout(clearTimer);
 
   const { node, isNew } = getOrCreateRegion(priority);
-  promoteToTopLayer(node);
+  const didPromote = promoteToTopLayer(node);
 
   const otherPriority: AnnouncePriority =
     priority === 'assertive' ? 'polite' : 'assertive';
@@ -93,12 +107,12 @@ export function announce(
   }
   const payload = useNbspToggle ? `${message}\u00A0` : message;
 
-  // Newly mounted live regions need ~60ms for AT tree registration;
-  // existing regions only need a brief clear-then-set gap.
+  // Newly mounted or re-promoted live regions need ~60ms for AT tree registration;
+  // already-registered regions only need a brief clear-then-set gap.
   // Do NOT call hidePopover()/showPopover() inside the timeout or VoiceOver/NVDA
   // will drop the synchronous textContent mutation on display:none -> block.
   node.textContent = '';
-  const delay = isNew ? 60 : 16;
+  const delay = isNew || didPromote ? 60 : 16;
 
   announceTimer = setTimeout(() => {
     node.textContent = payload;

@@ -1002,13 +1002,17 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
     const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
       e.preventDefault();
       e.stopPropagation();
-      dragDepthRef.current = Math.max(0, dragDepthRef.current - 1);
       if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) {
+        dragDepthRef.current = Math.max(0, dragDepthRef.current - 1);
         return;
       }
-      if (dragDepthRef.current === 0) {
-        setIsDraggingOver(false);
-      }
+      dragDepthRef.current = 0;
+      setIsDraggingOver(false);
+    };
+
+    const handleDragEnd = () => {
+      dragDepthRef.current = 0;
+      setIsDraggingOver(false);
     };
 
     const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -1023,6 +1027,9 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
       }
     };
 
+    const showDragHighlight =
+      isDraggingOver && !disabled && !isLoading && Boolean(onFilesSelected);
+
     return (
       <PromptInputRoot
         variant={variant}
@@ -1031,9 +1038,10 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
         onDragEnter={handleDragEnter}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
+        onDragEnd={handleDragEnd}
         onDrop={handleDrop}
         className={cn(
-          isDraggingOver && 'border-primary outline-2 -outline-offset-1 outline-primary bg-primary-container/10',
+          showDragHighlight && 'border-primary outline-2 -outline-offset-1 outline-primary bg-primary-container/10',
           className
         )}
       >
@@ -1046,7 +1054,7 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
           onFilesPasted={onFilesSelected}
           placeholder={placeholder}
           aria-label={placeholder || 'Message'}
-          disabled={disabled || isLoading}
+          disabled={disabled}
           minRows={minRows}
           maxHeight={maxHeight}
         />

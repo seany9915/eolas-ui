@@ -549,7 +549,7 @@ const InlineCitationCarouselPrev = React.forwardRef<HTMLButtonElement, InlineCit
         }}
         aria-label="Previous citation"
         className={cn(
-          "relative size-6 p-0 min-h-[24px] min-w-[24px] rounded-full after:absolute after:-inset-y-2.5 after:-inset-x-1.5 after:content-['']",
+          "relative size-8 p-0 min-h-[32px] min-w-[32px] rounded-full after:absolute after:-inset-1.5 after:content-['']",
           className
         )}
         {...props}
@@ -578,7 +578,7 @@ const InlineCitationCarouselNext = React.forwardRef<HTMLButtonElement, InlineCit
         }}
         aria-label="Next citation"
         className={cn(
-          "relative size-6 p-0 min-h-[24px] min-w-[24px] rounded-full after:absolute after:-inset-y-2.5 after:-inset-x-1.5 after:content-['']",
+          "relative size-8 p-0 min-h-[32px] min-w-[32px] rounded-full after:absolute after:-inset-1.5 after:content-['']",
           className
         )}
         {...props}

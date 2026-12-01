@@ -296,12 +296,12 @@ function SelectComponentInner<Value = string, Multiple extends boolean | undefin
               ? 'border-error focus-visible:border-error focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-error data-[popup-open]:border-error data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-error'
               : 'border-outline hover:border-on-surface-variant/80 focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary',
             size === 'sm' && 'h-11 px-3.5 min-h-[44px] text-base sm:text-sm',
-            size === 'md' && 'h-12 px-4 min-h-[48px] text-sm',
+            size === 'md' && 'h-12 px-4 min-h-[48px] text-base',
             size === 'lg' && 'h-14 px-5 min-h-[56px] text-base',
             'data-[disabled]:bg-surface-container-low data-[disabled]:border-outline-variant data-[disabled]:text-on-surface-variant/60 data-[disabled]:cursor-not-allowed'
           )}
         >
-          <BaseSelect.Value data-slot="select-value" placeholder={placeholder} className="truncate font-sans text-sm" />
+          <BaseSelect.Value data-slot="select-value" placeholder={placeholder} className="truncate font-sans" />
           <BaseSelect.Icon data-slot="select-icon" className="shrink-0 text-on-surface-variant">
             <Icon name="unfold_more" size="sm" aria-hidden="true" />
           </BaseSelect.Icon>
@@ -476,7 +476,7 @@ export const SelectTrigger = React.forwardRef<
                   ? 'border-error focus-visible:border-error focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-error data-[popup-open]:border-error data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-error'
                   : 'border-outline hover:border-on-surface-variant/80 focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary',
                 size === 'sm' && 'h-11 px-3.5 min-h-[44px] text-base sm:text-sm',
-                size === 'md' && 'h-12 px-4 min-h-[48px] text-sm',
+                size === 'md' && 'h-12 px-4 min-h-[48px] text-base',
                 size === 'lg' && 'h-14 px-5 min-h-[56px] text-base',
                 'data-[disabled]:bg-surface-container-low data-[disabled]:border-outline-variant data-[disabled]:text-on-surface-variant/60 data-[disabled]:cursor-not-allowed',
               ],
@@ -507,7 +507,7 @@ export const SelectValue = React.forwardRef<
     ref={ref}
     data-slot="select-value"
     placeholder={placeholder}
-    className={composeClassName('truncate font-sans text-sm', className)}
+    className={composeClassName('truncate font-sans', className)}
     {...props}
   >
     {children}

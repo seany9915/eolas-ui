@@ -262,8 +262,8 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
                   indicatorReady
                     ? 'transition-[translate,width,height] duration-[var(--duration-fast)] ease-[var(--ease-standard)]'
                     : 'transition-none',
-                  'data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:translate-x-[var(--active-tab-left)] data-[orientation=horizontal]:w-[var(--active-tab-width)] data-[orientation=horizontal]:inset-y-0',
-                  'data-[orientation=vertical]:top-0 data-[orientation=vertical]:translate-y-[var(--active-tab-top)] data-[orientation=vertical]:h-[var(--active-tab-height)] data-[orientation=vertical]:inset-x-0',
+                  'data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:translate-x-[var(--active-tab-left)] data-[orientation=horizontal]:w-[var(--active-tab-width)] data-[orientation=horizontal]:inset-y-1',
+                  'data-[orientation=vertical]:top-0 data-[orientation=vertical]:translate-y-[var(--active-tab-top)] data-[orientation=vertical]:h-[var(--active-tab-height)] data-[orientation=vertical]:inset-x-1',
                   indicatorClassName
                 )}
               />

@@ -120,7 +120,7 @@ const ProgressRingComponent = React.forwardRef<HTMLDivElement, ProgressRingProps
           <svg
             className={cn(
               'size-full -rotate-90 origin-center',
-              isIndeterminate && 'motion-safe:animate-spin motion-reduce:animate-pulse'
+              isIndeterminate && 'motion-safe:animate-spin'
             )}
             viewBox={`0 0 ${dimension} ${dimension}`}
             aria-hidden="true"
