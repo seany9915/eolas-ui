@@ -133,6 +133,23 @@ function isWrappedHeadlessSpecifier(source) {
   return WRAPPED_HEADLESS_LIBS.some((pkg) => source === pkg || source.startsWith(`${pkg}/`));
 }
 
+function isUiComponentSpecifier(specifier, filename) {
+  if (typeof specifier !== 'string' || !specifier) return false;
+  const normSpec = specifier.replace(/\\/g, '/');
+  let target = normSpec;
+  if (normSpec.startsWith('./') || normSpec.startsWith('../')) {
+    const normFile = String(filename || '').replace(/\\/g, '/');
+    target = path.posix.normalize(path.posix.join(path.posix.dirname(normFile), normSpec));
+  } else if (!normSpec.startsWith('@/') && !normSpec.startsWith('~/')) {
+    return false;
+  }
+  return /(?:^|\/)(?:src\/)?(?:components\/ui|ui)(?:\/|$)/i.test(target);
+}
+
+function isRawBaseReExportName(name) {
+  return typeof name === 'string' && (/^Base[A-Z]/.test(name) || /Primitive$/.test(name));
+}
+
 function getFileLayer(filename) {
   const norm = String(filename || '').replace(/\\/g, '/');
   if (/(?:^|\/)(?:src\/)?(?:components\/ui|ui)\//i.test(norm)) return 'ui';
@@ -187,7 +204,20 @@ function isRestParamBoundIdentifier(node, name) {
   return false;
 }
 
-function getImportTargetLayer(specifier, filename) {
+const BANNED_DOMAIN_LAYER_DIRS = new Set([
+  'services',
+  'api',
+  'auth',
+  'contexts',
+  'storage',
+  'adapters',
+  'config',
+  'db',
+  'stores',
+  'queries',
+]);
+
+function getImportTargetLayer(specifier, filename, extraBannedDirs = []) {
   if (typeof specifier !== 'string' || !specifier) return null;
   const normSpec = specifier.replace(/\\/g, '/');
 
@@ -207,9 +237,23 @@ function getImportTargetLayer(specifier, filename) {
   if (/(?:^|\/)(?:src\/)?components\/blocks(?:\/|$)/i.test(target)) return 'blocks';
   if (/(?:^|\/)(?:src\/)?features(?:\/|$)/i.test(target)) return 'features';
   if (/(?:^|\/)(?:src\/)?views(?:\/|$)/i.test(target)) return 'views';
-  if (/(?:^|\/)(?:src\/)?(services|api|auth)(?:\/|$)/i.test(target)) {
-    const match = target.match(/(?:^|\/)(?:src\/)?(services|api|auth)(?:\/|$)/i);
-    return match ? match[1].toLowerCase() : 'services';
+
+  const domainMatch = target.match(
+    /(?:^|\/)(?:src\/)?(services|api|auth|contexts|storage|adapters|config|db|stores|queries)(?:\/|$)/i
+  );
+  if (domainMatch) {
+    return domainMatch[1].toLowerCase();
+  }
+
+  if (Array.isArray(extraBannedDirs) && extraBannedDirs.length > 0) {
+    for (const rawDir of extraBannedDirs) {
+      const dir = String(rawDir || '').trim().replace(/^\/+|\/+$/g, '');
+      if (!dir) continue;
+      const escaped = dir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (new RegExp(`(?:^|/)(?:src/)?${escaped}(?:/|$)`, 'i').test(target)) {
+        return dir.toLowerCase();
+      }
+    }
   }
   return null;
 }
@@ -371,7 +415,19 @@ const TEXT_ENTRY_COMPONENT_RE = /(?:Input|Textarea|TextArea|Search|Editor|Combob
 
 const CLASS_HELPER_NAMES = new Set(['cn', 'clsx', 'twMerge', 'cva']);
 
-const BANNED_SPARKLE_ICONS = new Set(['stars', 'auto_awesome', 'auto_fix_high']);
+const BANNED_SPARKLE_ICONS = new Set([
+  'stars',
+  'stars_2',
+  'spark',
+  'auto_awesome',
+  'auto_fix',
+  'auto_fix_high',
+  'auto_fix_normal',
+  'auto_fix_off',
+  'wand_stars',
+  'wand_shine',
+  'magic_button',
+]);
 const ICON_COMPONENT_NAMES = new Set(['Icon', 'Icon.Toggle', 'Icon.CrossFade', 'ToggleIcon', 'CrossFadeIcon']);
 const ICON_PROP_NAMES = new Set(['name', 'onName', 'offName', 'fromName', 'toName', 'icon']);
 const GENERIC_ICON_PROP_NAMES = new Set(['icon', 'onName', 'offName', 'fromName', 'toName']);
@@ -2215,15 +2271,29 @@ export const plugin = {
           description:
             'Enforce strict architectural layer boundaries: ui primitives cannot import blocks/features/views, and blocks cannot import features/views.',
         },
-        schema: [],
+        schema: [
+          {
+            type: 'object',
+            properties: {
+              extraBannedDirs: {
+                type: 'array',
+                items: { type: 'string' },
+              },
+            },
+            additionalProperties: false,
+          },
+        ],
       },
       create(context) {
         const filename = getFilename(context);
         const fileLayer = getFileLayer(filename);
         if (!fileLayer) return {};
+        const extraBannedDirs = Array.isArray(context.options?.[0]?.extraBannedDirs)
+          ? context.options[0].extraBannedDirs
+          : [];
 
         const checkSpecifier = (node, specifier) => {
-          const targetLayer = getImportTargetLayer(specifier, filename);
+          const targetLayer = getImportTargetLayer(specifier, filename, extraBannedDirs);
           if (!targetLayer) return;
 
           if (fileLayer === 'ui' && (targetLayer === 'blocks' || targetLayer === 'features' || targetLayer === 'views')) {
@@ -2236,15 +2306,18 @@ export const plugin = {
               node,
               message: `Layer violation: composite blocks cannot import from ${targetLayer}/. Keep blocks pure and controlled (props in, callbacks out).`,
             });
-          } else if (targetLayer === 'services' || targetLayer === 'api' || targetLayer === 'auth') {
-            context.report({
-              node,
-              message: `Layer violation: ${fileLayer === 'ui' ? 'UI primitives' : 'composite blocks'} cannot import from ${targetLayer}/ (zero network/DB/auth coupling).`,
-            });
           } else if (targetLayer === 'package') {
             context.report({
               node,
               message: `Layer violation: ${fileLayer === 'ui' ? 'UI primitives' : 'composite blocks'} cannot import network/DB/query package "${specifier}". Pass data via props and callbacks instead.`,
+            });
+          } else if (
+            BANNED_DOMAIN_LAYER_DIRS.has(targetLayer) ||
+            extraBannedDirs.some((d) => String(d || '').trim().replace(/^\/+|\/+$/g, '').toLowerCase() === targetLayer)
+          ) {
+            context.report({
+              node,
+              message: `Layer violation: ${fileLayer === 'ui' ? 'UI primitives' : 'composite blocks'} cannot import from ${targetLayer}/ (zero network/DB/auth/app-state coupling).`,
             });
           }
         };
@@ -2284,9 +2357,10 @@ export const plugin = {
         schema: [],
       },
       create(context) {
+        const filename = getFilename(context);
         const utilsAllowedSpecifiers = new Set(['@base-ui/react/merge-props', '@base-ui/react/use-render']);
         const isUtilsModule = /(?:^|\/)(?:lib\/)?utils\.[cm]?[jt]sx?$/i.test(
-          String(getFilename(context) || '').replace(/\\/g, '/')
+          String(filename || '').replace(/\\/g, '/')
         );
         const reportIfWrapped = (node, specifier) => {
           if (isUtilsModule && utilsAllowedSpecifiers.has(specifier)) return;
@@ -2297,6 +2371,25 @@ export const plugin = {
             });
           }
         };
+        const reportRawUiReExports = (specifiers, specifier, isExport = false) => {
+          if (!Array.isArray(specifiers) || !isUiComponentSpecifier(specifier, filename)) return;
+          for (const s of specifiers) {
+            if (isExport ? s.exportKind === 'type' : s.importKind === 'type') continue;
+            const importedName = isExport
+              ? s.type === 'ExportSpecifier'
+                ? s.local?.name
+                : null
+              : s.type === 'ImportSpecifier'
+                ? s.imported?.name
+                : null;
+            if (isRawBaseReExportName(importedName)) {
+              context.report({
+                node: s,
+                message: `Do not import raw headless re-export "${importedName}" from "${specifier}" outside src/components/ui/. Use the styled Eolas UI primitive instead (type-only imports are allowed).`,
+              });
+            }
+          }
+        };
 
         return {
           ImportDeclaration(node) {
@@ -2304,14 +2397,18 @@ export const plugin = {
             if (Array.isArray(node.specifiers) && node.specifiers.length > 0 && node.specifiers.every((s) => s.importKind === 'type')) {
               return;
             }
-            reportIfWrapped(node, node.source?.value);
+            const specifier = node.source?.value;
+            reportIfWrapped(node, specifier);
+            reportRawUiReExports(node.specifiers, specifier, false);
           },
           ExportNamedDeclaration(node) {
             if (!node.source || node.exportKind === 'type') return;
             if (Array.isArray(node.specifiers) && node.specifiers.length > 0 && node.specifiers.every((s) => s.exportKind === 'type')) {
               return;
             }
-            reportIfWrapped(node, node.source.value);
+            const specifier = node.source.value;
+            reportIfWrapped(node, specifier);
+            reportRawUiReExports(node.specifiers, specifier, true);
           },
           ExportAllDeclaration(node) {
             if (!node.source || node.exportKind === 'type') return;

@@ -610,6 +610,54 @@ try {
         return <div className="fixed inset-0 bg-on-surface/50" />;
       }
     `,
+    'src/components/blocks/bad-domain-layer.tsx': `
+      import { useAuthContext } from '@/contexts/auth';
+      import { readCache } from '@/storage/local';
+      import { formatAdapter } from '@/adapters/fhir';
+      import { appConfig } from '@/config/env';
+      import { db } from '@/db/client';
+      import { useAppStore } from '@/stores/app';
+      export function BadDomainLayer() {
+        return String(Boolean(useAuthContext && readCache && formatAdapter && appConfig && db && useAppStore));
+      }
+    `,
+    'src/components/blocks/ok-hooks-utils-layer.tsx': `
+      import { useDebounce } from '@/hooks/use-debounce';
+      import { formatLabel } from '@/utils/format';
+      export function OkHooksUtilsLayer() {
+        return String(Boolean(useDebounce && formatLabel));
+      }
+    `,
+    'src/wrapped-base-reexport-bad.tsx': `
+      import { BaseDialog, PopoverRootPrimitive } from '@/components/ui/dialog';
+      export function BadBaseReExport() {
+        return String(Boolean(BaseDialog && PopoverRootPrimitive));
+      }
+    `,
+    'src/wrapped-base-reexport-ok.tsx': `
+      import { Dialog, type BaseDialog } from '@/components/ui/dialog';
+      export type LocalBaseDialog = typeof BaseDialog;
+      export function GoodStyledUiImport() {
+        return <Dialog />;
+      }
+    `,
+    'src/sparkle-extended-bad.tsx': `
+      const Icon = (_p: { name: string }) => null;
+      export function BadSparkleExtended() {
+        return (
+          <div>
+            <Icon name="spark" />
+            <Icon name="wand_stars" />
+          </div>
+        );
+      }
+    `,
+    'src/sparkle-extended-ok.tsx': `
+      const Icon = (_p: { name: string }) => null;
+      export function GoodNonSparkleIcon() {
+        return <Icon name="psychology" />;
+      }
+    `,
     'src/rebuilt-overlay-ok.tsx': `
       export function GoodBackdrop() {
         return <div className="absolute inset-0 bg-on-surface/40" />;
@@ -812,6 +860,25 @@ try {
       (c) => c === 'eolas(one-way-imports)'
     );
     assert.equal(serviceLayerDiags.length, 2, `expected 2 one-way-imports errors for services/ and firebase/firestore, got ${serviceLayerDiags.length}`);
+    const domainLayerDiags = rulesForFile(diagnostics, 'src/components/blocks/bad-domain-layer.tsx').filter(
+      (c) => c === 'eolas(one-way-imports)'
+    );
+    assert.equal(domainLayerDiags.length, 6, `expected 6 one-way-imports errors for contexts/storage/adapters/config/db/stores, got ${domainLayerDiags.length}`);
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/components/blocks/ok-hooks-utils-layer.tsx').includes('eolas(one-way-imports)'),
+      'expected blocks importing consumer hooks/ and utils/ to pass'
+    );
+  });
+
+  test('no-sparkle-icons catches extended spark and wand_stars glyphs while allowing psychology', () => {
+    const badSparkles = rulesForFile(diagnostics, 'src/sparkle-extended-bad.tsx').filter(
+      (c) => c === 'eolas(no-sparkle-icons)'
+    );
+    assert.equal(badSparkles.length, 2, `expected 2 no-sparkle-icons errors for spark & wand_stars, got ${badSparkles.length}`);
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/sparkle-extended-ok.tsx').includes('eolas(no-sparkle-icons)'),
+      'expected psychology icon to pass no-sparkle-icons'
+    );
   });
 
   test('no-nested-card catches Card nested inside ChartCard', () => {
@@ -821,7 +888,7 @@ try {
     );
   });
 
-  test('wrapped-libraries blocks direct headless UI imports outside ui/ while allowing type-only imports', () => {
+  test('wrapped-libraries blocks direct headless UI imports and Base*/*Primitive UI re-exports outside ui/', () => {
     assert.ok(
       rulesForFile(diagnostics, 'src/wrapped-bad.tsx').includes('eolas(wrapped-libraries)'),
       'expected runtime @base-ui/react import outside ui/ to be blocked'
@@ -833,6 +900,14 @@ try {
     assert.ok(
       !rulesForFile(diagnostics, 'src/lib/utils.ts').includes('eolas(wrapped-libraries)'),
       'expected src/lib/utils.ts re-exporting @base-ui/react/merge-props and use-render to pass'
+    );
+    const baseReExportDiags = rulesForFile(diagnostics, 'src/wrapped-base-reexport-bad.tsx').filter(
+      (c) => c === 'eolas(wrapped-libraries)'
+    );
+    assert.equal(baseReExportDiags.length, 2, `expected 2 wrapped-libraries errors for BaseDialog & PopoverRootPrimitive, got ${baseReExportDiags.length}`);
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/wrapped-base-reexport-ok.tsx').includes('eolas(wrapped-libraries)'),
+      'expected styled Dialog and type-only BaseDialog imports from components/ui/ to pass'
     );
   });
 

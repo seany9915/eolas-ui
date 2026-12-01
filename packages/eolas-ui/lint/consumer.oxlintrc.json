@@ -217,7 +217,7 @@
             "deny": [
               "rounded-*"
             ],
-            "message": "InlineAlert must maintain standard rectangular shape with solid 4px accent bar. Do not apply rounded-*."
+            "message": "InlineAlert must maintain standard symmetric rounded-md shape without ad-hoc radius overrides. Do not apply rounded-*."
           },
           {
             "pattern": "^(Toast|ToastRoot|ToastContent|Toast\\.Root|Toast\\.Content)$",
@@ -228,7 +228,7 @@
             "deny": [
               "rounded-*"
             ],
-            "message": "Toast must maintain standard asymmetric shape (rounded-s-none rounded-e) with 4px start accent bar and 44x44px dismiss button. Do not apply rounded-*."
+            "message": "Toast must maintain standard symmetric rounded-md shape with neutral perimeter border, tinted icon badge, and 44x44px dismiss button. Do not apply rounded-*."
           },
           {
             "pattern": "^(Tabs|Tab|TabsList|TabsTrigger|Tabs\\.List|Tabs\\.Tab|Tabs\\.Trigger)$",
