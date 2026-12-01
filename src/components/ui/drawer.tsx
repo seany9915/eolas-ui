@@ -51,6 +51,8 @@ export interface DrawerProps<Payload = unknown>
   showBackdrop?: boolean;
   showCloseButton?: boolean;
   showHandle?: boolean;
+  /** Removes the default 24px frame padding while preserving edge safe-area insets for full-bleed layouts. */
+  flush?: boolean;
   virtualKeyboardAware?: boolean;
   keepMounted?: boolean;
   container?: BaseDrawer.Portal.Props['container'];
@@ -66,6 +68,7 @@ interface DrawerConfigContextValue {
   swipeDirection: DrawerSwipeDirection;
   modal: boolean | 'trap-focus';
   hasSnapPoints: boolean;
+  flush: boolean;
 }
 
 interface DrawerPopupContextValue {
@@ -78,6 +81,7 @@ const DrawerConfigContext = React.createContext<DrawerConfigContextValue>({
   swipeDirection: 'right',
   modal: true,
   hasSnapPoints: false,
+  flush: false,
 });
 
 const DrawerPopupContext = React.createContext<DrawerPopupContextValue>({});
@@ -91,19 +95,46 @@ export const drawerViewportClasses: Record<'right' | 'left' | 'down' | 'up', str
   up: 'fixed inset-x-0 top-0 bottom-0 z-50 flex max-h-full items-start justify-center',
 };
 
-export const drawerPopupClasses: Record<'right' | 'left' | 'down' | 'up', string> = {
+const drawerPopupBaseClasses: Record<DrawerSwipeDirection, string> = {
   right:
-    '@container w-full max-w-md h-full flex flex-col rounded-none border-l-2 border-y-0 border-r-0 border-outline-variant bg-surface shadow-modal pr-[calc(1.5rem+env(safe-area-inset-right,0px))] [transform:translateX(var(--drawer-swipe-movement-x,0px))] data-[starting-style]:translate-x-full data-[ending-style]:translate-x-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-fast))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
+    '@container w-full max-w-md h-full flex flex-col rounded-none border-l-2 border-y-0 border-r-0 border-outline-variant bg-surface shadow-modal [transform:translateX(var(--drawer-swipe-movement-x,0px))] data-[starting-style]:translate-x-full data-[ending-style]:translate-x-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-fast))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
   left:
-    '@container w-full max-w-md h-full flex flex-col rounded-none border-r-2 border-y-0 border-l-0 border-outline-variant bg-surface shadow-modal pl-[calc(1.5rem+env(safe-area-inset-left,0px))] [transform:translateX(var(--drawer-swipe-movement-x,0px))] data-[starting-style]:-translate-x-full data-[ending-style]:-translate-x-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-fast))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
+    '@container w-full max-w-md h-full flex flex-col rounded-none border-r-2 border-y-0 border-l-0 border-outline-variant bg-surface shadow-modal [transform:translateX(var(--drawer-swipe-movement-x,0px))] data-[starting-style]:-translate-x-full data-[ending-style]:-translate-x-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-fast))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
   down:
-    '@container w-full max-h-[88dvh] flex flex-col rounded-none border-t-2 border-x-0 border-b-0 border-outline-variant bg-surface shadow-modal pl-[calc(1.5rem+env(safe-area-inset-left,0px))] pr-[calc(1.5rem+env(safe-area-inset-right,0px))] pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] [transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] data-[starting-style]:translate-y-full data-[ending-style]:translate-y-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-fast))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
+    '@container w-full max-h-[88dvh] flex flex-col rounded-none border-t-2 border-x-0 border-b-0 border-outline-variant bg-surface shadow-modal [transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] data-[starting-style]:translate-y-full data-[ending-style]:translate-y-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-fast))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
   up:
-    '@container w-full max-h-[88dvh] flex flex-col rounded-none border-b-2 border-x-0 border-t-0 border-outline-variant bg-surface shadow-modal pl-[calc(1.5rem+env(safe-area-inset-left,0px))] pr-[calc(1.5rem+env(safe-area-inset-right,0px))] pt-[calc(1.5rem+env(safe-area-inset-top,0px))] [transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] data-[starting-style]:-translate-y-full data-[ending-style]:-translate-y-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-fast))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
+    '@container w-full max-h-[88dvh] flex flex-col rounded-none border-b-2 border-x-0 border-t-0 border-outline-variant bg-surface shadow-modal [transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] data-[starting-style]:-translate-y-full data-[ending-style]:-translate-y-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-fast))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
 };
 
-const snapPointDownClasses =
-  "relative h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] overflow-visible pb-[max(1.5rem,calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)+1.5rem+env(safe-area-inset-bottom,0px)))] transition-[transform,padding-bottom] data-[starting-style]:pb-6 data-[ending-style]:pb-6 data-[starting-style]:[transform:translateY(calc(100%+2px))] data-[ending-style]:[transform:translateY(calc(100%+2px))] after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-12 after:bg-surface after:content-['']";
+const drawerPopupPaddedSafeAreaClasses: Record<DrawerSwipeDirection, string> = {
+  right: 'pr-[calc(1.5rem+env(safe-area-inset-right,0px))]',
+  left: 'pl-[calc(1.5rem+env(safe-area-inset-left,0px))]',
+  down: 'pl-[calc(1.5rem+env(safe-area-inset-left,0px))] pr-[calc(1.5rem+env(safe-area-inset-right,0px))] pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]',
+  up: 'pl-[calc(1.5rem+env(safe-area-inset-left,0px))] pr-[calc(1.5rem+env(safe-area-inset-right,0px))] pt-[calc(1.5rem+env(safe-area-inset-top,0px))]',
+};
+
+const drawerPopupFlushSafeAreaClasses: Record<DrawerSwipeDirection, string> = {
+  right: 'pr-[env(safe-area-inset-right,0px)]',
+  left: 'pl-[env(safe-area-inset-left,0px)]',
+  down: 'pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] pb-[env(safe-area-inset-bottom,0px)]',
+  up: 'pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] pt-[env(safe-area-inset-top,0px)]',
+};
+
+export const drawerPopupClasses: Record<'right' | 'left' | 'down' | 'up', string> = {
+  right: `${drawerPopupBaseClasses.right} ${drawerPopupPaddedSafeAreaClasses.right}`,
+  left: `${drawerPopupBaseClasses.left} ${drawerPopupPaddedSafeAreaClasses.left}`,
+  down: `${drawerPopupBaseClasses.down} ${drawerPopupPaddedSafeAreaClasses.down}`,
+  up: `${drawerPopupBaseClasses.up} ${drawerPopupPaddedSafeAreaClasses.up}`,
+};
+
+const snapPointDownBaseClasses =
+  "relative h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] overflow-visible transition-[transform,padding-bottom] data-[starting-style]:[transform:translateY(calc(100%+2px))] data-[ending-style]:[transform:translateY(calc(100%+2px))] after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-12 after:bg-surface after:content-['']";
+
+const snapPointDownPaddedClasses =
+  'pb-[max(1.5rem,calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)+1.5rem+env(safe-area-inset-bottom,0px)))] data-[starting-style]:pb-6 data-[ending-style]:pb-6';
+
+const snapPointDownFlushClasses =
+  'pb-[max(0px,calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)+env(safe-area-inset-bottom,0px)))] data-[starting-style]:pb-0 data-[ending-style]:pb-0';
 
 // Visual grab handle pill
 export const DrawerHandlePill = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
@@ -343,11 +374,14 @@ export const DrawerPopup = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof BaseDrawer.Popup> & {
     swipeDirection?: DrawerSwipeDirection;
     hasSnapPoints?: boolean;
+    /** Removes the default 24px frame padding while preserving edge safe-area insets for full-bleed layouts. */
+    flush?: boolean;
   }
->(({ className, swipeDirection, hasSnapPoints: hasSnapPointsProp, ...props }, ref) => {
+>(({ className, swipeDirection, hasSnapPoints: hasSnapPointsProp, flush: flushProp, ...props }, ref) => {
   const {
     swipeDirection: contextDirection,
     hasSnapPoints: contextHasSnapPoints,
+    flush: contextFlush,
   } = React.useContext(DrawerConfigContext);
   const {
     popupRef,
@@ -356,18 +390,25 @@ export const DrawerPopup = React.forwardRef<
   } = React.useContext(DrawerPopupContext);
   const resolvedDirection = swipeDirection ?? contextDirection;
   const resolvedHasSnapPoints = hasSnapPointsProp ?? contextHasSnapPoints;
+  const resolvedFlush = flushProp ?? contextFlush;
   const isSnapBottomSheet = resolvedHasSnapPoints && resolvedDirection === 'down';
   const mergedRef = useMergedRefs(popupRef, ref);
   const baseClasses = cn(
-    'pointer-events-auto p-6 bg-surface shadow-modal flex flex-col justify-between overscroll-contain touch-auto outline-none will-change-[transform]',
+    'pointer-events-auto bg-surface shadow-modal flex flex-col justify-between overscroll-contain touch-auto outline-none will-change-[transform]',
+    resolvedFlush ? 'p-0' : 'p-6',
     !isSnapBottomSheet && 'overflow-y-auto has-[[data-slot=drawer-body]]:overflow-hidden',
-    drawerPopupClasses[resolvedDirection],
-    isSnapBottomSheet && snapPointDownClasses
+    drawerPopupBaseClasses[resolvedDirection],
+    resolvedFlush
+      ? drawerPopupFlushSafeAreaClasses[resolvedDirection]
+      : drawerPopupPaddedSafeAreaClasses[resolvedDirection],
+    isSnapBottomSheet && snapPointDownBaseClasses,
+    isSnapBottomSheet && (resolvedFlush ? snapPointDownFlushClasses : snapPointDownPaddedClasses)
   );
   return (
     <BaseDrawer.Popup
       ref={mergedRef}
       data-slot="drawer-popup"
+      data-flush={resolvedFlush ? '' : undefined}
       {...(popupProps as React.ComponentPropsWithoutRef<typeof BaseDrawer.Popup>)}
       className={composePopupClassNames(baseClasses, popupClassName, className)}
       {...props}
@@ -396,6 +437,8 @@ export interface DrawerPanelProps
   swipeDirection?: DrawerSwipeDirection;
   showBackdrop?: boolean;
   showHandle?: boolean;
+  /** Removes the default 24px frame padding while preserving edge safe-area insets for full-bleed layouts. */
+  flush?: boolean;
   backdropClassName?: BaseDrawer.Backdrop.Props['className'];
   viewportClassName?: BaseDrawer.Viewport.Props['className'];
   keepMounted?: boolean;
@@ -409,6 +452,7 @@ export const DrawerPanel = React.forwardRef<HTMLDivElement, DrawerPanelProps>(
       swipeDirection: swipeDirectionProp,
       showBackdrop,
       showHandle = true,
+      flush,
       className,
       backdropClassName,
       viewportClassName,
@@ -425,7 +469,13 @@ export const DrawerPanel = React.forwardRef<HTMLDivElement, DrawerPanelProps>(
       <DrawerPortal container={container} keepMounted={keepMounted}>
         {shouldRenderBackdrop && <DrawerBackdrop className={backdropClassName} />}
         <DrawerViewport swipeDirection={swipeDirection} modal={modal} className={viewportClassName}>
-          <DrawerPopup ref={ref} swipeDirection={swipeDirection} className={className} {...props}>
+          <DrawerPopup
+            ref={ref}
+            swipeDirection={swipeDirection}
+            flush={flush}
+            className={className}
+            {...props}
+          >
             <DrawerContent>
               {showHandle && swipeDirection === 'down' && <DrawerHandlePill />}
               {children}
@@ -442,12 +492,13 @@ export function DrawerRoot<Payload = unknown>({
   swipeDirection = 'right',
   modal = true,
   snapPoints,
+  flush = false,
   ...props
-}: BaseDrawer.Root.Props<Payload>): React.JSX.Element {
+}: BaseDrawer.Root.Props<Payload> & { flush?: boolean }): React.JSX.Element {
   const hasSnapPoints = Boolean(snapPoints && snapPoints.length > 0);
   const drawerRootContextValue = React.useMemo(
-    () => ({ swipeDirection, modal, hasSnapPoints }),
-    [swipeDirection, modal, hasSnapPoints]
+    () => ({ swipeDirection, modal, hasSnapPoints, flush }),
+    [swipeDirection, modal, hasSnapPoints, flush]
   );
 
   return (
@@ -532,6 +583,7 @@ function DrawerComponentInner<Payload = unknown>(
     showBackdrop,
     showCloseButton = true,
     showHandle = true,
+    flush = false,
     virtualKeyboardAware = false,
     keepMounted,
     container,
@@ -561,8 +613,8 @@ function DrawerComponentInner<Payload = unknown>(
   const isCompound = !title && !description && !trigger && !footer;
   const compoundPopupProps = Object.keys(props).length > 0 ? props : undefined;
   const drawerConfigContextValue = React.useMemo<DrawerConfigContextValue>(
-    () => ({ swipeDirection, modal, hasSnapPoints }),
-    [swipeDirection, modal, hasSnapPoints]
+    () => ({ swipeDirection, modal, hasSnapPoints, flush }),
+    [swipeDirection, modal, hasSnapPoints, flush]
   );
   const drawerPopupContextValue = React.useMemo<DrawerPopupContextValue>(
     () => ({
@@ -636,6 +688,7 @@ function DrawerComponentInner<Payload = unknown>(
                   ref={ref}
                   swipeDirection={swipeDirection}
                   hasSnapPoints={hasSnapPoints}
+                  flush={flush}
                   initialFocus={initialFocus}
                   finalFocus={finalFocus}
                   className={combinedPopupClassName}

@@ -19,7 +19,7 @@ import * as React from 'react';
 import { Button } from './button';
 import { Icon } from './icon';
 import { Avatar } from './avatar';
-import { BotAvatar, type BotAvatarType } from './bot-avatar';
+import { BotAvatar, type BotAvatarType, type BotAvatarState } from './bot-avatar';
 import { Trace } from './trace';
 import { Reasoning } from './reasoning';
 import { Tooltip } from './tooltip';
@@ -107,12 +107,14 @@ export interface ChatMessageHeaderProps extends React.HTMLAttributes<HTMLDivElem
   authorName?: string;
   timestamp?: number | string;
   botType?: BotAvatarType;
+  botState?: BotAvatarState;
+  botPaused?: boolean;
   children?: React.ReactNode;
   className?: string;
 }
 
 const ChatMessageHeader = React.forwardRef<HTMLDivElement, ChatMessageHeaderProps>(
-  ({ role, authorName, timestamp, botType, children, className, ...props }, ref) => {
+  ({ role, authorName, timestamp, botType, botState, botPaused, children, className, ...props }, ref) => {
     const chatContext = useChatMessageContext();
     const resolvedRole: ChatRole = role ?? (chatContext.inMessage ? chatContext.role : 'assistant');
     const defaultName = resolvedRole === 'user' ? 'You' : resolvedRole === 'assistant' ? 'Assistant' : 'System';
@@ -155,7 +157,13 @@ const ChatMessageHeader = React.forwardRef<HTMLDivElement, ChatMessageHeaderProp
         )}
       >
         {resolvedRole === 'assistant' && botType && (
-          <BotAvatar type={botType} size="sm" className="shrink-0" />
+          <BotAvatar
+            type={botType}
+            state={botState}
+            paused={botPaused}
+            size="sm"
+            className="shrink-0"
+          />
         )}
         {showDefaultName && (
           <span className="font-semibold text-on-surface">{displayName}</span>
@@ -489,6 +497,8 @@ export interface ChatMessageProps
   authorName?: string;
   timestamp?: number | string;
   botType?: BotAvatarType;
+  botState?: BotAvatarState;
+  botPaused?: boolean;
   reasoning?: React.ReactNode | string;
   isReasoningStreaming?: boolean;
   reasoningDuration?: string | number;
@@ -498,6 +508,7 @@ export interface ChatMessageProps
   citations?: React.ReactNode;
   attachments?: React.ReactNode;
   isBookmarked?: boolean;
+  isBookmarking?: boolean;
   onBookmark?: () => void;
   onCopy?: () => void | Promise<void>;
   onRetry?: () => void;
@@ -516,6 +527,8 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
       authorName,
       timestamp,
       botType,
+      botState,
+      botPaused,
       reasoning,
       isReasoningStreaming,
       reasoningDuration,
@@ -525,6 +538,7 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
       citations,
       attachments,
       isBookmarked,
+      isBookmarking = false,
       onBookmark,
       onCopy,
       onRetry,
@@ -558,6 +572,8 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
           authorName={authorName}
           timestamp={timestamp}
           botType={botType}
+          botState={botState}
+          botPaused={botPaused}
         />
 
         <ChatMessageBubble role={role} variant={resolvedVariant}>
@@ -642,33 +658,39 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
               </Tooltip>
             )}
 
-            {onBookmark && (
-              <Tooltip
-                content={
-                  isBookmarked
-                    ? 'Saved to library'
-                    : 'Save response to library'
-                }
-              >
-                <Button
-                  variant={isBookmarked ? 'soft' : 'text'}
-                  colorRole={isBookmarked ? 'primary' : 'neutral'}
-                  size="sm"
-                  onClick={onBookmark}
-                  expandedTouchTarget
-                  aria-pressed={Boolean(isBookmarked)}
-                  aria-label="Save response to library"
-                  className="text-xs gap-1 h-8 min-h-[32px] px-2"
-                >
-                  <Icon
-                    name={isBookmarked ? 'bookmark_added' : 'bookmark'}
-                    size="xs"
-                    aria-hidden="true"
-                  />
-                  <span>Save</span>
-                </Button>
-              </Tooltip>
-            )}
+            {onBookmark && (() => {
+              const bookmarkLabel = isBookmarking
+                ? isBookmarked
+                  ? 'Removing from library'
+                  : 'Saving to library'
+                : isBookmarked
+                  ? 'Saved to library'
+                  : 'Save response to library';
+              return (
+                <Tooltip content={bookmarkLabel}>
+                  <Button
+                    variant={isBookmarked ? 'soft' : 'text'}
+                    colorRole={isBookmarked ? 'primary' : 'neutral'}
+                    size="sm"
+                    loading={isBookmarking}
+                    onClick={onBookmark}
+                    expandedTouchTarget
+                    aria-pressed={Boolean(isBookmarked)}
+                    aria-label={bookmarkLabel}
+                    className="text-xs gap-1 h-8 min-h-[32px] px-2"
+                  >
+                    {!isBookmarking && (
+                      <Icon
+                        name={isBookmarked ? 'bookmark_added' : 'bookmark'}
+                        size="xs"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>{isBookmarking ? 'Saving' : isBookmarked ? 'Saved' : 'Save'}</span>
+                  </Button>
+                </Tooltip>
+              );
+            })()}
 
             {onRetry && (
               <Tooltip content="Retry generating response">
