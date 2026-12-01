@@ -26,6 +26,7 @@
  */
 import * as React from 'react';
 import { cn, useMergedRefs } from '@/lib/utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -360,8 +361,19 @@ export const QuestionnaireRoot = React.forwardRef<HTMLFormElement, Questionnaire
     );
 
     // Free-text field names per item; kept across unmounts so inactive steps still serialize and validate
-    const inputNamesRef = React.useRef<Map<string, Set<string>>>(new Map());
-    const [registeredInputNames, setRegisteredInputNames] = React.useState<Set<string>>(() => {
+    const [itemInputNames, setItemInputNames] = React.useState<Map<string, Set<string>>>(() => {
+      const map = new Map<string, Set<string>>();
+      if (items) {
+        for (const it of items) {
+          const set = new Set<string>([`${it.name}_text`]);
+          if (it.input?.name) set.add(it.input.name);
+          map.set(it.name, set);
+        }
+      }
+      return map;
+    });
+
+    const registeredInputNames = React.useMemo(() => {
       const set = new Set<string>();
       if (items) {
         for (const it of items) {
@@ -369,19 +381,20 @@ export const QuestionnaireRoot = React.forwardRef<HTMLFormElement, Questionnaire
           if (it.input?.name) set.add(it.input.name);
         }
       }
+      itemInputNames.forEach((names) => {
+        names.forEach((name) => set.add(name));
+      });
       return set;
-    });
+    }, [items, itemInputNames]);
 
     const registerInput = React.useCallback((itemName: string, fieldName: string) => {
-      const set = inputNamesRef.current.get(itemName) ?? new Set<string>();
-      if (!set.has(fieldName)) {
-        set.add(fieldName);
-        inputNamesRef.current.set(itemName, set);
-      }
-      setRegisteredInputNames((prev) => {
-        if (prev.has(fieldName)) return prev;
-        const next = new Set(prev);
-        next.add(fieldName);
+      setItemInputNames((prev) => {
+        const existing = prev.get(itemName);
+        if (existing?.has(fieldName)) return prev;
+        const next = new Map(prev);
+        const nextSet = new Set(existing);
+        nextSet.add(fieldName);
+        next.set(itemName, nextSet);
         return next;
       });
     }, []);
@@ -391,10 +404,10 @@ export const QuestionnaireRoot = React.forwardRef<HTMLFormElement, Questionnaire
         const names = new Set<string>([`${itemName}_text`]);
         const declared = items?.find((i) => i.name === itemName)?.input?.name;
         if (declared) names.add(declared);
-        inputNamesRef.current.get(itemName)?.forEach((n) => names.add(n));
+        itemInputNames.get(itemName)?.forEach((n) => names.add(n));
         return Array.from(names);
       },
-      [items]
+      [items, itemInputNames]
     );
 
     // Active item navigation state
@@ -404,18 +417,22 @@ export const QuestionnaireRoot = React.forwardRef<HTMLFormElement, Questionnaire
     const [direction, setDirection] = React.useState<'forward' | 'backward'>('forward');
     const hasUserNavigatedRef = React.useRef(false);
 
-    const activeItem = controlledItem !== undefined ? controlledItem : uncontrolledItem;
+    const resolvedUncontrolledItem =
+      uncontrolledItem && itemNames.includes(uncontrolledItem)
+        ? uncontrolledItem
+        : itemNames[0] ?? '';
+    const activeItem = controlledItem !== undefined ? controlledItem : resolvedUncontrolledItem;
 
-    // Fallback: if activeItem is empty or removed dynamically and items remain, activate the first item
+    // Notify controlled callers if their controlled item is removed dynamically while items remain
     React.useEffect(() => {
-      if ((!activeItem || !itemNames.includes(activeItem)) && itemNames.length > 0) {
-        const first = itemNames[0];
-        if (controlledItem === undefined) {
-          setUncontrolledItem(first);
-        }
-        handleItemChange?.(first);
+      if (
+        controlledItem !== undefined &&
+        (!controlledItem || !itemNames.includes(controlledItem)) &&
+        itemNames.length > 0
+      ) {
+        handleItemChange?.(itemNames[0]);
       }
-    }, [activeItem, itemNames, controlledItem, handleItemChange]);
+    }, [controlledItem, itemNames, handleItemChange]);
 
     const activeIndex = Math.max(0, itemNames.indexOf(activeItem));
     const totalItems = itemNames.length;
@@ -431,7 +448,9 @@ export const QuestionnaireRoot = React.forwardRef<HTMLFormElement, Questionnaire
       React.useState<Record<string, QuestionnaireValue>>(initialValues);
     const values = controlledValues !== undefined ? controlledValues : internalValues;
     const valuesRef = React.useRef(values);
-    valuesRef.current = values;
+    useIsomorphicLayoutEffect(() => {
+      valuesRef.current = values;
+    }, [values]);
 
     // Error state per item (+ monotonic shake key so repeated validation attempts replay the error shake)
     const [errors, setErrors] = React.useState<Record<string, string>>({});

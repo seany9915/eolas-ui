@@ -136,6 +136,25 @@
     ]
   },
   {
+    "name": "use-copy-to-clipboard",
+    "type": "registry:lib",
+    "title": "Use Copy To Clipboard",
+    "description": "React hook managing clipboard writes or async copy callbacks with ARIA live-region announcements and auto-reset.",
+    "categories": [
+      "system"
+    ],
+    "registryDependencies": [
+      "https://seany9915.github.io/eolas-ui/r/announce.json"
+    ],
+    "files": [
+      {
+        "path": "lib/use-copy-to-clipboard.ts",
+        "type": "registry:lib",
+        "target": "@lib/use-copy-to-clipboard.ts"
+      }
+    ]
+  },
+  {
     "name": "use-horizontal-scroll-fade",
     "type": "registry:lib",
     "title": "Use Horizontal Scroll Fade",
@@ -143,11 +162,30 @@
     "categories": [
       "system"
     ],
+    "registryDependencies": [
+      "https://seany9915.github.io/eolas-ui/r/utils.json"
+    ],
     "files": [
       {
         "path": "lib/use-horizontal-scroll-fade.ts",
         "type": "registry:lib",
         "target": "@lib/use-horizontal-scroll-fade.ts"
+      }
+    ]
+  },
+  {
+    "name": "use-isomorphic-layout-effect",
+    "type": "registry:lib",
+    "title": "Use Isomorphic Layout Effect",
+    "description": "SSR-safe layout effect hook delegating to useLayoutEffect in browsers and useEffect on the server.",
+    "categories": [
+      "system"
+    ],
+    "files": [
+      {
+        "path": "lib/use-isomorphic-layout-effect.ts",
+        "type": "registry:lib",
+        "target": "@lib/use-isomorphic-layout-effect.ts"
       }
     ]
   },
@@ -898,7 +936,7 @@
       "https://seany9915.github.io/eolas-ui/r/trace.json",
       "https://seany9915.github.io/eolas-ui/r/reasoning.json",
       "https://seany9915.github.io/eolas-ui/r/tooltip.json",
-      "https://seany9915.github.io/eolas-ui/r/announce.json",
+      "https://seany9915.github.io/eolas-ui/r/use-copy-to-clipboard.json",
       "https://seany9915.github.io/eolas-ui/r/utils.json",
       "https://seany9915.github.io/eolas-ui/r/chat-message-context.json"
     ],
@@ -1084,7 +1122,7 @@
       "https://seany9915.github.io/eolas-ui/r/icon.json",
       "https://seany9915.github.io/eolas-ui/r/scroll-area.json",
       "https://seany9915.github.io/eolas-ui/r/tooltip.json",
-      "https://seany9915.github.io/eolas-ui/r/announce.json",
+      "https://seany9915.github.io/eolas-ui/r/use-copy-to-clipboard.json",
       "https://seany9915.github.io/eolas-ui/r/utils.json"
     ],
     "files": [
@@ -1800,6 +1838,7 @@
       "https://seany9915.github.io/eolas-ui/r/scroll-area.json",
       "https://seany9915.github.io/eolas-ui/r/tooltip.json",
       "https://seany9915.github.io/eolas-ui/r/utils.json",
+      "https://seany9915.github.io/eolas-ui/r/use-isomorphic-layout-effect.json",
       "https://seany9915.github.io/eolas-ui/r/use-reduced-motion.json"
     ],
     "files": [
@@ -2340,6 +2379,7 @@
       "https://seany9915.github.io/eolas-ui/r/trace.json",
       "https://seany9915.github.io/eolas-ui/r/shimmer-text.json",
       "https://seany9915.github.io/eolas-ui/r/button.json",
+      "https://seany9915.github.io/eolas-ui/r/use-copy-to-clipboard.json",
       "https://seany9915.github.io/eolas-ui/r/icon.json",
       "https://seany9915.github.io/eolas-ui/r/chat-message-context.json",
       "https://seany9915.github.io/eolas-ui/r/utils.json"
@@ -2543,7 +2583,8 @@
       "https://seany9915.github.io/eolas-ui/r/scroll-area.json",
       "https://seany9915.github.io/eolas-ui/r/skeleton.json",
       "https://seany9915.github.io/eolas-ui/r/icon.json",
-      "https://seany9915.github.io/eolas-ui/r/utils.json"
+      "https://seany9915.github.io/eolas-ui/r/utils.json",
+      "https://seany9915.github.io/eolas-ui/r/use-isomorphic-layout-effect.json"
     ],
     "files": [
       {
@@ -3334,7 +3375,8 @@
       "https://seany9915.github.io/eolas-ui/r/button.json",
       "https://seany9915.github.io/eolas-ui/r/icon.json",
       "https://seany9915.github.io/eolas-ui/r/scroll-area.json",
-      "https://seany9915.github.io/eolas-ui/r/utils.json"
+      "https://seany9915.github.io/eolas-ui/r/utils.json",
+      "https://seany9915.github.io/eolas-ui/r/use-isomorphic-layout-effect.json"
     ],
     "files": [
       {
@@ -3628,6 +3670,7 @@
     ],
     "registryDependencies": [
       "https://seany9915.github.io/eolas-ui/r/utils.json",
+      "https://seany9915.github.io/eolas-ui/r/use-isomorphic-layout-effect.json",
       "https://seany9915.github.io/eolas-ui/r/button.json",
       "https://seany9915.github.io/eolas-ui/r/field.json",
       "https://seany9915.github.io/eolas-ui/r/input.json",
@@ -3710,6 +3753,7 @@
     ],
     "registryDependencies": [
       "https://seany9915.github.io/eolas-ui/r/utils.json",
+      "https://seany9915.github.io/eolas-ui/r/use-isomorphic-layout-effect.json",
       "https://seany9915.github.io/eolas-ui/r/card.json",
       "https://seany9915.github.io/eolas-ui/r/button.json",
       "https://seany9915.github.io/eolas-ui/r/separator.json",
@@ -3747,7 +3791,8 @@
       "https://seany9915.github.io/eolas-ui/r/drawer.json",
       "https://seany9915.github.io/eolas-ui/r/scroll-area.json",
       "https://seany9915.github.io/eolas-ui/r/tooltip.json",
-      "https://seany9915.github.io/eolas-ui/r/utils.json"
+      "https://seany9915.github.io/eolas-ui/r/utils.json",
+      "https://seany9915.github.io/eolas-ui/r/use-isomorphic-layout-effect.json"
     ],
     "files": [
       {

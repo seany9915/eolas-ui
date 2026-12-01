@@ -460,7 +460,7 @@
         "seany9915/eolas-ui/trace",
         "seany9915/eolas-ui/reasoning",
         "seany9915/eolas-ui/tooltip",
-        "seany9915/eolas-ui/announce",
+        "seany9915/eolas-ui/use-copy-to-clipboard",
         "seany9915/eolas-ui/utils",
         "seany9915/eolas-ui/chat-message-context"
       ],
@@ -646,7 +646,7 @@
         "seany9915/eolas-ui/icon",
         "seany9915/eolas-ui/scroll-area",
         "seany9915/eolas-ui/tooltip",
-        "seany9915/eolas-ui/announce",
+        "seany9915/eolas-ui/use-copy-to-clipboard",
         "seany9915/eolas-ui/utils"
       ],
       "files": [
@@ -1362,6 +1362,7 @@
         "seany9915/eolas-ui/scroll-area",
         "seany9915/eolas-ui/tooltip",
         "seany9915/eolas-ui/utils",
+        "seany9915/eolas-ui/use-isomorphic-layout-effect",
         "seany9915/eolas-ui/use-reduced-motion"
       ],
       "files": [
@@ -1902,6 +1903,7 @@
         "seany9915/eolas-ui/trace",
         "seany9915/eolas-ui/shimmer-text",
         "seany9915/eolas-ui/button",
+        "seany9915/eolas-ui/use-copy-to-clipboard",
         "seany9915/eolas-ui/icon",
         "seany9915/eolas-ui/chat-message-context",
         "seany9915/eolas-ui/utils"
@@ -2105,7 +2107,8 @@
         "seany9915/eolas-ui/scroll-area",
         "seany9915/eolas-ui/skeleton",
         "seany9915/eolas-ui/icon",
-        "seany9915/eolas-ui/utils"
+        "seany9915/eolas-ui/utils",
+        "seany9915/eolas-ui/use-isomorphic-layout-effect"
       ],
       "files": [
         {

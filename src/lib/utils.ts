@@ -1,6 +1,6 @@
 'use client';
 
-import { isValidElement, useRef, type Ref, type RefCallback } from 'react';
+import { isValidElement, useCallback, type Ref, type RefCallback } from 'react';
 import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
@@ -264,46 +264,37 @@ export function mergeRefs<T>(...refs: PossibleRef<T>[]): RefCallback<T> {
   };
 }
 
-interface MergedRefsState<T> {
-  refs: PossibleRef<T>[];
-  callback: RefCallback<T> | null;
-  cleanup: (() => void) | null;
-}
-
 /**
- * Memoized hook that merges multiple React refs into a stable callback ref (or `null` when
- * all input refs are nullish), preventing React 19 cleanup/re-attach churn across renders.
+ * Memoized hook that merges multiple React refs into a stable React 19-safe callback ref
+ * (or `null` when all input refs are nullish), preserving attach-time cleanup functions
+ * without reading or mutating refs during render.
  */
-export function useMergedRefs<T>(...refs: PossibleRef<T>[]): RefCallback<T> | null {
-  const stateRef = useRef<MergedRefsState<T> | null>(null);
-  if (stateRef.current === null) {
-    stateRef.current = { refs: [], callback: null, cleanup: null };
-  }
-  const state = stateRef.current;
+export function useMergedRefs<T>(
+  ref1?: PossibleRef<T>,
+  ref2?: PossibleRef<T>,
+  ref3?: PossibleRef<T>,
+  ref4?: PossibleRef<T>,
+  ref5?: PossibleRef<T>,
+  ref6?: PossibleRef<T>
+): RefCallback<T> | null {
+  const callback = useCallback<RefCallback<T>>(
+    (instance) =>
+      instance == null
+        ? undefined
+        : assignMergedRefs([ref1, ref2, ref3, ref4, ref5, ref6], instance),
+    [ref1, ref2, ref3, ref4, ref5, ref6]
+  );
 
-  const changed =
-    state.refs.length !== refs.length ||
-    refs.some((ref, index) => ref !== state.refs[index]);
-
-  if (changed) {
-    state.refs = refs;
-    if (refs.every((ref) => ref == null)) {
-      state.callback = null;
-    } else {
-      const capturedRefs = refs;
-      state.callback = (instance: T | null) => {
-        if (state.cleanup) {
-          state.cleanup();
-          state.cleanup = null;
-        }
-        if (instance != null) {
-          state.cleanup = assignMergedRefs(capturedRefs, instance);
-          return state.cleanup;
-        }
-        return undefined;
-      };
-    }
+  if (
+    ref1 == null &&
+    ref2 == null &&
+    ref3 == null &&
+    ref4 == null &&
+    ref5 == null &&
+    ref6 == null
+  ) {
+    return null;
   }
 
-  return state.callback;
+  return callback;
 }

@@ -1241,12 +1241,22 @@ function ManagedDataTable<TData extends RowData>({
   });
   const [internalGlobalFilter, setInternalGlobalFilter] = React.useState<string>('');
 
-  React.useEffect(() => {
-    if (paginationProp !== undefined) return;
-    setInternalPagination((prev) =>
-      prev.pageSize === pageSize ? prev : { ...prev, pageIndex: 0, pageSize }
-    );
-  }, [pageSize, paginationProp]);
+  const isPaginationControlled = paginationProp !== undefined;
+  const [prevPaginationSync, setPrevPaginationSync] = React.useState({
+    pageSize,
+    isControlled: isPaginationControlled,
+  });
+  if (
+    prevPaginationSync.pageSize !== pageSize ||
+    prevPaginationSync.isControlled !== isPaginationControlled
+  ) {
+    setPrevPaginationSync({ pageSize, isControlled: isPaginationControlled });
+    if (!isPaginationControlled) {
+      setInternalPagination((prev) =>
+        prev.pageSize === pageSize ? prev : { ...prev, pageIndex: 0, pageSize }
+      );
+    }
+  }
 
   const sorting = sortingProp ?? internalSorting;
   const columnFilters = columnFiltersProp ?? internalColumnFilters;

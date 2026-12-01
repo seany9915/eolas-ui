@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { Icon } from './icon';
 import { ScrollArea } from './scroll-area';
-import { cn, composeClassName, resolveNativeButton } from '@/lib/utils';
+import { cn, composeClassName, resolveNativeButton, useMergedRefs } from '@/lib/utils';
 
 const SelectPositionerModeContext = React.createContext<boolean>(false);
 const SelectPortalScopeContext = React.createContext<boolean>(false);
@@ -94,20 +94,6 @@ export interface SelectProps<Value = string, Multiple extends boolean | undefine
 
 const SelectTriggerRefContext =
   React.createContext<React.ForwardedRef<HTMLButtonElement> | null>(null);
-
-function mergeSelectRefs<T>(
-  ...refs: Array<React.Ref<T> | null | undefined>
-): React.RefCallback<T> {
-  return (node: T | null) => {
-    for (const r of refs) {
-      if (typeof r === 'function') {
-        r(node);
-      } else if (r && typeof r === 'object') {
-        (r as React.MutableRefObject<T | null>).current = node;
-      }
-    }
-  };
-}
 
 function SelectComponentInner<Value = string, Multiple extends boolean | undefined = false>(
   {
@@ -435,7 +421,7 @@ export const SelectTrigger = React.forwardRef<
   SelectTriggerProps
 >(({ className, children, error, size = 'md', showIcon, icon, render, nativeButton, ...props }, ref) => {
   const rootTriggerRef = React.useContext(SelectTriggerRefContext);
-  const mergedRef = rootTriggerRef ? mergeSelectRefs(rootTriggerRef, ref) : ref;
+  const mergedRef = useMergedRefs(rootTriggerRef, ref);
   const shouldShowIcon = showIcon ?? !render;
 
   // Prevent duplicate chevron icon only when caller explicitly renders <Select.Icon /> or BaseSelect.Icon

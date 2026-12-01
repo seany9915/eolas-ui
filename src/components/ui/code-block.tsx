@@ -21,7 +21,7 @@ import { Button } from './button';
 import { Icon } from './icon';
 import { ScrollArea } from './scroll-area';
 import { Tooltip } from './tooltip';
-import { announce } from '@/lib/announce';
+import { useCopyToClipboard } from '@/lib/use-copy-to-clipboard';
 import { cn } from '@/lib/utils';
 
 /* -------------------------------------------------------------------------------------------------
@@ -189,28 +189,13 @@ export interface CodeBlockCopyButtonProps
 
 export const CodeBlockCopyButton = React.forwardRef<HTMLButtonElement, CodeBlockCopyButtonProps>(
   ({ value, label = 'Copy code', copiedLabel = 'Copied to clipboard', className, onClick, ...props }, ref) => {
-    const [copied, setCopied] = React.useState(false);
-    const copyTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-
-    React.useEffect(() => {
-      return () => {
-        if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-      };
-    }, []);
+    const { copied, copy } = useCopyToClipboard();
 
     const handleCopy: NonNullable<CodeBlockCopyButtonProps['onClick']> = async (e) => {
       e.stopPropagation();
       onClick?.(e);
       if (e.defaultPrevented) return;
-      try {
-        await navigator.clipboard.writeText(value);
-      } catch {
-        return;
-      }
-      setCopied(true);
-      announce(copiedLabel);
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+      await copy(value, copiedLabel);
     };
 
     return (

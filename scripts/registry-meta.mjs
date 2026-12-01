@@ -145,7 +145,9 @@ export const CATEGORY_MAP = {
   'format-duration': 'system',
   announce: 'system',
   contrast: 'system',
+  'use-copy-to-clipboard': 'system',
   'use-horizontal-scroll-fade': 'system',
+  'use-isomorphic-layout-effect': 'system',
   'use-reduced-motion': 'system',
   'use-text-highlight': 'system',
   'use-web-otp': 'system',
@@ -381,6 +383,10 @@ export const DESCRIPTION_OVERRIDES = {
     'Roving-focus horizontal action strip grouping buttons, toggles, and separators on Base UI Toolbar.',
   trace:
     'Compact execution trace container summarizing AI agent tool calls, timing, and expandable step details.',
+  'use-copy-to-clipboard':
+    'React hook managing clipboard writes or async copy callbacks with ARIA live-region announcements and auto-reset.',
+  'use-isomorphic-layout-effect':
+    'SSR-safe layout effect hook delegating to useLayoutEffect in browsers and useEffect on the server.',
   'use-text-highlight':
     'React hook splitting strings into highlighted and plain segments for live search filtering.',
   'use-web-otp':

@@ -24,6 +24,9 @@ export interface AlertDialogProps<Payload = unknown> {
   children?: BaseAlertDialog.Root.Props<Payload>['children'];
   confirmLabel?: string;
   cancelLabel?: string;
+  confirmDisabled?: boolean;
+  confirmLoading?: boolean;
+  cancelDisabled?: boolean;
   onConfirm?: () => void;
   closeOnConfirm?: boolean;
   size?: DialogSize;
@@ -154,8 +157,11 @@ function AlertDialogComponentInner<Payload = unknown>(
     children,
     confirmLabel = 'Confirm',
     cancelLabel = 'Cancel',
+    confirmDisabled = false,
+    confirmLoading,
+    cancelDisabled = false,
     onConfirm,
-    closeOnConfirm = true,
+    closeOnConfirm,
     size = 'md',
     scroll = 'inside',
     initialFocus,
@@ -166,6 +172,20 @@ function AlertDialogComponentInner<Payload = unknown>(
     backdropClassName,
     className,
   } = rawProps;
+
+  const isConfirmLoading = Boolean(confirmLoading);
+  const shouldCloseOnConfirm = closeOnConfirm ?? confirmLoading === undefined;
+
+  const handleOpenChange = React.useCallback(
+    (nextOpen: boolean, eventDetails: BaseAlertDialog.Root.ChangeEventDetails) => {
+      if (!nextOpen && isConfirmLoading) {
+        eventDetails.cancel();
+        return;
+      }
+      onOpenChange?.(nextOpen, eventDetails);
+    },
+    [isConfirmLoading, onOpenChange]
+  );
 
   // If used as composable compound root (<AlertDialog open={...}><AlertDialogContent>...</AlertDialogContent></AlertDialog>)
   if (!isShorthand) {
@@ -189,7 +209,7 @@ function AlertDialogComponentInner<Payload = unknown>(
     <BaseAlertDialog.Root<Payload>
       open={open}
       defaultOpen={defaultOpen}
-      onOpenChange={onOpenChange}
+      onOpenChange={handleOpenChange}
       onOpenChangeComplete={onOpenChangeComplete}
       actionsRef={actionsRef}
       handle={handle}
@@ -238,20 +258,29 @@ function AlertDialogComponentInner<Payload = unknown>(
                 <div data-slot="alert-dialog-footer" className="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-outline-variant">
                   <BaseAlertDialog.Close
                     data-slot="alert-dialog-cancel"
+                    disabled={Boolean(cancelDisabled || isConfirmLoading)}
                     render={
-                      <Button variant="outline" colorRole="neutral" size="md">
+                      <Button
+                        variant="outline"
+                        colorRole="neutral"
+                        size="md"
+                        disabled={Boolean(cancelDisabled || isConfirmLoading)}
+                      >
                         {cancelLabel}
                       </Button>
                     }
                   />
-                  {closeOnConfirm ? (
+                  {shouldCloseOnConfirm ? (
                     <BaseAlertDialog.Close
                       data-slot="alert-dialog-action"
+                      disabled={Boolean(confirmDisabled || isConfirmLoading)}
                       render={
                         <Button
                           variant="filled"
                           colorRole="error"
                           size="md"
+                          disabled={confirmDisabled}
+                          loading={isConfirmLoading}
                           onClick={() => {
                             onConfirm?.();
                           }}
@@ -266,6 +295,8 @@ function AlertDialogComponentInner<Payload = unknown>(
                       variant="filled"
                       colorRole="error"
                       size="md"
+                      disabled={confirmDisabled}
+                      loading={isConfirmLoading}
                       onClick={() => {
                         onConfirm?.();
                       }}

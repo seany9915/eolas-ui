@@ -23,7 +23,7 @@ import { BotAvatar, type BotAvatarType } from './bot-avatar';
 import { Trace } from './trace';
 import { Reasoning } from './reasoning';
 import { Tooltip } from './tooltip';
-import { announce } from '@/lib/announce';
+import { useCopyToClipboard } from '@/lib/use-copy-to-clipboard';
 import { cn } from '@/lib/utils';
 
 import {
@@ -536,14 +536,7 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
   ) => {
     const role: ChatRole = roleProp ?? (align === 'end' ? 'user' : 'assistant');
     const resolvedVariant = variant ?? (role === 'assistant' ? 'ghost' : 'card');
-    const [copied, setCopied] = React.useState(false);
-    const copyTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-
-    React.useEffect(() => {
-      return () => {
-        if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-      };
-    }, []);
+    const { copied, copy } = useCopyToClipboard();
 
     if (children !== undefined && content === undefined) {
       return (
@@ -555,15 +548,7 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
 
     const handleCopy = async () => {
       if (!onCopy) return;
-      try {
-        await onCopy();
-      } catch {
-        return;
-      }
-      setCopied(true);
-      announce('Copied to clipboard');
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+      await copy(onCopy, 'Copied to clipboard');
     };
 
     return (

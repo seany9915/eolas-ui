@@ -9,6 +9,7 @@
  * so edge masks only appear on sides with actual horizontal overflow.
  */
 import * as React from 'react';
+import { useMergedRefs } from '@/lib/utils';
 
 export interface UseHorizontalScrollFadeOptions {
   /** Fade width in pixels when overflow exists on an edge. Defaults to 20. */
@@ -22,31 +23,18 @@ export function useHorizontalScrollFade<T extends HTMLElement = HTMLElement>(
   options: UseHorizontalScrollFadeOptions = {}
 ) {
   const { fadeSize = 20, disabled = false } = options;
-  const internalRef = React.useRef<T | null>(null);
-  const externalRefObj = React.useRef(externalRef);
-  externalRefObj.current = externalRef;
   const [element, setElement] = React.useState<T | null>(null);
   const [isScrollable, setIsScrollable] = React.useState(false);
 
-  const setRef = React.useCallback((node: T | null) => {
-    internalRef.current = node;
-    setElement(node);
-    const currentExternal = externalRefObj.current;
-    if (typeof currentExternal === 'function') {
-      currentExternal(node);
-    } else if (currentExternal) {
-      currentExternal.current = node;
-    }
-  }, []);
+  const setRef = useMergedRefs<T>(setElement, externalRef);
 
   React.useEffect(() => {
-    const el = element ?? internalRef.current;
+    const el = element;
     if (!el || disabled) {
       if (el) {
         el.style.removeProperty('--fade-start');
         el.style.removeProperty('--fade-end');
       }
-      setIsScrollable(false);
       return;
     }
 
@@ -121,5 +109,5 @@ export function useHorizontalScrollFade<T extends HTMLElement = HTMLElement>(
     };
   }, [element, fadeSize, disabled]);
 
-  return { ref: setRef, isScrollable };
+  return { ref: setRef, isScrollable: disabled ? false : isScrollable };
 }

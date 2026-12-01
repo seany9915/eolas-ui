@@ -47,6 +47,26 @@ export interface UseTextHighlightResult {
 // Ranges are tracked per hook instance so several highlighters can share one highlight name
 // without overwriting or deleting each other's matches.
 const rangesByName = new Map<string, Map<symbol, Range[]>>();
+const ownerListeners = new Map<symbol, Set<() => void>>();
+
+function subscribeOwnerMatchCount(owner: symbol, listener: () => void): () => void {
+  let listeners = ownerListeners.get(owner);
+  if (!listeners) {
+    listeners = new Set();
+    ownerListeners.set(owner, listeners);
+  }
+  listeners.add(listener);
+  return () => {
+    listeners?.delete(listener);
+    if (listeners && listeners.size === 0) {
+      ownerListeners.delete(owner);
+    }
+  };
+}
+
+function getOwnerMatchCount(name: string, owner: symbol): number {
+  return rangesByName.get(name)?.get(owner)?.length ?? 0;
+}
 
 function publishHighlights(name: string) {
   const registry = CSS.highlights;
@@ -71,6 +91,10 @@ function setOwnerRanges(name: string, owner: symbol, ranges: Range[]) {
   if (ranges.length > 0) owners.set(owner, ranges);
   else owners.delete(owner);
   publishHighlights(name);
+  const listeners = ownerListeners.get(owner);
+  if (listeners) {
+    listeners.forEach((listener) => listener());
+  }
 }
 
 export function findNormalizedMatchRanges(
@@ -170,15 +194,28 @@ export function useTextHighlight(
   options: UseTextHighlightOptions = {}
 ): UseTextHighlightResult {
   const { highlightName = 'search-results', caseSensitive = false } = options;
-  const [matchCount, setMatchCount] = React.useState<number>(0);
   const isSupported = React.useSyncExternalStore(
     emptySubscribe,
     getTextHighlightSupport,
     () => false
   );
   const [contentVersion, setContentVersion] = React.useState(0);
-  const ownerRef = React.useRef<symbol>(Symbol('highlight-owner'));
+  const [owner] = React.useState<symbol>(() => Symbol('highlight-owner'));
   const cachedTextNodesRef = React.useRef<Text[]>([]);
+
+  const subscribeMatchCount = React.useCallback(
+    (listener: () => void) => subscribeOwnerMatchCount(owner, listener),
+    [owner]
+  );
+  const getMatchCountSnapshot = React.useCallback(
+    () => getOwnerMatchCount(highlightName, owner),
+    [highlightName, owner]
+  );
+  const rawMatchCount = React.useSyncExternalStore(
+    subscribeMatchCount,
+    getMatchCountSnapshot,
+    () => 0
+  );
 
   const containerElement = resolveContainerElement(containerTarget);
 
@@ -232,17 +269,15 @@ export function useTextHighlight(
 
   React.useEffect(() => {
     if (!isSupported) {
-      setMatchCount(0);
+      setOwnerRanges(highlightName, owner, []);
       return;
     }
 
     const container = resolveContainerElement(containerTarget);
-    const owner = ownerRef.current;
 
     // Clear this instance's highlight if query is empty or container is unmounted
     if (!container || !query.trim()) {
       setOwnerRanges(highlightName, owner, []);
-      setMatchCount(0);
       return;
     }
 
@@ -263,12 +298,11 @@ export function useTextHighlight(
     }
 
     setOwnerRanges(highlightName, owner, ranges);
-    setMatchCount(ranges.length);
 
     return () => {
       setOwnerRanges(highlightName, owner, []);
     };
-  }, [containerTarget, containerElement, query, highlightName, caseSensitive, contentVersion, isSupported]);
+  }, [containerTarget, containerElement, query, highlightName, caseSensitive, contentVersion, isSupported, owner]);
 
-  return { matchCount, isSupported };
+  return { matchCount: !isSupported || !query.trim() ? 0 : rawMatchCount, isSupported };
 }

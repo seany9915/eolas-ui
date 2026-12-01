@@ -17,7 +17,7 @@ import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
 import { Button } from './button';
 import { Icon } from './icon';
 import { ScrollArea } from './scroll-area';
-import { cn, composeClassName, resolveNativeButton } from '@/lib/utils';
+import { cn, composeClassName, resolveNativeButton, useMergedRefs } from '@/lib/utils';
 
 export interface DrawerProps<Payload = unknown>
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'children' | 'className'> {
@@ -62,36 +62,27 @@ export interface DrawerProps<Payload = unknown>
 
 type DrawerSwipeDirection = 'right' | 'left' | 'down' | 'up';
 
-interface DrawerContextValue {
+interface DrawerConfigContextValue {
   swipeDirection: DrawerSwipeDirection;
   modal: boolean | 'trap-focus';
   hasSnapPoints: boolean;
+}
+
+interface DrawerPopupContextValue {
   popupRef?: React.Ref<HTMLDivElement>;
   popupClassName?: BaseDrawer.Popup.Props['className'];
   popupProps?: Record<string, unknown>;
 }
 
-const DrawerContext = React.createContext<DrawerContextValue>({
+const DrawerConfigContext = React.createContext<DrawerConfigContextValue>({
   swipeDirection: 'right',
   modal: true,
   hasSnapPoints: false,
 });
 
-const DrawerPortalScopeContext = React.createContext(false);
+const DrawerPopupContext = React.createContext<DrawerPopupContextValue>({});
 
-function mergeDrawerRefs<T>(
-  ...refs: Array<React.Ref<T> | undefined>
-): React.RefCallback<T> {
-  return (node: T | null) => {
-    for (const r of refs) {
-      if (typeof r === 'function') {
-        r(node);
-      } else if (r && typeof r === 'object') {
-        (r as React.MutableRefObject<T | null>).current = node;
-      }
-    }
-  };
-}
+const DrawerPortalScopeContext = React.createContext(false);
 
 export const drawerViewportClasses: Record<'right' | 'left' | 'down' | 'up', string> = {
   right: 'fixed inset-0 z-50 flex max-w-full ltr:justify-end rtl:justify-start',
@@ -310,7 +301,7 @@ export const DrawerViewport = React.forwardRef<
     modal?: boolean | 'trap-focus';
   }
 >(({ className, swipeDirection, modal, ...props }, ref) => {
-  const { swipeDirection: contextDirection, modal: contextModal } = React.useContext(DrawerContext);
+  const { swipeDirection: contextDirection, modal: contextModal } = React.useContext(DrawerConfigContext);
   const isScoped = React.useContext(DrawerPortalScopeContext);
   const resolvedModal = modal ?? contextModal;
   return (
@@ -357,14 +348,16 @@ export const DrawerPopup = React.forwardRef<
   const {
     swipeDirection: contextDirection,
     hasSnapPoints: contextHasSnapPoints,
+  } = React.useContext(DrawerConfigContext);
+  const {
     popupRef,
     popupClassName,
     popupProps,
-  } = React.useContext(DrawerContext);
+  } = React.useContext(DrawerPopupContext);
   const resolvedDirection = swipeDirection ?? contextDirection;
   const resolvedHasSnapPoints = hasSnapPointsProp ?? contextHasSnapPoints;
   const isSnapBottomSheet = resolvedHasSnapPoints && resolvedDirection === 'down';
-  const mergedRef = popupRef ? mergeDrawerRefs(popupRef, ref) : ref;
+  const mergedRef = useMergedRefs(popupRef, ref);
   const baseClasses = cn(
     'pointer-events-auto p-6 bg-surface shadow-modal flex flex-col justify-between overscroll-contain touch-auto outline-none will-change-[transform]',
     !isSnapBottomSheet && 'overflow-y-auto has-[[data-slot=drawer-body]]:overflow-hidden',
@@ -425,7 +418,7 @@ export const DrawerPanel = React.forwardRef<HTMLDivElement, DrawerPanelProps>(
     },
     ref
   ) => {
-    const { swipeDirection: contextDirection, modal } = React.useContext(DrawerContext);
+    const { swipeDirection: contextDirection, modal } = React.useContext(DrawerConfigContext);
     const swipeDirection = swipeDirectionProp ?? contextDirection;
     const shouldRenderBackdrop = showBackdrop ?? modal !== false;
     return (
@@ -458,14 +451,14 @@ export function DrawerRoot<Payload = unknown>({
   );
 
   return (
-    <DrawerContext.Provider value={drawerRootContextValue}>
+    <DrawerConfigContext.Provider value={drawerRootContextValue}>
       <BaseDrawer.Root<Payload>
         swipeDirection={swipeDirection}
         modal={modal}
         snapPoints={snapPoints}
         {...props}
       />
-    </DrawerContext.Provider>
+    </DrawerConfigContext.Provider>
   );
 }
 
@@ -567,52 +560,51 @@ function DrawerComponentInner<Payload = unknown>(
 
   const isCompound = !title && !description && !trigger && !footer;
   const compoundPopupProps = Object.keys(props).length > 0 ? props : undefined;
-  const compoundDrawerContextValue = React.useMemo(
+  const drawerConfigContextValue = React.useMemo<DrawerConfigContextValue>(
+    () => ({ swipeDirection, modal, hasSnapPoints }),
+    [swipeDirection, modal, hasSnapPoints]
+  );
+  const drawerPopupContextValue = React.useMemo<DrawerPopupContextValue>(
     () => ({
-      swipeDirection,
-      modal,
-      hasSnapPoints,
       popupRef: ref,
       popupClassName: combinedPopupClassName,
       popupProps: compoundPopupProps,
     }),
-    [swipeDirection, modal, hasSnapPoints, ref, combinedPopupClassName, compoundPopupProps]
-  );
-  const shorthandDrawerContextValue = React.useMemo(
-    () => ({ swipeDirection, modal, hasSnapPoints }),
-    [swipeDirection, modal, hasSnapPoints]
+    [ref, combinedPopupClassName, compoundPopupProps]
   );
 
   // If used as pure headless compound root without shorthand config
   if (isCompound) {
     return (
-      <DrawerContext.Provider value={compoundDrawerContextValue}>
-        <BaseDrawer.Root<Payload>
-          open={open}
-          defaultOpen={defaultOpen}
-          onOpenChange={onOpenChange}
-          onOpenChangeComplete={onOpenChangeComplete}
-          swipeDirection={swipeDirection}
-          snapPoints={snapPoints}
-          snapToSequentialPoints={snapToSequentialPoints}
-          snapPoint={snapPoint}
-          defaultSnapPoint={defaultSnapPoint}
-          onSnapPointChange={onSnapPointChange}
-          modal={modal}
-          disablePointerDismissal={disablePointerDismissal}
-          actionsRef={actionsRef}
-          handle={handle}
-          triggerId={triggerId}
-          defaultTriggerId={defaultTriggerId}
-        >
-          {children}
-        </BaseDrawer.Root>
-      </DrawerContext.Provider>
+      <DrawerConfigContext.Provider value={drawerConfigContextValue}>
+        <DrawerPopupContext.Provider value={drawerPopupContextValue}>
+          <BaseDrawer.Root<Payload>
+            open={open}
+            defaultOpen={defaultOpen}
+            onOpenChange={onOpenChange}
+            onOpenChangeComplete={onOpenChangeComplete}
+            swipeDirection={swipeDirection}
+            snapPoints={snapPoints}
+            snapToSequentialPoints={snapToSequentialPoints}
+            snapPoint={snapPoint}
+            defaultSnapPoint={defaultSnapPoint}
+            onSnapPointChange={onSnapPointChange}
+            modal={modal}
+            disablePointerDismissal={disablePointerDismissal}
+            actionsRef={actionsRef}
+            handle={handle}
+            triggerId={triggerId}
+            defaultTriggerId={defaultTriggerId}
+          >
+            {children}
+          </BaseDrawer.Root>
+        </DrawerPopupContext.Provider>
+      </DrawerConfigContext.Provider>
     );
   }
 
   return (
-    <DrawerContext.Provider value={shorthandDrawerContextValue}>
+    <DrawerConfigContext.Provider value={drawerConfigContextValue}>
       <BaseDrawer.Root<Payload>
         open={open}
         defaultOpen={defaultOpen}
@@ -714,7 +706,7 @@ function DrawerComponentInner<Payload = unknown>(
           );
         }}
       </BaseDrawer.Root>
-    </DrawerContext.Provider>
+    </DrawerConfigContext.Provider>
   );
 }
 

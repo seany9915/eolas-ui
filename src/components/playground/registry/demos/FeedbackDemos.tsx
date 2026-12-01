@@ -619,12 +619,7 @@ export const SkeletonDemo: React.FC<ComponentDemoProps> = () => {
 };
 
 export const ReadingProgressDemo: React.FC<ComponentDemoProps> = () => {
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const [containerEl, setContainerEl] = React.useState<HTMLDivElement | null>(null);
 
   return (
     <div className="flex flex-col gap-3 w-full max-w-md mx-auto py-4">
@@ -634,16 +629,14 @@ export const ReadingProgressDemo: React.FC<ComponentDemoProps> = () => {
       </div>
 
       <div className="rounded-xl border border-outline-variant overflow-hidden bg-surface shadow-ambient relative">
-        {mounted && (
-          <ReadingProgress
-            targetRef={containerRef}
-            position="sticky"
-            colorRole="primary"
-            showPercentage
-          />
-        )}
+        <ReadingProgress
+          target={containerEl}
+          position="sticky"
+          colorRole="primary"
+          showPercentage
+        />
         <div
-          ref={containerRef}
+          ref={setContainerEl}
           tabIndex={0}
           aria-label="Practice Guide Document"
           className="h-48 overflow-y-auto p-4 flex flex-col gap-3 font-sans text-xs text-on-surface-variant leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

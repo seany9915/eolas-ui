@@ -23,6 +23,7 @@
  */
 import * as React from 'react';
 import { cn } from '@/lib/utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 import { Card } from '@/components/ui/card';
 import { Button, UnstyledButton } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -86,9 +87,6 @@ interface StepPanelProps {
   direction: 'forward' | 'backward';
   onSelect: () => void;
 }
-
-const useIsomorphicLayoutEffect =
-  typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
 
 const StepPanel: React.FC<StepPanelProps> = ({ step, isSelected, canReveal, direction, onSelect }) => {
   const panelRef = React.useRef<HTMLDivElement>(null);

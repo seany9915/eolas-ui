@@ -15,7 +15,7 @@ import * as React from 'react';
 import { flushSync } from 'react-dom';
 import { OTPField as BaseOTPField } from '@base-ui/react/otp-field';
 import { Field as BaseField } from '@base-ui/react/field';
-import { cn, composeClassName } from '@/lib/utils';
+import { cn, composeClassName, useMergedRefs } from '@/lib/utils';
 import { useWebOtp } from '@/lib/use-web-otp';
 import { Icon } from './icon';
 
@@ -76,14 +76,6 @@ const OTP_PATTERNS: Record<string, RegExp | undefined> = {
   alphanumeric: /^[\p{L}\d]+$/u,
 };
 
-function assignRef<T>(target: React.Ref<T> | undefined, value: T | null) {
-  if (typeof target === 'function') {
-    target(value);
-  } else if (target && typeof target === 'object') {
-    (target as React.MutableRefObject<T | null>).current = value;
-  }
-}
-
 const otpSizeClasses: Record<OTPFieldSize, { single: string; wide: string }> = {
   sm: { single: 'w-10 min-w-10 h-11 min-h-[44px] text-lg', wide: '@md:w-11 @sm:w-11' },
   md: { single: 'w-10 min-w-10 h-12 min-h-[48px] text-xl', wide: '' },
@@ -129,14 +121,7 @@ const OTPFieldComponent = React.forwardRef<HTMLDivElement, OTPFieldProps>(({
   const hasFieldWrapper = Boolean(label || description || error);
   const isClassNameFn = typeof className === 'function';
   const rootRef = React.useRef<HTMLDivElement | null>(null);
-
-  const mergedRootRef = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      rootRef.current = node;
-      assignRef(ref, node);
-    },
-    [ref]
-  );
+  const mergedRootRef = useMergedRefs(rootRef, ref);
 
   const [internalValue, setInternalValue] = React.useState(defaultValue ?? '');
   const currentValue = value ?? internalValue;

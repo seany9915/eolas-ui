@@ -58,13 +58,73 @@ function getWebOtpSupport(): boolean {
   );
 }
 
+interface WebOtpSnapshot {
+  isListening: boolean;
+  error: Error | null;
+}
+
+const SERVER_WEB_OTP_SNAPSHOT: WebOtpSnapshot = {
+  isListening: false,
+  error: null,
+};
+
+function createWebOtpStore() {
+  let snapshot: WebOtpSnapshot = SERVER_WEB_OTP_SNAPSHOT;
+  let activeController: AbortController | null = null;
+  const listeners = new Set<() => void>();
+
+  const emit = (next: WebOtpSnapshot) => {
+    if (snapshot.isListening === next.isListening && snapshot.error === next.error) {
+      return;
+    }
+    snapshot = next;
+    listeners.forEach((listener) => listener());
+  };
+
+  return {
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    getSnapshot() {
+      return snapshot;
+    },
+    start(ac: AbortController) {
+      if (activeController && activeController !== ac) {
+        activeController.abort();
+      }
+      activeController = ac;
+      emit({ isListening: true, error: null });
+    },
+    isActive(ac: AbortController) {
+      return activeController === ac;
+    },
+    fail(ac: AbortController, error: Error) {
+      if (activeController !== ac) return;
+      emit({ isListening: snapshot.isListening, error });
+    },
+    finish(ac: AbortController) {
+      if (activeController !== ac) return;
+      activeController = null;
+      emit({ isListening: false, error: snapshot.error });
+    },
+    cancel() {
+      if (activeController) {
+        activeController.abort();
+        activeController = null;
+      }
+      emit({ isListening: false, error: snapshot.error });
+    },
+  };
+}
+
 export function useWebOtp({
   enabled = true,
   onCodeReceived,
 }: UseWebOtpOptions = {}): UseWebOtpReturn {
-  const [isListening, setIsListening] = React.useState(false);
-  const [error, setError] = React.useState<Error | null>(null);
-  const abortControllerRef = React.useRef<AbortController | null>(null);
+  const [store] = React.useState(createWebOtpStore);
   const onCodeReceivedRef = React.useRef(onCodeReceived);
   React.useEffect(() => {
     onCodeReceivedRef.current = onCodeReceived;
@@ -75,26 +135,24 @@ export function useWebOtp({
     getWebOtpSupport,
     () => false
   );
+  const { isListening, error } = React.useSyncExternalStore(
+    store.subscribe,
+    store.getSnapshot,
+    () => SERVER_WEB_OTP_SNAPSHOT
+  );
 
   const cancel = React.useCallback(() => {
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-      abortControllerRef.current = null;
-    }
-    setIsListening(false);
-  }, []);
+    store.cancel();
+  }, [store]);
 
   React.useEffect(() => {
     if (!enabled || !isSupported) {
-      cancel();
+      store.cancel();
       return;
     }
 
-    cancel();
     const ac = new AbortController();
-    abortControllerRef.current = ac;
-    setIsListening(true);
-    setError(null);
+    store.start(ac);
 
     const listenForOtp = async () => {
       try {
@@ -105,33 +163,30 @@ export function useWebOtp({
 
         const credential = await navigator.credentials.get(options);
 
-        if (ac.signal.aborted || abortControllerRef.current !== ac) return;
+        if (ac.signal.aborted || !store.isActive(ac)) return;
         if (isOTPCredential(credential)) {
           onCodeReceivedRef.current?.(credential.code);
         }
       } catch (err: unknown) {
         if (
           ac.signal.aborted ||
-          abortControllerRef.current !== ac ||
+          !store.isActive(ac) ||
           (err instanceof DOMException && err.name === 'AbortError')
         ) {
           return;
         }
-        setError(err instanceof Error ? err : new Error(String(err)));
+        store.fail(ac, err instanceof Error ? err : new Error(String(err)));
       } finally {
-        if (abortControllerRef.current === ac) {
-          abortControllerRef.current = null;
-          setIsListening(false);
-        }
+        store.finish(ac);
       }
     };
 
     listenForOtp();
 
     return () => {
-      cancel();
+      store.cancel();
     };
-  }, [enabled, isSupported, cancel]);
+  }, [enabled, isSupported, store]);
 
   return {
     isSupported,

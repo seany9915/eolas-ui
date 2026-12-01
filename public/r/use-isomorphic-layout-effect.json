@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-isomorphic-layout-effect",
+  "type": "registry:lib",
+  "title": "Use Isomorphic Layout Effect",
+  "description": "SSR-safe layout effect hook delegating to useLayoutEffect in browsers and useEffect on the server.",
+  "categories": [
+    "system"
+  ],
+  "files": [
+    {
+      "path": "lib/use-isomorphic-layout-effect.ts",
+      "content": "'use client';\n\n/**\n * SSR-safe layout effect hook.\n *\n * Uses `React.useLayoutEffect` in the browser and falls back to `React.useEffect`\n * during server-side rendering to avoid hydration warnings.\n */\nimport * as React from 'react';\n\nexport const useIsomorphicLayoutEffect =\n  typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;\n\nexport default useIsomorphicLayoutEffect;\n",
+      "type": "registry:lib",
+      "target": "@lib/use-isomorphic-layout-effect.ts"
+    }
+  ]
+}

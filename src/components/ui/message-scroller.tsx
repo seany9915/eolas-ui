@@ -25,6 +25,7 @@ import { Icon } from './icon';
 import { ScrollArea } from './scroll-area';
 import { Tooltip } from './tooltip';
 import { cn, useMergedRefs } from '@/lib/utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 import { prefersReducedMotion } from '@/lib/use-reduced-motion';
 
 function resolveScrollBehavior(behavior: ScrollBehavior): ScrollBehavior {
@@ -126,19 +127,30 @@ export const MessageScrollerProvider: React.FC<MessageScrollerProviderProps> = (
   const viewportRef = React.useRef<HTMLDivElement | null>(null);
   const contentRef = React.useRef<HTMLDivElement | null>(null);
   const itemsRef = React.useRef<Map<string, HTMLElement>>(new Map());
-  const prevHeightRef = React.useRef<number>(0);
+  const prevHeightRef = React.useRef<number | null>(null);
   const observerRef = React.useRef<IntersectionObserver | null>(null);
   const visibleIdsRef = React.useRef<Set<string>>(new Set());
   const isReadyRef = React.useRef(false);
+  const initializedViewportRef = React.useRef<HTMLDivElement | null>(null);
   const autoScrollRef = React.useRef(autoScroll);
   const isAtBottomRef = React.useRef(isAtBottom);
+  const initialScrollConfigRef = React.useRef({
+    defaultScrollPosition,
+    scrollPreviousItemPeek,
+    scrollMargin,
+  });
   const [viewportEl, setViewportEl] = React.useState<HTMLDivElement | null>(null);
   const [contentEl, setContentEl] = React.useState<HTMLDivElement | null>(null);
 
-  React.useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     autoScrollRef.current = autoScroll;
     isAtBottomRef.current = isAtBottom;
-  }, [autoScroll, isAtBottom]);
+    initialScrollConfigRef.current = {
+      defaultScrollPosition,
+      scrollPreviousItemPeek,
+      scrollMargin,
+    };
+  }, [autoScroll, isAtBottom, defaultScrollPosition, scrollPreviousItemPeek, scrollMargin]);
 
   React.useEffect(() => {
     isReadyRef.current = true;
@@ -150,6 +162,33 @@ export const MessageScrollerProvider: React.FC<MessageScrollerProviderProps> = (
   const attachViewport = React.useCallback((node: HTMLDivElement | null) => {
     viewportRef.current = node;
     setViewportEl(node);
+    if (!node) {
+      initializedViewportRef.current = null;
+      return;
+    }
+    if (initializedViewportRef.current === node) return;
+    initializedViewportRef.current = node;
+
+    const {
+      defaultScrollPosition: pos,
+      scrollPreviousItemPeek: peek,
+      scrollMargin: margin,
+    } = initialScrollConfigRef.current;
+
+    if (pos === 'end') {
+      node.scrollTop = node.scrollHeight;
+      setIsAtBottom(true);
+      setPendingScroll(false);
+    } else if (pos === 'last-anchor') {
+      const anchorNodes = Array.from(node.querySelectorAll<HTMLElement>('[data-scroll-anchor]'));
+      const lastAnchor = anchorNodes[anchorNodes.length - 1];
+      if (lastAnchor) {
+        node.scrollTop = Math.max(0, getOffsetTopWithinViewport(lastAnchor, node) - peek - margin);
+      }
+      setPendingScroll(false);
+    } else {
+      setPendingScroll(false);
+    }
   }, []);
 
   const attachContent = React.useCallback((node: HTMLDivElement | null) => {
@@ -223,39 +262,16 @@ export const MessageScrollerProvider: React.FC<MessageScrollerProviderProps> = (
     [scrollPreviousItemPeek, scrollMargin]
   );
 
-  // Initial scroll position resolution
-  React.useEffect(() => {
-    const vp = viewportRef.current;
-    if (!viewportEl || !vp) return;
-
-    if (defaultScrollPosition === 'end') {
-      vp.scrollTop = vp.scrollHeight;
-      setIsAtBottom(true);
-      setPendingScroll(false);
-    } else if (defaultScrollPosition === 'last-anchor') {
-      const anchorNodes = Array.from(vp.querySelectorAll<HTMLElement>('[data-scroll-anchor]'));
-      const lastAnchor = anchorNodes[anchorNodes.length - 1];
-      if (lastAnchor) {
-        vp.scrollTop = Math.max(
-          0,
-          getOffsetTopWithinViewport(lastAnchor, vp) - scrollPreviousItemPeek - scrollMargin
-        );
-      }
-      setPendingScroll(false);
-    } else {
-      setPendingScroll(false);
-    }
-  }, [defaultScrollPosition, scrollPreviousItemPeek, scrollMargin, viewportEl]);
-
   // ResizeObserver on content container to track incoming streamed tokens or expanding disclosures
   React.useEffect(() => {
     const content = contentEl;
     if (!content || typeof ResizeObserver === 'undefined') return;
+    prevHeightRef.current = null;
 
     const ro = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const newHeight = entry.contentRect.height;
-        if (prevHeightRef.current > 0 && newHeight > prevHeightRef.current) {
+        if (prevHeightRef.current !== null && newHeight > prevHeightRef.current) {
           if (autoScrollRef.current && isAtBottomRef.current) {
             scrollToBottom('instant');
           }
@@ -530,7 +546,7 @@ export const MessageScrollerViewport = React.forwardRef<HTMLDivElement, MessageS
     const prevFirstItemRef = React.useRef<{ el: HTMLElement; offsetTop: number } | null>(null);
 
     // Track the first message item so prepended history preserves scroll without shifting streamed appends
-    React.useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
       const vp = viewportRef.current;
       if (!vp || !preserveScrollOnPrepend) {
         prevFirstItemRef.current = null;
@@ -643,12 +659,16 @@ export const MessageScrollerItem = React.forwardRef<HTMLDivElement, MessageScrol
 
     // Determine whether this item mounted after initial mount inside effects rather than during render
     const isNewTurnRef = React.useRef<boolean | null>(null);
+    const hasNotifiedRef = React.useRef(false);
 
     React.useEffect(() => {
       if (isNewTurnRef.current === null) {
         isNewTurnRef.current = isReadyRef.current;
       }
-      if (isNewTurnRef.current) notifyItemAdded();
+      if (isNewTurnRef.current && !hasNotifiedRef.current) {
+        hasNotifiedRef.current = true;
+        notifyItemAdded();
+      }
     }, [isReadyRef, notifyItemAdded]);
 
     React.useEffect(() => {

@@ -377,10 +377,13 @@ const ToolComponent = React.forwardRef<HTMLDivElement, ToolProps>(
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'default');
     const [open, setOpen] = React.useState(defaultOpen || status === 'error');
-
-    React.useEffect(() => {
-      if (status === 'error') setOpen(true);
-    }, [status]);
+    const [prevStatus, setPrevStatus] = React.useState(status);
+    if (prevStatus !== status) {
+      setPrevStatus(status);
+      if (status === 'error') {
+        setOpen(true);
+      }
+    }
 
     const hasBody = Boolean(
       children || input !== undefined || output !== undefined || error !== undefined

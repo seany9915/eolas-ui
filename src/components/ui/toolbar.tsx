@@ -91,6 +91,8 @@ export interface ToolbarButtonProps
   tooltip?: React.ReactNode;
   icon?: string;
   size?: 'sm' | 'md' | 'lg' | 'icon';
+  /** When true, omits default toolbar button chrome so composed controls (`<Button>`, `<Select>`, `<Menu>`) keep their own styling. */
+  unstyled?: boolean;
 }
 
 export const ToolbarButton = React.forwardRef<HTMLButtonElement, ToolbarButtonProps>(
@@ -100,6 +102,7 @@ export const ToolbarButton = React.forwardRef<HTMLButtonElement, ToolbarButtonPr
       tooltip,
       icon,
       size = 'md',
+      unstyled = false,
       disabled = false,
       focusableWhenDisabled = true,
       render,
@@ -128,20 +131,24 @@ export const ToolbarButton = React.forwardRef<HTMLButtonElement, ToolbarButtonPr
         render={render}
         nativeButton={resolveNativeButton(render, nativeButton)}
         aria-pressed={active !== undefined ? active : undefined}
-        className={composeClassName(
-          cn(
-            'rounded-sm flex shrink-0 whitespace-nowrap items-center justify-center font-label font-semibold cursor-pointer select-none',
-            'transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--duration-quick)] ease-[var(--ease-standard)]',
-            'active:scale-[var(--scale-small)] motion-reduce:transform-none motion-reduce:transition-none',
-            'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary focus-visible:z-10',
-            sizeClasses[size],
-            active
-              ? 'bg-primary text-on-primary'
-              : 'text-on-surface-variant hover:bg-state-hover hover:text-on-surface',
-            'data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed data-[disabled]:pointer-events-none'
-          ),
-          className
-        )}
+        className={
+          unstyled
+            ? className
+            : composeClassName(
+                cn(
+                  'rounded-sm flex shrink-0 whitespace-nowrap items-center justify-center font-label font-semibold cursor-pointer select-none',
+                  'transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--duration-quick)] ease-[var(--ease-standard)]',
+                  'active:scale-[var(--scale-small)] motion-reduce:transform-none motion-reduce:transition-none',
+                  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary focus-visible:z-10',
+                  sizeClasses[size],
+                  active
+                    ? 'bg-primary text-on-primary'
+                    : 'text-on-surface-variant hover:bg-state-hover hover:text-on-surface',
+                  'data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed data-[disabled]:pointer-events-none'
+                ),
+                className
+              )
+        }
         {...props}
       >
         {icon && <Icon name={icon} size="sm" className="shrink-0" aria-hidden="true" />}

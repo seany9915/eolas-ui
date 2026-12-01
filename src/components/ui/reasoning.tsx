@@ -38,6 +38,7 @@ import {
 } from './trace';
 import { ShimmerText } from './shimmer-text';
 import { Button } from './button';
+import { useCopyToClipboard } from '@/lib/use-copy-to-clipboard';
 import { Icon } from './icon';
 import { useChatMessageContext } from './chat-message-context';
 import { cn } from '@/lib/utils';
@@ -114,26 +115,12 @@ export interface ReasoningCopyButtonProps extends Omit<React.ButtonHTMLAttribute
 
 export const ReasoningCopyButton = React.forwardRef<HTMLButtonElement, ReasoningCopyButtonProps>(
   ({ value, className, onClick, ...props }, ref) => {
-    const [copied, setCopied] = React.useState(false);
-    const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-
-    React.useEffect(() => {
-      return () => {
-        if (timerRef.current) clearTimeout(timerRef.current);
-      };
-    }, []);
+    const { copied, copy } = useCopyToClipboard();
 
     const handleCopy = async (e: React.MouseEvent<HTMLButtonElement>) => {
       e.stopPropagation();
       onClick?.(e);
-      try {
-        await navigator.clipboard.writeText(value);
-      } catch {
-        return;
-      }
-      setCopied(true);
-      if (timerRef.current) clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(() => setCopied(false), 2000);
+      await copy(value, 'Copied thoughts');
     };
 
     return (

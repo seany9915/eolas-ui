@@ -26,6 +26,7 @@ import { Button, UnstyledButton } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn, useMergedRefs } from '@/lib/utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 
 export interface AppShellDestination {
   id: string;
@@ -79,9 +80,6 @@ export interface AppShellProps extends Omit<React.HTMLAttributes<HTMLDivElement>
 }
 
 type AppShellSizeClass = 'mobile' | 'tablet' | 'desktop';
-
-const useIsomorphicLayoutEffect =
-  typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
 
 function getViewportBreakpointSnapshot(): AppShellSizeClass {
   if (typeof window === 'undefined') return 'desktop';
@@ -229,12 +227,13 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
     const sizeClass = embedded ? embeddedSizeClass : viewportSizeClass;
 
     const [userSidebarOpen, setUserSidebarOpen] = React.useState<boolean | undefined>(undefined);
-
-    React.useEffect(() => {
+    const [prevResetDeps, setPrevResetDeps] = React.useState({ defaultOpen, sizeClass });
+    if (prevResetDeps.defaultOpen !== defaultOpen || prevResetDeps.sizeClass !== sizeClass) {
+      setPrevResetDeps({ defaultOpen, sizeClass });
       if (defaultOpen === undefined) {
         setUserSidebarOpen(undefined);
       }
-    }, [defaultOpen, sizeClass]);
+    }
 
     const sidebarOpen =
       userSidebarOpen ?? (defaultOpen !== undefined ? defaultOpen : sizeClass === 'desktop');

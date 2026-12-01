@@ -28,6 +28,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Icon } from '@/components/ui/icon';
 import { cn, composeClassName, resolveNativeButton } from '@/lib/utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 
 type SidebarButtonClassName = React.ComponentPropsWithoutRef<typeof BaseButton>['className'];
 
@@ -64,8 +65,64 @@ export function useSidebar(): SidebarContext {
   return context;
 }
 
-const useIsomorphicLayoutEffect =
-  typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
+const sidebarStorageListeners = new Map<string, Set<() => void>>();
+const sidebarMemoryFallback = new Map<string, boolean>();
+const emptySidebarSubscribe = () => () => {};
+
+function subscribeSidebarStorage(key: string, listener: () => void): () => void {
+  let listeners = sidebarStorageListeners.get(key);
+  if (!listeners) {
+    listeners = new Set();
+    sidebarStorageListeners.set(key, listeners);
+  }
+  listeners.add(listener);
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === key) {
+      listener();
+    }
+  };
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', handleStorage);
+  }
+
+  return () => {
+    listeners?.delete(listener);
+    if (listeners && listeners.size === 0) {
+      sidebarStorageListeners.delete(key);
+    }
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('storage', handleStorage);
+    }
+  };
+}
+
+function readSidebarStorage(key: string, defaultOpen: boolean): boolean {
+  if (typeof window === 'undefined') return defaultOpen;
+  try {
+    const stored = window.localStorage.getItem(key);
+    if (stored === 'true') return true;
+    if (stored === 'false') return false;
+    return defaultOpen;
+  } catch {
+    return sidebarMemoryFallback.get(key) ?? defaultOpen;
+  }
+}
+
+function writeSidebarStorage(key: string, nextOpen: boolean): void {
+  sidebarMemoryFallback.set(key, nextOpen);
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(key, String(nextOpen));
+    }
+  } catch {
+    // ignore storage errors
+  }
+  const listeners = sidebarStorageListeners.get(key);
+  if (listeners) {
+    listeners.forEach((listener) => listener());
+  }
+}
 
 function useIsMobile(breakpoint = 768) {
   const subscribe = React.useCallback(
@@ -170,22 +227,27 @@ export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderP
     const isEmbedded = embedded;
     const shouldPersist = persist && !isEmbedded;
 
-    // Uncontrolled state initialized deterministically for SSR, then synced with localStorage on mount
-    const [_open, _setOpen] = React.useState<boolean>(defaultOpen);
+    // Independent local state for non-persisted/embedded sidebars so multiple instances never collide.
+    const [_localOpen, _setLocalOpen] = React.useState<boolean>(defaultOpen);
 
-    React.useEffect(() => {
-      if (openProp !== undefined || !shouldPersist) return;
-      try {
-        const stored = localStorage.getItem(storageKey);
-        if (stored !== null) {
-          _setOpen(stored === 'true');
-        }
-      } catch {
-        // ignore storage errors
-      }
-    }, [openProp, shouldPersist, storageKey]);
+    const subscribePersisted = React.useCallback(
+      (listener: () => void) =>
+        shouldPersist ? subscribeSidebarStorage(storageKey, listener) : emptySidebarSubscribe(),
+      [shouldPersist, storageKey]
+    );
+    const getPersistedSnapshot = React.useCallback(
+      () => (shouldPersist ? readSidebarStorage(storageKey, defaultOpen) : defaultOpen),
+      [shouldPersist, storageKey, defaultOpen]
+    );
+    const getServerSnapshot = React.useCallback(() => defaultOpen, [defaultOpen]);
+    const persistedOpen = React.useSyncExternalStore(
+      subscribePersisted,
+      getPersistedSnapshot,
+      getServerSnapshot
+    );
 
-    const open = openProp ?? _open;
+    const uncontrolledOpen = shouldPersist ? persistedOpen : _localOpen;
+    const open = openProp ?? uncontrolledOpen;
     const isUncontrolled = openProp === undefined;
     const openRef = React.useRef(open);
     useIsomorphicLayoutEffect(() => {
@@ -197,16 +259,19 @@ export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderP
         const nextOpen = typeof value === 'function' ? value(openRef.current) : value;
         if (isUncontrolled) {
           openRef.current = nextOpen;
+          if (shouldPersist) {
+            writeSidebarStorage(storageKey, nextOpen);
+          } else {
+            _setLocalOpen(nextOpen);
+          }
         }
-        if (setOpenProp) {
-          setOpenProp(nextOpen);
-        } else {
-          _setOpen(nextOpen);
-        }
+        setOpenProp?.(nextOpen);
 
         if (shouldPersist) {
           try {
-            localStorage.setItem(storageKey, String(nextOpen));
+            if (!isUncontrolled) {
+              writeSidebarStorage(storageKey, nextOpen);
+            }
             const secureAttr =
               typeof window !== 'undefined' && window.location.protocol === 'https:'
                 ? '; Secure'

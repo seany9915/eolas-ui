@@ -15,7 +15,8 @@
         "seany9915/eolas-ui/button",
         "seany9915/eolas-ui/icon",
         "seany9915/eolas-ui/scroll-area",
-        "seany9915/eolas-ui/utils"
+        "seany9915/eolas-ui/utils",
+        "seany9915/eolas-ui/use-isomorphic-layout-effect"
       ],
       "files": [
         {
@@ -309,6 +310,7 @@
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
+        "seany9915/eolas-ui/use-isomorphic-layout-effect",
         "seany9915/eolas-ui/button",
         "seany9915/eolas-ui/field",
         "seany9915/eolas-ui/input",
@@ -391,6 +393,7 @@
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
+        "seany9915/eolas-ui/use-isomorphic-layout-effect",
         "seany9915/eolas-ui/card",
         "seany9915/eolas-ui/button",
         "seany9915/eolas-ui/separator",
@@ -428,7 +431,8 @@
         "seany9915/eolas-ui/drawer",
         "seany9915/eolas-ui/scroll-area",
         "seany9915/eolas-ui/tooltip",
-        "seany9915/eolas-ui/utils"
+        "seany9915/eolas-ui/utils",
+        "seany9915/eolas-ui/use-isomorphic-layout-effect"
       ],
       "files": [
         {

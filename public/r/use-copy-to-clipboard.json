@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-copy-to-clipboard",
+  "type": "registry:lib",
+  "title": "Use Copy To Clipboard",
+  "description": "React hook managing clipboard writes or async copy callbacks with ARIA live-region announcements and auto-reset.",
+  "categories": [
+    "system"
+  ],
+  "registryDependencies": [
+    "https://seany9915.github.io/eolas-ui/r/announce.json"
+  ],
+  "files": [
+    {
+      "path": "lib/use-copy-to-clipboard.ts",
+      "content": "'use client';\n\n/**\n * Shared clipboard copy hook with screen-reader announcement and auto-reset timer.\n *\n * Accepts either a plain string to write via `navigator.clipboard.writeText()` or\n * a custom async copy callback, announces completion via `announce()`, and cleans\n * up its reset timer on unmount.\n */\nimport * as React from 'react';\nimport { announce } from '@/lib/announce';\n\nexport interface UseCopyToClipboardOptions {\n  /** Duration in milliseconds before `copied` resets to `false`. Defaults to 2000. */\n  timeout?: number;\n  /** Default live-region announcement text. Pass `''` to suppress announcements. */\n  announceMessage?: string;\n}\n\nexport interface UseCopyToClipboardReturn {\n  copied: boolean;\n  copy: (\n    valueOrAction: string | (() => void | Promise<void>),\n    announceMessage?: string\n  ) => Promise<boolean>;\n}\n\nexport function useCopyToClipboard(\n  options: UseCopyToClipboardOptions = {}\n): UseCopyToClipboardReturn {\n  const { timeout = 2000, announceMessage: defaultAnnounceMessage = 'Copied to clipboard' } =\n    options;\n  const [copied, setCopied] = React.useState(false);\n  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);\n\n  React.useEffect(() => {\n    return () => {\n      if (timerRef.current) clearTimeout(timerRef.current);\n    };\n  }, []);\n\n  const copy = React.useCallback(\n    async (\n      valueOrAction: string | (() => void | Promise<void>),\n      announceMessage?: string\n    ): Promise<boolean> => {\n      try {\n        if (typeof valueOrAction === 'function') {\n          await valueOrAction();\n        } else {\n          await navigator.clipboard.writeText(valueOrAction);\n        }\n      } catch {\n        return false;\n      }\n\n      setCopied(true);\n      const message = announceMessage !== undefined ? announceMessage : defaultAnnounceMessage;\n      if (message) {\n        announce(message);\n      }\n\n      if (timerRef.current) clearTimeout(timerRef.current);\n      timerRef.current = setTimeout(() => setCopied(false), timeout);\n      return true;\n    },\n    [defaultAnnounceMessage, timeout]\n  );\n\n  return { copied, copy };\n}\n\nexport default useCopyToClipboard;\n",
+      "type": "registry:lib",
+      "target": "@lib/use-copy-to-clipboard.ts"
+    }
+  ]
+}

@@ -144,6 +144,25 @@
       ]
     },
     {
+      "name": "use-copy-to-clipboard",
+      "type": "registry:lib",
+      "title": "Use Copy To Clipboard",
+      "description": "React hook managing clipboard writes or async copy callbacks with ARIA live-region announcements and auto-reset.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "seany9915/eolas-ui/announce"
+      ],
+      "files": [
+        {
+          "path": "src/lib/use-copy-to-clipboard.ts",
+          "type": "registry:lib",
+          "target": "@lib/use-copy-to-clipboard.ts"
+        }
+      ]
+    },
+    {
       "name": "use-horizontal-scroll-fade",
       "type": "registry:lib",
       "title": "Use Horizontal Scroll Fade",
@@ -151,11 +170,30 @@
       "categories": [
         "system"
       ],
+      "registryDependencies": [
+        "seany9915/eolas-ui/utils"
+      ],
       "files": [
         {
           "path": "src/lib/use-horizontal-scroll-fade.ts",
           "type": "registry:lib",
           "target": "@lib/use-horizontal-scroll-fade.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-isomorphic-layout-effect",
+      "type": "registry:lib",
+      "title": "Use Isomorphic Layout Effect",
+      "description": "SSR-safe layout effect hook delegating to useLayoutEffect in browsers and useEffect on the server.",
+      "categories": [
+        "system"
+      ],
+      "files": [
+        {
+          "path": "src/lib/use-isomorphic-layout-effect.ts",
+          "type": "registry:lib",
+          "target": "@lib/use-isomorphic-layout-effect.ts"
         }
       ]
     },

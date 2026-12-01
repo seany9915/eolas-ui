@@ -32,12 +32,10 @@ import { Drawer } from '@/components/ui/drawer';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tooltip } from '@/components/ui/tooltip';
 import { cn, useMergedRefs } from '@/lib/utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 
 export type SupportingPaneVariant = 'flush' | 'card';
 export type SupportingPaneCompactBehavior = 'stack' | 'sheet';
-
-const useIsomorphicLayoutEffect =
-  typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
 
 export interface SupportingPaneBlockProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
