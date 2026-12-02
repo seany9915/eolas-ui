@@ -253,7 +253,8 @@
         "seany9915/eolas-ui/scroll-area",
         "seany9915/eolas-ui/skeleton",
         "seany9915/eolas-ui/tooltip",
-        "seany9915/eolas-ui/utils"
+        "seany9915/eolas-ui/utils",
+        "seany9915/eolas-ui/use-isomorphic-layout-effect"
       ],
       "files": [
         {

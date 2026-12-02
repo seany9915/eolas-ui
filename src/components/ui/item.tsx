@@ -80,11 +80,11 @@ export function itemVariants({
     sizeStyles[size] ?? sizeStyles.default,
     isPassiveDefault && 'px-0 border-0 has-[[data-item-trigger]]:px-3 has-[[data-item-trigger]]:border-2',
     'aria-disabled:opacity-50 aria-disabled:pointer-events-none',
-    'has-[[data-item-trigger]]:cursor-pointer has-[[data-item-trigger]]:select-none has-[[data-item-trigger]:focus-visible]:outline has-[[data-item-trigger]:focus-visible]:outline-2 has-[[data-item-trigger]:focus-visible]:outline-offset-2 has-[[data-item-trigger]:focus-visible]:outline-primary',
+    'has-[[data-item-trigger]]:cursor-pointer has-[[data-item-trigger]]:select-none has-[[data-item-trigger]:focus-visible]:outline has-[[data-item-trigger]:focus-visible]:outline-2 has-[[data-item-trigger]:focus-visible]:outline-offset-2 has-[[data-item-trigger]:focus-visible]:outline-primary inverted:has-[[data-item-trigger]:focus-visible]:outline-on-neutral',
     variant !== 'selected' && 'has-[[data-item-trigger]]:hover:bg-state-hover',
     interactive &&
       cn(
-        'cursor-pointer select-none active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:active:scale-100 motion-reduce:transition-none',
+        'cursor-pointer select-none active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary inverted:focus-visible:outline-on-neutral motion-reduce:active:scale-100 motion-reduce:transition-none',
         (size === 'xs' || size === 'sm') && 'min-h-11',
         variant !== 'selected' && 'hover:bg-state-hover'
       ),
@@ -419,7 +419,7 @@ export const ItemTrigger = React.forwardRef<HTMLButtonElement, ItemTriggerProps>
       render={render}
       nativeButton={resolveNativeButton(render, nativeButton)}
       className={composeClassName(
-        'card-link text-start cursor-pointer transition-colors duration-[var(--duration-quick)] ease-[var(--ease-standard)] hover:text-primary motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        'card-link text-start cursor-pointer transition-colors duration-[var(--duration-quick)] ease-[var(--ease-standard)] hover:text-primary motion-reduce:transition-none',
         className
       )}
       {...props}
@@ -443,7 +443,7 @@ export const ItemLink = React.forwardRef<HTMLAnchorElement, ItemLinkProps>(
       data-slot="item-link"
       data-item-trigger=""
       className={cn(
-        'card-link transition-colors duration-[var(--duration-quick)] ease-[var(--ease-standard)] hover:text-primary motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        'card-link transition-colors duration-[var(--duration-quick)] ease-[var(--ease-standard)] hover:text-primary motion-reduce:transition-none',
         className
       )}
       {...props}

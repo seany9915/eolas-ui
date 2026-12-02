@@ -2528,6 +2528,93 @@ export const plugin = {
           return false;
         };
 
+        const DISPLAY_REVEAL_BASES = new Set([
+          'inline',
+          'inline-block',
+          'inline-flex',
+          'block',
+          'flex',
+          'grid',
+          'inline-grid',
+          'contents',
+          'table',
+          'table-cell',
+          'table-row',
+          'list-item',
+          'flow-root',
+        ]);
+        const RESPONSIVE_BREAKPOINT_RE = /^@?(?:3xs|2xs|xs|sm|md|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl)$/;
+
+        const isTruthyJsxAttr = (attr, trueStrings) => {
+          if (attr.value === null) return true;
+          if (attr.value.type === 'Literal') {
+            return attr.value.value === true || trueStrings.has(String(attr.value.value));
+          }
+          if (attr.value.type === 'JSXExpressionContainer') {
+            const expr = unwrapTypeExpr(attr.value.expression);
+            if (expr?.type === 'Literal') {
+              return expr.value === true || trueStrings.has(String(expr.value));
+            }
+          }
+          return false;
+        };
+
+        const classifyLabelElement = (jsxEl) => {
+          const childAttrs = jsxEl.openingElement?.attributes || [];
+          let classNameAttr = null;
+          for (const attr of childAttrs) {
+            if (attr.type !== 'JSXAttribute') continue;
+            const attrName = attr.name?.name;
+            if (attrName === 'aria-hidden' && isTruthyJsxAttr(attr, new Set(['true']))) {
+              return { kind: 'hidden' };
+            }
+            if (attrName === 'hidden' && isTruthyJsxAttr(attr, new Set(['', 'hidden', 'true']))) {
+              return { kind: 'hidden' };
+            }
+            if (attrName === 'className') {
+              classNameAttr = attr;
+            }
+          }
+
+          if (!classNameAttr?.value) return { kind: 'always' };
+          const classExpr =
+            classNameAttr.value.type === 'JSXExpressionContainer'
+              ? classNameAttr.value.expression
+              : classNameAttr.value;
+          const branches = extractClassBranchesFromExpr(classExpr, {});
+          if (branches.length === 0) return { kind: 'always' };
+
+          let anyBranchHasHidden = false;
+          const shownFrom = new Set();
+          const hiddenFrom = new Set();
+
+          for (const branch of branches) {
+            if (!branch.text) continue;
+            const tokens = splitTailwindTokens(branch.text);
+            const hiddenTokens = tokens.filter((t) => t.base === 'hidden');
+            if (hiddenTokens.length === 0) continue;
+
+            anyBranchHasHidden = true;
+            const hasUnprefixedHidden = hiddenTokens.some((t) => t.variant === '');
+            if (hasUnprefixedHidden) {
+              for (const token of tokens) {
+                if (DISPLAY_REVEAL_BASES.has(token.base) && RESPONSIVE_BREAKPOINT_RE.test(token.variant)) {
+                  shownFrom.add(token.variant);
+                }
+              }
+            } else {
+              for (const token of hiddenTokens) {
+                if (RESPONSIVE_BREAKPOINT_RE.test(token.variant)) {
+                  hiddenFrom.add(token.variant);
+                }
+              }
+            }
+          }
+
+          if (!anyBranchHasHidden) return { kind: 'always' };
+          return { kind: 'responsive', shownFrom, hiddenFrom };
+        };
+
         return {
           JSXElement(node) {
             const tagFull = getJsxTagParts(node.openingElement?.name).full;
@@ -2537,6 +2624,8 @@ export const plugin = {
 
             let hasIconChild = false;
             let hasAccessibleContent = false;
+            const shownFromBreakpoints = new Set();
+            const hiddenFromBreakpoints = new Set();
 
             for (const child of node.children || []) {
               if (child.type === 'JSXText') {
@@ -2557,6 +2646,22 @@ export const plugin = {
                 if (ICON_ELEMENT_NAMES.has(childTag)) {
                   hasIconChild = true;
                 } else {
+                  const classification = classifyLabelElement(child);
+                  if (classification.kind === 'always') {
+                    hasAccessibleContent = true;
+                    break;
+                  }
+                  if (classification.kind === 'responsive') {
+                    for (const bp of classification.shownFrom) shownFromBreakpoints.add(bp);
+                    for (const bp of classification.hiddenFrom) hiddenFromBreakpoints.add(bp);
+                  }
+                }
+              }
+            }
+
+            if (!hasAccessibleContent && shownFromBreakpoints.size > 0 && hiddenFromBreakpoints.size > 0) {
+              for (const bp of shownFromBreakpoints) {
+                if (hiddenFromBreakpoints.has(bp)) {
                   hasAccessibleContent = true;
                   break;
                 }
@@ -2566,7 +2671,7 @@ export const plugin = {
             if (hasIconChild && !hasAccessibleContent) {
               context.report({
                 node: node.openingElement,
-                message: `Icon-only <${tagFull}> requires an accessible label. Add aria-label="..." or a <span className="sr-only">...</span> child.`,
+                message: `Icon-only <${tagFull}> requires an accessible label. Add aria-label="...", a <span className="sr-only">...</span> child, or use sr-only @sm:not-sr-only for responsive labels.`,
               });
             }
           },

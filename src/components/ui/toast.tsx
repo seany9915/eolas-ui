@@ -579,17 +579,22 @@ export interface ToasterProps {
   className?: BaseToast.Viewport.Props['className'];
 }
 
+const BOTTOM_OFFSET_CLASSES =
+  'bottom-[calc(1rem+env(safe-area-inset-bottom,0px)+var(--toast-bottom-offset,var(--_nav-bottom-offset,0px)))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px)+var(--toast-bottom-offset,var(--_nav-bottom-offset,0px)))]';
+const TOP_OFFSET_CLASSES =
+  'top-[calc(1rem+env(safe-area-inset-top,0px))] sm:top-[calc(1.5rem+env(safe-area-inset-top,0px))]';
+
 const positionClasses: Record<ToasterPosition, string> = {
-  'bottom-right': 'bottom-4 right-4 sm:bottom-6 sm:right-6',
-  'bottom-left': 'bottom-4 left-4 sm:bottom-6 sm:left-6',
-  'bottom-end': 'bottom-4 end-4 sm:bottom-6 sm:end-6',
-  'bottom-start': 'bottom-4 start-4 sm:bottom-6 sm:start-6',
-  'bottom-center': 'bottom-4 inset-x-0 mx-auto sm:bottom-6',
-  'top-right': 'top-4 right-4 sm:top-6 sm:right-6',
-  'top-left': 'top-4 left-4 sm:top-6 sm:left-6',
-  'top-end': 'top-4 end-4 sm:top-6 sm:end-6',
-  'top-start': 'top-4 start-4 sm:top-6 sm:start-6',
-  'top-center': 'top-4 inset-x-0 mx-auto sm:top-6',
+  'bottom-right': `${BOTTOM_OFFSET_CLASSES} right-4 sm:right-6`,
+  'bottom-left': `${BOTTOM_OFFSET_CLASSES} left-4 sm:left-6`,
+  'bottom-end': `${BOTTOM_OFFSET_CLASSES} end-4 sm:end-6`,
+  'bottom-start': `${BOTTOM_OFFSET_CLASSES} start-4 sm:start-6`,
+  'bottom-center': `${BOTTOM_OFFSET_CLASSES} inset-x-0 mx-auto`,
+  'top-right': `${TOP_OFFSET_CLASSES} right-4 sm:right-6`,
+  'top-left': `${TOP_OFFSET_CLASSES} left-4 sm:left-6`,
+  'top-end': `${TOP_OFFSET_CLASSES} end-4 sm:end-6`,
+  'top-start': `${TOP_OFFSET_CLASSES} start-4 sm:start-6`,
+  'top-center': `${TOP_OFFSET_CLASSES} inset-x-0 mx-auto`,
 };
 
 const ToasterViewportContent: React.FC<{
@@ -608,7 +613,7 @@ const ToasterViewportContent: React.FC<{
         {...viewportProps}
         className={composeClassName(
           [
-            'fixed z-[60] max-w-sm w-[calc(100vw-2rem)] sm:w-90 pointer-events-none p-0 pb-[env(safe-area-inset-bottom,0px)] pt-[env(safe-area-inset-top,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] focus:outline-none',
+            'fixed z-[60] max-w-sm w-[calc(100vw-2rem)] sm:w-90 pointer-events-none p-0 pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] focus:outline-none',
             positionClasses[position],
           ],
           className
@@ -626,7 +631,7 @@ const ToasterViewportContent: React.FC<{
  * App-level Toaster component that mounts the Base UI Toast Provider and Viewport.
  */
 export const Toaster: React.FC<ToasterProps> = ({
-  position = 'bottom-right',
+  position = 'bottom-end',
   limit = 5,
   timeout = 5000,
   toastManager = globalToastManager,

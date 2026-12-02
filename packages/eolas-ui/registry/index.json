@@ -3613,7 +3613,8 @@
       "https://seany9915.github.io/eolas-ui/r/scroll-area.json",
       "https://seany9915.github.io/eolas-ui/r/skeleton.json",
       "https://seany9915.github.io/eolas-ui/r/tooltip.json",
-      "https://seany9915.github.io/eolas-ui/r/utils.json"
+      "https://seany9915.github.io/eolas-ui/r/utils.json",
+      "https://seany9915.github.io/eolas-ui/r/use-isomorphic-layout-effect.json"
     ],
     "files": [
       {

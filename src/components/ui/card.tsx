@@ -105,7 +105,7 @@ const CardComponent = React.forwardRef<HTMLDivElement, CardProps>(({
 
   const baseStyles = cn(
     sizeStyles[size] ?? sizeStyles.default,
-    'rounded-[1rem] transition-[box-shadow,border-color,background-color,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] relative motion-reduce:transition-none has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary'
+    'rounded-[1rem] transition-[box-shadow,border-color,background-color,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] relative motion-reduce:transition-none has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary inverted:has-[[data-card-trigger]:focus-visible]:outline-on-neutral'
   );
 
   // Body copy uses warm off-white (text-on-neutral) on dark stone (bg-neutral) to avoid glare; tertiary accents apply to headlines/icons
@@ -133,19 +133,19 @@ const CardComponent = React.forwardRef<HTMLDivElement, CardProps>(({
   let affordanceStyles = '';
   if (isSelectable) {
     affordanceStyles = cn(
-      'cursor-pointer select-none outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary',
+      'cursor-pointer select-none outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary inverted:focus-visible:outline-on-neutral has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary inverted:has-[[data-card-trigger]:focus-visible]:outline-on-neutral',
       selected
         ? 'bg-primary-container border-[2px] border-primary forced-colors:border-[2px] forced-colors:border-[Highlight] text-on-surface shadow-card'
         : 'bg-surface border-[2px] border-transparent forced-colors:border-[2px] forced-colors:border-[CanvasText] text-on-surface shadow-card hover:shadow-ambient-hover hover:border-outline-variant/50'
     );
   } else if (isActionable) {
     affordanceStyles = cn(
-      'cursor-pointer active:scale-[0.99] motion-reduce:active:scale-100 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary',
+      'cursor-pointer active:scale-[0.99] motion-reduce:active:scale-100 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary inverted:focus-visible:outline-on-neutral has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary inverted:has-[[data-card-trigger]:focus-visible]:outline-on-neutral',
       lift ? 'card-lift shadow-none' : 'hover:shadow-ambient-hover'
     );
   } else if (isLink) {
     affordanceStyles = cn(
-      'cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary',
+      'cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary inverted:focus-visible:outline-on-neutral has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary inverted:has-[[data-card-trigger]:focus-visible]:outline-on-neutral',
       lift ? 'card-lift shadow-none' : 'hover:shadow-ambient-hover'
     );
   } else {

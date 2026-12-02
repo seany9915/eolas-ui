@@ -35,7 +35,7 @@ function getFadeMaskClass(orientation: ScrollAreaOrientation): string {
 }
 
 const ROOT_BASE_CLASSES =
-  'relative flex flex-col overflow-clip w-full has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-2 has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-offset-2 has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-primary';
+  'relative flex flex-col overflow-clip w-full has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-2 has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-offset-2 has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-primary inverted:has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-on-neutral';
 
 const VIEWPORT_BASE_CLASSES =
   'isolate min-h-0 flex-auto size-full rounded-[inherit] outline-none';

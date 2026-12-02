@@ -74,6 +74,8 @@ export interface AppShellProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   skipToContentLabel?: string;
   /** Accessible label for the mobile bottom navigation landmark. */
   navigationBarLabel?: string;
+  /** Accessible label for the sidebar landmark. Defaults to 'Application sidebar'. */
+  sidebarLabel?: string;
   /** Accessible label for closing the embedded mobile sidebar overlay. Defaults to 'Close navigation'. */
   closeSidebarLabel?: string;
   className?: string;
@@ -163,6 +165,7 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
       focusMainOnReset = true,
       skipToContentLabel = 'Skip to content',
       navigationBarLabel,
+      sidebarLabel = 'Application sidebar',
       closeSidebarLabel = 'Close navigation',
       className,
       ...props
@@ -352,6 +355,7 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
             embedded={embedded}
             overlay={isEmbeddedMobileOverlay}
             seamless={hasDockedSidebar}
+            aria-label={sidebarLabel}
           >
             {(sidebarHeader || isEmbeddedMobileOverlay) && (
               <Sidebar.Header className="min-h-16 short:min-h-14 justify-center">
@@ -527,7 +531,12 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
 
           {/* Mobile Bottom Navigation Bar (Hidden on >=640px; hidden on compact height only when sidebar trigger can take over) */}
           {showMobileBar && (
-            <div className={cn(canOpenSidebarOnShortMobile && 'short:hidden', !embedded && 'block sm:hidden')}>
+            <div
+              data-app-shell-mobile-nav={
+                !embedded ? (canOpenSidebarOnShortMobile ? 'short-hidden' : 'always') : undefined
+              }
+              className={cn(canOpenSidebarOnShortMobile && 'short:hidden', !embedded && 'block sm:hidden')}
+            >
               <NavigationBar
                 value={activeId}
                 onValueChange={handleSelectDestination}

@@ -826,7 +826,7 @@ export const PromptInputCharacterCount = React.forwardRef<HTMLSpanElement, Promp
         data-slot="prompt-input-character-count"
         className={cn(
           'font-mono text-xs tabular-nums select-none',
-          isOverLimit ? 'text-error font-semibold' : 'text-on-surface-variant/75',
+          isOverLimit ? 'text-error font-semibold' : 'text-on-surface-variant',
           className
         )}
         {...props}

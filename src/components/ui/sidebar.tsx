@@ -411,6 +411,8 @@ export const SidebarComponent = React.forwardRef<HTMLDivElement, SidebarProps>(
       drawerContainer,
       className,
       children,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
       ...props
     },
     ref
@@ -437,6 +439,8 @@ export const SidebarComponent = React.forwardRef<HTMLDivElement, SidebarProps>(
     const direction = useDirection();
     const isRtl = direction === 'rtl';
     const physicalSide = isRtl ? (side === 'left' ? 'right' : 'left') : side;
+    const defaultAriaLabel = side === 'right' ? 'Secondary sidebar' : 'Sidebar';
+    const resolvedAsideAriaLabel = ariaLabelledBy ? undefined : (ariaLabel ?? defaultAriaLabel);
 
     if (collapsible === 'none') {
       return (
@@ -445,6 +449,8 @@ export const SidebarComponent = React.forwardRef<HTMLDivElement, SidebarProps>(
           data-slot="sidebar"
           data-sidebar="sidebar"
           data-seamless={seamless ? 'true' : undefined}
+          aria-label={resolvedAsideAriaLabel}
+          aria-labelledby={ariaLabelledBy}
           className={cn(
             'group peer flex w-[var(--sidebar-width)] flex-col bg-surface text-on-surface',
             !seamless &&
@@ -503,6 +509,8 @@ export const SidebarComponent = React.forwardRef<HTMLDivElement, SidebarProps>(
                     data-slot="sidebar"
                     data-sidebar="sidebar"
                     data-mobile="true"
+                    aria-label={ariaLabel}
+                    aria-labelledby={ariaLabelledBy}
                     className="flex size-full min-h-0 flex-col bg-surface"
                     {...props}
                   >
@@ -554,6 +562,8 @@ export const SidebarComponent = React.forwardRef<HTMLDivElement, SidebarProps>(
         <aside
           data-slot="sidebar"
           data-sidebar="sidebar"
+          aria-label={resolvedAsideAriaLabel}
+          aria-labelledby={ariaLabelledBy}
           className={cn(
             'duration-[var(--duration-slow)] transition-[inset-inline-start,inset-inline-end,width] ease-[var(--ease-standard)] motion-reduce:transition-none',
             side === 'left'

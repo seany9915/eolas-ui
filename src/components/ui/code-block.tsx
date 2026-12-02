@@ -320,7 +320,7 @@ export const CodeBlockLine = React.forwardRef<HTMLDivElement, CodeBlockLineProps
       >
         {lineNumber !== undefined && (
           <span
-            className="w-6 shrink-0 font-mono text-xs tabular-nums text-on-surface-variant/75 text-end select-none"
+            className="w-6 shrink-0 font-mono text-xs tabular-nums text-on-surface-variant text-end select-none"
             aria-hidden="true"
           >
             {lineNumber}

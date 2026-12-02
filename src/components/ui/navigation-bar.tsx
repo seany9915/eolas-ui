@@ -82,6 +82,7 @@ export const NavigationBarRoot = React.forwardRef<HTMLElement, NavigationBarProp
       props: {
         'aria-label': ariaLabel,
         'data-slot': 'navigation-bar',
+        'data-fixed': fixed ? 'true' : undefined,
         className: cn(
           'w-full bg-surface border-t border-outline-variant flex items-center justify-evenly gap-1 px-2 py-1.5 select-none',
           fixed ? 'fixed bottom-0 inset-x-0 z-30 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] pl-[max(0.5rem,env(safe-area-inset-left,0px))] pr-[max(0.5rem,env(safe-area-inset-right,0px))]' : 'relative',

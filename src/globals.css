@@ -245,6 +245,23 @@ body:has([data-app-shell="viewport"]) {
   overflow: clip;
 }
 
+/* Reserve bottom clearance for floating toasts above a fixed bottom NavigationBar */
+body:has([data-slot="navigation-bar"][data-fixed="true"]) {
+  --_nav-bottom-offset: 4.5rem;
+}
+
+@media (min-width: 40rem) {
+  body:has([data-app-shell-mobile-nav] [data-slot="navigation-bar"][data-fixed="true"]) {
+    --_nav-bottom-offset: 0px;
+  }
+}
+
+@media (max-height: 480px) {
+  body:has([data-app-shell-mobile-nav="short-hidden"] [data-slot="navigation-bar"][data-fixed="true"]) {
+    --_nav-bottom-offset: 0px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="reduce"]) {
     scroll-behavior: smooth;
@@ -451,9 +468,21 @@ html[data-motion="no-preference"] {
 }
 
 @layer base {
+  :root {
+    --focus-ring-color: var(--primary);
+  }
+
+  :where([data-surface="inverted"], [data-prominence="inverted"]) > * {
+    --focus-ring-color: var(--on-neutral);
+  }
+
+  :where([data-surface="default"]) > * {
+    --focus-ring-color: var(--primary);
+  }
+
   /* Accessible high-visibility focus ring compatible with forced-colors mode (zero specificity via :where) */
   :where(*:focus-visible) {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--focus-ring-color);
     outline-offset: 2px;
   }
 
@@ -522,7 +551,7 @@ html[data-motion="no-preference"] {
 
   /* 4. Discrete Buttons maintain floating 2px ring unless overridden by utilities or NumberField group */
   :where(button:focus-visible:not([data-slot="select-trigger"])) {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--focus-ring-color);
     outline-offset: 2px;
   }
 
@@ -1223,37 +1252,32 @@ select:autofill {
     margin-bottom: 0;
   }
 
-  /* Inverted surface overrides so .typeset prose inside <Card prominence="inverted"> stays high-contrast */
-  [data-surface="inverted"] .typeset,
-  [data-prominence="inverted"] .typeset {
+  /* Inverted surface overrides so .typeset prose inside <Card prominence="inverted"> or on inverted elements stays high-contrast */
+  :is([data-surface="inverted"].typeset, [data-prominence="inverted"].typeset, [data-surface="inverted"] .typeset, [data-prominence="inverted"] .typeset) {
     color: var(--on-neutral);
   }
-  [data-surface="inverted"] .typeset :is(h1, h2, h3, h4, h5, p, ul, ol, th):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)),
-  [data-prominence="inverted"] .typeset :is(h1, h2, h3, h4, h5, p, ul, ol, th):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+  :is([data-surface="inverted"].typeset, [data-prominence="inverted"].typeset, [data-surface="inverted"] .typeset, [data-prominence="inverted"] .typeset) :is(h1, h2, h3, h4, h5, p, ul, ol, th):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
     color: var(--on-neutral);
   }
-  [data-surface="inverted"] .typeset :is(h6, blockquote):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)),
-  [data-surface="inverted"] .typeset li:not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *))::marker,
-  [data-prominence="inverted"] .typeset :is(h6, blockquote):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)),
-  [data-prominence="inverted"] .typeset li:not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *))::marker {
+  :is([data-surface="inverted"].typeset, [data-prominence="inverted"].typeset, [data-surface="inverted"] .typeset, [data-prominence="inverted"] .typeset) :is(h6, blockquote):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)),
+  :is([data-surface="inverted"].typeset, [data-prominence="inverted"].typeset, [data-surface="inverted"] .typeset, [data-prominence="inverted"] .typeset) li:not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *))::marker {
     color: color-mix(in oklch, var(--on-neutral) 82%, transparent);
   }
-  [data-surface="inverted"] .typeset a:not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)),
-  [data-prominence="inverted"] .typeset a:not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+  :is([data-surface="inverted"].typeset, [data-prominence="inverted"].typeset, [data-surface="inverted"] .typeset, [data-prominence="inverted"] .typeset) a:not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
     color: var(--tertiary);
   }
-  [data-surface="inverted"] .typeset a:not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)):hover,
-  [data-prominence="inverted"] .typeset a:not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)):hover {
+  :is([data-surface="inverted"].typeset, [data-prominence="inverted"].typeset, [data-surface="inverted"] .typeset, [data-prominence="inverted"] .typeset) a:not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)):hover {
     color: color-mix(in oklch, var(--tertiary) 85%, white);
   }
-  [data-surface="inverted"] .typeset :is(code, pre):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)),
-  [data-prominence="inverted"] .typeset :is(code, pre):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+  :is([data-surface="inverted"].typeset, [data-prominence="inverted"].typeset, [data-surface="inverted"] .typeset, [data-prominence="inverted"] .typeset) :is(code, pre):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
     background-color: color-mix(in oklch, var(--on-neutral) 12%, transparent);
     color: var(--on-neutral);
     border-color: color-mix(in oklch, var(--on-neutral) 25%, transparent);
   }
-  [data-surface="inverted"] .typeset :is(th, td, hr):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)),
-  [data-prominence="inverted"] .typeset :is(th, td, hr):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+  :is([data-surface="inverted"].typeset, [data-prominence="inverted"].typeset, [data-surface="inverted"] .typeset, [data-prominence="inverted"] .typeset) th:not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    background-color: color-mix(in oklch, var(--on-neutral) 12%, transparent);
+  }
+  :is([data-surface="inverted"].typeset, [data-prominence="inverted"].typeset, [data-surface="inverted"] .typeset, [data-prominence="inverted"] .typeset) :is(th, td, hr):not(:where(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
     border-color: color-mix(in oklch, var(--on-neutral) 25%, transparent);
   }
 

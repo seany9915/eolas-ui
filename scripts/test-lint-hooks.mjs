@@ -555,6 +555,41 @@ try {
             <Button size="icon" {...{ 'aria-label': 'Inspect' }}>
               <Icon name="close" />
             </Button>
+            <Button size="sm" aria-label="Edit">
+              <Icon name="edit" />
+              <span className="hidden @sm:inline">Edit</span>
+            </Button>
+            <Button size="sm">
+              <Icon name="edit" />
+              <span className="sr-only @sm:not-sr-only">Edit</span>
+            </Button>
+            <Button size="sm">
+              <Icon name="edit" />
+              <span className="hidden sm:inline">Edit details</span>
+              <span className="inline sm:hidden">Edit</span>
+            </Button>
+          </div>
+        );
+      }
+    `,
+    'src/icon-button-responsive-bad.tsx': `
+      const Button = (_p: { size?: string; children?: unknown }) => null;
+      const Icon = (_p: { name: string }) => null;
+      export function BadResponsiveHiddenBtns() {
+        return (
+          <div>
+            <Button size="sm">
+              <Icon name="edit" />
+              <span className="hidden @sm:inline">Edit</span>
+            </Button>
+            <Button size="sm">
+              <Icon name="edit" />
+              <span className="sm:hidden">Edit</span>
+            </Button>
+            <Button size="sm">
+              <Icon name="edit" />
+              <span aria-hidden="true">Edit</span>
+            </Button>
           </div>
         );
       }
@@ -929,11 +964,19 @@ try {
     );
     assert.ok(
       !rulesForFile(diagnostics, 'src/icon-button-ok.tsx').includes('eolas(icon-button-label)'),
-      'expected aria-label, sr-only, wrapper rest spread, and object-literal aria-label to pass'
+      'expected aria-label, sr-only, sr-only @sm:not-sr-only, paired responsive labels, wrapper rest spread, and object-literal aria-label to pass'
     );
     assert.ok(
       rulesForFile(diagnostics, 'src/icon-button-spread-bad.tsx').includes('eolas(icon-button-label)'),
       'expected arbitrary non-rest spread {...extraProps} without aria-label to be blocked'
+    );
+    const responsiveBadCodes = rulesForFile(diagnostics, 'src/icon-button-responsive-bad.tsx').filter(
+      (c) => c === 'eolas(icon-button-label)'
+    );
+    assert.equal(
+      responsiveBadCodes.length,
+      3,
+      `expected hidden @sm:inline, unpaired sm:hidden, and aria-hidden="true" labels without aria-label to be blocked (got ${responsiveBadCodes.length})`
     );
   });
 

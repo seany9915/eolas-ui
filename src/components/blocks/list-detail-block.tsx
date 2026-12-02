@@ -35,6 +35,15 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
+
+function resetElementScrollTop(el: HTMLElement) {
+  if (typeof el.scrollTo === 'function') {
+    el.scrollTo({ top: 0, behavior: 'instant' });
+  } else {
+    el.scrollTop = 0;
+  }
+}
 
 export interface ListDetailItem {
   id: string;
@@ -210,6 +219,7 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
     const emptyCollapseButtonRef = React.useRef<HTMLButtonElement | null>(null);
     const searchInputRef = React.useRef<HTMLInputElement | null>(null);
     const detailViewportRef = React.useRef<HTMLDivElement | null>(null);
+    const detailFlushBodyRef = React.useRef<HTMLDivElement | null>(null);
     const focusRafRef = React.useRef<number | null>(null);
 
     React.useEffect(() => {
@@ -223,9 +233,20 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
     const isControlledSelect = selectedId !== undefined;
     const currentSelectedId = isControlledSelect ? selectedId : internalSelectedId;
 
-    React.useEffect(() => {
+    useIsomorphicLayoutEffect(() => {
       if (detailViewportRef.current) {
-        detailViewportRef.current.scrollTop = 0;
+        resetElementScrollTop(detailViewportRef.current);
+        return;
+      }
+      const flushBody = detailFlushBodyRef.current;
+      if (!flushBody) return;
+      if (flushBody.scrollTop > 0) {
+        resetElementScrollTop(flushBody);
+      }
+      for (const el of flushBody.querySelectorAll<HTMLElement>('*')) {
+        if (el.scrollTop > 0) {
+          resetElementScrollTop(el);
+        }
       }
     }, [currentSelectedId]);
 
@@ -797,6 +818,7 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
               {/* Detail Body */}
               {detailBodyFlush ? (
                 <div
+                  ref={detailFlushBodyRef}
                   data-slot="detail-body"
                   data-flush="true"
                   className="flex-1 flex flex-col min-h-0 overflow-clip p-0"
