@@ -34,6 +34,7 @@ export const PreviewCardTrigger = React.forwardRef(function PreviewCardTrigger<P
   const resolvedDelay = delay ?? context.delay;
   const resolvedCloseDelay = closeDelay ?? context.closeDelay;
   const isFallbackButton = href === undefined && render === undefined;
+  // oxlint-disable-next-line jsx-a11y/control-has-associated-label, eolas/no-raw-html-controls -- Base UI render element receives children from <BasePreviewCard.Trigger>
   const resolvedRender = isFallbackButton ? <button type="button" /> : render;
   const safeHref = !isFallbackButton && href !== undefined ? sanitizeUrl(href) : undefined;
 

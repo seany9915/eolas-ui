@@ -34,6 +34,7 @@ export function CalendarDayButton({
   }, [modifiers.focused]);
 
   return (
+    // oxlint-disable-next-line eolas/no-raw-html-controls -- react-day-picker custom DayButton primitive
     <button
       ref={ref}
       type="button"

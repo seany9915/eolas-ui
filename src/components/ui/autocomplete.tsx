@@ -697,12 +697,15 @@ AutocompleteComponent.displayName = 'Autocomplete';
 export interface AutocompleteLabelProps extends React.ComponentPropsWithoutRef<'label'> {}
 
 export const AutocompleteLabel = React.forwardRef<HTMLLabelElement, AutocompleteLabelProps>(
-  ({ className, ...props }, ref) => (
+  ({ className, children, ...props }, ref) => (
+    // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- Reusable label primitive; htmlFor/control association is supplied by callers
     <label
       ref={ref}
       className={cn('block font-label text-sm font-semibold text-on-surface select-none', className)}
       {...props}
-    />
+    >
+      {children}
+    </label>
   )
 );
 AutocompleteLabel.displayName = 'AutocompleteLabel';

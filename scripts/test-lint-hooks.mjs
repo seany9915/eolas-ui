@@ -635,6 +635,22 @@ try {
         return <div className="inverted:text-on-surface" />;
       }
     `,
+    'src/components/ui/bad-local-ui.tsx': `
+      const Button = (_p: { size?: string; className?: string; children?: unknown }) => null;
+      const Icon = (_p: { name: string }) => null;
+      export function BadLocalUiFile() {
+        return (
+          <div className="fixed inset-0 bg-on-surface/50 dark:bg-neutral !bg-error">
+            <div className="w-6 h-6" onClick={() => {}} />
+            <button type="button">Raw</button>
+            <Button className="[&_svg]:text-error">Go</Button>
+            <Button size="icon">
+              <Icon name="close" />
+            </Button>
+          </div>
+        );
+      }
+    `,
     'src/important-mod-bad.tsx': `
       export function BadImportantMod() {
         return <div className="!p-0 h-8!" />;
@@ -1012,6 +1028,19 @@ try {
       !rulesForFile(diagnostics, 'src/rebuilt-overlay-ok.tsx').includes('eolas(no-rebuilt-overlay)'),
       'expected absolute inset-0 backdrop to pass'
     );
+  });
+
+  test('components/ui/ override still enforces a11y, dark-variant, shorthand, important, reach-in, raw-controls, and rebuilt-overlay rules', () => {
+    const uiRules = rulesForFile(diagnostics, 'src/components/ui/bad-local-ui.tsx');
+    assert.ok(uiRules.includes('eolas(no-rebuilt-overlay)'), 'expected fixed inset-0 overlay inside components/ui/ to be blocked');
+    assert.ok(uiRules.includes('eolas(no-dark-variant)'), 'expected dark: variant inside components/ui/ to be blocked');
+    assert.ok(uiRules.includes('eolas(no-important)'), 'expected ! modifier inside components/ui/ to be blocked');
+    assert.ok(uiRules.includes('eolas(no-reach-in-selectors)'), 'expected reach-in selector inside components/ui/ to be blocked');
+    assert.ok(uiRules.includes('eolas(no-raw-html-controls)'), 'expected raw <button> inside components/ui/ to be blocked');
+    assert.ok(uiRules.includes('eolas(icon-button-label)'), 'expected unlabeled icon button inside components/ui/ to be blocked');
+    assert.ok(uiRules.includes('eolas(prefer-shorthand)'), 'expected w-6 h-6 inside components/ui/ to be blocked');
+    assert.ok(uiRules.includes('eolas(no-static-clickable-elements)'), 'expected clickable div inside components/ui/ to be blocked');
+    assert.ok(uiRules.includes('jsx-a11y(click-events-have-key-events)'), 'expected click-events-have-key-events inside components/ui/ to be enforced');
   });
 } finally {
   cleanupTempDir(lintTmp);

@@ -199,6 +199,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         {typeof icon === 'string' ? (
           <span
             data-icon="inline-start"
+            // oxlint-disable-next-line eolas/no-important -- Overrides default 24px .material-symbols-outlined size inside Badge
             className="material-symbols-outlined !text-[1.15em] !leading-none inline-flex items-center justify-center shrink-0"
             aria-hidden="true"
           >

@@ -62,6 +62,7 @@ export const PaginationLink = React.forwardRef<
   ...props
 }, ref) => {
   const safeHref = sanitizeUrl(href);
+  // oxlint-disable-next-line jsx-a11y/anchor-has-content, jsx-a11y/control-has-associated-label -- Base UI render element receives children from <Button>
   const resolvedRender = render ?? (safeHref ? <a href={safeHref} /> : undefined);
   const resolvedNativeButton = resolveNativeButton(resolvedRender, nativeButton);
   return (

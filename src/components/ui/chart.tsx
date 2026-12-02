@@ -562,6 +562,7 @@ export const ChartLegendContent = React.forwardRef<
             const isSelected = activeIndex === index;
             return (
               <div key={item.value ?? index} role="listitem">
+                {/* oxlint-disable-next-line eolas/no-raw-html-controls -- Interactive chart legend item button primitive */}
                 <button
                   type="button"
                   aria-pressed={isSelected}

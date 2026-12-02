@@ -364,8 +364,8 @@ export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderP
               } as React.CSSProperties
             }
             className={cn(
-              'group/sidebar-wrapper flex w-full has-[[data-variant=inset]]:bg-surface',
-              isEmbedded ? 'h-full min-h-0' : 'min-h-dvh',
+              'group/sidebar-wrapper flex has-[[data-variant=inset]]:bg-surface',
+              isEmbedded ? 'size-full min-h-0' : 'w-full min-h-dvh',
               className
             )}
             ref={ref}

@@ -54,6 +54,7 @@ export const ShimmerText = React.forwardRef<HTMLElement, ShimmerTextProps>(
       <Component
         ref={ref as never}
         data-slot="shimmer-text"
+        // oxlint-disable-next-line eolas/no-important -- Must override inline shimmer gradient under prefers-reduced-motion and forced-colors
         className={cn(
           'inline-block font-sans text-on-surface-variant',
           active && 'animate-shimmer-sweep',

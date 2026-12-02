@@ -437,7 +437,7 @@ export interface ItemLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElem
  * allowing sibling buttons in `<Item.Actions>` without nesting interactive controls.
  */
 export const ItemLink = React.forwardRef<HTMLAnchorElement, ItemLinkProps>(
-  ({ className, ...props }, ref) => (
+  ({ className, children, ...props }, ref) => (
     <a
       ref={ref}
       data-slot="item-link"
@@ -447,7 +447,9 @@ export const ItemLink = React.forwardRef<HTMLAnchorElement, ItemLinkProps>(
         className
       )}
       {...props}
-    />
+    >
+      {children}
+    </a>
   )
 );
 ItemLink.displayName = 'ItemLink';

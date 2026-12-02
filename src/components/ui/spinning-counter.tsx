@@ -91,6 +91,7 @@ const ReelColumn: React.FC<ReelColumnProps> = ({ char, columnIndex, cellHeight, 
           transform: `translateY(calc(-${targetDigit} * ${cellHeight}))`,
           transition: `transform ${duration}ms var(--ease-standard) ${staggerDelay}ms`,
         }}
+        // oxlint-disable-next-line eolas/no-important -- Must override inline transform transition under prefers-reduced-motion
         className="flex flex-col motion-reduce:transition-none!"
       >
         {DIGITS.map((d) => (

@@ -116,6 +116,7 @@ export const TaskItem = React.forwardRef<HTMLDivElement, TaskItemProps>(
         <UnstyledButton
           nativeButton={false}
           render={
+            // oxlint-disable-next-line jsx-a11y/anchor-has-content, jsx-a11y/control-has-associated-label -- Base UI render element receives itemLine from <UnstyledButton>
             <a
               href={safeHref}
               className="group/task-link block w-full hover:bg-state-hover transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"

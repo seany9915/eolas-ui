@@ -325,13 +325,15 @@ export interface CardLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElem
  * while ensuring screen readers announce only the link text and nested buttons remain clickable.
  */
 export const CardLink = React.forwardRef<HTMLAnchorElement, CardLinkProps>(
-  ({ className, ...props }, ref) => (
+  ({ className, children, ...props }, ref) => (
     <a
       ref={ref}
       data-card-trigger=""
       className={cn('card-link', className)}
       {...props}
-    />
+    >
+      {children}
+    </a>
   )
 );
 CardLink.displayName = 'CardLink';

@@ -2804,7 +2804,7 @@ export const plugin = {
       meta: {
         type: 'problem',
         docs: {
-          description: 'Disallow Tailwind important (!) modifiers outside src/components/ui/.',
+          description: 'Disallow Tailwind important (!) modifiers.',
         },
         schema: [],
       },
@@ -2831,7 +2831,7 @@ export const plugin = {
         type: 'problem',
         docs: {
           description:
-            'Disallow hand-rolled "fixed inset-0" overlay containers outside src/components/ui/; use <Dialog>, <AlertDialog>, or <Drawer>.',
+            'Disallow hand-rolled "fixed inset-0" overlay containers; use <Dialog>, <AlertDialog>, or <Drawer>.',
         },
         schema: [],
       },

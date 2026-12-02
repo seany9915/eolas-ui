@@ -17,7 +17,7 @@ description: Banned UI/code/copy anti-patterns and required alternatives. Self-c
 
 ### Color, Badges & Surfaces
 - **Banned: Static status dots or text-less indicators** → **Use:** Plain text, `<Badge />`, or functional icons (dots are strictly for live/recording presence paired with text).
-- **Banned: `surface-container-low`/`high` fill + `outline-variant` border** → **Use:** `outline` (`#706E6B`) when a neutral tinted surface needs a boundary.
+- **Banned: `surface-container-low`/`high` fill + `outline-variant` border (except grouped control tracks like `Tabs` and `ToggleGroup`)** → **Use:** `outline` (`#706E6B`) when a neutral tinted surface needs an interactive boundary (`Switch`, `Slider`, inset callouts); grouped tracks (`ToggleGroup`, contained `Tabs`) use `outline-variant` per `DESIGN.md`.
 - **Banned: Single-sided accent borders on rounded cards, alerts, or toasts** → **Use:** `border border-transparent` cards, soft semantic container washes (`appearance="wash"`), or neutral-bordered `surface` containers (`border border-outline-variant`) paired with a tinted semantic icon badge (`appearance="surface"` and floating `<Toast />`).
 - **Banned: `InlineAlert` for routine tips** → **Use:** `<ClinicianTip />` (`unboxed` in cards; `surface`/`inset` on canvas).
 
