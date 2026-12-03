@@ -15,6 +15,7 @@ import { PromptInput } from '@/components/ui/prompt-input';
 import { CodeBlock } from '@/components/ui/code-block';
 import { Sources } from '@/components/ui/sources';
 import { InlineCitation } from '@/components/ui/inline-citation';
+import { InlineCitationCarousel } from '@/components/ui/inline-citation-carousel';
 import { SuggestionChips } from '@/components/ui/suggestion-chips';
 import { ModelSelector, type ModelItem, type ThinkingEffort } from '@/components/ui/model-selector';
 import { Tool } from '@/components/ui/tool';
@@ -269,7 +270,7 @@ export const PromptInputDemo: React.FC<ComponentDemoProps> = () => {
 
   return (
     <div className="w-full max-w-xl mx-auto py-4">
-      <PromptInput.Root>
+      <PromptInput>
         {hasAttachment && (
           <PromptInput.Attachments>
             <PromptInput.Attachment state="done" size="sm">
@@ -291,18 +292,20 @@ export const PromptInputDemo: React.FC<ComponentDemoProps> = () => {
             </PromptInput.Attachment>
           </PromptInput.Attachments>
         )}
-        <PromptInput.Textarea
-          placeholder="Ask a question about exercises or session notes..."
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-        />
-        <PromptInput.Actions>
-          <div className="flex items-center gap-1">
+        <PromptInput.Body>
+          <PromptInput.Textarea
+            placeholder="Ask a question about exercises or session notes..."
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+          />
+        </PromptInput.Body>
+        <PromptInput.Footer>
+          <PromptInput.Tools>
             <PromptInput.AttachButton onFilesSelected={() => setHasAttachment(true)} />
-          </div>
+          </PromptInput.Tools>
           <PromptInput.Submit disabled={!text} />
-        </PromptInput.Actions>
-      </PromptInput.Root>
+        </PromptInput.Footer>
+      </PromptInput>
     </div>
   );
 };
@@ -359,6 +362,52 @@ export const InlineCitationDemo: React.FC<ComponentDemoProps> = () => {
           domain: 'nice.org.uk',
         }}
       />.
+    </div>
+  );
+};
+
+export const InlineCitationCarouselDemo: React.FC<ComponentDemoProps> = () => {
+  const sources = [
+    {
+      title: 'Minimal Pairs Intervention Review',
+      url: 'https://nice.org.uk',
+      domain: 'nice.org.uk',
+      quote: 'Structured contrast drills accelerated phonological generalization across 12-week blocks.',
+    },
+    {
+      title: 'Paediatric Speech Motor Practice',
+      url: 'https://rcslt.org',
+      domain: 'rcslt.org',
+      quote: 'Short daily parent-led home drills maintained accuracy gains between clinic visits.',
+    },
+  ];
+  return (
+    <div className="w-full max-w-xl mx-auto py-6 text-xs font-sans text-on-surface leading-relaxed">
+      Evidence-based contrast sets pair visual cues with short home practice blocks
+      <InlineCitation interactive>
+        <InlineCitation.Trigger index="1-2" label="2 citations" />
+        <InlineCitation.Card>
+          <InlineCitationCarousel>
+            <InlineCitationCarousel.Header>
+              <InlineCitationCarousel.Index total={sources.length} />
+              <div className="flex items-center gap-4">
+                <InlineCitationCarousel.Prev />
+                <InlineCitationCarousel.Next />
+              </div>
+            </InlineCitationCarousel.Header>
+            <InlineCitationCarousel.Content>
+              {sources.map((src) => (
+                <InlineCitationCarousel.Item key={src.title}>
+                  <InlineCitation.Body>
+                    <InlineCitation.Source title={src.title} url={src.url} domain={src.domain} />
+                    <InlineCitation.Quote>{src.quote}</InlineCitation.Quote>
+                  </InlineCitation.Body>
+                </InlineCitationCarousel.Item>
+              ))}
+            </InlineCitationCarousel.Content>
+          </InlineCitationCarousel>
+        </InlineCitation.Card>
+      </InlineCitation>.
     </div>
   );
 };

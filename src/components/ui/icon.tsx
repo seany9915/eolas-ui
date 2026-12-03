@@ -227,11 +227,14 @@ const BaseIcon = React.forwardRef<HTMLSpanElement, IconProps>(({
 }, ref) => {
   const hasAriaLabel = Boolean(props['aria-label']);
   const isDecorative = !srLabel && !hasAriaLabel;
-  const iconStyle: React.CSSProperties = {
+  const glyphStyle: React.CSSProperties = {
     '--icon-opsz': sizeOpsz[size],
     '--icon-fill': filled ? 1 : 0,
-    ...style,
   } as React.CSSProperties;
+  const iconStyle: React.CSSProperties = {
+    ...glyphStyle,
+    ...style,
+  };
 
   if (srLabel) {
     return (
@@ -242,7 +245,7 @@ const BaseIcon = React.forwardRef<HTMLSpanElement, IconProps>(({
           sizeClasses[size],
           className
         )}
-        style={iconStyle}
+        style={style}
         role={role}
         {...props}
       >
@@ -254,6 +257,7 @@ const BaseIcon = React.forwardRef<HTMLSpanElement, IconProps>(({
               : 'inline-flex size-[1em] shrink-0 items-center justify-center',
             directional && 'icon-directional'
           )}
+          style={glyphStyle}
           aria-hidden="true"
         >
           {name}

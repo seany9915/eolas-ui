@@ -23,6 +23,7 @@ import { BotAvatar, type BotAvatarType, type BotAvatarState } from './bot-avatar
 import { Trace } from './trace';
 import { Reasoning } from './reasoning';
 import { Tooltip } from './tooltip';
+import { TextSwap } from './text-swap';
 import { useCopyToClipboard } from '@/lib/use-copy-to-clipboard';
 import { cn } from '@/lib/utils';
 
@@ -43,15 +44,23 @@ export interface ChatMessageRootProps extends React.HTMLAttributes<HTMLDivElemen
   className?: string;
 }
 
+function containsAvatarChild(nodes: React.ReactNode): boolean {
+  return React.Children.toArray(nodes).some((child) => {
+    if (!React.isValidElement(child)) return false;
+    if (child.type === React.Fragment) {
+      return containsAvatarChild((child.props as { children?: React.ReactNode }).children);
+    }
+    return (
+      child.type === ChatMessageAvatar ||
+      (child.type as { displayName?: string })?.displayName === 'ChatMessage.Avatar'
+    );
+  });
+}
+
 const ChatMessageRoot = React.forwardRef<HTMLDivElement, ChatMessageRootProps>(
   ({ role = 'assistant', align, children, className, ...props }, ref) => {
     const resolvedAlign = align ?? (role === 'user' ? 'end' : 'start');
-    const hasAvatarChild = React.Children.toArray(children).some(
-      (child) =>
-        React.isValidElement(child) &&
-        (child.type === ChatMessageAvatar ||
-          (child.type as { displayName?: string })?.displayName === 'ChatMessage.Avatar')
-    );
+    const hasAvatarChild = containsAvatarChild(children);
 
     const contextValue = React.useMemo<ChatMessageContextValue>(
       () => ({ inMessage: true, role }),
@@ -679,14 +688,14 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
                     aria-label={bookmarkLabel}
                     className="text-xs gap-1 h-8 min-h-[32px] px-2"
                   >
-                    {!isBookmarking && (
-                      <Icon
-                        name={isBookmarked ? 'bookmark_added' : 'bookmark'}
-                        size="xs"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span>{isBookmarking ? 'Saving' : isBookmarked ? 'Saved' : 'Save'}</span>
+                    <Icon
+                      name={isBookmarked ? 'bookmark_added' : 'bookmark'}
+                      size="xs"
+                      aria-hidden="true"
+                    />
+                    <TextSwap states={['Save', 'Saved']} align="start">
+                      {isBookmarked ? 'Saved' : 'Save'}
+                    </TextSwap>
                   </Button>
                 </Tooltip>
               );
@@ -711,6 +720,10 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
 
             {extraActions}
           </ChatMessageActions>
+        )}
+
+        {role === 'user' && extraActions && (
+          <ChatMessageActions>{extraActions}</ChatMessageActions>
         )}
       </ChatMessageRoot>
     );

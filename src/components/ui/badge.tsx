@@ -87,9 +87,9 @@ const softStyles: Record<BadgeColorRole, string> = {
 };
 
 const sizeStyles: Record<BadgeSize, string> = {
-  sm: 'h-5 px-2 text-xs leading-none gap-1 [&>svg]:size-3.5 [&>[data-icon]]:size-3.5 [&_.material-symbols-outlined]:!text-[14px] [&_.material-symbols-outlined]:!leading-none',
-  md: 'h-6 px-2.5 text-xs leading-none gap-1.5 [&>svg]:size-3.5 [&>[data-icon]]:size-3.5 [&_.material-symbols-outlined]:!text-[15px] [&_.material-symbols-outlined]:!leading-none',
-  lg: 'h-7 px-3 text-sm leading-none gap-2 [&>svg]:size-4 [&>[data-icon]]:size-4 [&_.material-symbols-outlined]:!text-[17px] [&_.material-symbols-outlined]:!leading-none',
+  sm: 'h-5 px-2 text-xs leading-none gap-1 [&>svg]:size-3.5 [&>[data-icon]]:size-3.5 [&_.material-symbols-outlined]:text-[14px] [&_.material-symbols-outlined]:leading-none',
+  md: 'h-6 px-2.5 text-xs leading-none gap-1.5 [&>svg]:size-3.5 [&>[data-icon]]:size-3.5 [&_.material-symbols-outlined]:text-[15px] [&_.material-symbols-outlined]:leading-none',
+  lg: 'h-7 px-3 text-sm leading-none gap-2 [&>svg]:size-4 [&>[data-icon]]:size-4 [&_.material-symbols-outlined]:text-[17px] [&_.material-symbols-outlined]:leading-none',
 };
 
 export function badgeVariants({
@@ -145,6 +145,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   size?: BadgeSize;
   shape?: BadgeShape;
   icon?: string | React.ReactNode;
+  /** Live/recording presence indicator only (never for static states per DESIGN.md); always pair with visible text. */
   dot?: boolean;
   /**
    * Base UI composition prop. Replaces the component's HTML element
@@ -199,8 +200,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         {typeof icon === 'string' ? (
           <span
             data-icon="inline-start"
-            // oxlint-disable-next-line eolas/no-important -- Overrides default 24px .material-symbols-outlined size inside Badge
-            className="material-symbols-outlined !text-[1.15em] !leading-none inline-flex items-center justify-center shrink-0"
+            className="material-symbols-outlined text-[1.15em] leading-none inline-flex items-center justify-center shrink-0"
             aria-hidden="true"
           >
             {icon}

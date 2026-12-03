@@ -312,7 +312,7 @@ function PopoverComponentInner<Payload = unknown>(
             <div className="mt-4 pt-3 border-t border-outline-variant flex justify-end">
               <BasePopover.Close
                 data-slot="popover-close"
-                className="inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {closeLabel}
               </BasePopover.Close>
@@ -507,7 +507,7 @@ export const PopoverContent = Object.assign(
         >
           <PopoverPopup
             ref={ref}
-            className={composeClassName(scrollable ? 'p-5' : undefined, className)}
+            className={className}
             {...props}
           >
             {arrowChildren.length > 0 ? arrowChildren : showArrow ? <PopoverArrow /> : null}
@@ -516,6 +516,7 @@ export const PopoverContent = Object.assign(
                 data-slot="popover-body"
                 className="min-h-0 flex-[0_1_auto]"
                 viewportClassName="overscroll-contain"
+                contentClassName="p-5"
               >
                 {bodyChildren}
               </ScrollArea>
@@ -627,7 +628,7 @@ export const PopoverClose = React.forwardRef<
       render
         ? className
         : composeClassName(
-            'inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
+            'inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed',
             className
           )
     }

@@ -130,22 +130,28 @@ const CardComponent = React.forwardRef<HTMLDivElement, CardProps>(({
   const effectiveProminence: CardProminence = isSelectable ? 'default' : resolvedProminence;
   const isInverted = effectiveProminence === 'inverted' || effectiveProminence === 'spotlight';
 
+  const CARD_FOCUS_RING_CLASSES =
+    'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary inverted:focus-visible:outline-on-neutral has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary inverted:has-[[data-card-trigger]:focus-visible]:outline-on-neutral';
+
   let affordanceStyles = '';
   if (isSelectable) {
     affordanceStyles = cn(
-      'cursor-pointer select-none outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary inverted:focus-visible:outline-on-neutral has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary inverted:has-[[data-card-trigger]:focus-visible]:outline-on-neutral',
+      'cursor-pointer select-none',
+      CARD_FOCUS_RING_CLASSES,
       selected
         ? 'bg-primary-container border-[2px] border-primary forced-colors:border-[2px] forced-colors:border-[Highlight] text-on-surface shadow-card'
         : 'bg-surface border-[2px] border-transparent forced-colors:border-[2px] forced-colors:border-[CanvasText] text-on-surface shadow-card hover:shadow-ambient-hover hover:border-outline-variant/50'
     );
   } else if (isActionable) {
     affordanceStyles = cn(
-      'cursor-pointer active:scale-[0.99] motion-reduce:active:scale-100 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary inverted:focus-visible:outline-on-neutral has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary inverted:has-[[data-card-trigger]:focus-visible]:outline-on-neutral',
+      'cursor-pointer active:scale-[0.99] motion-reduce:active:scale-100',
+      CARD_FOCUS_RING_CLASSES,
       lift ? 'card-lift shadow-none' : 'hover:shadow-ambient-hover'
     );
   } else if (isLink) {
     affordanceStyles = cn(
-      'cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary inverted:focus-visible:outline-on-neutral has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary inverted:has-[[data-card-trigger]:focus-visible]:outline-on-neutral',
+      'cursor-pointer',
+      CARD_FOCUS_RING_CLASSES,
       lift ? 'card-lift shadow-none' : 'hover:shadow-ambient-hover'
     );
   } else {
@@ -175,11 +181,11 @@ const CardComponent = React.forwardRef<HTMLDivElement, CardProps>(({
         data-accent={isInverted ? resolvedAccent : undefined}
         data-selected={isSelectable ? selected : undefined}
         {...props}
-        style={{
-          '--card-spacing': size === 'sm' ? '1rem' : '1.5rem',
-          ...(density ? { '--density': density } : {}),
-          ...props.style,
-        } as React.CSSProperties}
+        style={
+          density
+            ? ({ '--density': density, ...props.style } as React.CSSProperties)
+            : props.style
+        }
         className={cn(
           baseStyles,
           prominenceStyles[effectiveProminence],

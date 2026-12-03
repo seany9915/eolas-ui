@@ -326,7 +326,7 @@ export const InputGroupAddon = React.forwardRef<HTMLDivElement, InputGroupAddonP
       e.currentTarget
         .closest('[data-slot="input-group"]')
         ?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
-          'input:not(:disabled), textarea:not(:disabled)'
+          'input:not(:disabled):not([type="hidden"]):not([type="file"]), textarea:not(:disabled)'
         )
         ?.focus();
     };

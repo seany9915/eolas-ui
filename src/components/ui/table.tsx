@@ -121,7 +121,7 @@ export const TableRow = React.forwardRef<
     ref={ref}
     data-slot="table-row"
     className={cn(
-      'border-b border-outline-variant transition-colors motion-reduce:transition-none hover:bg-state-hover data-[state=selected]:bg-surface-container-low data-[state=selected]:hover:bg-surface-container-high data-[selected]:bg-surface-container-low data-[selected]:hover:bg-surface-container-high min-h-[var(--density-table-row-min-h,3.5rem)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
+      'border-b border-outline-variant transition-colors motion-reduce:transition-none hover:bg-state-hover data-[state=selected]:bg-surface-container-low data-[state=selected]:hover:bg-surface-container-high data-[selected]:bg-surface-container-low data-[selected]:hover:bg-surface-container-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
       className
     )}
     {...props}
@@ -154,7 +154,7 @@ export const TableCell = React.forwardRef<
     ref={ref}
     data-slot="table-cell"
     className={cn(
-      'px-[var(--density-table-cell-px,1rem)] py-[var(--density-table-cell-py,0.875rem)] align-middle text-on-surface font-sans text-sm [&:has([role=checkbox])]:pe-0 [&>[role=checkbox]]:translate-y-[2px]',
+      'h-[var(--density-table-row-min-h,3.5rem)] px-[var(--density-table-cell-px,1rem)] py-[var(--density-table-cell-py,0.875rem)] align-middle text-on-surface font-sans text-sm [&:has([role=checkbox])]:pe-0 [&>[role=checkbox]]:translate-y-[2px]',
       className
     )}
     {...props}
@@ -214,9 +214,11 @@ function TableInner<T = unknown>(
         ref={scrollFadeRef}
         data-slot="table-container"
         data-density={density}
-        role={hasAccessibleName ? 'region' : undefined}
-        aria-label={hasAccessibleName ? regionAriaLabel : undefined}
-        aria-labelledby={hasAccessibleName ? regionAriaLabelledBy : undefined}
+        role={hasAccessibleName || isScrollable ? 'region' : undefined}
+        aria-label={
+          regionAriaLabel ?? (isScrollable && !regionAriaLabelledBy ? 'Scrollable table' : undefined)
+        }
+        aria-labelledby={regionAriaLabelledBy}
         tabIndex={isScrollable ? 0 : undefined}
         style={density ? ({ '--density': density } as React.CSSProperties) : undefined}
         className={cn(
@@ -279,7 +281,7 @@ function TableInner<T = unknown>(
                 key={keyExtractor(row)}
                 data-slot="table-row"
                 className={cn(
-                  'min-h-[var(--density-table-row-min-h,3.5rem)] hover:bg-state-hover data-[state=selected]:bg-surface-container-low data-[state=selected]:hover:bg-surface-container-high data-[selected]:bg-surface-container-low data-[selected]:hover:bg-surface-container-high transition-colors motion-reduce:transition-none',
+                  'hover:bg-state-hover data-[state=selected]:bg-surface-container-low data-[state=selected]:hover:bg-surface-container-high data-[selected]:bg-surface-container-low data-[selected]:hover:bg-surface-container-high transition-colors motion-reduce:transition-none',
                   isStack &&
                     '@max-lg:block @max-lg:p-4 @max-lg:rounded-lg @max-lg:border @max-lg:border-outline-variant @max-lg:bg-surface'
                 )}
@@ -299,12 +301,12 @@ function TableInner<T = unknown>(
                       key={cIdx}
                       data-slot="table-cell"
                       className={cn(
-                        'px-[var(--density-table-cell-px,1rem)] py-[var(--density-table-cell-py,0.875rem)] text-on-surface',
+                        'h-[var(--density-table-row-min-h,3.5rem)] px-[var(--density-table-cell-px,1rem)] py-[var(--density-table-cell-py,0.875rem)] text-on-surface',
                         alignClass,
                         numericClass,
                         col.className,
                         isStack &&
-                          '@max-lg:flex @max-lg:items-center @max-lg:justify-between @max-lg:px-0 @max-lg:py-2 @max-lg:border-b @max-lg:border-outline-variant/40 @max-lg:last:border-b-0'
+                          '@max-lg:h-auto @max-lg:flex @max-lg:items-center @max-lg:justify-between @max-lg:px-0 @max-lg:py-2 @max-lg:border-b @max-lg:border-outline-variant/40 @max-lg:last:border-b-0'
                       )}
                     >
                       {isStack && (
@@ -373,9 +375,11 @@ function TableInner<T = unknown>(
       ref={scrollFadeRef}
       data-slot="table-container"
       data-density={density}
-      role={hasAccessibleName ? 'region' : undefined}
-      aria-label={hasAccessibleName ? regionAriaLabel : undefined}
-      aria-labelledby={hasAccessibleName ? regionAriaLabelledBy : undefined}
+      role={hasAccessibleName || isScrollable ? 'region' : undefined}
+      aria-label={
+        regionAriaLabel ?? (isScrollable && !regionAriaLabelledBy ? 'Scrollable table' : undefined)
+      }
+      aria-labelledby={regionAriaLabelledBy}
       tabIndex={isScrollable ? 0 : undefined}
       style={density ? ({ '--density': density } as React.CSSProperties) : undefined}
       className={cn(

@@ -163,10 +163,10 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
       effectiveVariant === 'contained' ||
       effectiveVariant === 'segmented' ||
       effectiveVariant === 'segment';
-    const enableScrollFade =
-      effectiveVariant !== 'unstyled' && !isContained && parentContext.orientation === 'horizontal';
+    const enableScrollCue =
+      effectiveVariant !== 'unstyled' && parentContext.orientation === 'horizontal';
     const { ref: listRef } = useHorizontalScrollFade<HTMLDivElement>(ref, {
-      disabled: !enableScrollFade,
+      disabled: !enableScrollCue,
     });
     const [indicatorReady, setIndicatorReady] = React.useState(false);
 
@@ -213,17 +213,20 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
               effectiveVariant === 'unstyled'
                 ? ''
                 : isContained
-                  ? 'p-1 rounded bg-surface-container-high border border-outline-variant gap-1 w-max max-w-full overflow-x-auto scrollbar-none select-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:w-max data-[orientation=vertical]:items-stretch'
+                  ? cn(
+                      'p-1 rounded bg-surface-container-high border border-outline-variant gap-1 w-max max-w-full overflow-x-auto overflow-y-hidden scrollbar-none select-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:w-max data-[orientation=vertical]:max-w-full data-[orientation=vertical]:items-stretch',
+                      enableScrollCue && 'scroll-shadow-x'
+                    )
                   : isPills
                     ? cn(
-                        'p-1 -m-1 gap-1.5 w-max max-w-full overflow-x-auto scrollbar-none select-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:w-max data-[orientation=vertical]:items-stretch',
-                        enableScrollFade && 'scroll-fade-x'
+                        'p-1 -m-1 gap-1.5 w-max max-w-full overflow-x-auto scrollbar-none select-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:w-max data-[orientation=vertical]:max-w-full data-[orientation=vertical]:items-stretch',
+                        enableScrollCue && 'scroll-fade-x'
                       )
                     : cn(
                         'gap-1 overflow-x-auto overflow-y-hidden scrollbar-none select-none',
-                        enableScrollFade && 'scroll-fade-x',
+                        enableScrollCue && 'scroll-fade-x',
                         'data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:w-full',
-                        'data-[orientation=vertical]:flex-col data-[orientation=vertical]:w-max data-[orientation=vertical]:items-stretch',
+                        'data-[orientation=vertical]:flex-col data-[orientation=vertical]:w-max data-[orientation=vertical]:max-w-full data-[orientation=vertical]:items-stretch',
                         effectiveBordered &&
                           cn(
                             "data-[orientation=horizontal]:before:content-[''] data-[orientation=horizontal]:before:pointer-events-none data-[orientation=horizontal]:before:absolute data-[orientation=horizontal]:before:inset-x-0 data-[orientation=horizontal]:before:bottom-0 data-[orientation=horizontal]:before:h-px data-[orientation=horizontal]:before:bg-outline-variant forced-colors:data-[orientation=horizontal]:before:bg-[CanvasText]",
@@ -358,26 +361,14 @@ export const Tab = React.forwardRef<HTMLButtonElement, TabProps>(
                       ? cn(
                           'bg-transparent hover:bg-state-hover',
                           effectiveColorRole === 'secondary'
-                            ? cn(
-                                'data-[active]:delay-[60ms] data-[active]:text-on-secondary data-[active]:hover:bg-transparent data-[active]:hover:text-on-secondary',
-                                'aria-selected:delay-[60ms] aria-selected:text-on-secondary aria-selected:hover:bg-transparent aria-selected:hover:text-on-secondary font-semibold'
-                              )
-                            : cn(
-                                'data-[active]:delay-[60ms] data-[active]:text-on-primary data-[active]:hover:bg-transparent data-[active]:hover:text-on-primary',
-                                'aria-selected:delay-[60ms] aria-selected:text-on-primary aria-selected:hover:bg-transparent aria-selected:hover:text-on-primary font-semibold'
-                              )
+                            ? 'data-[active]:delay-[60ms] data-[active]:text-on-secondary data-[active]:hover:bg-transparent data-[active]:hover:text-on-secondary'
+                            : 'data-[active]:delay-[60ms] data-[active]:text-on-primary data-[active]:hover:bg-transparent data-[active]:hover:text-on-primary'
                         )
                       : cn(
                           'hover:bg-state-hover',
                           effectiveColorRole === 'secondary'
-                            ? cn(
-                                'data-[active]:bg-secondary data-[active]:text-on-secondary data-[active]:hover:text-on-secondary',
-                                'aria-selected:bg-secondary aria-selected:text-on-secondary aria-selected:hover:text-on-secondary'
-                              )
-                            : cn(
-                                'data-[active]:bg-primary data-[active]:text-on-primary data-[active]:hover:text-on-primary',
-                                'aria-selected:bg-primary aria-selected:text-on-primary aria-selected:hover:text-on-primary'
-                              )
+                            ? 'data-[active]:bg-secondary data-[active]:text-on-secondary data-[active]:hover:text-on-secondary'
+                            : 'data-[active]:bg-primary data-[active]:text-on-primary data-[active]:hover:text-on-primary'
                         )
                   )
                 : isPills
@@ -387,43 +378,25 @@ export const Tab = React.forwardRef<HTMLButtonElement, TabProps>(
                         ? cn(
                             'bg-transparent hover:bg-state-hover',
                             effectiveColorRole === 'secondary'
-                              ? cn(
-                                  'data-[active]:text-on-secondary-container data-[active]:hover:bg-transparent data-[active]:hover:text-on-secondary-container',
-                                  'aria-selected:text-on-secondary-container aria-selected:hover:bg-transparent aria-selected:hover:text-on-secondary-container font-semibold'
-                                )
-                              : cn(
-                                  'data-[active]:text-on-primary-container data-[active]:hover:bg-transparent data-[active]:hover:text-on-primary-container',
-                                  'aria-selected:text-on-primary-container aria-selected:hover:bg-transparent aria-selected:hover:text-on-primary-container font-semibold'
-                                )
+                              ? 'data-[active]:text-on-secondary-container data-[active]:hover:bg-transparent data-[active]:hover:text-on-secondary-container'
+                              : 'data-[active]:text-on-primary-container data-[active]:hover:bg-transparent data-[active]:hover:text-on-primary-container'
                           )
                         : cn(
                             'hover:bg-state-hover',
                             effectiveColorRole === 'secondary'
-                              ? cn(
-                                  'data-[active]:bg-secondary-container data-[active]:text-on-secondary-container data-[active]:hover:text-on-secondary-container',
-                                  'aria-selected:bg-secondary-container aria-selected:text-on-secondary-container aria-selected:hover:text-on-secondary-container'
-                                )
-                              : cn(
-                                  'data-[active]:bg-primary-container data-[active]:text-on-primary-container data-[active]:hover:text-on-primary-container',
-                                  'aria-selected:bg-primary-container aria-selected:text-on-primary-container aria-selected:hover:text-on-primary-container'
-                                )
+                              ? 'data-[active]:bg-secondary-container data-[active]:text-on-secondary-container data-[active]:hover:text-on-secondary-container'
+                              : 'data-[active]:bg-primary-container data-[active]:text-on-primary-container data-[active]:hover:text-on-primary-container'
                           )
                     )
                 : cn(
                     'rounded-t-sm rounded-b-none text-on-surface-variant hover:text-on-surface hover:bg-state-hover border-b-2 border-transparent data-[orientation=vertical]:rounded-s-sm data-[orientation=vertical]:rounded-e-none data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-e-2',
                     hasSlidingIndicator
                       ? effectiveColorRole === 'secondary'
-                        ? cn('data-[active]:text-secondary', 'aria-selected:text-secondary')
-                        : cn('data-[active]:text-primary', 'aria-selected:text-primary')
+                        ? 'data-[active]:text-secondary'
+                        : 'data-[active]:text-primary'
                       : effectiveColorRole === 'secondary'
-                        ? cn(
-                            'z-10 data-[active]:text-secondary data-[active]:border-secondary',
-                            'aria-selected:text-secondary aria-selected:border-secondary'
-                          )
-                        : cn(
-                            'z-10 data-[active]:text-primary data-[active]:border-primary',
-                            'aria-selected:text-primary aria-selected:border-primary'
-                          )
+                        ? 'z-10 data-[active]:text-secondary data-[active]:border-secondary'
+                        : 'z-10 data-[active]:text-primary data-[active]:border-primary'
                   ),
             isPills
               ? 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus-visible:z-20'

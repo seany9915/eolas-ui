@@ -150,7 +150,7 @@ const NumberFieldComponent = React.forwardRef<HTMLDivElement, NumberFieldProps>(
       </BaseNumberField.Group>
 
       {error && (
-        <span id={errorId} className="flex items-center gap-1 font-sans text-sm font-semibold text-error select-none max-w-full break-words">
+        <span id={errorId} role="alert" className="flex items-center gap-1 font-sans text-sm font-semibold text-error select-none max-w-full break-words">
           <Icon name="error" size="sm" className="shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </span>

@@ -65,7 +65,7 @@ export interface ButtonProps
 }
 
 const baseStyles = cn(
-  'inline-flex items-center justify-center gap-2 font-label text-sm font-semibold rounded cursor-pointer select-none touch-manipulation shrink-0 whitespace-nowrap',
+  'relative inline-flex items-center justify-center gap-2 font-label text-sm font-semibold rounded cursor-pointer select-none touch-manipulation shrink-0 whitespace-nowrap',
   '[&_svg:not([class*="size-"])]:size-4 [&_[data-icon=inline-start]]:-ms-0.5 [&_[data-icon=inline-end]]:-me-0.5',
   'transition-[background-color,border-color,color,box-shadow,transform] duration-[var(--duration-quick)] ease-[var(--ease-standard)]',
   'motion-reduce:active:scale-100 motion-reduce:transition-none',
@@ -75,9 +75,9 @@ const baseStyles = cn(
 );
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'h-11 px-3.5 min-h-[44px] has-[>.material-symbols-outlined:first-child:not(:only-child)]:ps-3 has-[>svg:first-child:not(:only-child)]:ps-3 has-[>.material-symbols-outlined:last-child:not(:only-child)]:pe-3 has-[>svg:last-child:not(:only-child)]:pe-3', // Compact floor 44px; optical -2px on icon side
-  md: 'h-12 px-5 min-h-[48px] has-[>.material-symbols-outlined:first-child:not(:only-child)]:ps-4 has-[>svg:first-child:not(:only-child)]:ps-4 has-[>.material-symbols-outlined:last-child:not(:only-child)]:pe-4 has-[>svg:last-child:not(:only-child)]:pe-4', // Button standard floor 48px; optical -4px on icon side
-  lg: 'h-14 px-6 min-h-[56px] has-[>.material-symbols-outlined:first-child:not(:only-child)]:ps-5 has-[>svg:first-child:not(:only-child)]:ps-5 has-[>.material-symbols-outlined:last-child:not(:only-child)]:pe-5 has-[>svg:last-child:not(:only-child)]:pe-5', // Prominent hero floor 56px; optical -4px on icon side
+  sm: 'min-h-11 px-3.5 py-2 has-[>.material-symbols-outlined:first-child:not(:only-child)]:ps-3 has-[>svg:first-child:not(:only-child)]:ps-3 has-[>[data-slot=button-content]>.material-symbols-outlined:first-child:not(:only-child)]:ps-3 has-[>[data-slot=button-content]>svg:first-child:not(:only-child)]:ps-3 has-[>.material-symbols-outlined:last-child:not(:only-child)]:pe-3 has-[>svg:last-child:not(:only-child)]:pe-3 has-[>[data-slot=button-content]>.material-symbols-outlined:last-child:not(:only-child)]:pe-3 has-[>[data-slot=button-content]>svg:last-child:not(:only-child)]:pe-3', // Compact floor 44px; optical -2px on icon side
+  md: 'min-h-12 px-5 py-2.5 has-[>.material-symbols-outlined:first-child:not(:only-child)]:ps-4 has-[>svg:first-child:not(:only-child)]:ps-4 has-[>[data-slot=button-content]>.material-symbols-outlined:first-child:not(:only-child)]:ps-4 has-[>[data-slot=button-content]>svg:first-child:not(:only-child)]:ps-4 has-[>.material-symbols-outlined:last-child:not(:only-child)]:pe-4 has-[>svg:last-child:not(:only-child)]:pe-4 has-[>[data-slot=button-content]>.material-symbols-outlined:last-child:not(:only-child)]:pe-4 has-[>[data-slot=button-content]>svg:last-child:not(:only-child)]:pe-4', // Button standard floor 48px; optical -4px on icon side
+  lg: 'min-h-14 px-6 py-3 has-[>.material-symbols-outlined:first-child:not(:only-child)]:ps-5 has-[>svg:first-child:not(:only-child)]:ps-5 has-[>[data-slot=button-content]>.material-symbols-outlined:first-child:not(:only-child)]:ps-5 has-[>[data-slot=button-content]>svg:first-child:not(:only-child)]:ps-5 has-[>.material-symbols-outlined:last-child:not(:only-child)]:pe-5 has-[>svg:last-child:not(:only-child)]:pe-5 has-[>[data-slot=button-content]>.material-symbols-outlined:last-child:not(:only-child)]:pe-5 has-[>[data-slot=button-content]>svg:last-child:not(:only-child)]:pe-5', // Prominent hero floor 56px; optical -4px on icon side
   icon: 'size-11 min-h-[44px] min-w-[44px] p-0 shrink-0 inline-flex items-center justify-center',
 };
 
@@ -203,6 +203,7 @@ const ButtonComponent = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <BaseButton
         ref={ref}
         data-slot="button"
+        data-loading={loading || undefined}
         {...(resolvedType !== undefined ? { type: resolvedType } : {})}
         disabled={isActuallyDisabled}
         focusableWhenDisabled={isFocusableWhenDisabled}
@@ -215,16 +216,25 @@ const ButtonComponent = React.forwardRef<HTMLButtonElement, ButtonProps>(
             colorRole,
             size,
             expandedTouchTarget,
-            className: loading && size === 'icon' ? 'relative' : undefined,
+            className: loading ? 'relative' : undefined,
           }),
           className
         )}
         {...props}
       >
-        {loading && size === 'icon' ? (
+        {loading ? (
           <>
-            <span className="opacity-0 inline-flex items-center justify-center">{children}</span>
-            <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+            <span
+              data-slot="button-content"
+              className="inline-flex items-center [justify-content:inherit] [gap:inherit] min-w-0 max-w-full opacity-0 pointer-events-none"
+            >
+              {children}
+            </span>
+            <span
+              data-slot="button-spinner"
+              className="absolute inset-0 flex items-center justify-center pointer-events-none"
+              aria-hidden="true"
+            >
               <Icon
                 name="progress_activity"
                 size="sm"
@@ -234,17 +244,7 @@ const ButtonComponent = React.forwardRef<HTMLButtonElement, ButtonProps>(
             </span>
           </>
         ) : (
-          <>
-            {loading && (
-              <Icon
-                name="progress_activity"
-                size="sm"
-                className="motion-safe:animate-spin shrink-0"
-                aria-hidden="true"
-              />
-            )}
-            {children}
-          </>
+          children
         )}
       </BaseButton>
     );

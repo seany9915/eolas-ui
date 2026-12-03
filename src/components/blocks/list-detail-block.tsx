@@ -34,7 +34,7 @@ import { Empty } from '@/components/ui/empty';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip } from '@/components/ui/tooltip';
-import { cn } from '@/lib/utils';
+import { cn, useMergedRefs } from '@/lib/utils';
 import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 
 function resetElementScrollTop(el: HTMLElement) {
@@ -210,8 +210,11 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
     const [internalSearch, setInternalSearch] = React.useState(defaultSearchQuery);
     const [focusedItemId, setFocusedItemId] = React.useState<string | null>(null);
     const [uncontrolledListOpen, setUncontrolledListOpen] = React.useState(defaultListOpen);
+    const [isSplitPane, setIsSplitPane] = React.useState(false);
     const searchInputId = React.useId();
     const listPaneId = React.useId();
+    const containerRef = React.useRef<HTMLDivElement | null>(null);
+    const mergedRootRef = useMergedRefs(ref, containerRef);
     const listPaneRef = React.useRef<HTMLDivElement | null>(null);
     const detailPaneRef = React.useRef<HTMLDivElement | null>(null);
     const backButtonRef = React.useRef<HTMLButtonElement | null>(null);
@@ -234,6 +237,26 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
     const currentSelectedId = isControlledSelect ? selectedId : internalSelectedId;
 
     useIsomorphicLayoutEffect(() => {
+      const el = containerRef.current;
+      if (!el) return;
+      const getSplitThreshold = () =>
+        typeof window !== 'undefined'
+          ? (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) * 42
+          : 672;
+      const updateSplit = (width: number) => {
+        setIsSplitPane(width >= getSplitThreshold());
+      };
+      updateSplit(el.clientWidth);
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver((entries) => {
+        const width = entries[0]?.contentRect.width ?? el.clientWidth;
+        updateSplit(width);
+      });
+      observer.observe(el);
+      return () => observer.disconnect();
+    }, []);
+
+    useIsomorphicLayoutEffect(() => {
       if (detailViewportRef.current) {
         resetElementScrollTop(detailViewportRef.current);
         return;
@@ -243,7 +266,9 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
       if (flushBody.scrollTop > 0) {
         resetElementScrollTop(flushBody);
       }
-      for (const el of flushBody.querySelectorAll<HTMLElement>('*')) {
+      for (const el of flushBody.querySelectorAll<HTMLElement>(
+        '[data-slot="scroll-area-viewport"], [data-scroll-reset]'
+      )) {
         if (el.scrollTop > 0) {
           resetElementScrollTop(el);
         }
@@ -441,7 +466,7 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
 
     return (
       <div
-        ref={ref}
+        ref={mergedRootRef}
         data-slot="list-detail-block"
         data-variant={variant}
         data-density={density}
@@ -464,7 +489,7 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
           id={listPaneId}
           data-slot="list-pane"
           data-state={isListOpen ? 'open' : 'closed'}
-          inert={collapsible && !isListOpen}
+          inert={collapsible && isSplitPane && !isListOpen}
           className={cn(
             'w-full flex-1 @2xl:flex-initial flex-col bg-surface shrink-0 min-h-0 min-w-0 overflow-clip ease-standard motion-reduce:transition-none',
             collapsible && '@2xl:transition-[opacity,width,visibility]',

@@ -133,11 +133,26 @@ export const ButtonDemo: React.FC<ComponentDemoProps> = () => {
       edgeCasesSection={
         <div className="flex flex-col gap-3 w-full">
           <div className="flex flex-col gap-1">
-            <span className="font-heading text-xs font-bold text-on-surface">Label Truncation with Maximum Width</span>
-            <p className="font-sans text-xs text-on-surface-variant">Button labels with max-w-[220px] truncate gracefully without line breaks</p>
+            <span className="font-heading text-xs font-bold text-on-surface">Dynamic Label Truncation (Picker / File Trigger)</span>
+            <p className="font-sans text-xs text-on-surface-variant">Keep action labels short (1–2 words); reserve truncation with a full-text title for dynamic user data such as filenames</p>
             <div className="pt-1">
-              <Button colorRole="primary" className="max-w-[220px]">
-                <span className="truncate">Very Long Clinical Action Label That Truncates Safely</span>
+              <Button
+                colorRole="neutral"
+                variant="outline"
+                className="max-w-[240px]"
+                title="Q3-speech-therapy-assessment-final-v4.pdf"
+              >
+                <Icon name="description" size="sm" aria-hidden="true" />
+                <span className="truncate">Q3-speech-therapy-assessment-final-v4.pdf</span>
+              </Button>
+            </div>
+          </div>
+          <div className="flex flex-col gap-1 pt-2 border-t border-outline-variant/40">
+            <span className="font-heading text-xs font-bold text-on-surface">Long Label Wrapping (Narrow Container)</span>
+            <p className="font-sans text-xs text-on-surface-variant">Buttons use growable min-height tiers so wrapped translations or long labels never clip</p>
+            <div className="pt-1">
+              <Button colorRole="primary" className="w-full max-w-[220px] whitespace-normal text-center">
+                Schedule Follow-Up Speech Session
               </Button>
             </div>
           </div>

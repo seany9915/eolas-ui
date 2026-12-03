@@ -41,7 +41,7 @@ const VIEWPORT_BASE_CLASSES =
   'isolate min-h-0 flex-auto size-full rounded-[inherit] outline-none';
 
 const SCROLLBAR_BASE_CLASSES =
-  'group/scrollbar flex select-none touch-none bg-transparent hover:bg-on-surface/5 active:bg-on-surface/8 inverted:hover:bg-on-primary/10 inverted:active:bg-on-primary/15 transition-[opacity,padding,background-color] duration-quick ease-[var(--ease-standard)] motion-reduce:transition-none';
+  'group/scrollbar flex select-none touch-none bg-transparent hover:bg-on-surface/5 active:bg-on-surface/8 inverted:hover:bg-on-neutral/10 inverted:active:bg-on-neutral/15 transition-[opacity,padding,background-color] duration-quick ease-[var(--ease-standard)] motion-reduce:transition-none';
 
 const SCROLLBAR_VERTICAL_CLASSES = 'w-3.5 py-0.5 ps-1.5 pe-0.5 hover:ps-1 active:ps-1';
 const SCROLLBAR_HORIZONTAL_CLASSES = 'h-3.5 px-0.5 pt-1.5 pb-0.5 hover:pt-1 active:pt-1';
@@ -52,7 +52,7 @@ const SCROLLBAR_AUTO_CLASSES =
 const SCROLLBAR_ALWAYS_CLASSES = 'opacity-100 pointer-events-auto';
 
 const THUMB_BASE_CLASSES =
-  'data-[orientation=vertical]:w-full data-[orientation=horizontal]:h-full rounded-full bg-outline/45 group-hover/scrollbar:bg-outline group-active/scrollbar:bg-on-surface-variant inverted:bg-on-primary/35 inverted:group-hover/scrollbar:bg-on-primary/75 inverted:group-active/scrollbar:bg-on-primary contrast-more:bg-on-surface contrast-more:opacity-100 contrast-more:border contrast-more:border-outline forced-colors:bg-[ButtonText] transition-[background-color] duration-quick ease-[var(--ease-standard)] motion-reduce:transition-none';
+  'data-[orientation=vertical]:w-full data-[orientation=horizontal]:h-full rounded-full bg-outline/45 group-hover/scrollbar:bg-outline group-active/scrollbar:bg-on-surface-variant inverted:bg-on-neutral/35 inverted:group-hover/scrollbar:bg-on-neutral/75 inverted:group-active/scrollbar:bg-on-neutral contrast-more:bg-on-surface contrast-more:opacity-100 contrast-more:border contrast-more:border-outline forced-colors:bg-[ButtonText] transition-[background-color] duration-quick ease-[var(--ease-standard)] motion-reduce:transition-none';
 
 export interface ScrollAreaProps
   extends Omit<React.ComponentPropsWithoutRef<typeof BaseScrollArea.Root>, 'children'> {

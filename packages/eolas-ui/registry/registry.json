@@ -717,6 +717,7 @@
       ],
       "registryDependencies": [
         "https://seany9915.github.io/eolas-ui/r/utils.json",
+        "https://seany9915.github.io/eolas-ui/r/use-horizontal-scroll-fade.json",
         "https://seany9915.github.io/eolas-ui/r/separator.json"
       ],
       "files": [
@@ -940,6 +941,7 @@
         "https://seany9915.github.io/eolas-ui/r/trace.json",
         "https://seany9915.github.io/eolas-ui/r/reasoning.json",
         "https://seany9915.github.io/eolas-ui/r/tooltip.json",
+        "https://seany9915.github.io/eolas-ui/r/text-swap.json",
         "https://seany9915.github.io/eolas-ui/r/use-copy-to-clipboard.json",
         "https://seany9915.github.io/eolas-ui/r/utils.json",
         "https://seany9915.github.io/eolas-ui/r/chat-message-context.json"
@@ -1614,6 +1616,34 @@
       }
     },
     {
+      "name": "inline-citation-carousel",
+      "type": "registry:ui",
+      "title": "Inline Citation Carousel",
+      "description": "Inline Citation Carousel primitive. Companion carousel subcomponents for multi-source `<InlineCitation>` popovers, split out from `inline-citation.tsx` so single-source citations do not bundle Embla Carousel (`embla-carousel-react`).",
+      "categories": [
+        "clinical-ai"
+      ],
+      "registryDependencies": [
+        "https://seany9915.github.io/eolas-ui/r/button.json",
+        "https://seany9915.github.io/eolas-ui/r/icon.json",
+        "https://seany9915.github.io/eolas-ui/r/carousel.json",
+        "https://seany9915.github.io/eolas-ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "ui/inline-citation-carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inline-citation-carousel.tsx"
+        }
+      ],
+      "meta": {
+        "taxonomy": [
+          "Use inside `<InlineCitationCard>` when displaying swipeable multi-source citation decks.",
+          "Single-source citations and `<InlineCitation.Badge sources={[...]} />` do not require this module."
+        ]
+      }
+    },
+    {
       "name": "inline-citation",
       "type": "registry:ui",
       "title": "Inline Citation",
@@ -1629,7 +1659,6 @@
         "https://seany9915.github.io/eolas-ui/r/icon.json",
         "https://seany9915.github.io/eolas-ui/r/scroll-area.json",
         "https://seany9915.github.io/eolas-ui/r/skeleton.json",
-        "https://seany9915.github.io/eolas-ui/r/carousel.json",
         "https://seany9915.github.io/eolas-ui/r/utils.json"
       ],
       "files": [
@@ -2257,6 +2286,7 @@
       "registryDependencies": [
         "https://seany9915.github.io/eolas-ui/r/button.json",
         "https://seany9915.github.io/eolas-ui/r/icon.json",
+        "https://seany9915.github.io/eolas-ui/r/spinner.json",
         "https://seany9915.github.io/eolas-ui/r/tooltip.json",
         "https://seany9915.github.io/eolas-ui/r/attachment.json",
         "https://seany9915.github.io/eolas-ui/r/menu.json",
@@ -3159,6 +3189,7 @@
       ],
       "registryDependencies": [
         "https://seany9915.github.io/eolas-ui/r/utils.json",
+        "https://seany9915.github.io/eolas-ui/r/use-horizontal-scroll-fade.json",
         "https://seany9915.github.io/eolas-ui/r/icon.json"
       ],
       "files": [
@@ -3521,6 +3552,7 @@
       ],
       "registryDependencies": [
         "https://seany9915.github.io/eolas-ui/r/utils.json",
+        "https://seany9915.github.io/eolas-ui/r/use-isomorphic-layout-effect.json",
         "https://seany9915.github.io/eolas-ui/r/table.json",
         "https://seany9915.github.io/eolas-ui/r/button.json",
         "https://seany9915.github.io/eolas-ui/r/field.json",

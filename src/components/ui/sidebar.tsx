@@ -225,7 +225,8 @@ export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderP
     const isMobile = useIsMobile(mobileBreakpoint);
     const [openMobile, setOpenMobile] = React.useState(false);
     const isEmbedded = embedded;
-    const shouldPersist = persist && !isEmbedded;
+    const isUncontrolled = openProp === undefined;
+    const shouldPersist = persist && !isEmbedded && isUncontrolled;
 
     // Independent local state for non-persisted/embedded sidebars so multiple instances never collide.
     const [_localOpen, _setLocalOpen] = React.useState<boolean>(defaultOpen);
@@ -248,7 +249,6 @@ export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderP
 
     const uncontrolledOpen = shouldPersist ? persistedOpen : _localOpen;
     const open = openProp ?? uncontrolledOpen;
-    const isUncontrolled = openProp === undefined;
     const openRef = React.useRef(open);
     useIsomorphicLayoutEffect(() => {
       openRef.current = open;
@@ -269,9 +269,6 @@ export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderP
 
         if (shouldPersist) {
           try {
-            if (!isUncontrolled) {
-              writeSidebarStorage(storageKey, nextOpen);
-            }
             const secureAttr =
               typeof window !== 'undefined' && window.location.protocol === 'https:'
                 ? '; Secure'
@@ -1247,8 +1244,8 @@ export const SidebarMenuSubButton = React.forwardRef<
     } = props;
 
     const sizeClasses = {
-      sm: 'h-8 min-h-[32px] text-xs px-2 after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
-      md: 'h-9 min-h-[36px] text-sm px-2.5 after:absolute after:inset-x-0 after:-inset-y-1 after:content-[\'\']',
+      sm: 'min-h-11 py-1 text-xs px-2',
+      md: 'min-h-11 py-1.5 text-sm px-2.5',
     }[size];
 
     const baseClasses = cn(

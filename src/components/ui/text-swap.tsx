@@ -22,6 +22,17 @@ export interface TextSwapProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** The current text or string value to display */
   children: React.ReactNode;
   /**
+   * Optional list of all possible states to reserve horizontal and vertical space for
+   * via an `inline-grid` overlay (e.g. `states={['Copy', 'Copied!']}`), preventing parent
+   * buttons or badges from resizing during swaps.
+   */
+  states?: readonly React.ReactNode[];
+  /**
+   * Horizontal alignment of the active text inside the reserved grid slot when `states`
+   * is provided. Defaults to `'center'`.
+   */
+  align?: 'start' | 'center' | 'end';
+  /**
    * Stable identity key used to detect state swaps.
    * Defaults to `children` when primitive (`string | number`).
    * Provide `swapKey` when rendering JSX children so parent re-renders do not replay the swap.
@@ -37,7 +48,7 @@ export interface TextSwapProps extends React.HTMLAttributes<HTMLSpanElement> {
 type SwapPhase = 'idle' | 'exit' | 'enter-start' | 'enter';
 
 export const TextSwap = React.forwardRef<HTMLSpanElement, TextSwapProps>(
-  ({ children, swapKey, duration = 150, translateY = 4, className, style, ...props }, ref) => {
+  ({ children, states, align = 'center', swapKey, duration = 150, translateY = 4, className, style, ...props }, ref) => {
     const [displayedText, setDisplayedText] = React.useState<React.ReactNode>(children);
     const [phase, setPhase] = React.useState<SwapPhase>('idle');
     const spanRef = React.useRef<HTMLSpanElement | null>(null);
@@ -124,28 +135,68 @@ export const TextSwap = React.forwardRef<HTMLSpanElement, TextSwapProps>(
     const isExit = phase === 'exit';
     const isEnterStart = phase === 'enter-start';
 
+    const swapMotionClassName = cn(
+      'select-none translate-y-[var(--swap-y,0px)]',
+      isEnterStart
+        ? 'transition-none'
+        : 'transition-[transform,filter,opacity] ease-in-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:filter-none',
+      isExit && 'opacity-0 blur-[var(--blur-small)]',
+      isEnterStart && 'opacity-0 blur-[var(--blur-small)]',
+      (phase === 'enter' || phase === 'idle') && 'opacity-100 blur-none'
+    );
+
+    const swapMotionStyle: React.CSSProperties = {
+      transitionDuration: isEnterStart ? '0ms' : `${duration}ms`,
+      ['--swap-y' as string]: isExit
+        ? `-${translateY}px`
+        : isEnterStart
+          ? `${translateY}px`
+          : '0px',
+    };
+
+    if (states && states.length > 0) {
+      const alignClass =
+        align === 'start'
+          ? 'justify-self-start'
+          : align === 'end'
+            ? 'justify-self-end'
+            : 'justify-self-center';
+
+      return (
+        <span
+          ref={setRefs}
+          data-slot="text-swap"
+          className={cn('inline-grid items-center select-none', className)}
+          style={style}
+          {...props}
+        >
+          {states.map((state, idx) => (
+            <span
+              key={typeof state === 'string' || typeof state === 'number' ? state : idx}
+              aria-hidden="true"
+              className="invisible pointer-events-none select-none [grid-area:1/1]"
+            >
+              {state}
+            </span>
+          ))}
+          <span
+            className={cn('[grid-area:1/1]', alignClass, swapMotionClassName)}
+            style={swapMotionStyle}
+          >
+            {displayedText}
+          </span>
+        </span>
+      );
+    }
+
     return (
       <span
         ref={setRefs}
         data-slot="text-swap"
-        className={cn(
-          'inline-block select-none translate-y-[var(--swap-y,0px)]',
-          isEnterStart
-            ? 'transition-none'
-            : 'transition-[transform,filter,opacity] ease-in-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:filter-none',
-          isExit && 'opacity-0 blur-[var(--blur-small)]',
-          isEnterStart && 'opacity-0 blur-[var(--blur-small)]',
-          (phase === 'enter' || phase === 'idle') && 'opacity-100 blur-none',
-          className
-        )}
+        className={cn('inline-block', swapMotionClassName, className)}
         style={{
           ...style,
-          transitionDuration: isEnterStart ? '0ms' : `${duration}ms`,
-          ['--swap-y' as string]: isExit
-            ? `-${translateY}px`
-            : isEnterStart
-            ? `${translateY}px`
-            : '0px',
+          ...swapMotionStyle,
         }}
         {...props}
       >

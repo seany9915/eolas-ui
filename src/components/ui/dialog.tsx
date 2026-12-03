@@ -307,8 +307,8 @@ function DialogComponentInner<Payload = unknown>(
               </DialogDescription>
             )}
             {typeof children === 'function' ? children(renderProps) : children}
-            {footer ? (
-              <div data-slot="dialog-footer" className="mt-6">{footer}</div>
+            {footer !== undefined ? (
+              footer ? <div data-slot="dialog-footer" className="mt-6">{footer}</div> : null
             ) : (
               <DialogFooter>
                 <DialogClose

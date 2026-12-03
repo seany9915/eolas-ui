@@ -145,7 +145,7 @@ motion:
     exit: cubic-bezier(0.4, 0, 1, 1)
     in-out: ease-in-out
     bounce: cubic-bezier(0.34, 1.36, 0.64, 1)
-    spring: cubic-bezier(0.34, 1.45, 0.64, 1) # progressive linear() spring in globals.css
+    spring: cubic-bezier(0.34, 1.45, 0.64, 1) # progressive linear() spring in src/globals.css / src/eolas-theme.css
   scales:
     large: 0.96
     medium: 0.97
@@ -315,7 +315,7 @@ Fluid grid on an `0.5rem` (8px) baseline:
 
 ## Motion & Animation
 
-Motion clarifies state changes—quick, understated, never bouncy on standard chrome. Motion tokens and keyframes live in `src/globals.css`, and shared motion primitives live in `src/components/ui/`.
+Motion clarifies state changes—quick, understated, never bouncy on standard chrome. Motion tokens and keyframes live in `src/globals.css` (or `src/eolas-theme.css`), and shared motion primitives live in `src/components/ui/`.
 
 ### The 5 Rules for Motion Polish
 1. **Open / Close Asymmetry (Close $\le$ Open):** Dismiss transitions are always as fast or faster than entrances.

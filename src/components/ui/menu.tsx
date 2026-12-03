@@ -546,6 +546,17 @@ function MenuComponent<Payload = unknown>({
     return children;
   };
 
+  const hasCompoundPopupChild =
+    typeof children !== 'function' &&
+    React.Children.toArray(children).some(
+      (child) =>
+        React.isValidElement(child) &&
+        (child.type === MenuContent ||
+          child.type === BaseMenu.Portal ||
+          child.type === MenuPositioner ||
+          child.type === MenuPopup)
+    );
+
   const combinedPopupClassName: BaseMenu.Popup.Props['className'] =
     typeof className === 'function' || typeof popupClassName === 'function'
       ? (state) =>
@@ -606,50 +617,54 @@ function MenuComponent<Payload = unknown>({
               <Icon name="arrow_drop_down" size="md" className="text-on-surface-variant" aria-hidden="true" />
             </BaseMenu.Trigger>
           )}
-          <BaseMenu.Portal container={container} keepMounted={keepMounted}>
-            <MenuPositioner
-              side={side}
-              align={align}
-              sideOffset={sideOffset}
-              alignOffset={alignOffset}
-              collisionPadding={collisionPadding}
-            >
-              <MenuPopup finalFocus={finalFocus} className={combinedPopupClassName}>
-                {showArrow && <MenuArrow />}
-                <ScrollArea
-                  className="min-h-0 flex-[0_1_auto]"
-                  viewportClassName="overscroll-contain scroll-py-1"
-                  viewportProps={{
-                    tabIndex: -1,
-                    onMouseDown: (e) => {
-                      const target = e.target as HTMLElement | null;
-                      if (target?.closest('input, textarea, [contenteditable]')) return;
-                      e.preventDefault();
-                    },
-                  }}
-                  contentClassName="p-1"
-                >
-                  {children ? (
-                    renderChildren(renderProps)
-                  ) : items ? (
-                    <MenuGroup>
-                      {items.map((item) => (
-                        <MenuItem
-                          key={item.id}
-                          onClick={item.onClick}
-                          disabled={item.disabled}
-                          destructive={item.destructive}
-                          icon={item.icon}
-                        >
-                          {item.label}
-                        </MenuItem>
-                      ))}
-                    </MenuGroup>
-                  ) : null}
-                </ScrollArea>
-              </MenuPopup>
-            </MenuPositioner>
-          </BaseMenu.Portal>
+          {hasCompoundPopupChild ? (
+            renderChildren(renderProps)
+          ) : (
+            <BaseMenu.Portal container={container} keepMounted={keepMounted}>
+              <MenuPositioner
+                side={side}
+                align={align}
+                sideOffset={sideOffset}
+                alignOffset={alignOffset}
+                collisionPadding={collisionPadding}
+              >
+                <MenuPopup finalFocus={finalFocus} className={combinedPopupClassName}>
+                  {showArrow && <MenuArrow />}
+                  <ScrollArea
+                    className="min-h-0 flex-[0_1_auto]"
+                    viewportClassName="overscroll-contain scroll-py-1"
+                    viewportProps={{
+                      tabIndex: -1,
+                      onMouseDown: (e) => {
+                        const target = e.target as HTMLElement | null;
+                        if (target?.closest('input, textarea, [contenteditable]')) return;
+                        e.preventDefault();
+                      },
+                    }}
+                    contentClassName="p-1"
+                  >
+                    {children ? (
+                      renderChildren(renderProps)
+                    ) : items ? (
+                      <MenuGroup>
+                        {items.map((item) => (
+                          <MenuItem
+                            key={item.id}
+                            onClick={item.onClick}
+                            disabled={item.disabled}
+                            destructive={item.destructive}
+                            icon={item.icon}
+                          >
+                            {item.label}
+                          </MenuItem>
+                        ))}
+                      </MenuGroup>
+                    ) : null}
+                  </ScrollArea>
+                </MenuPopup>
+              </MenuPositioner>
+            </BaseMenu.Portal>
+          )}
         </>
       )}
     </BaseMenu.Root>

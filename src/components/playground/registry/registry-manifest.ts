@@ -868,6 +868,23 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "eolasCommand": "npx @seany9915/eolas-ui add inline-alert"
   },
   {
+    "id": "inline-citation-carousel",
+    "name": "inline-citation-carousel",
+    "title": "Inline Citation Carousel",
+    "description": "Inline Citation Carousel primitive. Companion carousel subcomponents for multi-source `<InlineCitation>` popovers, split out from `inline-citation.tsx` so single-source citations do not bundle Embla Carousel (`embla-carousel-react`).",
+    "category": "clinical-ai",
+    "tier": "primitive",
+    "basePrimitive": "DESIGN.md Token Primitive",
+    "sourcePath": "src/components/ui/inline-citation-carousel.tsx",
+    "taxonomy": [
+      "Use inside `<InlineCitationCard>` when displaying swipeable multi-source citation decks.",
+      "Single-source citations and `<InlineCitation.Badge sources={[...]} />` do not require this module."
+    ],
+    "importStatement": "import { InlineCitationCarousel } from '@/components/ui/inline-citation-carousel';",
+    "shadcnCommand": "npx shadcn@latest add @eolas/inline-citation-carousel",
+    "eolasCommand": "npx @seany9915/eolas-ui add inline-citation-carousel"
+  },
+  {
     "id": "inline-citation",
     "name": "inline-citation",
     "title": "Inline Citation",

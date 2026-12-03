@@ -26,12 +26,6 @@ import { UnstyledButton, Button } from './button';
 import { Icon } from './icon';
 import { ScrollArea } from './scroll-area';
 import { Skeleton } from './skeleton';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  useCarousel,
-} from './carousel';
 import { cn, composeClassName, resolveNativeButton, sanitizeUrl, useMergedRefs } from '@/lib/utils';
 
 export interface CitationSourceItem {
@@ -98,12 +92,13 @@ function InlineCitationRoot<Payload = unknown>({
       onOpenChange,
       onOpenChangeComplete,
       actionsRef,
+      handle,
       triggerId,
       defaultTriggerId,
     } = props;
     return (
       <InlineCitationContext.Provider value={contextValue}>
-        <BasePopover.Root
+        <BasePopover.Root<Payload>
           open={open}
           defaultOpen={defaultOpen}
           onOpenChange={
@@ -117,10 +112,11 @@ function InlineCitationRoot<Payload = unknown>({
           }
           onOpenChangeComplete={onOpenChangeComplete}
           actionsRef={actionsRef}
+          handle={handle as BasePopover.Root.Props<Payload>['handle']}
           triggerId={triggerId}
           defaultTriggerId={defaultTriggerId}
         >
-          {typeof children === 'function' ? undefined : children}
+          {children as BasePopover.Root.Props<Payload>['children']}
         </BasePopover.Root>
       </InlineCitationContext.Provider>
     );
@@ -217,35 +213,21 @@ const InlineCitationCardTrigger = React.forwardRef(function InlineCitationCardTr
   );
 
   if (isPopover) {
-    const {
-      id,
-      style,
-      title,
-      tabIndex,
-      onClick,
-      onKeyDown,
-      onFocus,
-      onBlur,
-      'aria-describedby': ariaDescribedBy,
-    } = props;
-    const popoverClassName =
-      typeof className === 'function' ? undefined : className;
+    const popoverClassName = className as BasePopover.Trigger.Props['className'];
+    const popoverStyle = props.style as BasePopover.Trigger.Props['style'];
+    const popoverRestProps = props as Omit<
+      BasePopover.Trigger.Props<Payload>,
+      'ref' | 'style' | 'className' | 'render' | 'nativeButton' | 'openOnHover' | 'delay' | 'closeDelay' | 'children'
+    >;
     return (
-      <BasePopover.Trigger
+      <BasePopover.Trigger<Payload>
+        {...popoverRestProps}
         ref={setTriggerRef}
-        id={id}
-        style={typeof style === 'function' ? undefined : style}
-        title={title}
-        tabIndex={tabIndex}
-        onClick={onClick as React.MouseEventHandler<HTMLButtonElement> | undefined}
-        onKeyDown={onKeyDown as React.KeyboardEventHandler<HTMLButtonElement> | undefined}
-        onFocus={onFocus as React.FocusEventHandler<HTMLButtonElement> | undefined}
-        onBlur={onBlur as React.FocusEventHandler<HTMLButtonElement> | undefined}
-        aria-describedby={ariaDescribedBy}
+        style={popoverStyle}
         openOnHover
         delay={delay}
         closeDelay={closeDelay}
-        aria-label={defaultLabel}
+        aria-label={props['aria-label'] ?? defaultLabel}
         render={render as BasePopover.Trigger.Props['render']}
         nativeButton={resolveNativeButton(render)}
         className={
@@ -361,11 +343,13 @@ const InlineCitationCard = React.forwardRef<HTMLDivElement, InlineCitationCardPr
     );
 
     if (isPopover) {
-      const staticPositionerClassName =
-        typeof positionerClassName === 'function' ? undefined : positionerClassName;
-      const staticPopupClassName =
-        typeof className === 'function' ? undefined : className;
-      const { id, style, role, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy } = props;
+      const popoverPositionerClassName =
+        positionerClassName as BasePopover.Positioner.Props['className'];
+      const popoverPopupClassName = className as BasePopover.Popup.Props['className'];
+      const popoverPopupProps = props as Omit<
+        BasePopover.Popup.Props,
+        'ref' | 'className' | 'children'
+      >;
       return (
         <BasePopover.Portal container={container} keepMounted={keepMounted}>
           <BasePopover.Positioner
@@ -380,16 +364,12 @@ const InlineCitationCard = React.forwardRef<HTMLDivElement, InlineCitationCardPr
             arrowPadding={arrowPadding}
             sticky={sticky}
             disableAnchorTracking={disableAnchorTracking}
-            className={composeClassName(positionerBaseClasses, staticPositionerClassName)}
+            className={composeClassName(positionerBaseClasses, popoverPositionerClassName)}
           >
             <BasePopover.Popup
+              {...popoverPopupProps}
               ref={ref}
-              id={id}
-              style={typeof style === 'function' ? undefined : style}
-              role={role}
-              aria-label={ariaLabel}
-              aria-labelledby={ariaLabelledBy}
-              className={composeClassName(popupBaseClasses, staticPopupClassName)}
+              className={composeClassName(popupBaseClasses, popoverPopupClassName)}
             >
               {hasArrow && (
                 <BasePopover.Arrow className={arrowClasses}>
@@ -609,131 +589,68 @@ const InlineCitationSkeleton = React.forwardRef<HTMLDivElement, InlineCitationSk
 InlineCitationSkeleton.displayName = 'InlineCitationSkeleton';
 
 /* -------------------------------------------------------------------------------------------------
- * Carousel for multi-source citations
+ * Lightweight Multi-Source Pager for InlineCitationBadge (zero Embla dependency)
  * -----------------------------------------------------------------------------------------------*/
-export interface InlineCitationCarouselProps extends React.HTMLAttributes<HTMLDivElement> {
-  children?: React.ReactNode;
-  className?: string;
-}
+function MultiSourceCitationCardBody({ items }: { items: CitationSourceItem[] }) {
+  const [activeIndex, setActiveIndex] = React.useState(0);
+  const safeIndex = Math.min(activeIndex, Math.max(0, items.length - 1));
+  const current = items[safeIndex];
+  const canPrev = safeIndex > 0;
+  const canNext = safeIndex < items.length - 1;
 
-const InlineCitationCarousel = React.forwardRef<HTMLDivElement, InlineCitationCarouselProps>(
-  ({ children, className, ...props }, ref) => {
-    return (
-      <Carousel ref={ref} opts={{ loop: false }} className={cn('w-full', className)} {...props}>
-        {children}
-      </Carousel>
-    );
-  }
-);
-InlineCitationCarousel.displayName = 'InlineCitationCarousel';
+  if (!current) return null;
 
-const InlineCitationCarouselContent = CarouselContent;
-const InlineCitationCarouselItem = CarouselItem;
-
-export interface InlineCitationCarouselHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
-  children?: React.ReactNode;
-  className?: string;
-}
-
-const InlineCitationCarouselHeader = React.forwardRef<HTMLDivElement, InlineCitationCarouselHeaderProps>(
-  ({ children, className, ...props }, ref) => {
-    return (
-      <div
-        ref={ref}
-        className={cn('flex items-center justify-between gap-2 pb-2 mb-2 border-b border-outline-variant/60', className)}
-        {...props}
-      >
-        {children}
+  return (
+    <div className="w-full">
+      <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-outline-variant/60">
+        <span className="font-mono text-xs tabular-nums text-on-surface-variant font-medium">
+          Source {safeIndex + 1} of {items.length}
+        </span>
+        <div className="flex items-center gap-4">
+          <Button
+            variant="ghost"
+            colorRole="neutral"
+            size="sm"
+            disabled={!canPrev}
+            onClick={() => setActiveIndex((idx) => Math.max(0, idx - 1))}
+            aria-label="Previous citation"
+            className="relative size-8 p-0 min-h-[32px] min-w-[32px] rounded-full after:absolute after:-inset-1.5 after:content-['']"
+          >
+            <Icon name="chevron_left" size="xs" directional aria-hidden="true" />
+          </Button>
+          <Button
+            variant="ghost"
+            colorRole="neutral"
+            size="sm"
+            disabled={!canNext}
+            onClick={() => setActiveIndex((idx) => Math.min(items.length - 1, idx + 1))}
+            aria-label="Next citation"
+            className="relative size-8 p-0 min-h-[32px] min-w-[32px] rounded-full after:absolute after:-inset-1.5 after:content-['']"
+          >
+            <Icon name="chevron_right" size="xs" directional aria-hidden="true" />
+          </Button>
+        </div>
       </div>
-    );
-  }
-);
-InlineCitationCarouselHeader.displayName = 'InlineCitationCarouselHeader';
-
-export interface InlineCitationCarouselIndexProps extends React.HTMLAttributes<HTMLSpanElement> {
-  total: number;
-  className?: string;
+      <InlineCitationCardBody>
+        <InlineCitationSource
+          title={current.title}
+          url={current.url}
+          domain={current.domain}
+          authorOrDate={current.authorOrDate}
+          icon={current.icon}
+          favicon={current.favicon}
+        />
+        {current.quote ? (
+          <InlineCitationQuote>{current.quote}</InlineCitationQuote>
+        ) : current.snippet ? (
+          <p className="text-xs text-on-surface-variant leading-relaxed line-clamp-3">
+            {current.snippet}
+          </p>
+        ) : null}
+      </InlineCitationCardBody>
+    </div>
+  );
 }
-
-const InlineCitationCarouselIndex = React.forwardRef<HTMLSpanElement, InlineCitationCarouselIndexProps>(
-  ({ total, className, ...props }, ref) => {
-    const { selectedIndex } = useCarousel();
-
-    return (
-      <span
-        ref={ref}
-        className={cn('font-mono text-xs tabular-nums text-on-surface-variant font-medium', className)}
-        {...props}
-      >
-        Source {selectedIndex + 1} of {total}
-      </span>
-    );
-  }
-);
-InlineCitationCarouselIndex.displayName = 'InlineCitationCarouselIndex';
-
-export interface InlineCitationCarouselNavProps
-  extends Omit<React.ComponentPropsWithoutRef<typeof Button>, 'size' | 'variant' | 'colorRole'> {
-  className?: string;
-}
-
-const InlineCitationCarouselPrev = React.forwardRef<HTMLButtonElement, InlineCitationCarouselNavProps>(
-  ({ className, onClick, ...props }, ref) => {
-    const { scrollPrev, canScrollPrev } = useCarousel();
-
-    return (
-      <Button
-        ref={ref}
-        variant="ghost"
-        colorRole="neutral"
-        size="sm"
-        disabled={!canScrollPrev}
-        onClick={(e) => {
-          onClick?.(e);
-          if (!e.defaultPrevented) scrollPrev();
-        }}
-        aria-label="Previous citation"
-        className={cn(
-          "relative size-8 p-0 min-h-[32px] min-w-[32px] rounded-full after:absolute after:-inset-1.5 after:content-['']",
-          className
-        )}
-        {...props}
-      >
-        <Icon name="chevron_left" size="xs" directional aria-hidden="true" />
-      </Button>
-    );
-  }
-);
-InlineCitationCarouselPrev.displayName = 'InlineCitationCarouselPrev';
-
-const InlineCitationCarouselNext = React.forwardRef<HTMLButtonElement, InlineCitationCarouselNavProps>(
-  ({ className, onClick, ...props }, ref) => {
-    const { scrollNext, canScrollNext } = useCarousel();
-
-    return (
-      <Button
-        ref={ref}
-        variant="ghost"
-        colorRole="neutral"
-        size="sm"
-        disabled={!canScrollNext}
-        onClick={(e) => {
-          onClick?.(e);
-          if (!e.defaultPrevented) scrollNext();
-        }}
-        aria-label="Next citation"
-        className={cn(
-          "relative size-8 p-0 min-h-[32px] min-w-[32px] rounded-full after:absolute after:-inset-1.5 after:content-['']",
-          className
-        )}
-        {...props}
-      >
-        <Icon name="chevron_right" size="xs" directional aria-hidden="true" />
-      </Button>
-    );
-  }
-);
-InlineCitationCarouselNext.displayName = 'InlineCitationCarouselNext';
 
 /* -------------------------------------------------------------------------------------------------
  * Convenient all-in-one component: InlineCitationBadge
@@ -795,38 +712,7 @@ export const InlineCitationBadge = React.forwardRef<HTMLElement, InlineCitationB
           className={className}
         />
         <InlineCitationCard>
-          <InlineCitationCarousel>
-            <InlineCitationCarouselHeader>
-              <InlineCitationCarouselIndex total={items.length} />
-              <div className="flex items-center gap-4">
-                <InlineCitationCarouselPrev />
-                <InlineCitationCarouselNext />
-              </div>
-            </InlineCitationCarouselHeader>
-            <InlineCitationCarouselContent>
-              {items.map((item, idx) => (
-                <InlineCitationCarouselItem key={item.id || item.url || idx}>
-                  <InlineCitationCardBody>
-                    <InlineCitationSource
-                      title={item.title}
-                      url={item.url}
-                      domain={item.domain}
-                      authorOrDate={item.authorOrDate}
-                      icon={item.icon}
-                      favicon={item.favicon}
-                    />
-                    {item.quote ? (
-                      <InlineCitationQuote>{item.quote}</InlineCitationQuote>
-                    ) : item.snippet ? (
-                      <p className="text-xs text-on-surface-variant leading-relaxed line-clamp-3">
-                        {item.snippet}
-                      </p>
-                    ) : null}
-                  </InlineCitationCardBody>
-                </InlineCitationCarouselItem>
-              ))}
-            </InlineCitationCarouselContent>
-          </InlineCitationCarousel>
+          <MultiSourceCitationCardBody items={items} />
         </InlineCitationCard>
       </InlineCitationRoot>
     );
@@ -848,13 +734,6 @@ export const InlineCitation = Object.assign(InlineCitationRoot, {
   Icon: InlineCitationIcon,
   Favicon: InlineCitationIcon,
   Quote: InlineCitationQuote,
-  Carousel: InlineCitationCarousel,
-  CarouselContent: InlineCitationCarouselContent,
-  CarouselItem: InlineCitationCarouselItem,
-  CarouselHeader: InlineCitationCarouselHeader,
-  CarouselIndex: InlineCitationCarouselIndex,
-  CarouselPrev: InlineCitationCarouselPrev,
-  CarouselNext: InlineCitationCarouselNext,
   Badge: InlineCitationBadge,
   Skeleton: InlineCitationSkeleton,
 });
@@ -871,12 +750,5 @@ export {
   InlineCitationIcon,
   InlineCitationIcon as InlineCitationFavicon,
   InlineCitationQuote,
-  InlineCitationCarousel,
-  InlineCitationCarouselContent,
-  InlineCitationCarouselItem,
-  InlineCitationCarouselHeader,
-  InlineCitationCarouselIndex,
-  InlineCitationCarouselPrev,
-  InlineCitationCarouselNext,
   InlineCitationSkeleton,
 };

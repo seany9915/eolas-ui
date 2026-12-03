@@ -293,7 +293,7 @@ function SelectComponentInner<Value = string, Multiple extends boolean | undefin
           </BaseSelect.Icon>
         </BaseSelect.Trigger>
         {error && (
-          <p id={errorId} className="flex items-center gap-1.5 text-sm text-error font-sans font-semibold">
+          <p id={errorId} role="alert" className="flex items-center gap-1.5 text-sm text-error font-sans font-semibold">
             <Icon name="error" size="xs" className="shrink-0" aria-hidden="true" />
             <span>{error}</span>
           </p>
@@ -386,12 +386,13 @@ function SelectComponentInner<Value = string, Multiple extends boolean | undefin
   );
 }
 
-export const SelectComponent = React.forwardRef(SelectComponentInner) as <
+export const SelectComponent = React.forwardRef(SelectComponentInner) as (<
   Value = string,
   Multiple extends boolean | undefined = false
 >(
   props: SelectProps<Value, Multiple> & React.RefAttributes<HTMLButtonElement>
-) => React.JSX.Element;
+) => React.JSX.Element) & { displayName?: string };
+SelectComponent.displayName = 'Select';
 
 export interface SelectPortalProps extends React.ComponentPropsWithoutRef<typeof BaseSelect.Portal> {}
 

@@ -413,9 +413,6 @@ html[data-motion="no-preference"] {
 @layer base {
   /* Material Symbols icon styling helper */
   .material-symbols-outlined {
-    --icon-fill: 0;
-    --icon-grad: 0;
-    --icon-opsz: 24;
     font-family: 'Material Symbols Outlined';
     font-size-adjust: none;
     font-weight: normal;
@@ -431,7 +428,7 @@ html[data-motion="no-preference"] {
     white-space: nowrap;
     word-wrap: normal;
     direction: ltr;
-    font-variation-settings: 'FILL' var(--icon-fill), 'wght' 400, 'GRAD' var(--icon-grad), 'opsz' var(--icon-opsz);
+    font-variation-settings: 'FILL' var(--icon-fill, 0), 'wght' 400, 'GRAD' var(--icon-grad, 0), 'opsz' var(--icon-opsz, 24);
     transition: font-variation-settings var(--duration-quick, 150ms) var(--ease-standard, ease);
     -webkit-font-feature-settings: 'liga';
     font-feature-settings: 'liga';

@@ -81,7 +81,7 @@ function RadioGroupComponentInner<Value = string>(
     >
       {children}
       {error && (
-        <span className="flex items-center gap-1 font-sans text-sm font-semibold text-error select-none mt-1.5">
+        <span role="alert" className="flex items-center gap-1 font-sans text-sm font-semibold text-error select-none mt-1.5">
           <Icon name="error" size="sm" className="shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </span>
@@ -197,7 +197,7 @@ function RadioComponentInner<Value = string>(
           </span>
         )}
         {hasErrorText && (
-          <span id={errorId} className="flex items-center gap-1 font-sans text-sm font-semibold text-error mt-1 select-none">
+          <span id={errorId} role="alert" className="flex items-center gap-1 font-sans text-sm font-semibold text-error mt-1 select-none">
             <Icon name="error" size="sm" className="shrink-0" aria-hidden="true" />
             <span>{error}</span>
           </span>

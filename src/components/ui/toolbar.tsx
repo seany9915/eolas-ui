@@ -160,7 +160,7 @@ export const ToolbarButton = React.forwardRef<HTMLButtonElement, ToolbarButtonPr
       return (
         <Tooltip
           content={tooltip}
-          disabled={disabled}
+          disabled={disabled && !focusableWhenDisabled}
           side={context.orientation === 'vertical' ? 'inline-end' : 'top'}
         >
           {button}

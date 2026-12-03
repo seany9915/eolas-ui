@@ -830,6 +830,75 @@ function isTrackableClassInit(exprNode) {
   return false;
 }
 
+function isTrackableClassMap(exprNode, depth = 0) {
+  if (depth > 2) return false;
+  const expr = unwrapTypeExpr(exprNode);
+  if (!expr || expr.type !== 'ObjectExpression') return false;
+  const props = (expr.properties || []).filter((p) => p.type === 'Property');
+  if (props.length === 0) return false;
+  return props.some((prop) => {
+    const val = unwrapTypeExpr(prop.value);
+    if (!val) return false;
+    if (val.type === 'Literal' && typeof val.value !== 'string') return false;
+    return isTrackableClassInit(val) || isTrackableClassMap(val, depth + 1);
+  });
+}
+
+function resolveObjectExpressionsFromNode(node, resolveVar, seenVars = new Set(), depth = 0) {
+  if (depth > 2) return [];
+  const expr = unwrapTypeExpr(node);
+  if (!expr) return [];
+  if (expr.type === 'ObjectExpression') return [expr];
+  if (expr.type === 'Identifier' && resolveVar && !seenVars.has(expr.name)) {
+    const binding = resolveVar(expr.name);
+    if (binding?.isClassMap) {
+      seenVars.add(expr.name);
+      const result = resolveObjectExpressionsFromNode(binding.init, resolveVar, seenVars, depth + 1);
+      seenVars.delete(expr.name);
+      return result;
+    }
+    return [];
+  }
+  if (expr.type === 'MemberExpression') {
+    const entries = resolveMemberLookupValues(expr, resolveVar, seenVars, depth + 1);
+    const out = [];
+    for (const entry of entries) {
+      out.push(...resolveObjectExpressionsFromNode(entry.value, resolveVar, seenVars, depth + 1));
+    }
+    return out;
+  }
+  return [];
+}
+
+function resolveMemberLookupValues(memberExpr, resolveVar, seenVars = new Set(), depth = 0) {
+  if (depth > 2) return [];
+  const objects = resolveObjectExpressionsFromNode(memberExpr.object, resolveVar, seenVars, depth);
+  if (objects.length === 0) return [];
+
+  let staticKey = null;
+  if (!memberExpr.computed && memberExpr.property?.type === 'Identifier') {
+    staticKey = memberExpr.property.name;
+  } else if (memberExpr.computed) {
+    staticKey = getStaticStringFromExpr(memberExpr.property);
+  }
+
+  const out = [];
+  for (const obj of objects) {
+    for (const prop of obj.properties || []) {
+      if (prop.type !== 'Property') continue;
+      const key = getPropertyKeyName(prop.key, prop.computed);
+      if (staticKey !== null) {
+        if (key === staticKey) {
+          out.push({ key, value: prop.value });
+        }
+      } else {
+        out.push({ key, value: prop.value });
+      }
+    }
+  }
+  return out;
+}
+
 function markNestedHelperCalls(node, visitorKeys, targetSet) {
   if (!node || typeof node !== 'object') return;
   if (
@@ -867,10 +936,18 @@ function extractClassGroupsFromExpr(exprNode, visitedCalls, groups = [], resolve
   if (expr.type === 'Identifier' && resolveVar) {
     if (seenVars.has(expr.name)) return groups;
     const binding = resolveVar(expr.name);
-    if (binding) {
+    if (binding && !binding.isClassMap) {
       seenVars.add(expr.name);
       extractClassGroupsFromExpr(binding.init, visitedCalls, groups, resolveVar, seenVars, overrideNode || exprNode);
       seenVars.delete(expr.name);
+    }
+    return groups;
+  }
+
+  if (expr.type === 'MemberExpression') {
+    const entries = resolveMemberLookupValues(expr, resolveVar, seenVars);
+    for (const entry of entries) {
+      extractClassGroupsFromExpr(entry.value, visitedCalls, groups, resolveVar, seenVars, overrideNode || entry.value);
     }
     return groups;
   }
@@ -1131,7 +1208,7 @@ function extractClassBranchesFromExpr(exprNode, opts = {}) {
   if (expr.type === 'Identifier') {
     if (resolveVar && !seenVars.has(expr.name)) {
       const binding = resolveVar(expr.name);
-      if (binding) {
+      if (binding && !binding.isClassMap) {
         seenVars.add(expr.name);
         const result = extractClassBranchesFromExpr(binding.init, childOpts);
         seenVars.delete(expr.name);
@@ -1139,6 +1216,26 @@ function extractClassBranchesFromExpr(exprNode, opts = {}) {
       }
     }
     return [{ text: '', node: reportNode }];
+  }
+
+  if (expr.type === 'MemberExpression') {
+    const entries = resolveMemberLookupValues(expr, resolveVar, seenVars);
+    if (entries.length === 0) return [{ text: '', node: reportNode }];
+    const out = [];
+    for (const entry of entries) {
+      if (skipInvertedBranches && entry.key && /^(?:inverted|spotlight|dark)$/i.test(entry.key)) {
+        continue;
+      }
+      const branches = extractClassBranchesFromExpr(entry.value, {
+        ...childOpts,
+        rootNode: entry.value,
+      });
+      for (const branch of branches) {
+        if (out.length >= MAX_CLASS_BRANCHES) return out;
+        out.push(branch);
+      }
+    }
+    return out.length > 0 ? out : [{ text: '', node: reportNode }];
   }
 
   const direct = getStaticStringFromExpr(expr);
@@ -1452,13 +1549,18 @@ function createClassRuleVisitor(context, { captureContext = null, onCheckExpr, c
       for (const decl of node.declarations || []) {
         if (decl.id?.type !== 'Identifier' || !decl.init) continue;
         const unwrapped = unwrapTypeExpr(decl.init);
-        if (!isTrackableClassInit(unwrapped)) continue;
+        const trackableInit = isTrackableClassInit(unwrapped);
+        const trackableMap = !trackableInit && isTrackableClassMap(unwrapped);
+        if (!trackableInit && !trackableMap) continue;
         const isHelperCall =
-          unwrapped?.type === 'CallExpression' && CLASS_HELPER_NAMES.has(getCalleeName(unwrapped.callee));
+          trackableInit &&
+          unwrapped?.type === 'CallExpression' &&
+          CLASS_HELPER_NAMES.has(getCalleeName(unwrapped.callee));
         const entry = {
           name: decl.id.name,
           init: decl.init,
           isHelperCall,
+          isClassMap: trackableMap,
           consumed: false,
           scopeChain: [...scopeStack],
           snapshot: captureContext ? captureContext() : null,

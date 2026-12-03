@@ -22,7 +22,7 @@
 import * as React from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { cn, composeClassName } from '@/lib/utils';
-import { getContrastInk } from '@/lib/contrast';
+import { getContrastInk, isValidCustomColor } from '@/lib/contrast';
 
 export type ChipVariant =
   | 'filled'
@@ -60,7 +60,7 @@ export interface ChipProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onSe
   removeLabel?: string;
   /** Disables interaction and reduces opacity */
   disabled?: boolean;
-  /** Optional user-supplied background color for dynamic tags; computes accessible foreground contrast automatically. */
+  /** Optional user-supplied background color (hex, rgb/rgba, oklch, or var(--token)); invalid values are ignored. */
   customColor?: string;
   className?: string | ((state: BaseButton.State) => string | undefined);
   children?: React.ReactNode;
@@ -100,9 +100,9 @@ const softStyles: Record<ChipColorRole, string> = {
 };
 
 const sizeStyles: Record<ChipSize, string> = {
-  sm: 'h-7 px-2.5 text-xs gap-1.5 [&>svg]:size-3.5 [&>[data-icon]]:size-3.5 [&_.material-symbols-outlined]:!text-[15px] [&_.material-symbols-outlined]:!leading-none',
-  md: 'h-8 px-3 text-xs gap-2 [&>svg]:size-4 [&>[data-icon]]:size-4 [&_.material-symbols-outlined]:!text-[17px] [&_.material-symbols-outlined]:!leading-none',
-  lg: 'h-9 px-3.5 text-sm gap-2 [&>svg]:size-4.5 [&>[data-icon]]:size-4.5 [&_.material-symbols-outlined]:!text-[19px] [&_.material-symbols-outlined]:!leading-none',
+  sm: 'h-7 px-2.5 text-xs gap-1.5 [&>svg]:size-3.5 [&>[data-icon]]:size-3.5 [&_.material-symbols-outlined]:text-[15px] [&_.material-symbols-outlined]:leading-none',
+  md: 'h-8 px-3 text-xs gap-2 [&>svg]:size-4 [&>[data-icon]]:size-4 [&_.material-symbols-outlined]:text-[17px] [&_.material-symbols-outlined]:leading-none',
+  lg: 'h-9 px-3.5 text-sm gap-2 [&>svg]:size-4.5 [&>[data-icon]]:size-4.5 [&_.material-symbols-outlined]:text-[19px] [&_.material-symbols-outlined]:leading-none',
 };
 
 export const Chip = React.forwardRef<HTMLElement, ChipProps>(
@@ -167,14 +167,15 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(
 
     const labelText = typeof children === 'string' ? children : '';
 
+    const validCustomColor = customColor && isValidCustomColor(customColor) ? customColor.trim() : undefined;
     const dynamicStyle:
       | (React.CSSProperties & { '--dynamic-bg'?: string; '--chip-ink'?: string })
-      | undefined = customColor
+      | undefined = validCustomColor
       ? {
-          '--dynamic-bg': customColor,
-          '--chip-ink': getContrastInk(customColor),
-          backgroundColor: customColor,
-          borderColor: customColor,
+          '--dynamic-bg': validCustomColor,
+          '--chip-ink': getContrastInk(validCustomColor),
+          backgroundColor: validCustomColor,
+          borderColor: validCustomColor,
           ...style,
         }
       : style;
@@ -216,7 +217,7 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(
       '[&_.material-symbols-outlined]:leading-none [&_.material-symbols-outlined]:shrink-0',
       sizeStyles[size],
       patternClass,
-      customColor && 'contrast-auto'
+      validCustomColor && 'contrast-auto'
     );
 
     const resolvedStaticClassName =

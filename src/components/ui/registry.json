@@ -237,6 +237,7 @@
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
+        "seany9915/eolas-ui/use-horizontal-scroll-fade",
         "seany9915/eolas-ui/separator"
       ],
       "files": [
@@ -460,6 +461,7 @@
         "seany9915/eolas-ui/trace",
         "seany9915/eolas-ui/reasoning",
         "seany9915/eolas-ui/tooltip",
+        "seany9915/eolas-ui/text-swap",
         "seany9915/eolas-ui/use-copy-to-clipboard",
         "seany9915/eolas-ui/utils",
         "seany9915/eolas-ui/chat-message-context"
@@ -1134,6 +1136,34 @@
       }
     },
     {
+      "name": "inline-citation-carousel",
+      "type": "registry:ui",
+      "title": "Inline Citation Carousel",
+      "description": "Inline Citation Carousel primitive. Companion carousel subcomponents for multi-source `<InlineCitation>` popovers, split out from `inline-citation.tsx` so single-source citations do not bundle Embla Carousel (`embla-carousel-react`).",
+      "categories": [
+        "clinical-ai"
+      ],
+      "registryDependencies": [
+        "seany9915/eolas-ui/button",
+        "seany9915/eolas-ui/icon",
+        "seany9915/eolas-ui/carousel",
+        "seany9915/eolas-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "inline-citation-carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inline-citation-carousel.tsx"
+        }
+      ],
+      "meta": {
+        "taxonomy": [
+          "Use inside `<InlineCitationCard>` when displaying swipeable multi-source citation decks.",
+          "Single-source citations and `<InlineCitation.Badge sources={[...]} />` do not require this module."
+        ]
+      }
+    },
+    {
       "name": "inline-citation",
       "type": "registry:ui",
       "title": "Inline Citation",
@@ -1149,7 +1179,6 @@
         "seany9915/eolas-ui/icon",
         "seany9915/eolas-ui/scroll-area",
         "seany9915/eolas-ui/skeleton",
-        "seany9915/eolas-ui/carousel",
         "seany9915/eolas-ui/utils"
       ],
       "files": [
@@ -1777,6 +1806,7 @@
       "registryDependencies": [
         "seany9915/eolas-ui/button",
         "seany9915/eolas-ui/icon",
+        "seany9915/eolas-ui/spinner",
         "seany9915/eolas-ui/tooltip",
         "seany9915/eolas-ui/attachment",
         "seany9915/eolas-ui/menu",
@@ -2679,6 +2709,7 @@
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
+        "seany9915/eolas-ui/use-horizontal-scroll-fade",
         "seany9915/eolas-ui/icon"
       ],
       "files": [

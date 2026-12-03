@@ -196,10 +196,15 @@ FieldControl.displayName = 'FieldControl';
 
 export interface FieldErrorProps extends React.ComponentPropsWithoutRef<typeof BaseField.Error> {
   errors?: Array<{ message?: string } | undefined>;
+  /**
+   * Reserves a single-line height slot (`min-h-5`) even when valid so validation errors
+   * do not push buttons below down. Recommended for compact forms (login, OTP, single-field).
+   */
+  reserveSpace?: boolean;
 }
 
 export const FieldError = React.forwardRef<HTMLDivElement, FieldErrorProps>(
-  ({ className, children, errors, match, render, ...props }, ref) => {
+  ({ className, children, errors, match, render, reserveSpace = false, ...props }, ref) => {
     const uniqueErrors = React.useMemo(() => {
       if (!errors?.length) return [];
       const seen = new Set<string>();
@@ -216,7 +221,9 @@ export const FieldError = React.forwardRef<HTMLDivElement, FieldErrorProps>(
 
     const hasErrorsProp = errors !== undefined;
     if (children === undefined && hasErrorsProp && uniqueErrors.length === 0) {
-      return null;
+      return reserveSpace ? (
+        <div data-slot="field-error-slot" className="min-h-5" aria-hidden="true" />
+      ) : null;
     }
 
     const isMultipleErrors = children === undefined && uniqueErrors.length > 1;
@@ -236,7 +243,7 @@ export const FieldError = React.forwardRef<HTMLDivElement, FieldErrorProps>(
             : undefined;
     const resolvedMatch = match ?? (hasErrorsProp && uniqueErrors.length > 0 ? true : undefined);
 
-    return (
+    const errorElement = (
       <BaseField.Error
         ref={ref}
         data-slot="field-error"
@@ -261,6 +268,14 @@ export const FieldError = React.forwardRef<HTMLDivElement, FieldErrorProps>(
       >
         {resolvedChildren}
       </BaseField.Error>
+    );
+
+    return reserveSpace ? (
+      <div data-slot="field-error-slot" className="min-h-5">
+        {errorElement}
+      </div>
+    ) : (
+      errorElement
     );
   }
 );
@@ -291,6 +306,8 @@ export interface FieldProps extends React.ComponentPropsWithoutRef<typeof BaseFi
   /** @deprecated Use `description` instead */
   hint?: React.ReactNode;
   error?: React.ReactNode;
+  /** Reserves a single-line height slot for `<FieldError>` to prevent submit-button layout shifts in compact forms. */
+  reserveErrorSpace?: boolean;
   required?: boolean;
   requiredLabel?: React.ReactNode;
   orientation?: FieldOrientation;
@@ -324,6 +341,35 @@ function hasFieldCompoundChildren(children: React.ReactNode): boolean {
   });
 }
 
+const REQUIRED_CONTROL_DISPLAY_NAMES = new Set([
+  'Input',
+  'Textarea',
+  'Select',
+  'SelectTrigger',
+  'Combobox',
+  'ComboboxInput',
+  'Autocomplete',
+  'AutocompleteInput',
+  'NumberField',
+  'NumberFieldRoot',
+  'NumberFieldInput',
+  'OTPField',
+  'OTPFieldInput',
+  'Checkbox',
+  'CheckboxRoot',
+  'CheckboxGroup',
+  'Radio',
+  'RadioRoot',
+  'RadioGroup',
+  'RadioGroupRoot',
+  'Switch',
+  'SwitchRoot',
+  'Slider',
+  'FieldControl',
+  'InputGroupInput',
+  'InputGroupTextarea',
+]);
+
 function canAcceptNativeRequired(child: React.ReactNode): child is React.ReactElement<{ required?: boolean }> {
   if (!React.isValidElement<{ required?: boolean }>(child)) return false;
   if (child.props.required !== undefined) return false;
@@ -331,8 +377,7 @@ function canAcceptNativeRequired(child: React.ReactNode): child is React.ReactEl
     return child.type === 'input' || child.type === 'select' || child.type === 'textarea';
   }
   const displayName = (child.type as { displayName?: string }).displayName;
-  if (displayName === 'InputGroup' || displayName === 'InputGroupRoot') return false;
-  return true;
+  return Boolean(displayName && REQUIRED_CONTROL_DISPLAY_NAMES.has(displayName));
 }
 
 const FieldComponent = React.forwardRef<HTMLDivElement, FieldProps>(
@@ -342,6 +387,7 @@ const FieldComponent = React.forwardRef<HTMLDivElement, FieldProps>(
       description,
       hint,
       error,
+      reserveErrorSpace = false,
       required,
       requiredLabel = '(required)',
       orientation = 'vertical',
@@ -418,7 +464,14 @@ const FieldComponent = React.forwardRef<HTMLDivElement, FieldProps>(
           </>
         )}
 
-        {!isCompoundUsage && (error ? <FieldError match={true}>{error}</FieldError> : <FieldError />)}
+        {!isCompoundUsage &&
+          (error ? (
+            <FieldError match={true} reserveSpace={reserveErrorSpace}>
+              {error}
+            </FieldError>
+          ) : (
+            <FieldError reserveSpace={reserveErrorSpace} />
+          ))}
       </FieldRoot>
     );
   }

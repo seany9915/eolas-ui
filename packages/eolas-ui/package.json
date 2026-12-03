@@ -1,6 +1,6 @@
 {
   "name": "@seany9915/eolas-ui",
-  "version": "7.5.1",
+  "version": "7.6.0",
   "description": "Eolas UI CLI - Base UI design system component distributor",
   "type": "module",
   "engines": {

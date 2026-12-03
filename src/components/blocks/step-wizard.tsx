@@ -259,8 +259,6 @@ export const StepWizard = React.forwardRef<HTMLDivElement, StepWizardProps>(
             ref={stepHeadingRef}
             tabIndex={-1}
             className="flex flex-col min-w-0 focus:outline-none"
-            aria-live="polite"
-            aria-atomic="true"
           >
             {isEmbedded ? (
               <TitleTag className="font-heading text-lg font-semibold leading-snug text-on-surface text-balance">

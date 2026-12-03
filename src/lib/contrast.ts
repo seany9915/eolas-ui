@@ -146,6 +146,25 @@ function wcagContrastRatio(l1: number, l2: number): number {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
+const CSS_CUSTOM_PROP_RE = /^var\(\s*--[a-zA-Z0-9_-]+(?:\s*,\s*[^;{}()]+)?\s*\)$/;
+
+/**
+ * Returns true when `color` is a parsable hex, `rgb()`/`rgba()`, or `oklch()` literal.
+ */
+export function isParsableColor(color: string): boolean {
+  return Boolean(parseColorToLinear(color));
+}
+
+/**
+ * Returns true when `color` is a parsable literal color (hex, `rgb()`/`rgba()`, `oklch()`)
+ * or a safe CSS custom property reference (`var(--token)`).
+ */
+export function isValidCustomColor(color: string): boolean {
+  const trimmed = color.trim();
+  if (!trimmed) return false;
+  return isParsableColor(trimmed) || CSS_CUSTOM_PROP_RE.test(trimmed);
+}
+
 /**
  * Computes a high-contrast fallback text color (`#1C1A18` or `#ffffff`) for a hex, rgb(a), or oklch background.
  * For translucent colors (`alpha < 1`), pass `backdropColor` to composite against; without a backdrop,

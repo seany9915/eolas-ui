@@ -508,7 +508,9 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
                 data-slot="app-shell-main"
                 className={cn(
                   '@container flex-1 flex flex-col min-h-0 bg-background focus:outline-none',
-                  scrollArea ? 'overflow-clip' : 'overflow-y-auto overscroll-contain',
+                  scrollArea
+                    ? 'overflow-clip'
+                    : cn('overflow-y-auto overscroll-contain', !embedded && 'scrollbar-stable'),
                   hasDockedSidebar && 'rounded-ss-lg border-t border-s border-outline-variant',
                   !scrollArea && mobileScrollPbClass
                 )}

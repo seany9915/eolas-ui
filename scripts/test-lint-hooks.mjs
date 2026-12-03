@@ -714,6 +714,28 @@ try {
         return <div className="absolute inset-0 bg-on-surface/40" />;
       }
     `,
+    'src/lookup-map-bad.tsx': `
+      const cn = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(' ');
+      const sizeStyles: Record<'sm' | 'md', string> = {
+        sm: '!text-xs uppercase',
+        md: 'transition-all',
+      };
+      export function BadLookupMap({ size, kind }: { size: 'sm' | 'md'; kind: 'a' }) {
+        return (
+          <div className={cn(sizeStyles[size])}>
+            <span className={({ a: 'bg-primary-container border-primary text-primary' })[kind]}>Hi</span>
+          </div>
+        );
+      }
+    `,
+    'src/lookup-map-non-class-ok.tsx': `
+      const LABELS = {
+        title: 'uppercase transition-all !text-xs',
+      };
+      export function GoodDataMap() {
+        return <div>{LABELS.title}</div>;
+      }
+    `,
   };
 
   for (const [relPath, content] of Object.entries(fixtures)) {
@@ -859,6 +881,16 @@ try {
       rulesForFile(diagnostics, 'src/uppercase-var-bad.tsx').includes('eolas(no-uppercase)'),
       'expected const cls = "uppercase" used in JSX className to be flagged'
     );
+  });
+
+  test('Record<K, string> and inline lookup maps checked across class rules without flagging data maps', () => {
+    const mapRules = rulesForFile(diagnostics, 'src/lookup-map-bad.tsx');
+    assert.ok(mapRules.includes('eolas(no-important)'), `expected eolas(no-important) on lookup map, got ${mapRules}`);
+    assert.ok(mapRules.includes('eolas(no-uppercase)'), `expected eolas(no-uppercase) on lookup map, got ${mapRules}`);
+    assert.ok(mapRules.includes('eolas(no-transition-all)'), `expected eolas(no-transition-all) on lookup map, got ${mapRules}`);
+    assert.ok(mapRules.includes('eolas(no-triple-tint)'), `expected eolas(no-triple-tint) on inline lookup map, got ${mapRules}`);
+    const dataRules = rulesForFile(diagnostics, 'src/lookup-map-non-class-ok.tsx');
+    assert.equal(dataRules.length, 0, `expected 0 errors on non-class data object, got ${dataRules}`);
   });
 
   test('no-transition-all catches transition-[all] and underscore/comma arbitrary forms without false-positives', () => {

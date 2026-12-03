@@ -19,6 +19,7 @@ import * as React from 'react';
 import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group';
 import { Toggle as BaseToggle } from '@base-ui/react/toggle';
 import { cn, resolveNativeButton } from '@/lib/utils';
+import { useHorizontalScrollFade } from '@/lib/use-horizontal-scroll-fade';
 import { Icon } from './icon';
 
 /**
@@ -47,6 +48,7 @@ const ToggleGroupContext = React.createContext<ToggleGroupContextValue>({
 export interface ToggleGroupItemProps<Value extends string = string>
   extends Omit<React.ComponentPropsWithoutRef<typeof BaseToggle>, 'children' | 'value'> {
   value: Value;
+  /** @deprecated Use standard `aria-label` instead. Retained for backward compatibility. */
   ariaLabel?: string;
   'aria-label'?: string;
   children?: React.ReactNode;
@@ -78,7 +80,7 @@ function ToggleGroupItemInner<Value extends string = string>(
     const effectiveSize = size ?? groupContext.size;
     const isSpaced = groupContext.spacing > 0;
     const isVertical = groupContext.orientation === 'vertical';
-    const label = ariaLabel ?? ariaLabelProp;
+    const label = ariaLabelProp ?? ariaLabel;
 
     // Synchronize horizontal outer tray height (p-1 + 1px border = +10px) with 44px/48px/56px sibling controls.
     // Enforce >= 44px horizontal floor (`min-w-11`) and vertical-only `::after` hit-target expansion on compact
@@ -86,15 +88,15 @@ function ToggleGroupItemInner<Value extends string = string>(
     // Vertical trays have no sibling height-synchrony constraint and use real 44px+ height to avoid stacked overlap.
     const sizeClasses = isSpaced
       ? {
-          sm: 'h-11 px-3.5 min-w-11 min-h-11 text-xs gap-1.5',
-          md: 'h-12 px-4.5 min-w-12 min-h-12 text-sm gap-2',
-          lg: 'h-14 px-6 min-w-14 min-h-14 text-base gap-2.5',
+          sm: 'min-h-11 px-3.5 py-2 min-w-11 text-xs gap-1.5',
+          md: 'min-h-12 px-4.5 py-2.5 min-w-12 text-sm gap-2',
+          lg: 'min-h-14 px-6 py-3 min-w-14 text-base gap-2.5',
         }[effectiveSize]
       : isVertical
         ? {
-            sm: 'min-h-11 h-11 px-3 min-w-11 text-xs gap-1.5',
-            md: 'min-h-11 h-11 px-4 min-w-11 text-sm gap-2',
-            lg: 'min-h-12 h-12 px-5 min-w-12 text-base gap-2.5',
+            sm: 'min-h-11 px-3 py-2 min-w-11 text-xs gap-1.5',
+            md: 'min-h-11 px-4 py-2 min-w-11 text-sm gap-2',
+            lg: 'min-h-12 px-5 py-2.5 min-w-12 text-base gap-2.5',
           }[effectiveSize]
         : {
             sm: "relative self-stretch min-h-[34px] py-1.5 px-3 min-w-11 text-xs gap-1.5 after:absolute after:inset-x-0 after:inset-y-[min(0px,calc((100%-44px)/2))] after:content-['']",
@@ -104,6 +106,7 @@ function ToggleGroupItemInner<Value extends string = string>(
 
     const baseItemClasses = cn(
       'inline-flex items-center justify-center font-label font-semibold cursor-pointer select-none',
+      isVertical ? 'max-w-full' : 'shrink-0 whitespace-nowrap',
       'transition-[color,background-color,border-color,transform] duration-[var(--duration-quick)] ease-[var(--ease-standard)]',
       'active:scale-[var(--scale-tiny)] motion-reduce:transform-none motion-reduce:transition-none',
       sizeClasses,
@@ -169,6 +172,7 @@ interface BaseToggleGroupCommonProps<Value extends string = string>
   size?: ToggleGroupSize;
   /** Spacing multiplier between toggle items (0 = unified segmented tray; >0 = separated rounded items with Tailwind spacing scale gap). */
   spacing?: number;
+  /** @deprecated Use standard `aria-label` instead. Retained for backward compatibility. */
   ariaLabel?: string;
   'aria-label'?: string;
   items?: ToggleGroupItemData<Value>[];
@@ -226,7 +230,7 @@ function ToggleGroupComponentInner<Value extends string = string>(
     const isSingleStringMode = type === 'single';
     const isMultipleMode = multiple ?? (type === 'multiple');
     const label =
-      ariaLabel ?? ariaLabelProp ?? (domProps['aria-labelledby'] ? undefined : 'Toggle selection group');
+      ariaLabelProp ?? ariaLabel ?? (domProps['aria-labelledby'] ? undefined : 'Toggle selection group');
 
     // Normalize value into Base UI array contract
     const normalizedValue = React.useMemo(() => {
@@ -277,6 +281,11 @@ function ToggleGroupComponentInner<Value extends string = string>(
           : ({ '--toggle-spacing': spacing, ...style } as React.CSSProperties)
         : style;
 
+    const enableScrollShadow = spacing === 0 && orientation === 'horizontal';
+    const { ref: groupRef } = useHorizontalScrollFade<HTMLDivElement>(ref, {
+      disabled: !enableScrollShadow,
+    });
+
     const toggleGroupContextValue = React.useMemo(
       () => ({ variant, size, orientation, multiple: isMultipleMode, spacing }),
       [variant, size, orientation, isMultipleMode, spacing]
@@ -285,7 +294,7 @@ function ToggleGroupComponentInner<Value extends string = string>(
     return (
       <ToggleGroupContext.Provider value={toggleGroupContextValue}>
         <BaseToggleGroup
-          ref={ref}
+          ref={groupRef}
           data-slot="toggle-group"
           data-spacing={spacing}
           value={normalizedValue}
@@ -302,17 +311,17 @@ function ToggleGroupComponentInner<Value extends string = string>(
               spacing > 0
                 ? 'inline-flex w-fit max-w-full flex-wrap gap-[calc(var(--spacing)*var(--toggle-spacing))] select-none'
                 : cn(
-                    'inline-flex w-fit max-w-full flex-wrap p-1 rounded select-none bg-surface-container-high border border-outline-variant',
+                    'inline-flex w-fit max-w-full p-1 rounded select-none bg-surface-container-high border border-outline-variant gap-1',
                     orientation === 'vertical'
-                      ? 'gap-1'
+                      ? 'flex-wrap'
                       : cn(
-                          'gap-x-1 gap-y-2',
+                          'flex-nowrap overflow-x-auto overflow-y-hidden scrollbar-none scroll-shadow-x',
                           size === 'sm' && 'min-h-11',
                           size === 'md' && 'min-h-12',
                           size === 'lg' && 'min-h-14'
                         )
                   ),
-              orientation === 'vertical' ? 'flex-col items-stretch w-max' : 'flex-row items-stretch',
+              orientation === 'vertical' ? 'flex-col items-stretch w-max max-w-full' : 'flex-row items-stretch',
               typeof className === 'function' ? className(state) : className
             )
           }

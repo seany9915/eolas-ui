@@ -75,6 +75,7 @@ import {
 } from '@tanstack/react-table';
 
 import { cn } from '@/lib/utils';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 import {
   Table,
   TableHeader,
@@ -269,7 +270,7 @@ export function DataTableRowActions<TData extends RowData>({
           <Menu.Group>
             {actions.map((action, idx) => (
               <React.Fragment key={action.id || action.label || idx}>
-                {action.destructive && idx > 0 && <Menu.Separator />}
+                {action.destructive && idx > 0 && !actions[idx - 1]?.destructive && <Menu.Separator />}
                 <Menu.Item
                   destructive={action.destructive}
                   disabled={action.disabled}
@@ -723,11 +724,15 @@ export interface DataTablePaginationProps<TData extends RowData>
 export function DataTablePagination<TData extends RowData>({
   table,
   pageSizeOptions = [10, 20, 30, 40, 50],
-  showSelectedCount = true,
+  showSelectedCount,
   className,
   ...props
 }: DataTablePaginationProps<TData>) {
   const pageSizeId = React.useId();
+  const hasSelectionColumn = Boolean(
+    table.getColumn('select') || table.getAllLeafColumns().some((col) => col.id === 'select')
+  );
+  const effectiveShowSelectedCount = showSelectedCount ?? hasSelectionColumn;
   const selectedCount = table.getFilteredSelectedRowModel().rows.length;
   const totalCount = table.getFilteredRowModel().rows.length;
   const rawPageCount = table.getPageCount();
@@ -740,7 +745,7 @@ export function DataTablePagination<TData extends RowData>({
       {...props}
     >
       <div className="flex flex-col @2xl:flex-row items-center justify-between gap-4 py-2 px-1 w-full">
-        {showSelectedCount && (
+        {effectiveShowSelectedCount && (
           <div className="font-sans text-sm text-on-surface-variant tabular-nums flex-1 select-none">
             {selectedCount} of {totalCount} {totalCount === 1 ? 'row' : 'rows'} selected.
           </div>
@@ -846,7 +851,7 @@ export interface DataTableProps<TData extends RowData> {
   showPagination?: boolean;
   /** Whether to display the column visibility options button in the toolbar. Defaults to true. */
   showColumnVisibility?: boolean;
-  /** Whether to show the row selection count in the pagination footer. Defaults to true. */
+  /** Whether to show the row selection count in the pagination footer. Defaults to true when a 'select' column or `onSelectionChange` is present, false otherwise. */
   showSelectedCount?: boolean;
   /** Initial page size. Defaults to 10. */
   pageSize?: number;
@@ -910,7 +915,7 @@ function useTableStateHandler<T>(
 ): OnChangeFn<T> {
   const latestValueRef = React.useRef(currentValue);
   const onChangeRef = React.useRef(onChange);
-  React.useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     latestValueRef.current = currentValue;
     onChangeRef.current = onChange;
   });
@@ -918,8 +923,8 @@ function useTableStateHandler<T>(
   return React.useCallback(
     (updater) => {
       const nextValue = updater instanceof Function ? updater(latestValueRef.current) : updater;
-      latestValueRef.current = nextValue;
       if (!isControlled) {
+        latestValueRef.current = nextValue;
         setInternal(nextValue);
       }
       onChangeRef.current?.(nextValue);
@@ -969,7 +974,7 @@ function DataTableView<TData extends RowData>({
   showToolbar = true,
   showPagination = true,
   showColumnVisibility = true,
-  showSelectedCount = true,
+  showSelectedCount,
   pageSizeOptions = [10, 20, 30, 40, 50],
   onSelectionChange,
   onRowClick,
@@ -1182,7 +1187,7 @@ function DataTableView<TData extends RowData>({
         <DataTablePagination
           table={table}
           pageSizeOptions={pageSizeOptions}
-          showSelectedCount={showSelectedCount}
+          showSelectedCount={showSelectedCount ?? (onSelectionChange ? true : undefined)}
         />
       )}
     </div>

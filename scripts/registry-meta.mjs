@@ -98,6 +98,7 @@ export const CATEGORY_MAP = {
   'code-block': 'clinical-ai',
   sources: 'clinical-ai',
   'inline-citation': 'clinical-ai',
+  'inline-citation-carousel': 'clinical-ai',
   'suggestion-chips': 'clinical-ai',
   'model-selector': 'clinical-ai',
   tool: 'clinical-ai',

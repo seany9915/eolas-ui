@@ -53,9 +53,9 @@ const variantStyles: Record<ToggleVariant, string> = {
 };
 
 const sizeStyles: Record<ToggleSize, string> = {
-  sm: 'h-11 px-3.5 min-w-[44px] min-h-[44px] text-xs gap-1.5 rounded',
-  md: 'h-12 px-4.5 min-w-[48px] min-h-[48px] text-sm gap-2 rounded',
-  lg: 'h-14 px-6 min-w-[56px] min-h-[56px] text-base gap-2.5 rounded',
+  sm: 'min-h-11 px-3.5 py-2 min-w-[44px] text-xs gap-1.5 rounded',
+  md: 'min-h-12 px-4.5 py-2.5 min-w-[48px] text-sm gap-2 rounded',
+  lg: 'min-h-14 px-6 py-3 min-w-[56px] text-base gap-2.5 rounded',
 };
 
 function ToggleComponentInner<Value extends string = string>(
@@ -93,7 +93,7 @@ function ToggleComponentInner<Value extends string = string>(
       nativeButton={resolveNativeButton(render, nativeButton)}
       className={(state) =>
         cn(
-          'inline-flex items-center justify-center font-label font-semibold cursor-pointer select-none',
+          'inline-flex items-center justify-center shrink-0 whitespace-nowrap font-label font-semibold cursor-pointer select-none',
           'transition-[color,background-color,border-color,transform] duration-[var(--duration-quick)] ease-[var(--ease-standard)]',
           'active:scale-[var(--scale-small)] motion-reduce:transform-none motion-reduce:transition-none',
           'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus-visible:z-10',

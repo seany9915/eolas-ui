@@ -595,7 +595,7 @@ function ComboboxComponentInner<
               </ComboboxChips>
             );
           })()}
-          <div className="flex items-center gap-1.5 pe-2 shrink-0">
+          <div className="flex items-center gap-2 pe-1.5 shrink-0">
             {clearable && <ComboboxClear disabled={disabled || readOnly} />}
             <ComboboxTrigger disabled={disabled} />
           </div>
@@ -730,7 +730,7 @@ export const ComboboxTrigger = React.forwardRef<
                     'inline-flex items-center justify-between gap-2 rounded border border-outline bg-surface text-on-surface font-sans hover:border-on-surface-variant/80 hover:bg-state-hover focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer disabled:bg-surface-container-low disabled:border-outline-variant disabled:text-on-surface-variant/60 disabled:cursor-not-allowed',
                     triggerSizeClasses[size]
                   )
-                : 'relative self-center shrink-0 size-8 min-w-[32px] min-h-[32px] rounded-sm flex items-center justify-center after:absolute after:-inset-y-1.5 after:-inset-x-0.5 after:content-[\'\'] text-on-surface-variant hover:text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40',
+                : 'relative self-center shrink-0 size-9 min-w-[36px] min-h-[36px] rounded-sm flex items-center justify-center after:absolute after:-inset-1 after:content-[\'\'] text-on-surface-variant hover:text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40',
               className
             )
       }
@@ -900,7 +900,7 @@ export const ComboboxClear = React.forwardRef<
       render
         ? className
         : composeClassName(
-            'relative self-center shrink-0 size-8 min-w-[32px] min-h-[32px] rounded-full flex items-center justify-center after:absolute after:-inset-y-1.5 after:-inset-x-0.5 after:content-[\'\'] text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40',
+            'relative self-center shrink-0 size-9 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center after:absolute after:-inset-1 after:content-[\'\'] text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40',
             className
           )
     }

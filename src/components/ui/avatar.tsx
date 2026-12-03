@@ -16,7 +16,7 @@ import * as React from 'react';
 import { Avatar as BaseAvatar } from '@base-ui/react/avatar';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { cn, composeClassName, resolveNativeButton } from '@/lib/utils';
-import { getContrastInk } from '@/lib/contrast';
+import { getContrastInk, isValidCustomColor } from '@/lib/contrast';
 
 export type AvatarSize = 'sm' | 'md' | 'lg';
 
@@ -50,7 +50,7 @@ function takeTwoGraphemes(text: string): string {
 
 export interface AvatarRootProps extends React.ComponentPropsWithoutRef<typeof BaseAvatar.Root> {
   size?: AvatarSize;
-  /** Optional user-supplied background color for initials/fallback avatars; computes accessible foreground contrast automatically. */
+  /** Optional user-supplied background color (hex, rgb/rgba, oklch, or var(--token)); invalid values are ignored. */
   customColor?: string;
   children?: React.ReactNode;
 }
@@ -63,12 +63,13 @@ export const AvatarRoot = React.forwardRef<HTMLSpanElement, AvatarRootProps>(({
   children,
   ...props
 }, ref) => {
-  const dynamicStyle: AvatarRootProps['style'] = customColor
+  const validCustomColor = customColor && isValidCustomColor(customColor) ? customColor.trim() : undefined;
+  const dynamicStyle: AvatarRootProps['style'] = validCustomColor
     ? (() => {
         const baseDynamic: React.CSSProperties & { '--dynamic-bg'?: string; '--chip-ink'?: string } = {
-          '--dynamic-bg': customColor,
-          '--chip-ink': getContrastInk(customColor),
-          backgroundColor: customColor,
+          '--dynamic-bg': validCustomColor,
+          '--chip-ink': getContrastInk(validCustomColor),
+          backgroundColor: validCustomColor,
           borderColor: 'transparent',
         };
         return typeof style === 'function'
@@ -90,7 +91,7 @@ export const AvatarRoot = React.forwardRef<HTMLSpanElement, AvatarRootProps>(({
           cn(
             'group/avatar relative inline-flex items-center justify-center rounded-full select-none shrink-0',
             'bg-surface-container-high text-on-surface font-label font-semibold border border-outline-variant',
-            customColor && 'contrast-auto',
+            validCustomColor && 'contrast-auto',
             sizeClasses[size]
           ),
           className

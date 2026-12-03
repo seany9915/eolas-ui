@@ -44,15 +44,28 @@ export const NumberPopInDemo: React.FC<ComponentDemoProps> = () => {
 
 export const TextSwapDemo: React.FC<ComponentDemoProps> = () => {
   const [idx, setIdx] = React.useState(0);
+  const [copied, setCopied] = React.useState(false);
   const states = ['Initial Practice', 'Review Needed', 'Goal Completed'];
+  const copyStates = ['Copy link', 'Copied!'];
+
+  const handleCopy = () => {
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  };
+
   return (
     <div className="flex flex-col items-center justify-center gap-6 py-8">
       <div className="font-heading text-lg font-bold text-on-surface">
-        <TextSwap>{states[idx]}</TextSwap>
+        <TextSwap states={states}>{states[idx]}</TextSwap>
       </div>
-      <Button size="sm" variant="soft" onClick={() => setIdx((i) => (i + 1) % states.length)}>
-        Cycle Status State
-      </Button>
+      <div className="flex items-center gap-3">
+        <Button size="sm" variant="soft" onClick={() => setIdx((i) => (i + 1) % states.length)}>
+          Cycle Status State
+        </Button>
+        <Button size="sm" variant="outline" colorRole="neutral" onClick={handleCopy}>
+          <TextSwap states={copyStates}>{copied ? 'Copied!' : 'Copy link'}</TextSwap>
+        </Button>
+      </div>
     </div>
   );
 };

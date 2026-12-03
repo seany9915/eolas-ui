@@ -17,6 +17,7 @@
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 import { cn, composeClassName } from '@/lib/utils';
+import { useHorizontalScrollFade } from '@/lib/use-horizontal-scroll-fade';
 import { Separator } from './separator';
 
 export interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -30,6 +31,9 @@ const ButtonGroupContext = React.createContext<{ orientation: 'horizontal' | 've
 export const ButtonGroupRoot = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
   ({ className, orientation = 'horizontal', children, ...props }, ref) => {
     const isHorizontal = orientation === 'horizontal';
+    const { ref: groupRef } = useHorizontalScrollFade<HTMLDivElement>(ref, {
+      disabled: !isHorizontal,
+    });
 
     const buttonGroupContextValue = React.useMemo(
       () => ({ orientation }),
@@ -39,7 +43,7 @@ export const ButtonGroupRoot = React.forwardRef<HTMLDivElement, ButtonGroupProps
     return (
       <ButtonGroupContext.Provider value={buttonGroupContextValue}>
         <div
-          ref={ref}
+          ref={groupRef}
           role="group"
           data-slot="button-group"
           data-orientation={orientation}
@@ -47,7 +51,7 @@ export const ButtonGroupRoot = React.forwardRef<HTMLDivElement, ButtonGroupProps
             'inline-flex isolate',
             isHorizontal
               ? [
-                  'flex-row max-w-full overflow-x-auto scrollbar-none p-1 -m-1 [&>*:not(:first-child)]:-ms-px [&>*[class*="border-2"]:not(:first-child)]:-ms-0.5',
+                  'flex-row max-w-full overflow-x-auto scrollbar-none scroll-fade-x p-1 -m-1 [&>*:not(:first-child)]:-ms-px [&>*[class*="border-2"]:not(:first-child)]:-ms-0.5',
                   // Allow wrapper children (e.g. Input) to shrink without overriding explicit caller widths
                   '[&>[data-slot=input-wrapper]]:min-w-0',
                   // Horizontal fused edges: collapse inner corners while preserving outer radius (including wrapped Input)
@@ -121,9 +125,9 @@ export interface ButtonGroupTextProps extends React.HTMLAttributes<HTMLDivElemen
 }
 
 const textSizeClasses: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'min-h-[44px] h-11 px-3 text-xs',
-  md: 'min-h-[48px] h-12 px-4 text-sm',
-  lg: 'min-h-[56px] h-14 px-5 text-sm',
+  sm: 'min-h-11 px-3 py-2 text-xs',
+  md: 'min-h-12 px-4 py-2.5 text-sm',
+  lg: 'min-h-14 px-5 py-3 text-sm',
 };
 
 export const ButtonGroupText = React.forwardRef<HTMLDivElement, ButtonGroupTextProps>(
@@ -135,7 +139,7 @@ export const ButtonGroupText = React.forwardRef<HTMLDivElement, ButtonGroupTextP
       props: {
         'data-slot': 'button-group-text',
         className: cn(
-          'flex items-center justify-center rounded font-label font-medium text-on-surface-variant bg-surface-container-low border border-outline select-none',
+          'flex items-center justify-center shrink-0 whitespace-nowrap rounded font-label font-medium text-on-surface-variant bg-surface-container-low border border-outline select-none',
           textSizeClasses[size],
           className
         ),

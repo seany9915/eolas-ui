@@ -25,6 +25,7 @@
 import * as React from 'react';
 import { Button } from './button';
 import { Icon } from './icon';
+import { Spinner } from './spinner';
 import { Tooltip } from './tooltip';
 import {
   Attachment,
@@ -51,6 +52,7 @@ import {
 } from './attachment';
 import {
   Menu,
+  MenuTrigger,
   MenuContent,
   MenuGroup,
   MenuGroupLabel,
@@ -105,6 +107,65 @@ const PromptInputRoot = React.forwardRef<HTMLDivElement, PromptInputRootProps>(
   }
 );
 PromptInputRoot.displayName = 'PromptInput.Root';
+
+export interface PromptInputHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
+  children?: React.ReactNode;
+  className?: string;
+}
+
+const PromptInputHeader = React.forwardRef<HTMLDivElement, PromptInputHeaderProps>(
+  ({ children, className, ...props }, ref) => (
+    <InputGroupAddon
+      ref={ref}
+      align="block-start"
+      data-slot="prompt-input-header"
+      className={cn('px-0.5 pt-0 pb-1.5', className)}
+      {...props}
+    >
+      {children}
+    </InputGroupAddon>
+  )
+);
+PromptInputHeader.displayName = 'PromptInput.Header';
+
+export interface PromptInputBodyProps extends React.HTMLAttributes<HTMLDivElement> {
+  children?: React.ReactNode;
+  className?: string;
+}
+
+const PromptInputBody = React.forwardRef<HTMLDivElement, PromptInputBodyProps>(
+  ({ children, className, ...props }, ref) => (
+    <div
+      ref={ref}
+      data-slot="prompt-input-body"
+      className={cn('flex flex-col flex-1 min-w-0 w-full', className)}
+      {...props}
+    >
+      {children}
+    </div>
+  )
+);
+PromptInputBody.displayName = 'PromptInput.Body';
+
+export interface PromptInputButtonProps extends InputGroupButtonProps {
+  /** Optional tooltip content shown on hover and keyboard focus. */
+  tooltip?: React.ReactNode;
+}
+
+const PromptInputButton = React.forwardRef<HTMLButtonElement, PromptInputButtonProps>(
+  ({ tooltip, ...props }, ref) => {
+    const button = <InputGroupButton ref={ref} {...props} />;
+    if (tooltip) {
+      return (
+        <Tooltip content={tooltip} disabled={props.disabled}>
+          {button}
+        </Tooltip>
+      );
+    }
+    return button;
+  }
+);
+PromptInputButton.displayName = 'PromptInput.Button';
 
 export interface PromptInputAttachmentsProps extends AttachmentGroupProps {
   children?: React.ReactNode;
@@ -301,6 +362,25 @@ const PromptInputActions = React.forwardRef<HTMLDivElement, PromptInputActionsPr
 );
 PromptInputActions.displayName = 'PromptInput.Actions';
 
+export interface PromptInputToolsProps extends React.HTMLAttributes<HTMLDivElement> {
+  children?: React.ReactNode;
+  className?: string;
+}
+
+const PromptInputTools = React.forwardRef<HTMLDivElement, PromptInputToolsProps>(
+  ({ children, className, ...props }, ref) => (
+    <div
+      ref={ref}
+      data-slot="prompt-input-tools"
+      className={cn('flex flex-wrap items-center gap-1.5 min-w-0', className)}
+      {...props}
+    >
+      {children}
+    </div>
+  )
+);
+PromptInputTools.displayName = 'PromptInput.Tools';
+
 export interface PromptInputActionProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
   className?: string;
@@ -397,27 +477,28 @@ export const PromptInputModelSelect = React.forwardRef<HTMLButtonElement, Prompt
     }
 
     return (
-      <Menu
-        trigger={
-          <Button
-            ref={ref}
-            variant="text"
-            colorRole="neutral"
-            size="sm"
-            disabled={disabled}
-            aria-label={`Current model: ${displayName}`}
-            className={cn(
-              'relative h-8 min-h-[32px] px-2.5 text-xs font-semibold gap-1.5 rounded-full text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
-              className
-            )}
-            {...props}
-          >
-            <Icon name={currentModel?.icon || 'smart_toy'} size="xs" className="text-secondary shrink-0" aria-hidden="true" />
-            <span className="truncate max-w-[120px]">{displayName}</span>
-            <Icon name="expand_more" size="xs" className="text-on-surface-variant/70 shrink-0" aria-hidden="true" />
-          </Button>
-        }
-      >
+      <Menu>
+        <MenuTrigger
+          render={
+            <Button
+              ref={ref}
+              variant="text"
+              colorRole="neutral"
+              size="sm"
+              disabled={disabled}
+              aria-label={`Current model: ${displayName}`}
+              className={cn(
+                'relative h-8 min-h-[32px] px-2.5 text-xs font-semibold gap-1.5 rounded-full text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
+                className
+              )}
+              {...props}
+            >
+              <Icon name={currentModel?.icon || 'smart_toy'} size="xs" className="text-secondary shrink-0" aria-hidden="true" />
+              <span className="truncate max-w-[120px]">{displayName}</span>
+              <Icon name="expand_more" size="xs" className="text-on-surface-variant/70 shrink-0" aria-hidden="true" />
+            </Button>
+          }
+        />
         <MenuContent side="top" align="start" className="w-68 max-w-[var(--available-width)] p-1.5">
           <MenuRadioGroup value={model} onValueChange={(val) => onModelChange(val as string)}>
             {Object.entries(grouped).map(([provider, items]) => (
@@ -520,43 +601,44 @@ export const PromptInputEffort = React.forwardRef<HTMLButtonElement, PromptInput
     }
 
     return (
-      <Menu
-        trigger={
-          <Button
-            ref={ref}
-            variant={isThinkingActive ? 'soft' : 'text'}
-            colorRole={isThinkingActive ? 'secondary' : 'neutral'}
-            size="sm"
-            disabled={disabled}
-            aria-label={buttonLabel}
-            className={cn(
-              'relative h-8 min-h-[32px] px-2.5 text-xs font-semibold gap-1.5 rounded-full transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
-              !isThinkingActive && 'text-on-surface-variant hover:text-on-surface hover:bg-state-hover',
-              className
-            )}
-            onClick={onClick}
-            {...props}
-          >
-            <Icon
-              name="psychology"
-              size="xs"
-              className={cn('shrink-0', isThinkingActive ? 'text-secondary' : 'text-on-surface-variant/70')}
-              aria-hidden="true"
-            />
-            <span className="truncate">
-              {isThinkingActive ? (
-                <>
-                  <span className="hidden @sm:inline">{label}: </span>
-                  <span>{displayValue}</span>
-                </>
-              ) : (
-                label
+      <Menu>
+        <MenuTrigger
+          render={
+            <Button
+              ref={ref}
+              variant={isThinkingActive ? 'soft' : 'text'}
+              colorRole={isThinkingActive ? 'secondary' : 'neutral'}
+              size="sm"
+              disabled={disabled}
+              aria-label={buttonLabel}
+              className={cn(
+                'relative h-8 min-h-[32px] px-2.5 text-xs font-semibold gap-1.5 rounded-full transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
+                !isThinkingActive && 'text-on-surface-variant hover:text-on-surface hover:bg-state-hover',
+                className
               )}
-            </span>
-            <Icon name="expand_more" size="xs" className="shrink-0 opacity-70" aria-hidden="true" />
-          </Button>
-        }
-      >
+              onClick={onClick}
+              {...props}
+            >
+              <Icon
+                name="psychology"
+                size="xs"
+                className={cn('shrink-0', isThinkingActive ? 'text-secondary' : 'text-on-surface-variant/70')}
+                aria-hidden="true"
+              />
+              <span className="truncate">
+                {isThinkingActive ? (
+                  <>
+                    <span className="hidden @sm:inline">{label}: </span>
+                    <span>{displayValue}</span>
+                  </>
+                ) : (
+                  label
+                )}
+              </span>
+              <Icon name="expand_more" size="xs" className="shrink-0 opacity-70" aria-hidden="true" />
+            </Button>
+          }
+        />
         <MenuContent side="top" align="start" className="w-56 max-w-[var(--available-width)] p-1.5">
           <MenuRadioGroup value={effort || ''} onValueChange={(val) => onEffortChange?.(val as string)}>
             <MenuGroup>
@@ -845,8 +927,12 @@ export const PromptInputCharacterCount = React.forwardRef<HTMLSpanElement, Promp
 );
 PromptInputCharacterCount.displayName = 'PromptInput.CharacterCount';
 
+export type PromptInputChatStatus = 'submitted' | 'streaming' | 'ready' | 'error';
+
 export interface PromptInputSubmitProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   isLoading?: boolean;
+  /** Optional AI SDK chat status (`'submitted' | 'streaming' | 'ready' | 'error'`). Activates stop state while submitted/streaming. */
+  status?: PromptInputChatStatus;
   disabled?: boolean;
   onStop?: () => void;
   onSubmit?: () => void;
@@ -861,22 +947,52 @@ const PromptInputSubmit = React.forwardRef<HTMLButtonElement, PromptInputSubmitP
   (
     {
       isLoading = false,
+      status,
       disabled = false,
       onStop,
       onSubmit,
       submitLabel = 'Send',
       stopLabel = 'Stop',
       showLabel = false,
-      icon = 'arrow_upward',
+      icon,
       className,
       onClick,
       ...props
     },
     ref
   ) => {
-    if (isLoading) {
+    if (status === 'submitted') {
+      return (
+        <Tooltip content={stopLabel} disabled={!onStop}>
+          <Button
+            ref={ref}
+            variant="soft"
+            colorRole="neutral"
+            size="sm"
+            expandedTouchTarget
+            disabled={!onStop}
+            onClick={(e) => {
+              onClick?.(e);
+              onStop?.();
+            }}
+            aria-label={stopLabel}
+            className={cn(
+              'size-9 min-h-[36px] min-w-[36px] p-0 rounded-full flex items-center justify-center shrink-0 transition-transform motion-reduce:transition-none active:scale-95 motion-reduce:active:scale-100 bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container disabled:opacity-60 disabled:scale-100',
+              className
+            )}
+            {...props}
+          >
+            <Spinner size="xs" aria-hidden="true" />
+          </Button>
+        </Tooltip>
+      );
+    }
+
+    if (status === 'streaming' || (isLoading && !status)) {
       return <PromptInputStop ref={ref} onStop={onStop} label={stopLabel} className={className} {...props} />;
     }
+
+    const resolvedIcon = icon ?? (status === 'error' ? 'refresh' : 'arrow_upward');
 
     return (
       <Tooltip content={submitLabel} disabled={disabled}>
@@ -901,7 +1017,7 @@ const PromptInputSubmit = React.forwardRef<HTMLButtonElement, PromptInputSubmitP
           {...props}
         >
           {showLabel && <span>{submitLabel}</span>}
-          <Icon name={icon} size="sm" aria-hidden="true" />
+          <Icon name={resolvedIcon} size="sm" aria-hidden="true" />
         </Button>
       </Tooltip>
     );
@@ -910,15 +1026,17 @@ const PromptInputSubmit = React.forwardRef<HTMLButtonElement, PromptInputSubmitP
 PromptInputSubmit.displayName = 'PromptInput.Submit';
 
 /* -------------------------------------------------------------------------------------------------
- * Full PromptInput Composite Component
+ * Full PromptInput Composite Component (Dual-Mode: Compound `children` or Controlled Shorthand)
  * -----------------------------------------------------------------------------------------------*/
-export interface PromptInputProps {
+export interface PromptInputShorthandProps {
   value: string;
   onValueChange: (value: string) => void;
   onSubmit: () => void;
   onStop?: () => void;
   placeholder?: string;
   isLoading?: boolean;
+  /** Optional AI SDK chat status (`'submitted' | 'streaming' | 'ready' | 'error'`). Activates spinner/stop states while submitted/streaming. */
+  status?: PromptInputChatStatus;
   disabled?: boolean;
   variant?: 'default' | 'card' | 'ghost' | 'unboxed' | 'floating';
   floating?: boolean;
@@ -942,9 +1060,18 @@ export interface PromptInputProps {
   maxHeight?: number | string;
   submitLabel?: string;
   stopLabel?: string;
+  children?: never;
 }
 
-const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputProps>(
+export interface PromptInputCompoundProps extends PromptInputRootProps {
+  children: React.ReactNode;
+  value?: never;
+  onValueChange?: never;
+}
+
+export type PromptInputProps = PromptInputShorthandProps | PromptInputCompoundProps;
+
+const PromptInputShorthand = React.forwardRef<HTMLTextAreaElement, PromptInputShorthandProps>(
   (
     {
       value,
@@ -953,6 +1080,7 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
       onStop,
       placeholder = 'Type a message...',
       isLoading = false,
+      status,
       disabled = false,
       variant,
       floating,
@@ -979,14 +1107,15 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
     },
     ref
   ) => {
-    const isSubmitDisabled = disabled || isLoading || !(value?.trim());
+    const effectiveLoading = isLoading || status === 'submitted' || status === 'streaming';
+    const isSubmitDisabled = disabled || effectiveLoading || !(value?.trim());
     const [isDraggingOver, setIsDraggingOver] = React.useState(false);
     const dragDepthRef = React.useRef(0);
 
     const handleDragEnter = (e: React.DragEvent<HTMLDivElement>) => {
       e.preventDefault();
       e.stopPropagation();
-      if (disabled || isLoading || !onFilesSelected) return;
+      if (disabled || effectiveLoading || !onFilesSelected) return;
       dragDepthRef.current += 1;
       setIsDraggingOver(true);
     };
@@ -994,7 +1123,7 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
     const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
       e.preventDefault();
       e.stopPropagation();
-      if (!disabled && !isLoading && onFilesSelected) {
+      if (!disabled && !effectiveLoading && onFilesSelected) {
         setIsDraggingOver(true);
       }
     };
@@ -1020,7 +1149,7 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
       e.stopPropagation();
       dragDepthRef.current = 0;
       setIsDraggingOver(false);
-      if (disabled || isLoading || !onFilesSelected) return;
+      if (disabled || effectiveLoading || !onFilesSelected) return;
       const droppedFiles = e.dataTransfer.files ? Array.from(e.dataTransfer.files) : [];
       if (droppedFiles.length > 0) {
         onFilesSelected(droppedFiles);
@@ -1028,7 +1157,7 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
     };
 
     const showDragHighlight =
-      isDraggingOver && !disabled && !isLoading && Boolean(onFilesSelected);
+      isDraggingOver && !disabled && !effectiveLoading && Boolean(onFilesSelected);
 
     return (
       <PromptInputRoot
@@ -1059,15 +1188,15 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
           maxHeight={maxHeight}
         />
         <PromptInputActions>
-          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+          <PromptInputTools>
             {onFilesSelected && (
-              <PromptInputAttachButton onFilesSelected={onFilesSelected} disabled={disabled || isLoading} />
+              <PromptInputAttachButton onFilesSelected={onFilesSelected} disabled={disabled || effectiveLoading} />
             )}
             {onVoiceToggle && (
               <PromptInputVoiceToggle
                 isRecording={isRecording}
                 onToggle={onVoiceToggle}
-                disabled={disabled || isLoading}
+                disabled={disabled || effectiveLoading}
               />
             )}
             {model && onModelChange && (
@@ -1075,7 +1204,7 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
                 model={model}
                 onModelChange={onModelChange}
                 models={models}
-                disabled={disabled || isLoading}
+                disabled={disabled || effectiveLoading}
               />
             )}
             {effort !== undefined && onEffortChange && (
@@ -1083,7 +1212,7 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
                 effort={effort}
                 onEffortChange={onEffortChange}
                 options={effortOptions}
-                disabled={disabled || isLoading}
+                disabled={disabled || effectiveLoading}
               />
             )}
             {webSearchActive !== undefined && onWebSearchToggle && (
@@ -1092,7 +1221,7 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
                 onToggle={onWebSearchToggle}
                 icon="language"
                 label="Search"
-                disabled={disabled || isLoading}
+                disabled={disabled || effectiveLoading}
               />
             )}
             {actionsStart}
@@ -1101,11 +1230,12 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
                 {hint}
               </span>
             )}
-          </div>
+          </PromptInputTools>
           <div className="flex items-center gap-2 shrink-0">
             {actionsEnd}
             <PromptInputSubmit
-              isLoading={isLoading}
+              isLoading={effectiveLoading}
+              status={status}
               disabled={isSubmitDisabled}
               onSubmit={onSubmit}
               onStop={onStop}
@@ -1118,15 +1248,37 @@ const PromptInputComponent = React.forwardRef<HTMLTextAreaElement, PromptInputPr
     );
   }
 );
+PromptInputShorthand.displayName = 'PromptInput.Shorthand';
+
+const PromptInputComponent = React.forwardRef<
+  HTMLTextAreaElement | HTMLDivElement,
+  PromptInputProps
+>((rawProps, ref) => {
+  if ('children' in rawProps && rawProps.children !== undefined) {
+    return (
+      <PromptInputRoot
+        ref={ref as React.Ref<HTMLDivElement>}
+        {...(rawProps as PromptInputCompoundProps)}
+      />
+    );
+  }
+  return (
+    <PromptInputShorthand
+      ref={ref as React.Ref<HTMLTextAreaElement>}
+      {...(rawProps as PromptInputShorthandProps)}
+    />
+  );
+});
 PromptInputComponent.displayName = 'PromptInput';
 
-const PromptInputBody = PromptInputTextarea;
 const PromptInputFooter = PromptInputActions;
 
 export const PromptInput = Object.assign(PromptInputComponent, {
   Root: PromptInputRoot,
+  Header: PromptInputHeader,
   Body: PromptInputBody,
   Footer: PromptInputFooter,
+  Tools: PromptInputTools,
   Attachments: PromptInputAttachments,
   Attachment: Attachment,
   AttachmentGroup: AttachmentGroup,
@@ -1141,7 +1293,7 @@ export const PromptInput = Object.assign(PromptInputComponent, {
   Input: InputGroupInput,
   Actions: PromptInputActions,
   Action: PromptInputAction,
-  Button: InputGroupButton,
+  Button: PromptInputButton,
   Text: PromptInputText,
   Submit: PromptInputSubmit,
   Stop: PromptInputStop,
@@ -1155,8 +1307,10 @@ export const PromptInput = Object.assign(PromptInputComponent, {
 
 export {
   PromptInputRoot,
+  PromptInputHeader,
   PromptInputBody,
   PromptInputFooter,
+  PromptInputTools,
   PromptInputAttachments,
   Attachment as PromptInputAttachment,
   AttachmentGroup as PromptInputAttachmentGroup,
@@ -1172,7 +1326,7 @@ export {
   PromptInputAction,
   PromptInputText,
   PromptInputSubmit,
-  InputGroupButton as PromptInputButton,
+  PromptInputButton,
 };
 
 export type {
@@ -1188,5 +1342,4 @@ export type {
   AttachmentOrientation as PromptInputAttachmentOrientation,
   AttachmentSize as PromptInputAttachmentSize,
   InputGroupProps,
-  InputGroupButtonProps as PromptInputButtonProps,
 };

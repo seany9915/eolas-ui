@@ -351,7 +351,7 @@ const ConfirmationApprove = React.forwardRef<HTMLButtonElement, ConfirmationAppr
       >
         {children ?? (
           <>
-            {!isLoading && <Icon name="check" size="xs" aria-hidden="true" />}
+            <Icon name="check" size="xs" aria-hidden="true" />
             <span>{label}</span>
           </>
         )}
