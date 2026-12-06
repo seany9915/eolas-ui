@@ -244,6 +244,7 @@ export const TabsList = (
                 className={cn(
                   'absolute rounded-sm z-0 pointer-events-none motion-reduce:transition-none',
                   effectiveColorRole === 'secondary' ? 'bg-secondary' : 'bg-primary',
+                  'inverted:bg-on-neutral',
                   indicatorReady
                     ? 'transition-[translate,width,height] duration-[var(--duration-fast)] ease-[var(--ease-standard)]'
                     : 'transition-none',
@@ -274,6 +275,7 @@ export const TabsList = (
                 className={cn(
                   'absolute rounded-none z-10 pointer-events-none motion-reduce:transition-none forced-colors:bg-[Highlight]',
                   effectiveColorRole === 'secondary' ? 'bg-secondary' : 'bg-primary',
+                  'inverted:bg-on-neutral',
                   indicatorReady
                     ? 'transition-[translate,width,height] duration-[var(--duration-fast)] ease-[var(--ease-standard)]'
                     : 'transition-none',
@@ -367,34 +369,41 @@ export const Tab = (
                   )
                 : isPills
                   ? cn(
-                      'rounded-full text-on-surface-variant hover:text-on-surface z-10 border border-transparent',
+                      'rounded-full text-on-surface-variant hover:text-on-surface inverted:text-on-neutral/80 inverted:hover:text-on-neutral z-10 border border-transparent',
                       hasSlidingIndicator
                         ? cn(
-                            'bg-transparent hover:bg-state-hover',
+                            'bg-transparent hover:bg-state-hover inverted:hover:bg-on-neutral/10',
                             effectiveColorRole === 'secondary'
-                              ? 'data-[active]:text-on-secondary-container data-[active]:hover:bg-transparent data-[active]:hover:text-on-secondary-container'
-                              : 'data-[active]:text-on-primary-container data-[active]:hover:bg-transparent data-[active]:hover:text-on-primary-container'
+                              ? 'data-[active]:text-on-secondary-container data-[active]:hover:bg-transparent data-[active]:hover:text-on-secondary-container inverted:data-[active]:hover:bg-transparent inverted:data-[active]:hover:text-on-secondary-container'
+                              : 'data-[active]:text-on-primary-container data-[active]:hover:bg-transparent data-[active]:hover:text-on-primary-container inverted:data-[active]:hover:bg-transparent inverted:data-[active]:hover:text-on-primary-container'
                           )
                         : cn(
-                            'hover:bg-state-hover',
+                            'hover:bg-state-hover inverted:hover:bg-on-neutral/10',
                             effectiveColorRole === 'secondary'
-                              ? 'data-[active]:bg-secondary-container data-[active]:text-on-secondary-container data-[active]:hover:text-on-secondary-container'
-                              : 'data-[active]:bg-primary-container data-[active]:text-on-primary-container data-[active]:hover:text-on-primary-container'
+                              ? 'data-[active]:bg-secondary-container data-[active]:text-on-secondary-container data-[active]:hover:text-on-secondary-container inverted:data-[active]:hover:text-on-secondary-container'
+                              : 'data-[active]:bg-primary-container data-[active]:text-on-primary-container data-[active]:hover:text-on-primary-container inverted:data-[active]:hover:text-on-primary-container'
                           )
                     )
                 : cn(
-                    'rounded-t-sm rounded-b-none text-on-surface-variant hover:text-on-surface hover:bg-state-hover border-b-2 border-transparent data-[orientation=vertical]:rounded-s-sm data-[orientation=vertical]:rounded-e-none data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-e-2',
+                    'rounded-t-sm rounded-b-none text-on-surface-variant hover:text-on-surface hover:bg-state-hover inverted:text-on-neutral/80 inverted:hover:text-on-neutral inverted:hover:bg-on-neutral/10 border-b-2 border-transparent data-[orientation=vertical]:rounded-s-sm data-[orientation=vertical]:rounded-e-none data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-e-2',
                     hasSlidingIndicator
                       ? effectiveColorRole === 'secondary'
-                        ? 'data-[active]:text-secondary'
-                        : 'data-[active]:text-primary'
+                        ? 'data-[active]:text-secondary inverted:data-[active]:text-on-neutral'
+                        : 'data-[active]:text-primary inverted:data-[active]:text-on-neutral'
                       : effectiveColorRole === 'secondary'
-                        ? 'z-10 data-[active]:text-secondary data-[active]:border-secondary'
-                        : 'z-10 data-[active]:text-primary data-[active]:border-primary'
+                        ? 'z-10 data-[active]:text-secondary data-[active]:border-secondary inverted:data-[active]:text-on-neutral inverted:data-[active]:border-on-neutral'
+                        : 'z-10 data-[active]:text-primary data-[active]:border-primary inverted:data-[active]:text-on-neutral inverted:data-[active]:border-on-neutral'
                   ),
             isPills
-              ? 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus-visible:z-20'
-              : 'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary focus-visible:z-20',
+              ? 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring focus-visible:z-20'
+              : isContained
+                ? cn(
+                    'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary focus-visible:z-20',
+                    effectiveColorRole === 'secondary'
+                      ? 'data-[active]:focus-visible:outline-on-secondary'
+                      : 'data-[active]:focus-visible:outline-on-primary'
+                  )
+                : 'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring focus-visible:z-20',
             'data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed data-[disabled]:pointer-events-none',
             typeof className === 'function' ? className(state) : className
           )
@@ -478,7 +487,7 @@ export const TabsPanel = ({ value, keepMounted = false, hiddenUntilFound = false
         keepMounted={resolvedKeepMounted}
         className={(state) =>
           cn(
-            'min-w-0 data-[orientation=vertical]:flex-1 font-sans outline-none transition-opacity duration-[var(--duration-quick)] ease-[var(--ease-standard)] data-[starting-style]:opacity-0 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2',
+            'min-w-0 data-[orientation=vertical]:flex-1 font-sans outline-none transition-opacity duration-[var(--duration-quick)] ease-[var(--ease-standard)] data-[starting-style]:opacity-0 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2',
             flush ? 'py-0' : 'py-4',
             '[&[hidden]:not([hidden="until-found"])]:hidden',
             typeof className === 'function' ? className(state) : className

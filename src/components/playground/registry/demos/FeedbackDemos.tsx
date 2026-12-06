@@ -27,7 +27,7 @@ export const InlineAlertDemo: React.FC<ComponentDemoProps> = () => {
       whenToUse="Urgent state-dependent notifications, hardware permission prompts, or expiring sessions. Never use for routine clinician tips or static advice (use ClinicianTip instead)."
       typicalExample={
         <div className="w-full max-w-xl">
-          <InlineAlert role="warning">
+          <InlineAlert tone="warning">
             <InlineAlert.Title>Session Expiring Soon</InlineAlert.Title>
             <InlineAlert.Description>
               Your speech consultation has 5 minutes remaining. Please save any drill observations before the room closes.
@@ -46,16 +46,16 @@ export const InlineAlertDemo: React.FC<ComponentDemoProps> = () => {
       variantsSection={
         <div className="flex flex-col gap-5 w-full max-w-xl">
           <div className="flex flex-col gap-3">
-            <InlineAlert role="warning" title="Warning: Microphone Latency High">
+            <InlineAlert tone="warning" title="Warning: Microphone Latency High">
               Audio buffer exceeds 120ms. Ensure a stable network connection during articulation recording.
             </InlineAlert>
-            <InlineAlert role="error" title="Error: Recording Interrupted">
+            <InlineAlert tone="error" title="Error: Recording Interrupted">
               Could not save vocalic audio sample. The local storage quota was exceeded.
             </InlineAlert>
-            <InlineAlert role="success" title="Success: Practice Goal Met">
+            <InlineAlert tone="success" title="Success: Practice Goal Met">
               All 15 daily articulation exercises were saved and added to the patient chart.
             </InlineAlert>
-            <InlineAlert role="neutral" title="Notice: Offline Mode Active">
+            <InlineAlert tone="neutral" title="Notice: Offline Mode Active">
               Drills are saved locally on this device and will sync automatically when you reconnect.
             </InlineAlert>
           </div>
@@ -64,10 +64,10 @@ export const InlineAlertDemo: React.FC<ComponentDemoProps> = () => {
             <span className="font-heading text-xs font-bold text-on-surface">
               Surface Appearance (For Page Canvas)
             </span>
-            <InlineAlert appearance="surface" role="warning" title="Session Expiring Soon">
+            <InlineAlert appearance="surface" tone="warning" title="Session Expiring Soon">
               Your consultation closes in 5 minutes. Save any notes before disconnecting.
             </InlineAlert>
-            <InlineAlert appearance="surface" role="error" title="Microphone Access Blocked">
+            <InlineAlert appearance="surface" tone="error" title="Microphone Access Blocked">
               Allow microphone permissions in your browser settings to continue practice.
             </InlineAlert>
           </div>
@@ -77,13 +77,13 @@ export const InlineAlertDemo: React.FC<ComponentDemoProps> = () => {
         <div className="flex flex-col gap-3 w-full max-w-xl">
           <div className="flex flex-col gap-1">
             <span className="font-heading text-xs font-bold text-on-surface">Compact Alert (Single Line)</span>
-            <InlineAlert role="neutral" icon="info">
+            <InlineAlert tone="neutral" icon="info">
               Consultation notes are visible to assigned clinical staff only.
             </InlineAlert>
           </div>
           <div className="flex flex-col gap-1 pt-2">
             <span className="font-heading text-xs font-bold text-on-surface">Roomy Compound Alert with Action Buttons</span>
-            <InlineAlert role="warning">
+            <InlineAlert tone="warning">
               <InlineAlert.Title>Unsaved Audio Sample</InlineAlert.Title>
               <InlineAlert.Description>
                 You recorded a 30-second sound blend sample that has not been submitted yet.
@@ -98,13 +98,13 @@ export const InlineAlertDemo: React.FC<ComponentDemoProps> = () => {
       }
       iconPermutationsSection={
         <div className="flex flex-col gap-3 w-full max-w-xl">
-          <InlineAlert role="error" icon="mic_off" title="Hardware Permission Denied">
+          <InlineAlert tone="error" icon="mic_off" title="Hardware Permission Denied">
             Browser microphone access is blocked. Allow microphone permissions in site settings.
           </InlineAlert>
-          <InlineAlert role="neutral" icon="cloud_sync" title="Background Data Sync">
+          <InlineAlert tone="neutral" icon="cloud_sync" title="Background Data Sync">
             Syncing exercise audio packages with the central clinical portal.
           </InlineAlert>
-          <InlineAlert role="success" icon="verified" title="License Verification Active">
+          <InlineAlert tone="success" icon="verified" title="License Verification Active">
             Speech-Language Pathologist license #SLP-8921 is verified for telehealth practice.
           </InlineAlert>
         </div>
@@ -114,7 +114,7 @@ export const InlineAlertDemo: React.FC<ComponentDemoProps> = () => {
           {!dismissed ? (
             <InlineAlert
               title="Dismissible Alert (Active)"
-              role="warning"
+              tone="warning"
               icon="notifications_active"
               onClose={() => setDismissed(true)}
             >
@@ -134,7 +134,7 @@ export const InlineAlertDemo: React.FC<ComponentDemoProps> = () => {
         <div className="flex flex-col gap-3 w-full max-w-xl">
           <div className="flex flex-col gap-1">
             <span className="font-heading text-xs font-bold text-on-surface">Long Form Multi-Paragraph Description</span>
-            <InlineAlert role="warning" title="Comprehensive Data Migration Notice">
+            <InlineAlert tone="warning" title="Comprehensive Data Migration Notice">
               <p>
                 Patient record P-2024-819 contains historic acoustic waveforms recorded prior to system upgrade 4.2.
                 These legacy audio files have been converted into standard 48kHz WAV streams.

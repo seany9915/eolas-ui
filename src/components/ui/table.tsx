@@ -202,7 +202,7 @@ export function TableComponent<T = unknown>(
         style={density ? ({ '--density': density } as React.CSSProperties) : undefined}
         className={cn(
           'w-full overflow-x-auto rounded-md border border-outline-variant bg-surface',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
           elevated && 'shadow-ambient',
           !isStack && 'scroll-shadow-x',
           isStack && '@container',
@@ -365,7 +365,7 @@ export function TableComponent<T = unknown>(
       style={density ? ({ '--density': density } as React.CSSProperties) : undefined}
       className={cn(
         'relative w-full overflow-x-auto rounded-md border border-outline-variant bg-surface',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
         elevated && 'shadow-ambient',
         !isStack && 'scroll-shadow-x',
         isStack && '@container',

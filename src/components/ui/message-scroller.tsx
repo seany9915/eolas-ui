@@ -118,6 +118,11 @@ export const MessageScrollerProvider: React.FC<MessageScrollerProviderProps> = (
   const edgeThreshold = scrollEdgeThreshold ?? threshold;
   const [isAtBottom, setIsAtBottom] = React.useState(defaultScrollPosition !== 'start');
   const [autoScroll, setAutoScroll] = React.useState(defaultAutoScroll);
+  const [prevAutoScrollProp, setPrevAutoScrollProp] = React.useState(defaultAutoScroll);
+  if (prevAutoScrollProp !== defaultAutoScroll) {
+    setPrevAutoScrollProp(defaultAutoScroll);
+    setAutoScroll(defaultAutoScroll);
+  }
   const [unreadCount, setUnreadCount] = React.useState(0);
   const [scrollable, setScrollable] = React.useState({ start: false, end: false });
   const [visibleMessageIds, setVisibleMessageIds] = React.useState<string[]>([]);

@@ -260,12 +260,12 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
     >
       <div className={cn('flex flex-col gap-1.5 w-full', className)}>
         {label && (
-          <BaseSelect.Label data-slot="select-label" className="font-label text-sm font-semibold text-on-surface cursor-pointer select-none">
+          <BaseSelect.Label data-slot="select-label" className="font-label text-sm font-semibold text-on-surface inverted:text-on-neutral cursor-pointer select-none">
             {label}
           </BaseSelect.Label>
         )}
         {description && (
-          <p id={descriptionId} className="text-sm text-on-surface-variant font-sans">
+          <p id={descriptionId} className="text-sm text-on-surface-variant inverted:text-on-neutral/80 font-sans">
             {description}
           </p>
         )}
@@ -280,7 +280,7 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
             'inline-flex items-center justify-between gap-2 w-full rounded border bg-surface text-on-surface font-sans text-sm hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer',
             error
               ? 'border-error focus-visible:border-error focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-error data-[popup-open]:border-error data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-error'
-              : 'border-outline hover:border-on-surface-variant/80 focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary',
+              : 'border-outline hover:border-on-surface-variant/80 focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary inverted:focus-visible:border-on-neutral inverted:focus-visible:outline-offset-2 inverted:focus-visible:outline-on-neutral data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary inverted:data-[popup-open]:border-on-neutral inverted:data-[popup-open]:outline-offset-2 inverted:data-[popup-open]:outline-on-neutral',
             size === 'sm' && 'h-11 px-3.5 min-h-[44px] text-base sm:text-sm',
             size === 'md' && 'h-12 px-4 min-h-[48px] text-base',
             size === 'lg' && 'h-14 px-5 min-h-[56px] text-base',
@@ -332,7 +332,7 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
                   groups.map((group) => (
                     <BaseSelect.Group key={group.label} data-slot="select-group" className="flex flex-col gap-1 py-1">
                       {group.label && (
-                        <BaseSelect.GroupLabel data-slot="select-group-label" className="sticky top-0 bg-surface/95 backdrop-blur-sm z-10 px-3 py-1 font-label text-xs font-semibold text-on-surface-variant border-b border-outline-variant/40 select-none">
+                        <BaseSelect.GroupLabel data-slot="select-group-label" className="sticky top-0 bg-surface z-10 px-3 py-1 font-label text-xs font-semibold text-on-surface-variant border-b border-outline-variant/40 select-none">
                           {group.label}
                         </BaseSelect.GroupLabel>
                       )}
@@ -449,7 +449,7 @@ export const SelectTrigger = ({ className, children, error, size = 'md', showIco
                 'inline-flex items-center justify-between gap-2 w-full rounded border bg-surface text-on-surface font-sans text-sm hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer',
                 error
                   ? 'border-error focus-visible:border-error focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-error data-[popup-open]:border-error data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-error'
-                  : 'border-outline hover:border-on-surface-variant/80 focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary',
+                  : 'border-outline hover:border-on-surface-variant/80 focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary inverted:focus-visible:border-on-neutral inverted:focus-visible:outline-offset-2 inverted:focus-visible:outline-on-neutral data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary inverted:data-[popup-open]:border-on-neutral inverted:data-[popup-open]:outline-offset-2 inverted:data-[popup-open]:outline-on-neutral',
                 size === 'sm' && 'h-11 px-3.5 min-h-[44px] text-base sm:text-sm',
                 size === 'md' && 'h-12 px-4 min-h-[48px] text-base',
                 size === 'lg' && 'h-14 px-5 min-h-[56px] text-base',
@@ -809,7 +809,7 @@ export const SelectLabel = ({ className, ref, ...props }: React.ComponentPropsWi
   <BaseSelect.Label
     ref={ref}
     data-slot="select-label"
-    className={composeClassName('font-label text-sm font-semibold text-on-surface cursor-pointer select-none', className)}
+    className={composeClassName('font-label text-sm font-semibold text-on-surface inverted:text-on-neutral cursor-pointer select-none', className)}
     {...props}
   />
 );
@@ -825,7 +825,7 @@ export const SelectGroupLabel = ({ className, ref, ...props }: React.ComponentPr
     ref={ref}
     data-slot="select-group-label"
     className={composeClassName(
-      'px-3 py-1 font-label text-xs font-semibold text-on-surface-variant border-b border-outline-variant/40 select-none sticky top-0 bg-surface/95 backdrop-blur-sm z-10',
+      'px-3 py-1 font-label text-xs font-semibold text-on-surface-variant border-b border-outline-variant/40 select-none sticky top-0 bg-surface z-10',
       className
     )}
     {...props}
@@ -877,7 +877,7 @@ export const SelectScrollUpArrow = ({ className, children, ref, ...props }: Reac
     ref={ref}
     data-slot="select-scroll-up-button"
     className={composeClassName(
-      'top-0 inset-x-0 z-10 flex h-6 w-full items-center justify-center cursor-default text-on-surface-variant bg-surface/95 backdrop-blur-xs select-none border-b border-outline-variant/30',
+      'top-0 inset-x-0 z-10 flex h-6 w-full items-center justify-center cursor-default text-on-surface-variant bg-surface select-none border-b border-outline-variant/30',
       className
     )}
     {...props}
@@ -892,7 +892,7 @@ export const SelectScrollDownArrow = ({ className, children, ref, ...props }: Re
     ref={ref}
     data-slot="select-scroll-down-button"
     className={composeClassName(
-      'bottom-0 inset-x-0 z-10 flex h-6 w-full items-center justify-center cursor-default text-on-surface-variant bg-surface/95 backdrop-blur-xs select-none border-t border-outline-variant/30',
+      'bottom-0 inset-x-0 z-10 flex h-6 w-full items-center justify-center cursor-default text-on-surface-variant bg-surface select-none border-t border-outline-variant/30',
       className
     )}
     {...props}

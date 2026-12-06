@@ -92,7 +92,7 @@ export const NavigationMenuTrigger = ({ className, children, active = false, ren
         'group relative inline-flex shrink-0 whitespace-nowrap min-h-[44px] h-full w-max items-center justify-center gap-2 px-4 py-2 font-sans text-sm font-semibold transition-colors motion-reduce:transition-none outline-none cursor-pointer rounded-none text-on-surface-variant',
         'hover:text-on-surface hover:bg-state-hover data-[pressed]:bg-state-hover',
         'data-[popup-open]:text-primary data-[popup-open]:bg-state-hover',
-        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
+        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring',
         active
           ? 'text-primary after:absolute after:z-10 after:bottom-0 after:inset-x-0 after:h-[2px] after:bg-primary after:rounded-none'
           : 'after:absolute after:z-10 after:bottom-0 after:inset-x-0 after:h-[2px] after:bg-transparent after:rounded-none'
@@ -155,14 +155,14 @@ export const NavigationMenuLink = ({ className, active = false, variant = 'defau
               active
                 ? 'text-primary after:absolute after:z-10 after:bottom-0 after:inset-x-0 after:h-[2px] after:bg-primary after:rounded-none'
                 : 'text-on-surface-variant hover:text-on-surface hover:bg-state-hover after:absolute after:z-10 after:bottom-0 after:inset-x-0 after:h-[2px] after:bg-transparent after:rounded-none',
-              'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary'
+              'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring'
             )
           : cn(
               'flex flex-col gap-0.5 px-3 py-2 min-h-[44px] rounded-sm transition-colors motion-reduce:transition-none cursor-pointer outline-none select-none',
               active
                 ? 'bg-primary-container text-on-primary-container font-semibold'
                 : 'text-on-surface hover:bg-state-hover focus-visible:bg-state-hover',
-              'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary'
+              'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring'
             ),
         className
       )}

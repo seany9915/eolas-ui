@@ -86,7 +86,7 @@ const CheckboxComponent = (
             'relative size-5 rounded-sm border bg-surface transition-[background-color,border-color,box-shadow] motion-reduce:transition-none flex items-center justify-center shrink-0 cursor-pointer select-none after:absolute after:-inset-3 after:content-[\'\']',
             'data-[checked]:bg-primary data-[checked]:border-primary text-on-primary',
             'data-[indeterminate]:bg-primary data-[indeterminate]:border-primary text-on-primary',
-            'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+            'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
             'data-[disabled]:bg-surface-container-high/50 data-[disabled]:border-outline-variant data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60',
             error ? 'border-error focus-visible:outline-error' : 'border-outline hover:border-on-surface'
           ),

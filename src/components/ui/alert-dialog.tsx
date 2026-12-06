@@ -424,7 +424,7 @@ export const AlertDialogCancel = ({ className, render, nativeButton, ref, ...pro
       render
         ? className
         : composeClassName(
-            'inline-flex items-center justify-center font-label text-sm font-semibold rounded h-12 px-5 min-h-[48px] bg-surface text-on-surface border-2 border-outline hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+            'inline-flex items-center justify-center font-label text-sm font-semibold rounded h-12 px-5 min-h-[48px] bg-surface text-on-surface border-2 border-outline hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
             className
           )
     }
@@ -433,22 +433,33 @@ export const AlertDialogCancel = ({ className, render, nativeButton, ref, ...pro
 );
 AlertDialogCancel.displayName = 'AlertDialogCancel';
 
-export const AlertDialogClose = ({ className, render, nativeButton, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Close> & { ref?: React.Ref<HTMLButtonElement> }) => (
+export const AlertDialogClose = ({
+  className,
+  children,
+  render,
+  nativeButton,
+  'aria-label': ariaLabel,
+  ref,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Close> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BaseAlertDialog.Close
     ref={ref}
     data-slot="alert-dialog-close"
+    aria-label={ariaLabel ?? (!render && !children ? 'Close alert dialog' : undefined)}
     render={render}
     nativeButton={resolveNativeButton(render, nativeButton)}
     className={
       render
         ? className
         : composeClassName(
-            'size-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-on-surface-variant hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors motion-reduce:transition-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+            'size-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-on-surface-variant hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2 transition-colors motion-reduce:transition-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
             className
           )
     }
     {...props}
-  />
+  >
+    {children ?? (render ? undefined : <Icon name="close" size="md" aria-hidden="true" />)}
+  </BaseAlertDialog.Close>
 );
 AlertDialogClose.displayName = 'AlertDialogClose';
 

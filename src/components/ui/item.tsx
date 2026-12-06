@@ -80,11 +80,11 @@ export function itemVariants({
     sizeStyles[size] ?? sizeStyles.default,
     isPassiveDefault && 'px-0 border-0 has-[[data-item-trigger]]:px-3 has-[[data-item-trigger]]:border-2',
     'aria-disabled:opacity-50 aria-disabled:pointer-events-none',
-    'has-[[data-item-trigger]]:cursor-pointer has-[[data-item-trigger]]:select-none has-[[data-item-trigger]:focus-visible]:outline has-[[data-item-trigger]:focus-visible]:outline-2 has-[[data-item-trigger]:focus-visible]:outline-offset-2 has-[[data-item-trigger]:focus-visible]:outline-primary inverted:has-[[data-item-trigger]:focus-visible]:outline-on-neutral',
+    'has-[[data-item-trigger]]:cursor-pointer has-[[data-item-trigger]]:select-none has-[[data-item-trigger]:focus-visible]:outline has-[[data-item-trigger]:focus-visible]:outline-2 has-[[data-item-trigger]:focus-visible]:outline-offset-2 has-[[data-item-trigger]:focus-visible]:outline-focus-ring',
     variant !== 'selected' && 'has-[[data-item-trigger]]:hover:bg-state-hover',
     interactive &&
       cn(
-        'cursor-pointer select-none active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary inverted:focus-visible:outline-on-neutral motion-reduce:active:scale-100 motion-reduce:transition-none',
+        'cursor-pointer select-none active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:active:scale-100 motion-reduce:transition-none',
         (size === 'xs' || size === 'sm') && 'min-h-11',
         variant !== 'selected' && 'hover:bg-state-hover'
       ),

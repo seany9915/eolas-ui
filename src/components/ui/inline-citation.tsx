@@ -195,7 +195,7 @@ function InlineCitationCardTrigger<Payload = unknown>(
 
   const baseTriggerClassName = cn(
     'group relative inline-flex items-center align-baseline -top-[0.25em] p-0.5 rounded cursor-pointer touch-target-expanded',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring'
   );
 
   const triggerContent = children || (
@@ -501,7 +501,7 @@ const InlineCitationSource = ({ title, url, domain, authorOrDate, icon, favicon,
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open source: ${title}`}
-            className="group/link flex items-start justify-between gap-2 text-on-surface hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
+            className="group/link flex items-start justify-between gap-2 text-on-surface hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring rounded"
           >
             <span className="font-heading font-semibold text-sm leading-snug line-clamp-2">
               {title}

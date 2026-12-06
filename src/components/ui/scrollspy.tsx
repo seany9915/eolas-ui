@@ -196,7 +196,7 @@ export const Scrollspy = (
               className={cn(
                 // Base layout with mandatory 44px touch target floor and constant font-semibold to avoid active width shift
                 'scrollspy-link inline-flex items-center transition-[color,background-color,border-color] duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none select-none cursor-pointer font-semibold text-sm',
-                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
                 isHorizontal
                   ? cn(
                       'shrink-0 whitespace-nowrap min-h-[44px] px-3.5 py-2 -mb-px rounded-t border-b-2',

@@ -310,7 +310,7 @@ export const CarouselPrevious = ({ className, variant = 'outline', colorRole = '
           isDefaultNeutralOutline &&
             'border border-outline-variant bg-surface text-on-surface hover:bg-state-hover hover:border-outline',
           'active:scale-95 motion-reduce:active:scale-100 motion-reduce:transition-none',
-          'focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2',
+          'focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2',
           'disabled:opacity-40 disabled:pointer-events-none',
           'transition-[color,background-color,border-color,box-shadow,transform] duration-quick ease-standard',
           !isInline && [
@@ -364,7 +364,7 @@ export const CarouselNext = ({ className, variant = 'outline', colorRole = 'neut
           isDefaultNeutralOutline &&
             'border border-outline-variant bg-surface text-on-surface hover:bg-state-hover hover:border-outline',
           'active:scale-95 motion-reduce:active:scale-100 motion-reduce:transition-none',
-          'focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2',
+          'focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2',
           'disabled:opacity-40 disabled:pointer-events-none',
           'transition-[color,background-color,border-color,box-shadow,transform] duration-quick ease-standard',
           !isInline && [
@@ -506,7 +506,7 @@ export const CarouselDots = ({ className, ref, ...props }: React.HTMLAttributes<
             aria-current={isSelected ? 'true' : undefined}
             aria-label={`Go to slide ${index + 1}`}
             onClick={() => scrollTo(index)}
-            className="flex min-w-[44px] min-h-[44px] items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 cursor-pointer"
+            className="flex min-w-[44px] min-h-[44px] items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2 cursor-pointer"
           >
             <span
               className={cn(

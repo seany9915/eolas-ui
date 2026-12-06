@@ -443,7 +443,7 @@ export const AttachmentTrigger = ({ className, render, href, target, rel, type, 
             }
           : { type: type ?? 'button' }),
         className: cn(
-          'absolute inset-0 z-0 rounded-lg cursor-pointer transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          'absolute inset-0 z-0 rounded-lg cursor-pointer transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
           className
         ),
         children,

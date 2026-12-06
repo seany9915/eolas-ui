@@ -1,6 +1,9 @@
 import nodeFs from 'node:fs';
 import path from 'node:path';
+import { buildLintPlugin } from './build-lint.mjs';
 import { CATEGORY_MAP, DESCRIPTION_OVERRIDES, extractInternalRegistryImports, stripComments } from './registry-meta.mjs';
+
+await buildLintPlugin();
 
 // Normalise CRLF to LF so generated JSON is identical regardless of each machine's git line-ending settings.
 const fs = {
@@ -271,9 +274,9 @@ for (const libFile of standaloneLibs) {
 }
 
 // Eolas Theme item (theme.json)
-const GLOBALS_CSS = path.resolve('src/globals.css');
-if (fs.existsSync(GLOBALS_CSS)) {
-  const globalsContent = fs.readFileSync(GLOBALS_CSS, 'utf8');
+const EOLAS_THEME_CSS = path.resolve('src/eolas-theme.css');
+if (fs.existsSync(EOLAS_THEME_CSS)) {
+  const themeContent = fs.readFileSync(EOLAS_THEME_CSS, 'utf8');
   const themeItem = {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name: 'theme',
@@ -286,7 +289,7 @@ if (fs.existsSync(GLOBALS_CSS)) {
     files: [
       {
         path: 'styles/eolas-theme.css',
-        content: globalsContent,
+        content: themeContent,
         type: 'registry:file',
         target: '~/src/eolas-theme.css',
       },
@@ -563,7 +566,7 @@ function mapRegistryFilePathToRepoSource(regFilePath) {
     return `src/${regFilePath}`;
   }
   if (regFilePath === 'styles/eolas-theme.css' || regFilePath.startsWith('styles/')) {
-    return 'src/globals.css';
+    return 'src/eolas-theme.css';
   }
   if (regFilePath === 'hooks.json') {
     return '.agents/hooks.json';

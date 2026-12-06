@@ -168,7 +168,7 @@ export const AntiPatternAuditBench: React.FC = () => {
       <InlineAlert
         title="Anti-Pattern & Accessibility Visual Audit Bench"
         titleAs="h2"
-        role="success"
+        tone="success"
         ariaRole="note"
         icon="verified"
       >

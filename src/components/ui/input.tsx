@@ -162,7 +162,7 @@ const InputComponent = (
         paddingClasses,
         // 1px outline border with flush 2px focus ring and negative 1px offset (DESIGN.md line 379)
         'border border-outline hover:border-on-surface-variant/80',
-        'focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary',
+        'focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary inverted:focus-visible:border-on-neutral inverted:focus-visible:outline-offset-2 inverted:focus-visible:outline-on-neutral',
         '[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:appearance-none',
         'placeholder:text-on-surface-variant/80',
         'disabled:bg-surface-container-low disabled:border-outline-variant disabled:text-on-surface-variant/60 disabled:cursor-not-allowed',

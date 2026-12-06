@@ -1504,7 +1504,7 @@
           "44x44px minimum touch target per destination (WCAG 2.2 SC 2.5.8).",
           "Active indicator: soft `bg-primary-container` pill wash with `text-on-primary-container` ink.",
           "Inactive items: `text-on-surface-variant` with hover lift to `text-on-surface`.",
-          "Floating 2px focus ring (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`).",
+          "Floating 2px focus ring (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring`).",
           "Semantic navigation status: `aria-current=\"page\"` on the active destination.",
           "Explicit property transitions (never `transition-all`).",
           "Mandatory `prefers-reduced-motion: reduce` dampening."
@@ -2139,7 +2139,8 @@
         "seany9915/eolas-ui/skeleton",
         "seany9915/eolas-ui/icon",
         "seany9915/eolas-ui/utils",
-        "seany9915/eolas-ui/use-isomorphic-layout-effect"
+        "seany9915/eolas-ui/use-isomorphic-layout-effect",
+        "seany9915/eolas-ui/use-media-query"
       ],
       "files": [
         {

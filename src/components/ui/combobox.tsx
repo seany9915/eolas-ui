@@ -673,7 +673,7 @@ export const ComboboxInput = ({ className, size = 'md', error, ref, ...props }: 
         size === 'md' && 'h-12 px-3.5 min-h-[48px] text-base',
         size === 'lg' && 'h-14 px-5 min-h-[56px] text-base',
         'hover:border-on-surface-variant/80',
-        'focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary',
+        'focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary inverted:focus-visible:border-on-neutral inverted:focus-visible:outline-offset-2 inverted:focus-visible:outline-on-neutral',
         '[[data-slot=combobox-input-group]_&]:border-0 [[data-slot=combobox-input-group]_&]:bg-transparent [[data-slot=combobox-input-group]_&]:rounded-none [[data-slot=combobox-input-group]_&]:focus-visible:outline-none [[data-slot=combobox-input-group]_&]:hover:border-0 [[data-slot=combobox-input-group]_&]:flex-1 [[data-slot=combobox-input-group]_&]:min-w-0 [[data-slot=combobox-input-group]_&]:h-auto [[data-slot=combobox-input-group]_&]:min-h-0 [[data-slot=combobox-input-group]_&]:self-stretch',
         'disabled:bg-surface-container-low disabled:border-outline-variant disabled:text-on-surface-variant/60 disabled:cursor-not-allowed',
         error && 'border-error focus-visible:outline-error',
@@ -715,7 +715,7 @@ export const ComboboxTrigger = ({ className, children, showIcon = true, icon, si
           : composeClassName(
               hasChildren
                 ? cn(
-                    'inline-flex items-center justify-between gap-2 rounded border border-outline bg-surface text-on-surface font-sans hover:border-on-surface-variant/80 hover:bg-state-hover focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer disabled:bg-surface-container-low disabled:border-outline-variant disabled:text-on-surface-variant/60 disabled:cursor-not-allowed',
+                    'inline-flex items-center justify-between gap-2 rounded border border-outline bg-surface text-on-surface font-sans hover:border-on-surface-variant/80 hover:bg-state-hover focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary inverted:focus-visible:border-on-neutral inverted:focus-visible:outline-offset-2 inverted:focus-visible:outline-on-neutral transition-colors motion-reduce:transition-none cursor-pointer disabled:bg-surface-container-low disabled:border-outline-variant disabled:text-on-surface-variant/60 disabled:cursor-not-allowed',
                     triggerSizeClasses[size]
                   )
                 : 'relative self-center shrink-0 size-9 min-w-[36px] min-h-[36px] rounded-sm flex items-center justify-center after:absolute after:-inset-1 after:content-[\'\'] text-on-surface-variant hover:text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40',
@@ -1004,8 +1004,8 @@ export const ComboboxInputGroup = ({ className, size = 'md', ref, ...props }: Co
         size === 'sm' && 'min-h-11',
         size === 'md' && 'min-h-12',
         size === 'lg' && 'min-h-14',
-        'data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary',
-        'focus-within:border-primary focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-primary',
+        'data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary inverted:data-[popup-open]:border-on-neutral inverted:data-[popup-open]:outline-offset-2 inverted:data-[popup-open]:outline-on-neutral',
+        'focus-within:border-primary focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-primary inverted:focus-within:border-on-neutral inverted:focus-within:outline-offset-2 inverted:focus-within:outline-on-neutral',
         'data-[disabled]:bg-surface-container-low data-[disabled]:border-outline-variant data-[disabled]:text-on-surface-variant/60 data-[disabled]:cursor-not-allowed',
         'data-[invalid]:border-error data-[invalid]:focus-within:border-error data-[invalid]:focus-within:outline-error',
       ],
@@ -1036,7 +1036,7 @@ export const ComboboxGroupLabel = ({ className, ref, ...props }: React.Component
     ref={ref}
     data-slot="combobox-group-label"
     className={composeClassName(
-      'sticky top-0 bg-surface/95 backdrop-blur-sm z-10 px-3 py-1 font-label text-xs font-semibold text-on-surface-variant border-b border-outline-variant/40 select-none',
+      'sticky top-0 bg-surface z-10 px-3 py-1 font-label text-xs font-semibold text-on-surface-variant border-b border-outline-variant/40 select-none',
       className
     )}
     {...props}

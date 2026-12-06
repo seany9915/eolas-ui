@@ -100,7 +100,7 @@ export const TaskItem = ({ title, description, status = 'complete', icon, durati
             {safeHref && (
               <a
                 href={safeHref}
-                className="mt-1.5 inline-flex min-h-[44px] items-center text-secondary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
+                className="mt-1.5 inline-flex min-h-[44px] items-center text-secondary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring rounded"
               >
                 Open link
               </a>
@@ -118,7 +118,7 @@ export const TaskItem = ({ title, description, status = 'complete', icon, durati
             // oxlint-disable-next-line jsx-a11y/anchor-has-content, jsx-a11y/control-has-associated-label -- Base UI render element receives itemLine from <UnstyledButton>
             <a
               href={safeHref}
-              className="group/task-link block w-full hover:bg-state-hover transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
+              className="group/task-link block w-full hover:bg-state-hover transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring rounded"
             />
           }
         >

@@ -36,9 +36,13 @@ export interface SuggestionChipsRootProps extends React.HTMLAttributes<HTMLDivEl
 }
 
 const SuggestionChipsRoot = ({ children, label, align = 'start', className, ref, ...props }: SuggestionChipsRootProps & { ref?: React.Ref<HTMLDivElement> }) => {
+    const labelId = React.useId();
+
     return (
       <div
         ref={ref}
+        role={label || props['aria-label'] || props['aria-labelledby'] ? 'group' : undefined}
+        aria-labelledby={label && !props['aria-label'] ? labelId : undefined}
         className={cn(
           '@container flex flex-col gap-2 w-full',
           align === 'center' && 'items-center',
@@ -48,7 +52,7 @@ const SuggestionChipsRoot = ({ children, label, align = 'start', className, ref,
         {...props}
       >
         {label && (
-          <span className="text-xs font-label font-semibold text-on-surface-variant px-1 select-none">
+          <span id={labelId} className="text-xs font-label font-semibold text-on-surface-variant px-1 select-none">
             {label}
           </span>
         )}
@@ -232,7 +236,7 @@ const SuggestionChip = (
             isScrollLayout && 'shrink-0 w-max max-w-full',
             isResponsiveLayout && '@max-sm:shrink-0 @max-sm:w-max max-w-full',
             'bg-surface border border-outline-variant hover:border-primary hover:bg-state-hover text-start',
-            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
             'transition-[border-color,background-color] duration-quick ease-standard motion-reduce:transition-none cursor-pointer',
             className
           )}
@@ -279,7 +283,7 @@ const SuggestionChip = (
                 ? '@max-sm:shrink-0 @max-sm:whitespace-nowrap @sm:max-w-full'
                 : 'max-w-full',
             'bg-transparent border-0 hover:bg-state-hover text-start',
-            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
             'transition-colors duration-quick ease-standard motion-reduce:transition-none cursor-pointer',
             className
           )}
@@ -330,7 +334,7 @@ const SuggestionChip = (
               ? '@max-sm:shrink-0 @max-sm:whitespace-nowrap @sm:max-w-full'
               : 'max-w-full',
           'bg-surface border border-outline-variant hover:border-primary hover:bg-state-hover text-start',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
           'transition-[border-color,background-color] duration-quick ease-standard motion-reduce:transition-none cursor-pointer',
           className
         )}
@@ -417,16 +421,27 @@ export interface SuggestionChipsGroupProps extends React.HTMLAttributes<HTMLDivE
   children: React.ReactNode;
 }
 
-const SuggestionChipsGroup = ({ label, children, className, ref, ...props }: SuggestionChipsGroupProps & { ref?: React.Ref<HTMLDivElement> }) => (
-    <div ref={ref} data-slot="suggestion-chips-group" className={cn('flex flex-col gap-1.5 w-full', className)} {...props}>
+const SuggestionChipsGroup = ({ label, children, className, ref, ...props }: SuggestionChipsGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
+  const labelId = React.useId();
+
+  return (
+    <div
+      ref={ref}
+      data-slot="suggestion-chips-group"
+      role="group"
+      aria-labelledby={label && !props['aria-label'] ? labelId : undefined}
+      className={cn('flex flex-col gap-1.5 w-full', className)}
+      {...props}
+    >
       {label && (
-        <span className="font-heading text-xs font-semibold text-on-surface-variant select-none px-0.5">
+        <span id={labelId} className="font-heading text-xs font-semibold text-on-surface-variant select-none px-0.5">
           {label}
         </span>
       )}
       <div className="flex flex-wrap gap-x-2 gap-y-3">{children}</div>
     </div>
   );
+};
 SuggestionChipsGroup.displayName = 'SuggestionChips.Group';
 
 export const SuggestionChips = Object.assign(SuggestionChipsComponent, {

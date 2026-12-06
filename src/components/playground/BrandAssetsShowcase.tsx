@@ -28,7 +28,7 @@ export const BrandAssetsShowcase: React.FC = () => {
   return (
     <div className="flex flex-col gap-10">
       {/* Guidance Callout */}
-      <InlineAlert title="Eolas Brand Assets & Tonal Guidelines" titleAs="h2" role="neutral" ariaRole="note" icon="branding_watermark">
+      <InlineAlert title="Eolas Brand Assets & Tonal Guidelines" titleAs="h2" tone="neutral" ariaRole="note" icon="branding_watermark">
         Mark type (Stacked, Horizontal, Pictorial, Wordmark) and tonal variant (Primary, White, Black, Amber) are independent choices. Pick a mark type based on layout, then pick a tonal variant based on the background luminance.
       </InlineAlert>
 

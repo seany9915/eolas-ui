@@ -115,7 +115,7 @@ const lintTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'eolas-lint-test-'));
 
 try {
   fs.mkdirSync(path.join(lintTmp, 'src', 'components', 'ui'), { recursive: true });
-  fs.copyFileSync(path.join(REPO_ROOT, 'src', 'globals.css'), path.join(lintTmp, 'src', 'globals.css'));
+  fs.copyFileSync(path.join(REPO_ROOT, 'src', 'eolas-theme.css'), path.join(lintTmp, 'src', 'eolas-theme.css'));
   fs.writeFileSync(path.join(lintTmp, 'package.json'), JSON.stringify({ name: 'lint-fixture', private: true }));
   fs.writeFileSync(
     path.join(lintTmp, 'tsconfig.json'),
@@ -148,7 +148,7 @@ try {
     JSON.stringify(
       {
         tailwind: {
-          css: 'src/globals.css',
+          css: 'src/eolas-theme.css',
         },
         aliases: {
           components: '@/components',
@@ -736,6 +736,154 @@ try {
         return <div>{LABELS.title}</div>;
       }
     `,
+    'src/react-immutability-bad.tsx': `
+      import * as React from 'react';
+      export function BadImmutableCounter({ items }: { items: string[] }) {
+        return React.useMemo(() => {
+          let count = 0;
+          return items.map((x) => {
+            count += 1;
+            return count + ':' + x;
+          });
+        }, [items]);
+      }
+    `,
+    'src/react-immutability-ok.tsx': `
+      import * as React from 'react';
+      export function GoodCounter({ items }: { items: string[] }) {
+        return React.useMemo(() => {
+          const out: string[] = [];
+          let count = 0;
+          for (let i = 0; i < items.length; i += 1) {
+            count += 1;
+            out.push(count + ':' + items[i]);
+          }
+          return out;
+        }, [items]);
+      }
+    `,
+    'src/reach-in-tightened-bad.tsx': `
+      const Card = (_p: { contentClassName?: string }) => null;
+      export function BadTightenedReachIn() {
+        return (
+          <div className="[&_button]:bg-error">
+            <div className="*:bg-error" />
+            <Card contentClassName="[&_svg]:size-4" />
+            <div className="has-[[data-slot=card]]:p-0" />
+          </div>
+        );
+      }
+    `,
+    'src/reach-in-has-ok.tsx': `
+      export function GoodParentHasState() {
+        return <div className="has-[input:checked]:bg-primary-container" />;
+      }
+    `,
+    'src/icon-button-tightened-bad.tsx': `
+      const Button = (_p: { children?: unknown }) => null;
+      const Toggle = (_p: { children?: unknown }) => null;
+      const PopoverTrigger = (_p: { children?: unknown }) => null;
+      const Icon = (_p: { name: string }) => null;
+      const Spinner = () => null;
+      export function BadTightenedIconButtons({ open }: { open: boolean }) {
+        return (
+          <div>
+            <Button>{open ? <Icon name="close" /> : <Icon name="menu" />}</Button>
+            <Button>{open && <Icon name="add" />}</Button>
+            <Button><span><Icon name="close" /></span></Button>
+            <Button><><Icon name="close" /></></Button>
+            <Button><Spinner /></Button>
+            <Toggle><Icon name="format_bold" /></Toggle>
+            <PopoverTrigger><Icon name="info" /></PopoverTrigger>
+          </div>
+        );
+      }
+    `,
+    'src/icon-button-tightened-ok.tsx': `
+      const Button = (_p: { children?: unknown }) => null;
+      const Toggle = (_p: { 'aria-label'?: string; children?: unknown }) => null;
+      const DialogClose = (_p: { children?: unknown }) => null;
+      const Icon = (_p: { name: string }) => null;
+      export function GoodTightenedIconButtons({ open }: { open: boolean }) {
+        return (
+          <div>
+            <DialogClose />
+            <Button>{open ? 'Close' : 'Open'}</Button>
+            <Button><span>Save</span></Button>
+            <Toggle aria-label="Bold"><Icon name="format_bold" /></Toggle>
+          </div>
+        );
+      }
+    `,
+    'src/rebuilt-overlay-tightened-bad.tsx': `
+      export function BadTightenedOverlays() {
+        return (
+          <>
+            <section className="fixed inset-x-0 inset-y-0 bg-on-surface/50" />
+            <main className="fixed top-0 left-0 w-screen h-dvh" />
+            <span className="fixed top-0 left-0 right-0 bottom-0" />
+          </>
+        );
+      }
+    `,
+    'src/static-clickable-tightened-bad.tsx': `
+      export function BadTightenedClickable({ dynamicRole }: { dynamicRole: string }) {
+        return (
+          <div>
+            <div onPointerDown={() => {}} />
+            <a onClick={() => {}}>No href</a>
+            <div onClick={() => {}} role={dynamicRole} tabIndex={0} onKeyDown={() => {}} />
+            <div onClick={() => {}} role="button" tabIndex={-1} onKeyDown={() => {}} />
+          </div>
+        );
+      }
+    `,
+    'src/static-clickable-tightened-ok.tsx': `
+      export function GoodTightenedClickable({ dynamicTabIndex }: { dynamicTabIndex: number }) {
+        return (
+          <div>
+            <a href="/home" onClick={() => {}}>Home</a>
+            <div onClick={() => {}} role="button" tabIndex={dynamicTabIndex} onKeyDown={() => {}}>Item</div>
+          </div>
+        );
+      }
+    `,
+    'src/triple-tint-tightened-bad.tsx': `
+      export function BadTightenedTripleTint() {
+        return (
+          <div>
+            <div className="bg-error-container border-s-error text-error" />
+            <div className="bg-red-50 border-error text-red-700" />
+          </div>
+        );
+      }
+    `,
+    'src/triple-tint-selected-ok.tsx': `
+      export function GoodFilledAndSelected() {
+        return (
+          <div>
+            <div className="bg-primary text-on-primary border-primary" />
+            <div className="border-2 border-primary bg-primary-container text-on-primary-container" />
+          </div>
+        );
+      }
+    `,
+    'src/components/RootComponent.tsx': `
+      import { Foo } from '@/features/foo';
+      import axios from 'axios';
+      import { Bar } from '@/pages/bar';
+      export function RootComponent() {
+        return String(Boolean(Foo && axios && Bar));
+      }
+    `,
+    'src/components/blocks/bad-router-block.tsx': `
+      import { useNavigate } from 'react-router-dom';
+      import { create } from 'zustand';
+      import { X } from '@features/x';
+      export function BadRouterBlock() {
+        return String(Boolean(useNavigate && create && X));
+      }
+    `,
   };
 
   for (const [relPath, content] of Object.entries(fixtures)) {
@@ -1073,6 +1221,75 @@ try {
     assert.ok(uiRules.includes('eolas(prefer-shorthand)'), 'expected w-6 h-6 inside components/ui/ to be blocked');
     assert.ok(uiRules.includes('eolas(no-static-clickable-elements)'), 'expected clickable div inside components/ui/ to be blocked');
     assert.ok(uiRules.includes('jsx-a11y(click-events-have-key-events)'), 'expected click-events-have-key-events inside components/ui/ to be enforced');
+  });
+
+  test('react/immutability catches mutated counter inside .map() while allowing for-loop', () => {
+    const badCodes = rulesForFile(diagnostics, 'src/react-immutability-bad.tsx');
+    assert.ok(badCodes.some((c) => c.includes('immutability')), `expected react/immutability error, got ${badCodes}`);
+    const okCodes = rulesForFile(diagnostics, 'src/react-immutability-ok.tsx');
+    assert.ok(!okCodes.some((c) => c.includes('immutability')), `expected for-loop to pass react/immutability, got ${okCodes}`);
+  });
+
+  test('tightened no-reach-in-selectors catches native wrappers, *:, *ClassName props, and data-slot reach-ins', () => {
+    const badCodes = rulesForFile(diagnostics, 'src/reach-in-tightened-bad.tsx').filter(
+      (c) => c === 'eolas(no-reach-in-selectors)'
+    );
+    assert.equal(badCodes.length, 4, `expected 4 tightened reach-in diagnostics, got ${badCodes.length}`);
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/reach-in-has-ok.tsx').includes('eolas(no-reach-in-selectors)'),
+      'expected parent input checked state selector to pass'
+    );
+  });
+
+  test('tightened icon-button-label inspects conditionals, fragments, wrappers, Spinner, and Toggle/Trigger', () => {
+    const badCodes = rulesForFile(diagnostics, 'src/icon-button-tightened-bad.tsx').filter(
+      (c) => c === 'eolas(icon-button-label)'
+    );
+    assert.equal(badCodes.length, 7, `expected 7 tightened icon-button-label diagnostics, got ${badCodes.length}`);
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/icon-button-tightened-ok.tsx').includes('eolas(icon-button-label)'),
+      'expected self-closing DialogClose, text conditionals, span text, and labeled Toggle to pass'
+    );
+  });
+
+  test('tightened no-rebuilt-overlay catches inset-x/y-0, w-screen h-dvh, and expanded HTML tags', () => {
+    const badCodes = rulesForFile(diagnostics, 'src/rebuilt-overlay-tightened-bad.tsx').filter(
+      (c) => c === 'eolas(no-rebuilt-overlay)'
+    );
+    assert.equal(badCodes.length, 3, `expected 3 tightened no-rebuilt-overlay diagnostics, got ${badCodes.length}`);
+  });
+
+  test('tightened no-static-clickable-elements catches onPointerDown, href-less <a>, dynamic role, and negative tabIndex', () => {
+    const badCodes = rulesForFile(diagnostics, 'src/static-clickable-tightened-bad.tsx').filter(
+      (c) => c === 'eolas(no-static-clickable-elements)'
+    );
+    assert.equal(badCodes.length, 4, `expected 4 tightened no-static-clickable-elements diagnostics, got ${badCodes.length}`);
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/static-clickable-tightened-ok.tsx').includes('eolas(no-static-clickable-elements)'),
+      'expected <a href> and roving tabIndex variable to pass'
+    );
+  });
+
+  test('tightened no-triple-tint catches directional borders and mixed numeric/semantic hues while allowing Filled and Selected', () => {
+    const badCodes = rulesForFile(diagnostics, 'src/triple-tint-tightened-bad.tsx').filter(
+      (c) => c === 'eolas(no-triple-tint)'
+    );
+    assert.equal(badCodes.length, 2, `expected 2 tightened no-triple-tint diagnostics, got ${badCodes.length}`);
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/triple-tint-selected-ok.tsx').includes('eolas(no-triple-tint)'),
+      'expected Filled and Active Selection utility combinations to pass'
+    );
+  });
+
+  test('tightened one-way-imports guards top-level components/*.tsx, pages/routes, aliases, and extended packages', () => {
+    const rootDiags = rulesForFile(diagnostics, 'src/components/RootComponent.tsx').filter(
+      (c) => c === 'eolas(one-way-imports)'
+    );
+    assert.equal(rootDiags.length, 3, `expected 3 one-way-imports diagnostics on RootComponent, got ${rootDiags.length}`);
+    const blockDiags = rulesForFile(diagnostics, 'src/components/blocks/bad-router-block.tsx').filter(
+      (c) => c === 'eolas(one-way-imports)'
+    );
+    assert.equal(blockDiags.length, 3, `expected 3 one-way-imports diagnostics on bad-router-block, got ${blockDiags.length}`);
   });
 } finally {
   cleanupTempDir(lintTmp);

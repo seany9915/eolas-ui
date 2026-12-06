@@ -557,7 +557,7 @@ export const ChartLegendContent = (
                   onClick={() => onItemClick(index)}
                   className={cn(
                     'relative inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-sans transition-colors duration-quick ease-standard motion-reduce:transition-none cursor-pointer touch-target-expanded [&>svg]:size-3 [&>svg]:text-on-surface-variant',
-                    'hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                    'hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
                     isSelected
                       ? 'bg-surface-container-high text-on-surface font-semibold'
                       : 'text-on-surface-variant font-medium'

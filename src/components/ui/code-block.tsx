@@ -238,17 +238,22 @@ export const CodeBlockContent = ({ children, className, wrap = false, lineNumber
           </CodeBlockLine>
         ));
       }
+      const items: React.ReactNode[] = [];
       let lineIndex = 0;
-      return React.Children.map(children, (child) => {
+      for (const child of React.Children.toArray(children)) {
         if (React.isValidElement<CodeBlockLineProps>(child) && child.type === CodeBlockLine) {
           const currentLine = startLine + lineIndex;
           lineIndex += 1;
-          return child.props.lineNumber === undefined
-            ? React.cloneElement(child, { lineNumber: currentLine })
-            : child;
+          items.push(
+            child.props.lineNumber === undefined
+              ? React.cloneElement(child, { lineNumber: currentLine })
+              : child
+          );
+        } else {
+          items.push(child);
         }
-        return child;
-      });
+      }
+      return items;
     }, [children, lineNumbers, startLine]);
 
     return (

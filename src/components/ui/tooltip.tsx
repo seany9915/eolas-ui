@@ -267,7 +267,7 @@ export function TooltipTrigger<Payload = unknown>(
         render
           ? className
           : composeClassName(
-              'inline-flex cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+              'inline-flex cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
               className
             )
       }

@@ -432,7 +432,7 @@ export const TraceCollapsibleTrigger = ({ children, className, hideChevron = fal
         cn(
           'group flex items-center justify-between w-full min-h-[44px] px-3.5 py-2.5 cursor-pointer text-start',
           'hover:bg-state-hover transition-colors motion-reduce:transition-none',
-          'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
+          'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring',
           'disabled:cursor-not-allowed disabled:opacity-60'
         ),
         className
@@ -541,10 +541,9 @@ export const TraceAction = ({ label, icon, children, onClick, disabled, classNam
           e.stopPropagation();
           onClick?.(e);
         }}
-        expandedTouchTarget
         aria-label={label}
         className={cn(
-          'size-7 min-h-[28px] min-w-[28px] p-0 text-on-surface-variant hover:text-on-surface',
+          "relative size-7 min-h-[28px] min-w-[28px] p-0 text-on-surface-variant hover:text-on-surface after:absolute after:-inset-x-[3px] after:-inset-y-2 after:content-['']",
           className
         )}
         {...props}

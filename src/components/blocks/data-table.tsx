@@ -746,7 +746,12 @@ export function DataTablePagination<TData extends RowData>({
     >
       <div className="flex flex-col @2xl:flex-row items-center justify-between gap-4 py-2 px-1 w-full">
         {effectiveShowSelectedCount && (
-          <div className="font-sans text-sm text-on-surface-variant tabular-nums flex-1 select-none">
+          <div
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            className="font-sans text-sm text-on-surface-variant tabular-nums flex-1 select-none"
+          >
             {selectedCount} of {totalCount} {totalCount === 1 ? 'row' : 'rows'} selected.
           </div>
         )}
@@ -771,7 +776,12 @@ export function DataTablePagination<TData extends RowData>({
               size="sm"
             />
           </Field.Root>
-          <div className="flex items-center justify-center font-sans text-sm text-on-surface font-medium tabular-nums min-w-24 select-none">
+          <div
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            className="flex items-center justify-center font-sans text-sm text-on-surface font-medium tabular-nums min-w-24 select-none"
+          >
             Page {table.state.pagination.pageIndex + 1}
             {hasKnownPageCount ? ` of ${Math.max(1, rawPageCount)}` : ''}
           </div>
@@ -885,9 +895,9 @@ export interface DataTableProps<TData extends RowData> {
   onSelectionChange?: (selectedRows: TData[]) => void;
   /** Stable unique id per row. Set it for server-paginated or reordered data so selection follows records, not indices. */
   getRowId?: (originalRow: TData, index: number, parent?: Row<DataTableFeatures, TData>) => string;
-  /** Callback emitted when activating a table row by click, or Enter/Space when the row itself has focus. For primary row navigation, prefer a link or button inside the primary cell. */
+  /** Callback emitted when clicking a table row (pointer convenience) or activating the trailing row-action button. For primary row navigation, prefer a link or button inside the primary cell. */
   onRowClick?: (row: TData) => void;
-  /** Optional accessible label applied to clickable rows (`onRowClick`) while preserving native `<tr>` row semantics. */
+  /** Optional accessible label applied to the trailing row-action button when `onRowClick` is set. */
   getRowAriaLabel?: (row: TData) => string;
   /** Displays a loading state with spinner in the table body */
   loading?: boolean;
@@ -989,7 +999,7 @@ function DataTableView<TData extends RowData>({
   className,
   containerClassName,
 }: DataTableViewProps<TData>) {
-  const colSpanCount = table.getVisibleLeafColumns().length || fallbackColumnCount;
+  const colSpanCount = (table.getVisibleLeafColumns().length || fallbackColumnCount) + (onRowClick ? 1 : 0);
 
   // Deduplicate selection notifications by resolved row objects so filtered inline data does not loop
   const rowSelectionState = table.state.rowSelection;
@@ -1045,7 +1055,7 @@ function DataTableView<TData extends RowData>({
         containerClassName={containerClassName}
       >
         <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
+          {table.getHeaderGroups().map((headerGroup, headerGroupIndex, headerGroups) => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => {
                 const meta = header.column.columnDef.meta as
@@ -1076,6 +1086,14 @@ function DataTableView<TData extends RowData>({
                   </TableHead>
                 );
               })}
+              {onRowClick && headerGroupIndex === 0 && (
+                <TableHead
+                  rowSpan={headerGroups.length > 1 ? headerGroups.length : undefined}
+                  className="w-11"
+                >
+                  <span className="sr-only">Actions</span>
+                </TableHead>
+              )}
             </TableRow>
           ))}
         </TableHeader>
@@ -1104,8 +1122,6 @@ function DataTableView<TData extends RowData>({
                 <TableRow
                   key={row.id}
                   data-state={isSelected ? 'selected' : undefined}
-                  tabIndex={onRowClick ? 0 : undefined}
-                  aria-label={onRowClick && getRowAriaLabel ? getRowAriaLabel(row.original) : undefined}
                   onClick={
                     onRowClick
                       ? (event) => {
@@ -1122,17 +1138,6 @@ function DataTableView<TData extends RowData>({
                           }
                           if (window.getSelection()?.toString().trim()) return;
                           onRowClick(row.original);
-                        }
-                      : undefined
-                  }
-                  onKeyDown={
-                    onRowClick
-                      ? (event) => {
-                          if (event.target !== event.currentTarget) return;
-                          if (event.key === 'Enter' || event.key === ' ') {
-                            event.preventDefault();
-                            onRowClick(row.original);
-                          }
                         }
                       : undefined
                   }
@@ -1159,6 +1164,19 @@ function DataTableView<TData extends RowData>({
                       </TableCell>
                     );
                   })}
+                  {onRowClick && (
+                    <TableCell className="w-11 text-end">
+                      <Button
+                        variant="text"
+                        colorRole="neutral"
+                        size="icon"
+                        aria-label={getRowAriaLabel ? getRowAriaLabel(row.original) : 'Open row'}
+                        onClick={() => onRowClick(row.original)}
+                      >
+                        <Icon name="chevron_right" size="sm" directional aria-hidden="true" />
+                      </Button>
+                    </TableCell>
+                  )}
                 </TableRow>
               );
             })

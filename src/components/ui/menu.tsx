@@ -266,7 +266,7 @@ export function MenuTrigger<Payload = unknown>(
           ? className
           : composeClassName(
               cn(
-                'inline-flex items-center justify-between gap-2 rounded border border-outline bg-surface text-on-surface font-label font-semibold hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed',
+                'inline-flex items-center justify-between gap-2 rounded border border-outline bg-surface text-on-surface font-label font-semibold hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed',
                 menuTriggerSizeClasses[size]
               ),
               className
@@ -471,6 +471,11 @@ function MenuComponent<Payload = unknown>({
 }: MenuProps<Payload>): React.JSX.Element {
   const generatedId = React.useId();
   const menuId = `menu-${generatedId}`;
+  const triggerElementId =
+    React.isValidElement<{ id?: string }>(trigger) && typeof trigger.props.id === 'string'
+      ? trigger.props.id
+      : undefined;
+  const resolvedTriggerId = triggerElementId ?? (label ? menuId : undefined);
 
   // If used as composable compound root (<Menu open={...}><MenuTrigger /><MenuContent /></Menu>)
   if (!trigger && !items && !label && !description) {
@@ -546,7 +551,7 @@ function MenuComponent<Payload = unknown>({
         <>
           {trigger ? (
             <BaseMenu.Trigger
-              id={menuId}
+              id={resolvedTriggerId}
               data-slot="menu-trigger"
               openOnHover={openOnHover}
               delay={delay}
@@ -565,7 +570,7 @@ function MenuComponent<Payload = unknown>({
               closeDelay={closeDelay}
               className={composeClassName(
                 cn(
-                  'inline-flex items-center justify-between gap-2 h-11 px-4 min-h-[44px] rounded border border-outline bg-surface text-on-surface font-label text-sm font-semibold hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed',
+                  'inline-flex items-center justify-between gap-2 h-11 px-4 min-h-[44px] rounded border border-outline bg-surface text-on-surface font-label text-sm font-semibold hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed',
                   fullWidth ? 'w-full' : 'w-max'
                 ),
                 triggerClassName
@@ -632,7 +637,7 @@ function MenuComponent<Payload = unknown>({
     return (
       <div className="flex flex-col gap-1.5 w-full">
         {label && (
-          <label htmlFor={menuId} className="font-label text-xs font-semibold text-on-surface-variant cursor-pointer select-none">
+          <label htmlFor={triggerElementId ?? menuId} className="font-label text-xs font-semibold text-on-surface-variant cursor-pointer select-none">
             {label}
           </label>
         )}
@@ -704,7 +709,7 @@ export const MenuClear = ({ className, children, render, nativeButton, 'aria-lab
       nativeButton={resolveNativeButton(render, nativeButton)}
       aria-label={ariaLabel ?? (children ? undefined : 'Clear filter')}
       className={composeClassName(
-        "relative inline-flex items-center justify-center size-6 shrink-0 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary after:absolute after:-inset-2.5 after:content-['']",
+        "relative inline-flex items-center justify-center size-6 shrink-0 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring after:absolute after:-inset-2.5 after:content-['']",
         className
       )}
       {...props}

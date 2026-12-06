@@ -96,7 +96,7 @@ export const CollapsibleTrigger = ({ children, className, hideChevron, render, n
             : composeClassName(
                 cn(
                   'flex items-center justify-between w-full min-h-[44px] font-heading text-sm font-semibold text-on-surface hover:text-primary transition-colors motion-reduce:transition-none cursor-pointer text-start group rounded',
-                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
                   'disabled:cursor-not-allowed disabled:opacity-50'
                 ),
                 className

@@ -74,16 +74,19 @@ export const NumberPopIn = (
         const decimalIdx = text.lastIndexOf('.');
         if (decimalIdx !== -1) {
           let fracCount = 0;
+          const items: Array<{ char: string; idx: number; staggerIndex: number }> = [];
+          for (let idx = 0; idx < chars.length; idx += 1) {
+            const char = chars[idx];
+            let staggerIndex = 0;
+            if (idx > decimalIdx && /^[0-9]$/.test(char)) {
+              fracCount += 1;
+              staggerIndex = Math.min(fracCount, 2);
+            }
+            items.push({ char, idx, staggerIndex });
+          }
           return {
             formattedText: text,
-            charItems: chars.map((char, idx) => {
-              let staggerIndex = 0;
-              if (idx > decimalIdx && /^[0-9]$/.test(char)) {
-                fracCount += 1;
-                staggerIndex = Math.min(fracCount, 2);
-              }
-              return { char, idx, staggerIndex };
-            }),
+            charItems: items,
           };
         }
         const digitIndices: number[] = [];

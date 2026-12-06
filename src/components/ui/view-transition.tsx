@@ -170,7 +170,7 @@ export const ViewTransitionTrigger = (
         focusableWhenDisabled={focusableWhenDisabled ?? (isTransitioning ? true : undefined)}
         aria-busy={isTransitioning || undefined}
         className={composeClassName(
-          'inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded font-label text-sm font-semibold transition-colors motion-reduce:transition-none cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed',
+          'inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded font-label text-sm font-semibold transition-colors motion-reduce:transition-none cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-50 disabled:cursor-not-allowed',
           className
         )}
       >

@@ -200,6 +200,8 @@ export interface PromptInputTextareaProps
  */
 const PromptInputTextarea = (
     {
+      id,
+      name,
       className,
       style,
       onSubmit,
@@ -281,8 +283,8 @@ const PromptInputTextarea = (
     return (
       <InputGroupTextarea
         ref={ref}
-        id={props.id || generatedId}
-        name={props.name || 'prompt'}
+        id={id || generatedId}
+        name={name || 'prompt'}
         data-slot="prompt-input-textarea"
         minRows={minRows}
         maxHeight={maxHeight}
@@ -318,7 +320,7 @@ const PromptInputActions = ({ children, align = 'block-end', className, ref, ...
         <div
           ref={ref}
           data-slot="prompt-input-actions"
-          className={cn('flex flex-wrap items-center gap-1.5 min-w-0', className)}
+          className={cn('flex flex-wrap items-center gap-2 min-w-0', className)}
           {...props}
         >
           {children}
@@ -441,10 +443,11 @@ export const PromptInputModelSelect = ({ model, onModelChange, models = [], disa
           variant="text"
           colorRole="neutral"
           size="sm"
+          expandedTouchTarget
           disabled={disabled}
           aria-label={`Current model: ${displayName}`}
           className={cn(
-            'relative h-8 min-h-[32px] px-2.5 text-xs font-semibold gap-1.5 rounded-full text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
+            'h-9 min-h-[36px] min-w-[36px] px-2.5 text-xs font-semibold gap-1.5 rounded-full text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none',
             className
           )}
           {...props}
@@ -464,10 +467,11 @@ export const PromptInputModelSelect = ({ model, onModelChange, models = [], disa
               variant="text"
               colorRole="neutral"
               size="sm"
+              expandedTouchTarget
               disabled={disabled}
               aria-label={`Current model: ${displayName}`}
               className={cn(
-                'relative h-8 min-h-[32px] px-2.5 text-xs font-semibold gap-1.5 rounded-full text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
+                'h-9 min-h-[36px] min-w-[36px] px-2.5 text-xs font-semibold gap-1.5 rounded-full text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none',
                 className
               )}
               {...props}
@@ -543,6 +547,7 @@ export const PromptInputEffort = ({ effort, onEffortChange, options = [], label 
           variant={isThinkingActive ? 'soft' : 'text'}
           colorRole={isThinkingActive ? 'secondary' : 'neutral'}
           size="sm"
+          expandedTouchTarget
           disabled={disabled}
           onClick={(e) => {
             onClick?.(e);
@@ -551,7 +556,7 @@ export const PromptInputEffort = ({ effort, onEffortChange, options = [], label 
           aria-label={buttonLabel}
           aria-pressed={isThinkingActive}
           className={cn(
-            'relative h-8 min-h-[32px] px-2.5 text-xs font-semibold gap-1.5 rounded-full transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
+            'h-9 min-h-[36px] min-w-[36px] px-2.5 text-xs font-semibold gap-1.5 rounded-full transition-colors motion-reduce:transition-none',
             !isThinkingActive && 'text-on-surface-variant hover:text-on-surface hover:bg-state-hover',
             className
           )}
@@ -586,10 +591,11 @@ export const PromptInputEffort = ({ effort, onEffortChange, options = [], label 
               variant={isThinkingActive ? 'soft' : 'text'}
               colorRole={isThinkingActive ? 'secondary' : 'neutral'}
               size="sm"
+              expandedTouchTarget
               disabled={disabled}
               aria-label={buttonLabel}
               className={cn(
-                'relative h-8 min-h-[32px] px-2.5 text-xs font-semibold gap-1.5 rounded-full transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
+                'h-9 min-h-[36px] min-w-[36px] px-2.5 text-xs font-semibold gap-1.5 rounded-full transition-colors motion-reduce:transition-none',
                 !isThinkingActive && 'text-on-surface-variant hover:text-on-surface hover:bg-state-hover',
                 className
               )}
@@ -689,11 +695,12 @@ export const PromptInputAttachButton = ({ onFilesSelected, accept, multiple = tr
             variant="text"
             colorRole="neutral"
             size="sm"
+            expandedTouchTarget
             disabled={disabled}
             onClick={handleClick}
             aria-label={label}
             className={cn(
-              'relative size-8 min-h-[32px] min-w-[32px] p-0 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
+              'size-9 min-h-[36px] min-w-[36px] p-0 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover',
               className
             )}
             {...props}
@@ -743,6 +750,7 @@ export const PromptInputToolToggle = (
           variant={active ? 'soft' : 'text'}
           colorRole={active ? 'primary' : 'neutral'}
           size="sm"
+          expandedTouchTarget
           disabled={disabled}
           onClick={(e) => {
             onClick?.(e);
@@ -751,7 +759,7 @@ export const PromptInputToolToggle = (
           aria-pressed={active}
           aria-label={label}
           className={cn(
-            'relative h-8 min-h-[32px] px-2.5 text-xs font-semibold gap-1.5 rounded-full transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
+            'h-9 min-h-[36px] min-w-[36px] px-2.5 text-xs font-semibold gap-1.5 rounded-full transition-colors motion-reduce:transition-none',
             !active && 'text-on-surface-variant hover:text-on-surface hover:bg-state-hover',
             className
           )}
@@ -789,6 +797,7 @@ export const PromptInputVoiceToggle = ({ isRecording = false, onToggle, alwaysSh
           variant={isRecording ? 'soft' : 'text'}
           colorRole={isRecording ? 'error' : 'neutral'}
           size="sm"
+          expandedTouchTarget
           disabled={disabled}
           onClick={(e) => {
             onClick?.(e);
@@ -797,7 +806,7 @@ export const PromptInputVoiceToggle = ({ isRecording = false, onToggle, alwaysSh
           aria-pressed={isRecording}
           aria-label={accessibleLabel}
           className={cn(
-            'relative h-8 min-h-[32px] px-2.5 text-xs font-semibold gap-1.5 rounded-full transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[\'\']',
+            'h-9 min-h-[36px] min-w-[36px] px-2.5 text-xs font-semibold gap-1.5 rounded-full transition-colors motion-reduce:transition-none',
             !isRecording && 'text-on-surface-variant hover:text-on-surface hover:bg-state-hover',
             className
           )}
@@ -1024,6 +1033,11 @@ export interface PromptInputShorthandProps {
   maxHeight?: number | string;
   submitLabel?: string;
   stopLabel?: string;
+  id?: string;
+  name?: string;
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
   children?: never;
 }
 
@@ -1067,9 +1081,15 @@ const PromptInputShorthand = (
       maxHeight = '12rem',
       submitLabel = 'Send',
       stopLabel = 'Stop',
+      id,
+      name,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
       ref,
     }: PromptInputShorthandProps & { ref?: React.Ref<HTMLTextAreaElement> }
   ) => {
+    const resolvedAriaLabel = ariaLabelledBy ? ariaLabel : (ariaLabel ?? 'Message');
     const effectiveLoading = isLoading || status === 'submitted' || status === 'streaming';
     const isSubmitDisabled = disabled || effectiveLoading || !(value?.trim());
     const [isDraggingOver, setIsDraggingOver] = React.useState(false);
@@ -1140,12 +1160,16 @@ const PromptInputShorthand = (
         {attachments && <PromptInputAttachments>{attachments}</PromptInputAttachments>}
         <PromptInputTextarea
           ref={ref}
+          id={id}
+          name={name}
           value={value}
           onChange={(e) => onValueChange?.(e.target.value)}
           onSubmit={isSubmitDisabled ? undefined : onSubmit}
           onFilesPasted={onFilesSelected}
           placeholder={placeholder}
-          aria-label={placeholder || 'Message'}
+          aria-label={resolvedAriaLabel}
+          aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
           disabled={disabled}
           minRows={minRows}
           maxHeight={maxHeight}

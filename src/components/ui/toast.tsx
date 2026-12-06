@@ -154,14 +154,23 @@ function resolveToastActionProps(
 
 function normalizeToastOptions(options: ToastOptions | string, defaultType = 'info'): ToastOptions {
   if (typeof options === 'string') {
-    return { title: options, type: defaultType };
+    return defaultType === 'error'
+      ? { title: options, type: defaultType, timeout: 0, priority: 'high' }
+      : { title: options, type: defaultType };
   }
   const { action, actionProps, data, ...rest } = options;
+  const resolvedType = options.type ?? defaultType;
 
   return {
     ...rest,
+    ...(resolvedType === 'error'
+      ? {
+          timeout: options.timeout ?? 0,
+          priority: options.priority ?? 'high',
+        }
+      : {}),
     actionProps: resolveToastActionProps(action, actionProps),
-    type: options.type ?? defaultType,
+    type: resolvedType,
     data: action ? { action, ...data } : data,
   };
 }
@@ -311,7 +320,12 @@ toast.promise = <Value,>(
     },
     error: (err: unknown) => {
       const resolved = typeof options.error === 'function' ? options.error(err) : options.error;
-      return mapUpdate(resolved);
+      const mapped = mapUpdate(resolved);
+      return {
+        ...mapped,
+        timeout: mapped.timeout ?? 0,
+        priority: mapped.priority ?? 'high',
+      };
     },
   };
 
@@ -509,7 +523,7 @@ const ActiveToastItem: React.FC<{
           data-slot="toast-action"
           {...restFallbackAction}
           className={composeClassName(
-            'relative font-label text-xs font-semibold px-2.5 py-1.5 rounded text-primary hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high touch-manipulation focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors motion-reduce:transition-none cursor-pointer shrink-0 touch-target-expanded',
+            'relative font-label text-xs font-semibold px-2.5 py-1.5 rounded text-primary hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high touch-manipulation focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2 transition-colors motion-reduce:transition-none cursor-pointer shrink-0 touch-target-expanded',
             fallbackActionClassName
           )}
         />
@@ -517,7 +531,7 @@ const ActiveToastItem: React.FC<{
         {/* Dismiss Close button with WCAG 2.2 44x44px target */}
         <BaseToast.Close
           data-slot="toast-close"
-          className="size-11 min-w-[44px] min-h-[44px] shrink-0 -me-2 -mt-2.5 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover active:bg-surface-container-high touch-manipulation transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary select-none"
+          className="size-11 min-w-[44px] min-h-[44px] shrink-0 -me-2 -mt-2.5 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover active:bg-surface-container-high touch-manipulation transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring select-none"
           aria-label="Dismiss toast"
         >
           <Icon name="close" size="sm" aria-hidden="true" />
@@ -698,7 +712,7 @@ export const ToastClose = ({ className, children, render, nativeButton, 'aria-la
       render
         ? className
         : composeClassName(
-            'size-11 min-w-[44px] min-h-[44px] shrink-0 -me-2 -mt-2.5 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover active:bg-surface-container-high touch-manipulation transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary select-none',
+            'size-11 min-w-[44px] min-h-[44px] shrink-0 -me-2 -mt-2.5 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover active:bg-surface-container-high touch-manipulation transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring select-none',
             className
           )
     }
@@ -723,7 +737,7 @@ export const ToastAction = ({ className, render, nativeButton, ref, ...props }: 
       render
         ? className
         : composeClassName(
-            'relative font-label text-xs font-semibold px-2.5 py-1.5 rounded text-primary hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high touch-manipulation focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors motion-reduce:transition-none cursor-pointer shrink-0 touch-target-expanded',
+            'relative font-label text-xs font-semibold px-2.5 py-1.5 rounded text-primary hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high touch-manipulation focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2 transition-colors motion-reduce:transition-none cursor-pointer shrink-0 touch-target-expanded',
             className
           )
     }

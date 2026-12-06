@@ -28,7 +28,7 @@ export interface InlineAlertProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   /** Semantic heading tag for title. Defaults to 'h3' */
   titleAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'div';
   children?: React.ReactNode;
-  /** Primary semantic role according to DESIGN.md */
+  /** Primary semantic role according to DESIGN.md. @deprecated Use `tone` instead to avoid shadowing ARIA `role`. */
   role?: InlineAlertRole;
   /** Alias for `role` when setting the semantic color scheme without shadowing ARIA `role` */
   tone?: InlineAlertRole;
@@ -99,7 +99,7 @@ export const InlineAlertClose = ({ className, children, render, nativeButton, ty
         data-slot="inline-alert-close"
         aria-label="Dismiss alert"
         className={composeClassName(
-          'shrink-0 min-h-[44px] min-w-[44px] size-11 -me-2 -mt-2.5 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover active:bg-surface-container-high touch-manipulation transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 cursor-pointer select-none',
+          'shrink-0 min-h-[44px] min-w-[44px] size-11 -me-2 -mt-2.5 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover active:bg-surface-container-high touch-manipulation transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2 cursor-pointer select-none',
           className
         )}
         {...props}

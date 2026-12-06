@@ -12,7 +12,7 @@
  *   - 44x44px minimum touch target per destination (WCAG 2.2 SC 2.5.8).
  *   - Active indicator: soft `bg-primary-container` pill wash with `text-on-primary-container` ink.
  *   - Inactive items: `text-on-surface-variant` with hover lift to `text-on-surface`.
- *   - Floating 2px focus ring (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`).
+ *   - Floating 2px focus ring (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring`).
  *   - Semantic navigation status: `aria-current="page"` on the active destination.
  *   - Explicit property transitions (never `transition-all`).
  *   - Mandatory `prefers-reduced-motion: reduce` dampening.
@@ -164,7 +164,7 @@ export const NavigationBarItem = (
               'group relative flex-1 max-w-28 flex flex-col items-center justify-center min-h-11 min-w-11 py-1 px-1.5 rounded touch-manipulation',
               'cursor-pointer transition-[color,transform] duration-[var(--duration-quick)] ease-[var(--ease-standard)]',
               'active:scale-[var(--scale-large)] motion-reduce:active:scale-100 motion-reduce:transition-none',
-              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
               isSelected ? 'text-on-surface' : 'text-on-surface-variant hover:text-on-surface'
             ),
             className

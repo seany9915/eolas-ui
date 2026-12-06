@@ -17,7 +17,7 @@
  * - Pure UI: receives step data via props, manages directional slide transitions,
  *   and emits progression intents via callbacks (`onStepChange`, `onComplete`).
  * - Accessible: WCAG 2.2 SC 2.5.8 compliant (44x44px minimum touch targets on all interactive step markers and buttons),
- *   floating 2px focus indicators (`outline-offset: 2px`), and live regions (`aria-live="polite"`).
+ *   floating 2px focus indicators (`outline-offset: 2px`), and programmatic focus management to the active step heading on step transitions.
  * - Modern HTML integration: supports `hiddenUntilFound` with `hidden="until-found"` and `beforematch`
  *   event listener so browser search (<kbd>Ctrl+F</kbd>) finds inactive step content.
  */

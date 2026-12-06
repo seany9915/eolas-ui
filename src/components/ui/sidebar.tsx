@@ -27,8 +27,9 @@ import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Icon } from '@/components/ui/icon';
-import { cn, composeClassName, resolveNativeButton } from '@/lib/utils';
+import { cn, composeClassName, resolveNativeButton, useMergedRefs } from '@/lib/utils';
 import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
+import { useMediaQuery } from '@/lib/use-media-query';
 
 type SidebarButtonClassName = React.ComponentPropsWithoutRef<typeof BaseButton>['className'];
 
@@ -53,6 +54,8 @@ export interface SidebarContext {
   mobileBehavior: SidebarMobileBehavior;
   isEmbedded: boolean;
   toggleSidebar: () => void;
+  registerTrigger: (el: HTMLButtonElement) => () => void;
+  focusTrigger: (excludeContainer?: HTMLElement | null) => boolean;
 }
 
 const SidebarContext = React.createContext<SidebarContext | null>(null);
@@ -125,24 +128,8 @@ function writeSidebarStorage(key: string, nextOpen: boolean): void {
 }
 
 function useIsMobile(breakpoint = 768) {
-  const subscribe = React.useCallback(
-    (callback: () => void) => {
-      if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-        return () => {};
-      }
-      const mql = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
-      mql.addEventListener('change', callback);
-      return () => mql.removeEventListener('change', callback);
-    },
-    [breakpoint]
-  );
-
-  const getSnapshot = React.useCallback(() => {
-    if (typeof window === 'undefined') return false;
-    return window.innerWidth < breakpoint;
-  }, [breakpoint]);
-
-  return React.useSyncExternalStore(subscribe, getSnapshot, () => false);
+  const isDesktop = useMediaQuery(`(min-width: ${breakpoint}px)`, { defaultValue: true });
+  return !isDesktop;
 }
 
 function getDesktopBreakpointClasses(mobileBreakpoint: number) {
@@ -287,6 +274,26 @@ export const SidebarProvider = (
         : setOpen((prev) => !prev);
     }, [isMobile, mobileBehavior, setOpen, setOpenMobile]);
 
+    const triggersRef = React.useRef(new Set<HTMLButtonElement>());
+    const registerTrigger = React.useCallback((el: HTMLButtonElement) => {
+      triggersRef.current.add(el);
+      return () => {
+        triggersRef.current.delete(el);
+      };
+    }, []);
+
+    const focusTrigger = React.useCallback((excludeContainer?: HTMLElement | null) => {
+      for (const trigger of triggersRef.current) {
+        if (!trigger.isConnected || trigger.disabled) continue;
+        if (excludeContainer?.contains(trigger)) continue;
+        if (trigger.closest('[inert], [aria-hidden="true"]')) continue;
+        if (trigger.getClientRects().length === 0) continue;
+        trigger.focus();
+        return true;
+      }
+      return false;
+    }, []);
+
     React.useEffect(() => {
       if (isEmbedded) return;
       const handleKeyDown = (event: KeyboardEvent) => {
@@ -331,6 +338,8 @@ export const SidebarProvider = (
         openMobile,
         setOpenMobile,
         toggleSidebar,
+        registerTrigger,
+        focusTrigger,
       }),
       [
         state,
@@ -343,6 +352,8 @@ export const SidebarProvider = (
         openMobile,
         setOpenMobile,
         toggleSidebar,
+        registerTrigger,
+        focusTrigger,
       ]
     );
 
@@ -393,6 +404,41 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
   drawerContainer?: BaseDrawer.Portal.Props['container'];
 }
 
+function partitionSidebarChildren(
+  children: React.ReactNode
+): { bodyChildren: React.ReactNode[]; railChildren: React.ReactNode[] } {
+  const bodyChildren: React.ReactNode[] = [];
+  const railChildren: React.ReactNode[] = [];
+
+  React.Children.forEach(children, (child) => {
+    if (!React.isValidElement<{ children?: React.ReactNode }>(child)) {
+      bodyChildren.push(child);
+      return;
+    }
+    if (child.type === React.Fragment) {
+      const nested = partitionSidebarChildren(child.props.children);
+      if (nested.bodyChildren.length > 0) {
+        bodyChildren.push(
+          <React.Fragment key={child.key ?? undefined}>{nested.bodyChildren}</React.Fragment>
+        );
+      }
+      if (nested.railChildren.length > 0) {
+        railChildren.push(
+          <React.Fragment key={child.key ?? undefined}>{nested.railChildren}</React.Fragment>
+        );
+      }
+      return;
+    }
+    if (child.type === SidebarRail) {
+      railChildren.push(child);
+    } else {
+      bodyChildren.push(child);
+    }
+  });
+
+  return { bodyChildren, railChildren };
+}
+
 export const SidebarComponent = (
     {
       side = 'left',
@@ -419,7 +465,27 @@ export const SidebarComponent = (
       openMobile,
       setOpenMobile,
       isEmbedded: contextEmbedded,
+      focusTrigger,
     } = useSidebar();
+    const asideRef = React.useRef<HTMLElement | null>(null);
+    const hadFocusInsideRef = React.useRef(false);
+    const isOffcanvasCollapsed = collapsible === 'offcanvas' && state === 'collapsed';
+    const prevOffcanvasCollapsedRef = React.useRef(isOffcanvasCollapsed);
+
+    useIsomorphicLayoutEffect(() => {
+      const wasOffcanvasCollapsed = prevOffcanvasCollapsedRef.current;
+      prevOffcanvasCollapsedRef.current = isOffcanvasCollapsed;
+      if (!wasOffcanvasCollapsed && isOffcanvasCollapsed) {
+        const activeInAside =
+          typeof document !== 'undefined' &&
+          document.activeElement instanceof Node &&
+          Boolean(asideRef.current?.contains(document.activeElement));
+        if (hadFocusInsideRef.current || activeInAside) {
+          hadFocusInsideRef.current = false;
+          focusTrigger(asideRef.current);
+        }
+      }
+    }, [isOffcanvasCollapsed, focusTrigger]);
     const isEmbedded =
       embedded ??
       contextEmbedded ??
@@ -522,6 +588,7 @@ export const SidebarComponent = (
       effectiveMobileBehavior === 'inline' ? 'block' : desktopVisibleClass;
     const asideVisibilityClass =
       effectiveMobileBehavior === 'inline' ? 'flex' : desktopFlexClass;
+    const { bodyChildren, railChildren } = partitionSidebarChildren(children);
 
     return (
       <div
@@ -554,10 +621,12 @@ export const SidebarComponent = (
         />
         {/* Aside element */}
         <aside
+          ref={asideRef}
           data-slot="sidebar"
           data-sidebar="sidebar"
           aria-label={resolvedAsideAriaLabel}
           aria-labelledby={ariaLabelledBy}
+          aria-hidden={isOffcanvasCollapsed || undefined}
           className={cn(
             'duration-[var(--duration-slow)] transition-[inset-inline-start,inset-inline-end,width] ease-[var(--ease-standard)] motion-reduce:transition-none',
             side === 'left'
@@ -587,14 +656,25 @@ export const SidebarComponent = (
           <div
             data-slot="sidebar-inner"
             data-sidebar="sidebar"
+            inert={isOffcanvasCollapsed}
+            onFocusCapture={() => {
+              hadFocusInsideRef.current = true;
+            }}
+            onBlurCapture={(event) => {
+              const nextFocused = event.relatedTarget as Node | null;
+              if (!nextFocused || !event.currentTarget.contains(nextFocused)) {
+                hadFocusInsideRef.current = false;
+              }
+            }}
             className={cn(
               'flex size-full flex-col bg-surface',
               variant === 'floating' && 'rounded-lg border border-outline-variant shadow-ambient',
               variant === 'inset' && 'rounded-lg border border-outline-variant'
             )}
           >
-            <SidebarSideContext.Provider value={side}>{children}</SidebarSideContext.Provider>
+            <SidebarSideContext.Provider value={side}>{bodyChildren}</SidebarSideContext.Provider>
           </div>
+          {railChildren}
         </aside>
       </div>
     );
@@ -609,7 +689,14 @@ export interface SidebarTriggerProps extends React.ComponentPropsWithoutRef<type
 }
 
 export const SidebarTrigger = ({ className, onClick, icon, children, ref, ...props }: SidebarTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
-    const { toggleSidebar, state, isMobile, mobileBehavior, openMobile } = useSidebar();
+    const { toggleSidebar, state, isMobile, mobileBehavior, openMobile, isEmbedded, registerTrigger } = useSidebar();
+    const internalTriggerRef = React.useRef<HTMLButtonElement | null>(null);
+    const mergedTriggerRef = useMergedRefs(internalTriggerRef, ref);
+    React.useEffect(() => {
+      const el = internalTriggerRef.current;
+      if (!el) return;
+      return registerTrigger(el);
+    }, [registerTrigger]);
     const isOpen = isMobile && mobileBehavior === 'drawer' ? openMobile : state === 'expanded';
     const shortcutLabel =
       typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)
@@ -617,18 +704,18 @@ export const SidebarTrigger = ({ className, onClick, icon, children, ref, ...pro
         : 'Ctrl+B';
 
     return (
-      <Tooltip content={`Toggle Sidebar (${shortcutLabel})`}>
+      <Tooltip content={isEmbedded ? 'Toggle Sidebar' : `Toggle Sidebar (${shortcutLabel})`}>
         <Button
-          ref={ref}
+          ref={mergedTriggerRef}
           data-slot="sidebar-trigger"
           data-sidebar="trigger"
           variant="text"
           size="icon"
           aria-label="Toggle Sidebar"
           aria-expanded={props['aria-expanded'] ?? isOpen}
-          aria-keyshortcuts="Control+B Meta+B"
+          aria-keyshortcuts={isEmbedded ? undefined : 'Control+B Meta+B'}
           className={composeClassName(
-            'size-11 min-h-[44px] min-w-[44px] rounded text-on-surface-variant hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2',
+            'size-11 min-h-[44px] min-w-[44px] rounded text-on-surface-variant hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2',
             className
           )}
           onClick={(event) => {
@@ -721,7 +808,7 @@ export const SidebarInput = ({ className, ref, ...props }: React.ComponentPropsW
       data-slot="sidebar-input"
       data-sidebar="input"
       className={composeClassName(
-        'h-11 min-h-11 w-full bg-surface border-outline shadow-none focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary',
+        'h-11 min-h-11 w-full bg-surface border-outline shadow-none focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-focus-ring',
         className
       )}
       {...props}
@@ -858,7 +945,7 @@ export const SidebarGroupAction = ({ className, render, type, ref, ...props }: S
     const isNativeButton = resolveNativeButton(render);
     const resolvedType = type ?? (isNativeButton !== false ? ('button' as const) : undefined);
     const classes = cn(
-      'absolute end-3 top-2.5 flex size-7 items-center justify-center rounded p-0 text-on-surface-variant transition-transform motion-reduce:transition-none hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary after:absolute after:-inset-2 after:content-[\'\']',
+      'absolute end-3 top-2.5 flex size-7 items-center justify-center rounded p-0 text-on-surface-variant transition-transform motion-reduce:transition-none hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring after:absolute after:-inset-2 after:content-[\'\']',
       'group-data-[collapsible=icon]:hidden',
       className
     );
@@ -956,7 +1043,7 @@ export function sidebarMenuButtonVariants({
   return cn(
     'peer/menu-button relative flex w-full items-center rounded font-label transition-[background-color,color] duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none select-none touch-manipulation active:bg-state-hover cursor-pointer',
     // Focus indicator: Floating 2px outer outline (WCAG 2.2 SC 2.4.7)
-    'focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2',
+    'focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2',
     'disabled:pointer-events-none disabled:opacity-50',
     'aria-disabled:pointer-events-none aria-disabled:opacity-50',
     // Leading icon tokens: Inactive uses on-surface-variant; Active lights up in Electric Blue (primary)
@@ -1054,7 +1141,7 @@ export interface SidebarMenuActionProps
 
 export const SidebarMenuAction = ({ className, showOnHover = false, render, nativeButton, children, ref, ...props }: SidebarMenuActionProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const baseClasses = cn(
-      'absolute end-1 top-2 flex aspect-square w-7 items-center justify-center rounded p-0 text-on-surface-variant touch-manipulation transition-transform motion-reduce:transition-none hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+      'absolute end-1 top-2 flex aspect-square w-7 items-center justify-center rounded p-0 text-on-surface-variant touch-manipulation transition-transform motion-reduce:transition-none hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
       'after:absolute after:-inset-2 after:content-[\'\']',
       'peer-data-[size=sm]/menu-button:top-1',
       'peer-data-[size=default]/menu-button:top-1.5',
@@ -1188,7 +1275,7 @@ export const SidebarMenuSubButton = (
 
     const baseClasses = cn(
       'relative flex w-full min-w-0 items-center gap-2 rounded font-label text-start transition-[background-color,color] duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none select-none cursor-pointer',
-      'focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2',
+      'focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2',
       '[&>span:last-child]:truncate',
       isActive
         ? 'bg-primary-container text-on-primary-container font-semibold'

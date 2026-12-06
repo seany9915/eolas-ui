@@ -27,6 +27,7 @@ import { Icon } from '@/components/ui/icon';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn, useMergedRefs } from '@/lib/utils';
 import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
+import { useMediaQuery } from '@/lib/use-media-query';
 
 export interface AppShellDestination {
   id: string;
@@ -82,19 +83,6 @@ export interface AppShellProps extends Omit<React.HTMLAttributes<HTMLDivElement>
 }
 
 type AppShellSizeClass = 'mobile' | 'tablet' | 'desktop';
-
-function getViewportBreakpointSnapshot(): AppShellSizeClass {
-  if (typeof window === 'undefined') return 'desktop';
-  if (window.innerWidth < 640) return 'mobile';
-  if (window.innerWidth < 1024) return 'tablet';
-  return 'desktop';
-}
-
-function subscribeViewportResize(callback: () => void): () => void {
-  if (typeof window === 'undefined') return () => {};
-  window.addEventListener('resize', callback);
-  return () => window.removeEventListener('resize', callback);
-}
 
 interface AppShellDestinationMenuProps {
   destinations: AppShellDestination[];
@@ -201,11 +189,19 @@ export const AppShell = (
 
     const assignRefs = useMergedRefs(rootRef, ref);
 
-    const viewportSizeClass = React.useSyncExternalStore(
-      subscribeViewportResize,
-      getViewportBreakpointSnapshot,
-      () => 'desktop' as const
-    );
+    const isMediumOrLarger = useMediaQuery('(min-width: 640px)', {
+      enabled: !embedded,
+      defaultValue: true,
+    });
+    const isExpandedViewport = useMediaQuery('(min-width: 1024px)', {
+      enabled: !embedded,
+      defaultValue: true,
+    });
+    const viewportSizeClass: AppShellSizeClass = !isMediumOrLarger
+      ? 'mobile'
+      : !isExpandedViewport
+        ? 'tablet'
+        : 'desktop';
     const [embeddedSizeClass, setEmbeddedSizeClass] = React.useState<AppShellSizeClass>('desktop');
 
     useIsomorphicLayoutEffect(() => {

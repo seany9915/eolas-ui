@@ -149,10 +149,10 @@ function SliderComponent<Value extends number | readonly number[] = number | rea
       {...props}
     >
       {shouldShowHeader && (
-        <div className="flex justify-between items-center font-label text-sm font-semibold text-on-surface">
+        <div className="flex justify-between items-center font-label text-sm font-semibold text-on-surface inverted:text-on-neutral">
           {hasLabel && <BaseSlider.Label>{label}</BaseSlider.Label>}
           {shouldShowValue && (
-            <BaseSlider.Value className="text-on-surface-variant font-mono text-sm font-medium tabular-nums ms-auto">
+            <BaseSlider.Value className="text-on-surface-variant inverted:text-on-neutral/80 font-mono text-sm font-medium tabular-nums ms-auto">
               {formatValue ??
                 ((formattedValues, values) =>
                   formattedValues.length > 0
@@ -164,13 +164,13 @@ function SliderComponent<Value extends number | readonly number[] = number | rea
       )}
 
       {description && (
-        <span id={descriptionId} className="font-sans text-sm text-on-surface-variant">
+        <span id={descriptionId} className="font-sans text-sm text-on-surface-variant inverted:text-on-neutral/80">
           {description}
         </span>
       )}
 
       <BaseSlider.Control data-slot="slider-control" className="relative flex items-center w-full h-11 touch-none select-none cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[orientation=vertical]:justify-center data-[orientation=vertical]:w-11 data-[orientation=vertical]:h-full">
-        <BaseSlider.Track data-slot="slider-track" className="relative h-2 w-full rounded-full bg-surface-container-high border border-outline data-[invalid]:border-error forced-colors:border-[CanvasText] data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2">
+        <BaseSlider.Track data-slot="slider-track" className="relative h-2 w-full rounded-full bg-surface-container-high border border-outline inverted:border-on-neutral/40 data-[invalid]:border-error forced-colors:border-[CanvasText] data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2">
           <BaseSlider.Indicator data-slot="slider-range" className="rounded-full bg-primary data-[invalid]:bg-error forced-colors:bg-[Highlight] data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full" />
           {isRange ? (
             Array.from({ length: thumbCount }, (_, thumbIndex) => (
@@ -192,7 +192,7 @@ function SliderComponent<Value extends number | readonly number[] = number | rea
                       ? `${resolvedRangeLabel} thumb ${thumbIndex + 1}`
                       : `Slider value ${thumbIndex + 1}`
                 }
-                className="relative block size-5 rounded-full border-2 border-on-primary bg-primary data-[invalid]:bg-error forced-colors:bg-[Highlight] forced-colors:border-[HighlightText] hover:brightness-95 transition-[filter,transform,box-shadow] duration-[var(--duration-micro)] ease-[var(--ease-standard)] active:scale-110 data-[dragging]:scale-110 data-[dragging]:ring-4 data-[dragging]:ring-primary/20 motion-reduce:transition-none motion-reduce:active:scale-100 motion-reduce:data-[dragging]:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary cursor-pointer after:absolute after:-inset-3 after:content-[''] data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
+                className="relative block size-5 rounded-full border-2 border-on-primary bg-primary data-[invalid]:bg-error forced-colors:bg-[Highlight] forced-colors:border-[HighlightText] hover:brightness-95 transition-[filter,transform,box-shadow] duration-[var(--duration-micro)] ease-[var(--ease-standard)] active:scale-110 data-[dragging]:scale-110 data-[dragging]:ring-4 data-[dragging]:ring-primary/20 inverted:data-[dragging]:ring-on-neutral/25 motion-reduce:transition-none motion-reduce:active:scale-100 motion-reduce:data-[dragging]:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus-ring cursor-pointer after:absolute after:-inset-3 after:content-[''] data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
               />
             ))
           ) : (
@@ -230,7 +230,7 @@ export const SliderLabel = ({ className, ref, ...props }: React.ComponentPropsWi
   <BaseSlider.Label
     ref={ref}
     data-slot="slider-label"
-    className={composeClassName('font-label text-sm font-semibold text-on-surface', className)}
+    className={composeClassName('font-label text-sm font-semibold text-on-surface inverted:text-on-neutral', className)}
     {...props}
   />
 );
@@ -240,7 +240,7 @@ export const SliderValue = ({ className, ref, ...props }: React.ComponentPropsWi
   <BaseSlider.Value
     ref={ref}
     data-slot="slider-value"
-    className={composeClassName('text-on-surface-variant font-mono text-sm font-medium tabular-nums', className)}
+    className={composeClassName('text-on-surface-variant inverted:text-on-neutral/80 font-mono text-sm font-medium tabular-nums', className)}
     {...props}
   />
 );
@@ -264,7 +264,7 @@ export const SliderTrack = ({ className, ref, ...props }: React.ComponentPropsWi
     ref={ref}
     data-slot="slider-track"
     className={composeClassName(
-      'relative h-2 w-full rounded-full bg-surface-container-high border border-outline data-[invalid]:border-error forced-colors:border-[CanvasText] data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2',
+      'relative h-2 w-full rounded-full bg-surface-container-high border border-outline inverted:border-on-neutral/40 data-[invalid]:border-error forced-colors:border-[CanvasText] data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2',
       className
     )}
     {...props}
@@ -290,7 +290,7 @@ export const SliderThumb = ({ className, ref, ...props }: React.ComponentPropsWi
     ref={ref}
     data-slot="slider-thumb"
     className={composeClassName(
-      "relative block size-5 rounded-full border-2 border-on-primary bg-primary data-[invalid]:bg-error forced-colors:bg-[Highlight] forced-colors:border-[HighlightText] hover:brightness-95 transition-[filter,transform,box-shadow] duration-[var(--duration-micro)] ease-[var(--ease-standard)] active:scale-110 data-[dragging]:scale-110 data-[dragging]:ring-4 data-[dragging]:ring-primary/20 motion-reduce:transition-none motion-reduce:active:scale-100 motion-reduce:data-[dragging]:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary cursor-pointer after:absolute after:-inset-3 after:content-[''] data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+      "relative block size-5 rounded-full border-2 border-on-primary bg-primary data-[invalid]:bg-error forced-colors:bg-[Highlight] forced-colors:border-[HighlightText] hover:brightness-95 transition-[filter,transform,box-shadow] duration-[var(--duration-micro)] ease-[var(--ease-standard)] active:scale-110 data-[dragging]:scale-110 data-[dragging]:ring-4 data-[dragging]:ring-primary/20 inverted:data-[dragging]:ring-on-neutral/25 motion-reduce:transition-none motion-reduce:active:scale-100 motion-reduce:data-[dragging]:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus-ring cursor-pointer after:absolute after:-inset-3 after:content-[''] data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
       className
     )}
     {...props}

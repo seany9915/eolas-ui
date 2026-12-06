@@ -16,7 +16,7 @@
     "react/set-state-in-effect": "error",
     "react/refs": "error",
     "react/purity": "off",
-    "react/immutability": "off",
+    "react/immutability": "error",
     "jsx-a11y/aria-role": [
       "error",
       {

@@ -50,7 +50,7 @@ export function PreviewCardTrigger<Payload = unknown>(
           ? className
           : composeClassName(
               cn(
-                'inline-flex cursor-pointer text-primary underline underline-offset-2 hover:text-primary/80 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded transition-colors motion-reduce:transition-none',
+                'inline-flex cursor-pointer text-primary underline underline-offset-2 hover:text-primary/80 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring rounded transition-colors motion-reduce:transition-none',
                 isFallbackButton && 'bg-transparent border-0 p-0'
               ),
               className

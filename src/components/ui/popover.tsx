@@ -10,6 +10,7 @@ interface PopoverContextValue {
   delay?: number;
   closeDelay?: number;
   modal?: boolean | 'trap-focus';
+  anchor?: BasePopover.Positioner.Props['anchor'];
 }
 
 const PopoverContext = React.createContext<PopoverContextValue>({});
@@ -138,22 +139,27 @@ PopoverBackdrop.displayName = 'PopoverBackdrop';
 
 const PopoverPositionerComponent = ({
   className,
+  anchor,
   sideOffset = 8,
   collisionPadding = 8,
   ref,
   ...props
 }: React.ComponentPropsWithoutRef<typeof BasePopover.Positioner> & {
   ref?: React.Ref<HTMLDivElement>;
-}) => (
-  <BasePopover.Positioner
-    ref={ref}
-    data-slot="popover-positioner"
-    sideOffset={sideOffset}
-    collisionPadding={collisionPadding}
-    className={composeClassName(basePositionerClasses, className)}
-    {...props}
-  />
-);
+}) => {
+  const popoverContext = usePopoverContext();
+  return (
+    <BasePopover.Positioner
+      ref={ref}
+      data-slot="popover-positioner"
+      anchor={anchor ?? popoverContext.anchor}
+      sideOffset={sideOffset}
+      collisionPadding={collisionPadding}
+      className={composeClassName(basePositionerClasses, className)}
+      {...props}
+    />
+  );
+};
 PopoverPositionerComponent.displayName = 'PopoverPositioner';
 export const PopoverPositioner = Object.assign(PopoverPositionerComponent, {
   [POPOVER_PART]: true,
@@ -238,16 +244,24 @@ export function PopoverComponent<Payload = unknown>(
   const popoverId = `popover-${generatedId}`;
 
   const isCompoundUsage = React.useMemo(() => {
-    if (trigger !== undefined || anchor !== undefined) return false;
-    if (!title && !description) return true;
+    if (trigger !== undefined) return false;
     if (typeof children === 'function') return false;
-    return hasPopoverCompoundChild(children);
+    if (hasPopoverCompoundChild(children)) return true;
+    if (anchor !== undefined) return false;
+    if (!title && !description) return true;
+    return false;
   }, [trigger, anchor, title, description, children]);
 
   const popoverContextValue = React.useMemo(
-    () => ({ openOnHover, delay, closeDelay, modal }),
-    [openOnHover, delay, closeDelay, modal]
+    () => ({ openOnHover, delay, closeDelay, modal, anchor }),
+    [openOnHover, delay, closeDelay, modal, anchor]
   );
+
+  const triggerElementId =
+    React.isValidElement<{ id?: string }>(trigger) && typeof trigger.props.id === 'string'
+      ? trigger.props.id
+      : undefined;
+  const resolvedTriggerId = triggerElementId ?? (label ? popoverId : undefined);
 
   // If used as a composable compound root (<Popover open={...}><PopoverTrigger /><PopoverContent /></Popover>)
   if (isCompoundUsage) {
@@ -319,7 +333,7 @@ export function PopoverComponent<Payload = unknown>(
             <div className="mt-4 pt-3 border-t border-outline-variant flex justify-end">
               <BasePopover.Close
                 data-slot="popover-close"
-                className="inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {closeLabel}
               </BasePopover.Close>
@@ -349,7 +363,7 @@ export function PopoverComponent<Payload = unknown>(
           <>
             {trigger !== undefined && (
               <BasePopover.Trigger
-                id={popoverId}
+                id={resolvedTriggerId}
                 data-slot="popover-trigger"
                 render={React.isValidElement(trigger) ? trigger : undefined}
                 nativeButton={resolveNativeButton(trigger)}
@@ -377,7 +391,7 @@ export function PopoverComponent<Payload = unknown>(
   if (label) {
     return (
       <div className="flex flex-col gap-1.5 w-full">
-        <label htmlFor={popoverId} className="font-label text-xs font-semibold text-on-surface-variant cursor-pointer select-none">
+        <label htmlFor={triggerElementId ?? popoverId} className="font-label text-xs font-semibold text-on-surface-variant cursor-pointer select-none">
           {label}
         </label>
         {rootContent}
@@ -615,7 +629,7 @@ export const PopoverClose = ({ className, render, nativeButton, ref, ...props }:
       render
         ? className
         : composeClassName(
-            'inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed',
+            'inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed',
             className
           )
     }

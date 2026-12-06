@@ -316,7 +316,7 @@ const ToolError = ({ error, title = 'Error', children, className, ref, ...props 
     return (
       <InlineAlert
         ref={ref}
-        role="error"
+        tone="error"
         title={title}
         className={cn('font-mono text-xs', className)}
         {...props}

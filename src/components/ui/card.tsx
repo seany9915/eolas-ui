@@ -106,7 +106,7 @@ const CardComponent = ({
 
   const baseStyles = cn(
     sizeStyles[size] ?? sizeStyles.default,
-    'rounded-[1rem] transition-[box-shadow,border-color,background-color,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] relative motion-reduce:transition-none has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary inverted:has-[[data-card-trigger]:focus-visible]:outline-on-neutral'
+    'rounded-[1rem] transition-[box-shadow,border-color,background-color,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] relative motion-reduce:transition-none has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-focus-ring'
   );
 
   // Body copy uses warm off-white (text-on-neutral) on dark stone (bg-neutral) to avoid glare; tertiary accents apply to headlines/icons
@@ -132,7 +132,7 @@ const CardComponent = ({
   const isInverted = effectiveProminence === 'inverted' || effectiveProminence === 'spotlight';
 
   const CARD_FOCUS_RING_CLASSES =
-    'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary inverted:focus-visible:outline-on-neutral has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary inverted:has-[[data-card-trigger]:focus-visible]:outline-on-neutral';
+    'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-focus-ring';
 
   let affordanceStyles = '';
   if (isSelectable) {

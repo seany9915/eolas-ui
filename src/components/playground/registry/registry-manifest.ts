@@ -1114,7 +1114,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "44x44px minimum touch target per destination (WCAG 2.2 SC 2.5.8).",
       "Active indicator: soft `bg-primary-container` pill wash with `text-on-primary-container` ink.",
       "Inactive items: `text-on-surface-variant` with hover lift to `text-on-surface`.",
-      "Floating 2px focus ring (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`).",
+      "Floating 2px focus ring (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring`).",
       "Semantic navigation status: `aria-current=\"page\"` on the active destination.",
       "Explicit property transitions (never `transition-all`).",
       "Mandatory `prefers-reduced-motion: reduce` dampening."
@@ -2340,7 +2340,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "taxonomy": [
       "Controlled multi-step workflow container for guided intake, onboarding, assessment flows, and multi-stage form sequences.",
       "Pure UI: receives step data via props, manages directional slide transitions, and emits progression intents via callbacks (`onStepChange`, `onComplete`).",
-      "Accessible: WCAG 2.2 SC 2.5.8 compliant (44x44px minimum touch targets on all interactive step markers and buttons), floating 2px focus indicators (`outline-offset: 2px`), and live regions (`aria-live=\"polite\"`).",
+      "Accessible: WCAG 2.2 SC 2.5.8 compliant (44x44px minimum touch targets on all interactive step markers and buttons), floating 2px focus indicators (`outline-offset: 2px`), and programmatic focus management to the active step heading on step transitions.",
       "Modern HTML integration: supports `hiddenUntilFound` with `hidden=\"until-found\"` and `beforematch` event listener so browser search (<kbd>Ctrl+F</kbd>) finds inactive step content."
     ],
     "importStatement": "import { StepWizard } from '@/components/blocks/step-wizard';",

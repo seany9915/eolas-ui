@@ -531,7 +531,7 @@ export function AutocompleteComponent<ItemValue = AutocompleteOption>(
         className={composeClassName(
           [
             'w-full rounded border border-outline bg-surface text-on-surface font-sans text-sm placeholder:text-on-surface-variant/80 outline-none transition-[border-color,box-shadow] motion-reduce:transition-none',
-            'hover:border-on-surface-variant/80 px-3.5 focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary',
+            'hover:border-on-surface-variant/80 px-3.5 focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary inverted:focus-visible:border-on-neutral inverted:focus-visible:outline-offset-2 inverted:focus-visible:outline-on-neutral',
             '[[data-slot=autocomplete-input-group]_&]:border-0 [[data-slot=autocomplete-input-group]_&]:bg-transparent [[data-slot=autocomplete-input-group]_&]:rounded-none [[data-slot=autocomplete-input-group]_&]:focus-visible:outline-none [[data-slot=autocomplete-input-group]_&]:hover:border-0 [[data-slot=autocomplete-input-group]_&]:flex-1 [[data-slot=autocomplete-input-group]_&]:min-w-0 [[data-slot=autocomplete-input-group]_&]:h-auto [[data-slot=autocomplete-input-group]_&]:min-h-0 [[data-slot=autocomplete-input-group]_&]:self-stretch',
             size === 'sm' && 'py-1.5 text-base sm:text-sm',
             size === 'md' && 'py-2 text-base',
@@ -717,8 +717,8 @@ export const AutocompleteInputGroup = ({ className, size = 'md', ref, ...props }
         size === 'sm' && 'min-h-11',
         size === 'md' && 'min-h-12',
         size === 'lg' && 'min-h-14',
-        'hover:border-on-surface-variant/80 data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary',
-        'focus-within:border-primary focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-primary',
+        'hover:border-on-surface-variant/80 data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary inverted:data-[popup-open]:border-on-neutral inverted:data-[popup-open]:outline-offset-2 inverted:data-[popup-open]:outline-on-neutral',
+        'focus-within:border-primary focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-primary inverted:focus-within:border-on-neutral inverted:focus-within:outline-offset-2 inverted:focus-within:outline-on-neutral',
         'data-[disabled]:bg-surface-container-low data-[disabled]:border-outline-variant data-[disabled]:text-on-surface-variant/60 data-[disabled]:cursor-not-allowed',
         'data-[invalid]:border-error data-[invalid]:focus-within:border-error data-[invalid]:focus-within:outline-error',
       ],
@@ -1015,7 +1015,7 @@ export const AutocompleteGroupLabel = ({ className, ref, ...props }: React.Compo
   <BaseAutocomplete.GroupLabel
     ref={ref}
     className={composeClassName(
-      'sticky top-0 bg-surface/95 backdrop-blur-sm z-10 px-3 py-1 font-label text-xs font-semibold text-on-surface-variant border-b border-outline-variant/40 select-none',
+      'sticky top-0 bg-surface z-10 px-3 py-1 font-label text-xs font-semibold text-on-surface-variant border-b border-outline-variant/40 select-none',
       className
     )}
     {...props}

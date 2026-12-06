@@ -198,6 +198,22 @@
       ]
     },
     {
+      "name": "use-media-query",
+      "type": "registry:lib",
+      "title": "Use Media Query",
+      "description": "SSR-safe CSS media query subscription hook backed by window.matchMedia and useSyncExternalStore without resize-listener overhead.",
+      "categories": [
+        "system"
+      ],
+      "files": [
+        {
+          "path": "src/lib/use-media-query.ts",
+          "type": "registry:lib",
+          "target": "@lib/use-media-query.ts"
+        }
+      ]
+    },
+    {
       "name": "use-reduced-motion",
       "type": "registry:lib",
       "title": "Use Reduced Motion",
@@ -274,7 +290,7 @@
       ],
       "files": [
         {
-          "path": "src/globals.css",
+          "path": "src/eolas-theme.css",
           "type": "registry:file",
           "target": "~/src/eolas-theme.css"
         }

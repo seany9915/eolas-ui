@@ -50,7 +50,7 @@ function mapRegistryFilePathToRepoSource(regFilePath) {
     return `src/${regFilePath}`;
   }
   if (regFilePath === 'styles/eolas-theme.css' || regFilePath.startsWith('styles/')) {
-    return 'src/globals.css';
+    return 'src/eolas-theme.css';
   }
   if (regFilePath === 'hooks.json') {
     return '.agents/hooks.json';

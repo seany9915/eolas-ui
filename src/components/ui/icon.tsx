@@ -427,10 +427,10 @@ export const CrossFadeIcon = ({
   }, [entered, currentName]);
 
   React.useEffect(() => {
-    if (!prevName) return;
-    const timer = window.setTimeout(() => setPrevName(null), 150); // Matches --duration-quick (150ms)
+    if (!prevName || !entered) return;
+    const timer = window.setTimeout(() => setPrevName(null), 180); // 150ms (--duration-quick) + buffer after rAF commit
     return () => window.clearTimeout(timer);
-  }, [prevName]);
+  }, [prevName, entered, currentName]);
   const hasAriaLabel = Boolean(props['aria-label']);
   const isDecorative = !srLabel && !hasAriaLabel;
 
@@ -452,6 +452,11 @@ export const CrossFadeIcon = ({
           name={prevName}
           size={size}
           filled={filled}
+          onTransitionEnd={(e) => {
+            if (e.target === e.currentTarget && e.propertyName === 'opacity') {
+              setPrevName(null);
+            }
+          }}
           className={cn(
             'col-start-1 row-start-1 transition-[opacity,transform,filter] duration-[var(--duration-quick)] ease-[var(--ease-standard)] pointer-events-none motion-reduce:transition-none',
             entered ? 'opacity-0 scale-[0.25] blur-[var(--blur-small)]' : 'opacity-100 scale-100 blur-none'

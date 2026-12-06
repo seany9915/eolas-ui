@@ -109,7 +109,7 @@ const SwitchComponent = (
             'bg-surface-container-high data-[checked]:bg-primary',
             error
               ? 'border-error data-[checked]:border-error focus-visible:outline-error'
-              : 'border-outline data-[checked]:border-primary focus-visible:outline-primary',
+              : 'border-outline data-[checked]:border-primary focus-visible:outline-focus-ring',
             'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
             'forced-colors:data-[checked]:bg-[Highlight] forced-colors:data-[checked]:border-[Highlight]',
             'data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed',
@@ -184,7 +184,7 @@ export const SwitchRoot = ({ className, size = 'md', error, ref, ...props }: (Re
           'bg-surface-container-high data-[checked]:bg-primary',
           error
             ? 'border-error data-[checked]:border-error focus-visible:outline-error'
-            : 'border-outline data-[checked]:border-primary focus-visible:outline-primary',
+            : 'border-outline data-[checked]:border-primary focus-visible:outline-focus-ring',
           'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
           'forced-colors:data-[checked]:bg-[Highlight] forced-colors:data-[checked]:border-[Highlight]',
           'data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed',

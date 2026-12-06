@@ -96,7 +96,7 @@ export const ResizableHandle = ({ className, withHandle = false, children, ref, 
         // Hover & Active States on track
         'hover:bg-primary focus-visible:bg-primary data-[separator=hover]:bg-primary data-[separator=active]:bg-primary forced-colors:bg-[ButtonText]',
         // Accessible Floating Focus Ring per DESIGN.md
-        'focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-1 focus-visible:z-20',
+        'focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-1 focus-visible:z-20',
         // Vertical Separator (Horizontal Layout: panels placed side-by-side)
         'h-full w-px cursor-col-resize [&[aria-orientation=vertical]]:w-px [&[aria-orientation=vertical]]:cursor-col-resize',
         'after:absolute after:inset-y-0 after:left-1/2 after:w-6 pointer-coarse:after:w-11 after:-translate-x-1/2 after:content-[\'\']',

@@ -350,15 +350,15 @@ export const IconStylingShowcase: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <InlineAlert title="Primary Brand Tip" role="neutral" icon="info">
+          <InlineAlert title="Primary Brand Tip" tone="neutral" icon="info">
             Leading icon colored in Electric Blue (<code className="font-mono">#1B56E8</code>).
           </InlineAlert>
 
-          <InlineAlert title="Clinical Strategy Guide" role="success" icon="lightbulb">
+          <InlineAlert title="Clinical Strategy Guide" tone="success" icon="lightbulb">
             Leading icon colored in Rich Emerald (<code className="font-mono">#00796B</code>).
           </InlineAlert>
 
-          <InlineAlert title="Critical Notice" role="error" icon="error">
+          <InlineAlert title="Critical Notice" tone="error" icon="error">
             Leading icon colored in Destructive Red (<code className="font-mono">#C4161C</code>).
           </InlineAlert>
         </div>

@@ -251,7 +251,7 @@ export const Chip = (
             tabIndex={tabIndex}
             onClick={handleInteractiveClick}
             className={cn(
-              'inline-flex items-center self-stretch h-full gap-[inherit] min-w-0 bg-transparent border-0 p-0 text-current cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+              'inline-flex items-center self-stretch h-full gap-[inherit] min-w-0 bg-transparent border-0 p-0 text-current cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
               startPadClass,
               touchTargetClass
             )}
@@ -266,7 +266,7 @@ export const Chip = (
                 if (!disabled) onRemove();
               }}
               disabled={disabled}
-              className="relative ms-0.5 -me-1.5 size-6 min-w-[24px] min-h-[24px] hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer touch-manipulation inline-flex items-center justify-center rounded-full text-current shrink-0 after:absolute after:-inset-y-2.5 after:inset-x-0 after:content-['']"
+              className="relative ms-0.5 -me-1.5 size-6 min-w-[24px] min-h-[24px] hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer touch-manipulation inline-flex items-center justify-center rounded-full text-current shrink-0 after:absolute after:-inset-y-2.5 after:inset-x-0 after:content-['']"
               aria-label={removeLabel ?? (labelText ? `Remove ${labelText}` : 'Remove')}
             >
               <span className="material-symbols-outlined text-[14px] leading-none font-bold" aria-hidden="true">
@@ -297,7 +297,7 @@ export const Chip = (
               sharedBaseClasses,
               touchTargetClass,
               !disabled &&
-                'cursor-pointer hover:brightness-95 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                'cursor-pointer hover:brightness-95 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
               disabled && 'opacity-50 pointer-events-none cursor-not-allowed'
             ),
             className
@@ -335,7 +335,7 @@ export const Chip = (
               if (!disabled) onRemove();
             }}
             disabled={disabled}
-            className="relative ms-0.5 -me-1.5 size-6 min-w-[24px] min-h-[24px] hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer touch-manipulation inline-flex items-center justify-center rounded-full text-current shrink-0 after:absolute after:-inset-y-2.5 after:-inset-s-4 after:-inset-e-1 after:content-['']"
+            className="relative ms-0.5 -me-1.5 size-6 min-w-[24px] min-h-[24px] hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer touch-manipulation inline-flex items-center justify-center rounded-full text-current shrink-0 after:absolute after:-inset-y-2.5 after:-inset-s-4 after:-inset-e-1 after:content-['']"
             aria-label={removeLabel ?? (labelText ? `Remove ${labelText}` : 'Remove')}
           >
             <span className="material-symbols-outlined text-[14px] leading-none font-bold" aria-hidden="true">

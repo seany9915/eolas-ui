@@ -290,7 +290,7 @@ function DialogComponent<Payload = unknown>({
               <DialogTitle className={cn(!title && 'sr-only')}>
                 {title || 'Dialog'}
               </DialogTitle>
-              <DialogClose className="-me-3 -mt-3 shrink-0" aria-label="Close dialog" />
+              <DialogClose className={cn(!flush && '-me-3 -mt-3', 'shrink-0')} aria-label="Close dialog" />
             </div>
             {description && (
               <DialogDescription className="mb-6">
@@ -493,7 +493,7 @@ export const DialogClose = ({ className, children, render, nativeButton, 'aria-l
       render
         ? className
         : composeClassName(
-            'size-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-on-surface-variant hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors motion-reduce:transition-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+            'size-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-on-surface-variant hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2 transition-colors motion-reduce:transition-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
             className
           )
     }

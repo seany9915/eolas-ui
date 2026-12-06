@@ -71,7 +71,7 @@ export const BreadcrumbLink = ({ className, render, children, ref, ...props }: B
       props: {
         'data-slot': 'breadcrumb-link',
         className: cn(
-          'relative inline-flex items-center max-w-full transition-colors duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none hover:text-on-surface focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 rounded-sm after:absolute after:inset-x-0 after:-inset-y-3 after:content-[\'\']',
+          'relative inline-flex items-center max-w-full transition-colors duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none hover:text-on-surface focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2 rounded-sm after:absolute after:inset-x-0 after:-inset-y-3 after:content-[\'\']',
           children === undefined && 'truncate max-w-[200px] @sm:max-w-none',
           className
         ),

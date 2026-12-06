@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-media-query",
+  "type": "registry:lib",
+  "title": "Use Media Query",
+  "description": "SSR-safe CSS media query subscription hook backed by window.matchMedia and useSyncExternalStore without resize-listener overhead.",
+  "categories": [
+    "system"
+  ],
+  "files": [
+    {
+      "path": "lib/use-media-query.ts",
+      "content": "'use client';\n\n/**\n * Shared responsive media-query hook backed by `window.matchMedia` and\n * `React.useSyncExternalStore` to avoid `window.innerWidth` zoom drift and\n * redundant `resize` listeners.\n */\nimport * as React from 'react';\n\nexport interface UseMediaQueryOptions {\n  /** Whether to actively subscribe to media query changes. Defaults to `true`. */\n  enabled?: boolean;\n  /** Value returned during SSR or when `enabled` is `false`. Defaults to `false`. */\n  defaultValue?: boolean;\n}\n\nconst noopSubscribe = () => () => {};\n\n/**\n * Subscribes to a CSS media query via `window.matchMedia` with SSR-safe snapshot defaults.\n */\nexport function useMediaQuery(\n  query: string,\n  { enabled = true, defaultValue = false }: UseMediaQueryOptions = {}\n): boolean {\n  const subscribe = React.useCallback(\n    (callback: () => void) => {\n      if (!enabled || typeof window === 'undefined' || typeof window.matchMedia !== 'function') {\n        return noopSubscribe();\n      }\n      const mediaQuery = window.matchMedia(query);\n      mediaQuery.addEventListener('change', callback);\n      return () => mediaQuery.removeEventListener('change', callback);\n    },\n    [enabled, query]\n  );\n\n  const getSnapshot = React.useCallback(() => {\n    if (!enabled || typeof window === 'undefined' || typeof window.matchMedia !== 'function') {\n      return defaultValue;\n    }\n    return window.matchMedia(query).matches;\n  }, [defaultValue, enabled, query]);\n\n  const getServerSnapshot = React.useCallback(() => defaultValue, [defaultValue]);\n\n  return React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/use-media-query.ts"
+    }
+  ]
+}

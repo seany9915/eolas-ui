@@ -87,6 +87,7 @@ const DrawerConfigContext = React.createContext<DrawerConfigContextValue>({
 const DrawerPopupContext = React.createContext<DrawerPopupContextValue>({});
 
 const DrawerPortalScopeContext = React.createContext(false);
+const DrawerFlushContext = React.createContext(false);
 
 export const drawerViewportClasses: Record<'right' | 'left' | 'down' | 'up', string> = {
   right: 'fixed inset-0 z-50 flex max-w-full ltr:justify-end rtl:justify-start',
@@ -165,7 +166,7 @@ export const DrawerCloseButton = ({ className, children, render, nativeButton, '
         render
           ? className
           : composeClassName(
-              'size-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-on-surface-variant hover:bg-state-hover active:bg-surface-container-high active:opacity-80 touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer',
+              'size-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-on-surface-variant hover:bg-state-hover active:bg-surface-container-high active:opacity-80 touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none cursor-pointer',
               className
             )
       }
@@ -218,17 +219,21 @@ export const DrawerClose = ({ render, nativeButton, ref, ...props }: React.Compo
 DrawerClose.displayName = 'DrawerClose';
 
 // Standard layout slots
-export const DrawerHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
-    <div
-      ref={ref}
-      data-slot="drawer-header"
-      className={cn(
-        'grid auto-rows-min items-start gap-1.5 text-start mb-4 has-[>[data-slot=drawer-close]]:grid-cols-[minmax(0,1fr)_auto] [&>[data-slot=drawer-close]]:col-start-2 [&>[data-slot=drawer-close]]:row-start-1 [&>[data-slot=drawer-close]]:self-start [&>[data-slot=drawer-close]]:justify-self-end [&>[data-slot=drawer-close]]:-me-3 [&>[data-slot=drawer-close]]:-mt-3 has-[>[data-slot=drawer-description]]:[&>[data-slot=drawer-close]]:row-span-2',
-        className
-      )}
-      {...props}
-    />
-  );
+export const DrawerHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
+    const flush = React.useContext(DrawerFlushContext);
+    return (
+      <div
+        ref={ref}
+        data-slot="drawer-header"
+        className={cn(
+          'grid auto-rows-min items-start gap-1.5 text-start mb-4 has-[>[data-slot=drawer-close]]:grid-cols-[minmax(0,1fr)_auto] [&>[data-slot=drawer-close]]:col-start-2 [&>[data-slot=drawer-close]]:row-start-1 [&>[data-slot=drawer-close]]:self-start [&>[data-slot=drawer-close]]:justify-self-end has-[>[data-slot=drawer-description]]:[&>[data-slot=drawer-close]]:row-span-2',
+          !flush && '[&>[data-slot=drawer-close]]:-me-3 [&>[data-slot=drawer-close]]:-mt-3',
+          className
+        )}
+        {...props}
+      />
+    );
+  };
 DrawerHeader.displayName = 'DrawerHeader';
 
 export const DrawerBody = ({ className, children, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
@@ -340,7 +345,7 @@ function composePopupClassNames(
   return cn(base, first, second);
 }
 
-export const DrawerPopup = ({ className, swipeDirection, hasSnapPoints: hasSnapPointsProp, flush: flushProp, ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseDrawer.Popup> & {
+export const DrawerPopup = ({ className, swipeDirection, hasSnapPoints: hasSnapPointsProp, flush: flushProp, children, ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseDrawer.Popup> & {
     swipeDirection?: DrawerSwipeDirection;
     hasSnapPoints?: boolean;
     /** Removes the default 24px frame padding while preserving edge safe-area insets for full-bleed layouts. */
@@ -380,7 +385,13 @@ export const DrawerPopup = ({ className, swipeDirection, hasSnapPoints: hasSnapP
       {...(popupProps as React.ComponentPropsWithoutRef<typeof BaseDrawer.Popup>)}
       className={composePopupClassNames(baseClasses, popupClassName, className)}
       {...props}
-    />
+    >
+      {typeof children === 'function' ? (
+        children
+      ) : (
+        <DrawerFlushContext.Provider value={resolvedFlush}>{children}</DrawerFlushContext.Provider>
+      )}
+    </BaseDrawer.Popup>
   );
 };
 DrawerPopup.displayName = 'DrawerPopup';
@@ -389,7 +400,7 @@ export const DrawerContent = ({ className, ref, ...props }: React.ComponentProps
   <BaseDrawer.Content
     ref={ref}
     data-slot="drawer-content"
-    className={composeClassName('flex flex-col justify-between flex-1 h-full min-h-0 overflow-hidden', className)}
+    className={composeClassName('flex flex-col justify-between flex-1 h-full min-h-0', className)}
     {...props}
   />
 );
@@ -656,7 +667,7 @@ function DrawerComponent<Payload = unknown>(
                           {title || 'Panel'}
                         </DrawerTitle>
                         {showCloseButton && (
-                          <DrawerCloseButton className="-me-3 -mt-3 shrink-0" aria-label="Close drawer" />
+                          <DrawerCloseButton className={cn(!flush && '-me-3 -mt-3', 'shrink-0')} aria-label="Close drawer" />
                         )}
                       </div>
                       {description && <DrawerDescription>{description}</DrawerDescription>}

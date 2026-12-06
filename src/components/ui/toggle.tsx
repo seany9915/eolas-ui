@@ -94,7 +94,7 @@ function ToggleComponent<Value extends string = string>({
           'inline-flex items-center justify-center shrink-0 whitespace-nowrap font-label font-semibold cursor-pointer select-none',
           'transition-[color,background-color,border-color,transform] duration-[var(--duration-quick)] ease-[var(--ease-standard)]',
           'active:scale-[var(--scale-small)] motion-reduce:transform-none motion-reduce:transition-none',
-          'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus-visible:z-10',
+          'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring focus-visible:z-10',
           'forced-colors:data-[pressed]:border-[Highlight] forced-colors:data-[pressed]:bg-[Highlight] forced-colors:data-[pressed]:text-[HighlightText]',
           'data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed data-[disabled]:pointer-events-none',
           variantStyles[variant],

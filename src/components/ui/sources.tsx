@@ -35,9 +35,10 @@ import {
   TraceIcon,
   TraceTitle,
   TraceDescription,
+  useTraceContext,
 } from './trace';
 import { useChatMessageContext } from './chat-message-context';
-import { cn, sanitizeUrl } from '@/lib/utils';
+import { cn, sanitizeImageUrl, sanitizeUrl } from '@/lib/utils';
 
 export type SourcesVariant = 'card' | 'ghost' | 'inline';
 
@@ -188,13 +189,14 @@ const SourcesPanelContext = React.createContext(false);
 
 const SourcesList = ({ children, className, ref, ...props }: SourcesListProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const inPanel = React.useContext(SourcesPanelContext);
+    const parentTrace = useTraceContext();
     const { variant } = useSourcesContext();
 
     if (!inPanel) {
       return (
         <Trace
           ref={ref}
-          variant={variant === 'card' ? 'default' : 'ghost'}
+          variant={parentTrace.isNested ? 'ghost' : variant === 'card' ? 'default' : 'ghost'}
           data-slot="sources-content"
           className={className}
           {...props}
@@ -232,7 +234,8 @@ export interface SourceIconProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const SourceIcon = ({ name = 'menu_book', src, alt = '', className, ref, ...props }: SourceIconProps & { ref?: React.Ref<HTMLSpanElement> }) => {
-    if (src) {
+    const safeSrc = sanitizeImageUrl(src);
+    if (safeSrc) {
       return (
         <span
           ref={ref}
@@ -240,7 +243,7 @@ const SourceIcon = ({ name = 'menu_book', src, alt = '', className, ref, ...prop
           className={cn('size-4 inline-flex items-center justify-center shrink-0 rounded-sm overflow-hidden', className)}
           {...props}
         >
-          <img src={src} alt={alt} className="size-full object-contain" />
+          <img src={safeSrc} alt={alt} className="size-full object-contain" />
         </span>
       );
     }
@@ -289,7 +292,7 @@ const SourcesItem = (
     const itemTitle = title || citation?.title || 'Referenced Source';
     const itemDescription = description ?? citation?.snippet;
     const itemIcon = icon || citation?.icon;
-    const itemFavicon = sanitizeUrl(favicon || citation?.favicon);
+    const itemFavicon = sanitizeImageUrl(favicon || citation?.favicon);
     const displayDomain =
       domain ||
       citation?.domain ||
@@ -313,7 +316,7 @@ const SourcesItem = (
           rel={itemUrl ? 'noopener noreferrer' : undefined}
           aria-label={`Source: ${itemTitle}`}
           className={cn(
-            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded',
+            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring rounded',
             className
           )}
           {...props}
@@ -334,7 +337,7 @@ const SourcesItem = (
             className={cn(
               'group relative inline-flex max-w-full items-center gap-1.5 text-sm font-sans font-medium text-on-surface underline underline-offset-2 hover:text-secondary',
               'after:absolute after:inset-x-0 after:-inset-y-3 after:content-[\'\']',
-              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded',
+              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring rounded',
               className
             )}
             {...props}
@@ -365,7 +368,7 @@ const SourcesItem = (
           rel={itemUrl ? 'noopener noreferrer' : undefined}
           className={cn(
             'group block w-full text-start transition-colors duration-quick ease-standard motion-reduce:transition-none cursor-pointer',
-            'hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+            'hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
             className
           )}
           {...props}
@@ -444,7 +447,7 @@ export const SourcesCitationRef = ({ index, title, href, className, ref, ...prop
                 aria-label={`Citation [${index}]: ${title || safeHref}`}
               />
             }
-            className="group relative inline-flex items-center align-super p-0.5 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="group relative inline-flex items-center align-super p-0.5 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             {...props}
           >
             {badgeContent}
@@ -454,7 +457,7 @@ export const SourcesCitationRef = ({ index, title, href, className, ref, ...prop
             ref={ref}
             expandedTouchTarget
             aria-label={`Citation [${index}]: ${title || index}`}
-            className="group relative inline-flex items-center align-super p-0.5 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="group relative inline-flex items-center align-super p-0.5 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             {...props}
           >
             {badgeContent}
@@ -477,6 +480,19 @@ export interface SourcesProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   dedupe?: boolean;
   className?: string;
 }
+
+function hasElementType(children: React.ReactNode, targetTypes: Set<unknown>): boolean {
+  return React.Children.toArray(children).some((child) => {
+    if (!React.isValidElement<{ children?: React.ReactNode }>(child)) return false;
+    if (child.type === React.Fragment) {
+      return hasElementType(child.props.children, targetTypes);
+    }
+    return targetTypes.has(child.type);
+  });
+}
+
+const SOURCES_TRIGGER_TYPES = new Set<unknown>([SourcesTrigger]);
+const SOURCES_COMPOUND_TYPES = new Set<unknown>([SourcesTrigger, SourcesList, SourcesTitle, SourcesCount]);
 
 const SourcesComponent = (
     {
@@ -512,17 +528,8 @@ const SourcesComponent = (
     const count = normalizedSources ? normalizedSources.length : React.Children.count(children);
     if (count === 0 && !children) return null;
 
-    const childArray = React.Children.toArray(children);
-    const hasCompoundTrigger = childArray.some(
-      (child) => React.isValidElement(child) && child.type === SourcesTrigger
-    );
-    const hasCompoundStructure =
-      hasCompoundTrigger ||
-      childArray.some(
-        (child) =>
-          React.isValidElement(child) &&
-          (child.type === SourcesList || child.type === SourcesTitle || child.type === SourcesCount)
-      );
+    const hasCompoundTrigger = hasElementType(children, SOURCES_TRIGGER_TYPES);
+    const hasCompoundStructure = hasCompoundTrigger || hasElementType(children, SOURCES_COMPOUND_TYPES);
 
     if (hasCompoundTrigger) {
       return (
@@ -539,9 +546,7 @@ const SourcesComponent = (
     if (hasCompoundStructure) {
       return (
         <SourcesRoot ref={ref} variant={resolvedVariant} className={className} {...props}>
-          <Trace variant={traceVariant}>
-            <SourcesPanelContext.Provider value>{children}</SourcesPanelContext.Provider>
-          </Trace>
+          {children}
         </SourcesRoot>
       );
     }

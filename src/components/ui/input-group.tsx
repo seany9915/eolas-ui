@@ -87,12 +87,12 @@ export const InputGroupRoot = (
       'flex-row items-center has-[textarea]:flex-col has-[textarea]:items-stretch',
       sizeMinHeight,
       isGhost
-        ? 'bg-transparent border-0 rounded-none p-0 has-[input:focus-visible,textarea:focus-visible]:outline-2 has-[input:focus-visible,textarea:focus-visible]:-outline-offset-2 has-[input:focus-visible,textarea:focus-visible]:outline-primary'
+        ? 'bg-transparent border-0 rounded-none p-0 has-[input:focus-visible,textarea:focus-visible]:outline-2 has-[input:focus-visible,textarea:focus-visible]:-outline-offset-2 has-[input:focus-visible,textarea:focus-visible]:outline-focus-ring'
         : cn(
             'border bg-surface text-on-surface',
             roundedClass,
             // Standard state: border-outline, with real CSS outline for focus (Windows High Contrast compatible)
-            'border-outline has-[input:focus-visible,textarea:focus-visible]:border-primary has-[input:focus-visible,textarea:focus-visible]:outline-2 has-[input:focus-visible,textarea:focus-visible]:-outline-offset-1 has-[input:focus-visible,textarea:focus-visible]:outline-primary',
+            'border-outline has-[input:focus-visible,textarea:focus-visible]:border-primary has-[input:focus-visible,textarea:focus-visible]:outline-2 has-[input:focus-visible,textarea:focus-visible]:-outline-offset-1 has-[input:focus-visible,textarea:focus-visible]:outline-primary inverted:has-[input:focus-visible,textarea:focus-visible]:border-on-neutral inverted:has-[input:focus-visible,textarea:focus-visible]:outline-offset-2 inverted:has-[input:focus-visible,textarea:focus-visible]:outline-on-neutral',
             // Invalid state (explicit prop or via inner control validation)
             (invalid || undefined) &&
               'border-error has-[input:focus-visible,textarea:focus-visible]:border-error has-[input:focus-visible,textarea:focus-visible]:outline-error',

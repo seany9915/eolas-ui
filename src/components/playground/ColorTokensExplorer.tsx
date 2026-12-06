@@ -203,7 +203,7 @@ export const ColorTokensExplorer: React.FC = () => {
       <InlineAlert
         title="Color System & Hierarchy"
         titleAs="h2"
-        role="neutral"
+        tone="neutral"
         ariaRole="note"
         icon="palette"
       >

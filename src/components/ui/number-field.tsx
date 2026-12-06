@@ -115,7 +115,7 @@ const NumberFieldComponent = ({
           'transition-[border-color,box-shadow] motion-reduce:transition-none',
           error
             ? 'border-error focus-within:border-error has-[:focus-visible]:border-error has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-1 has-[:focus-visible]:outline-error'
-            : 'border-outline hover:border-on-surface-variant/80 has-[:focus-visible]:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-1 has-[:focus-visible]:outline-primary',
+            : 'border-outline hover:border-on-surface-variant/80 has-[:focus-visible]:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-1 has-[:focus-visible]:outline-primary inverted:has-[:focus-visible]:border-on-neutral inverted:has-[:focus-visible]:outline-offset-2 inverted:has-[:focus-visible]:outline-on-neutral',
           'data-[disabled]:opacity-50 data-[disabled]:bg-surface-container-low data-[disabled]:pointer-events-none'
         )}
       >
@@ -183,7 +183,7 @@ export const NumberFieldGroup = ({ className, size = 'md', error, ref, ...props 
         'transition-[border-color,box-shadow] motion-reduce:transition-none',
         error
           ? 'border-error focus-within:border-error has-[:focus-visible]:border-error has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-1 has-[:focus-visible]:outline-error'
-          : 'border-outline hover:border-on-surface-variant/80 has-[:focus-visible]:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-1 has-[:focus-visible]:outline-primary',
+          : 'border-outline hover:border-on-surface-variant/80 has-[:focus-visible]:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-1 has-[:focus-visible]:outline-primary inverted:has-[:focus-visible]:border-on-neutral inverted:has-[:focus-visible]:outline-offset-2 inverted:has-[:focus-visible]:outline-on-neutral',
         'data-[disabled]:opacity-50 data-[disabled]:bg-surface-container-low data-[disabled]:pointer-events-none'
       ),
       className

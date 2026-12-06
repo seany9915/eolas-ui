@@ -54,7 +54,7 @@ export function CalendarDayButton({
       data-today={modifiers.today || undefined}
       data-outside={modifiers.outside || undefined}
       className={cn(
-        'relative size-9 p-0 font-normal rounded inline-flex items-center justify-center font-sans text-sm text-on-surface hover:bg-state-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer select-none',
+        'relative size-9 p-0 font-normal rounded inline-flex items-center justify-center font-sans text-sm text-on-surface hover:bg-state-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none cursor-pointer select-none',
         'data-[outside]:text-on-surface-variant/60',
         'data-[today]:font-bold data-[today]:after:content-[""] data-[today]:after:absolute data-[today]:after:bottom-1 data-[today]:after:left-1/2 data-[today]:after:-translate-x-1/2 data-[today]:after:size-1 data-[today]:after:rounded-full data-[today]:after:bg-primary',
         'data-[range-middle]:rounded-none data-[range-middle]:bg-transparent data-[range-middle]:text-on-primary-container data-[range-middle]:hover:bg-primary/15 data-[range-middle]:hover:text-on-primary-container',
@@ -109,9 +109,9 @@ const defaultCalendarClassNames: NonNullable<CalendarProps['classNames']> = {
   caption_label: 'inline-flex items-center gap-0.5 text-sm font-semibold font-label text-on-surface whitespace-nowrap select-none pointer-events-none',
   nav: 'absolute inset-x-0 top-0 flex items-center justify-between h-9 px-1 pointer-events-none z-10',
   button_previous:
-    'pointer-events-auto relative after:absolute after:-inset-1.5 after:content-[\'\'] size-8 min-h-0 min-w-0 p-0 rounded inline-flex items-center justify-center bg-surface text-on-surface-variant border border-outline-variant hover:bg-state-hover hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer select-none disabled:opacity-30 disabled:pointer-events-none',
+    'pointer-events-auto relative after:absolute after:-inset-1.5 after:content-[\'\'] size-8 min-h-0 min-w-0 p-0 rounded inline-flex items-center justify-center bg-surface text-on-surface-variant border border-outline-variant hover:bg-state-hover hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none cursor-pointer select-none disabled:opacity-30 disabled:pointer-events-none',
   button_next:
-    'pointer-events-auto relative after:absolute after:-inset-1.5 after:content-[\'\'] size-8 min-h-0 min-w-0 p-0 rounded inline-flex items-center justify-center bg-surface text-on-surface-variant border border-outline-variant hover:bg-state-hover hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer select-none disabled:opacity-30 disabled:pointer-events-none',
+    'pointer-events-auto relative after:absolute after:-inset-1.5 after:content-[\'\'] size-8 min-h-0 min-w-0 p-0 rounded inline-flex items-center justify-center bg-surface text-on-surface-variant border border-outline-variant hover:bg-state-hover hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none cursor-pointer select-none disabled:opacity-30 disabled:pointer-events-none',
   month_grid: 'w-full border-collapse',
   weekdays: 'flex',
   weekday: 'text-on-surface-variant rounded w-9 font-normal text-xs text-center font-sans select-none',
@@ -119,7 +119,7 @@ const defaultCalendarClassNames: NonNullable<CalendarProps['classNames']> = {
   week: 'flex w-full',
   day: 'size-9 text-center text-sm p-0 relative focus-within:relative focus-within:z-20 font-sans',
   day_button:
-    'size-9 p-0 font-normal rounded inline-flex items-center justify-center font-sans text-sm text-on-surface hover:bg-state-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer select-none',
+    'size-9 p-0 font-normal rounded inline-flex items-center justify-center font-sans text-sm text-on-surface hover:bg-state-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none cursor-pointer select-none',
   selected: '',
   range_start: 'bg-primary-container rounded-s',
   range_end: 'bg-primary-container rounded-e',

@@ -136,7 +136,7 @@ export const ToolbarButton = (
                   'rounded-sm flex shrink-0 whitespace-nowrap items-center justify-center font-label font-semibold cursor-pointer select-none',
                   'transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--duration-quick)] ease-[var(--ease-standard)]',
                   'active:scale-[var(--scale-small)] motion-reduce:transform-none motion-reduce:transition-none',
-                  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary focus-visible:z-10',
+                  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus-ring focus-visible:z-10',
                   sizeClasses[size],
                   active
                     ? 'bg-primary text-on-primary'
@@ -239,7 +239,7 @@ export const ToolbarLink = ({ size = 'md', className, children, ref, ...props }:
           cn(
             'inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-sm font-label font-semibold text-on-surface-variant hover:text-on-surface hover:bg-state-hover select-none',
             'transition-[color,background-color,border-color,box-shadow] duration-[var(--duration-quick)] motion-reduce:transition-none',
-            'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary focus-visible:z-10',
+            'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus-ring focus-visible:z-10',
             sizeClasses
           ),
           className
@@ -265,7 +265,7 @@ export const ToolbarInput = ({ disabled = false, focusableWhenDisabled = true, c
         className={composeClassName(
           cn(
             'h-11 min-h-11 min-w-0 max-w-full px-3 rounded bg-surface border border-outline text-sm font-sans text-on-surface placeholder:text-on-surface-variant/80 transition-[border-color,outline-color] duration-[var(--duration-quick)] motion-reduce:transition-none',
-            'focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary focus-visible:z-10',
+            'focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary inverted:focus-visible:border-on-neutral inverted:focus-visible:outline-offset-2 inverted:focus-visible:outline-on-neutral focus-visible:z-10',
             'data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed'
           ),
           className

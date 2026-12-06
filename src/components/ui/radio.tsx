@@ -150,7 +150,7 @@ function RadioComponent<Value = string>({
           'relative size-5 rounded-full border bg-surface transition-[background-color,border-color,box-shadow] motion-reduce:transition-none flex items-center justify-center shrink-0 cursor-pointer select-none after:absolute after:-inset-3 after:content-[\'\']',
           error
             ? 'border-error data-[checked]:border-2 data-[checked]:border-error focus-visible:outline-error'
-            : 'border-outline data-[checked]:border-2 data-[checked]:border-primary focus-visible:outline-primary data-[invalid]:border-error data-[invalid]:data-[checked]:border-error data-[invalid]:focus-visible:outline-error',
+            : 'border-outline data-[checked]:border-2 data-[checked]:border-primary focus-visible:outline-focus-ring data-[invalid]:border-error data-[invalid]:data-[checked]:border-error data-[invalid]:focus-visible:outline-error',
           'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]',
           'forced-colors:data-[checked]:border-[Highlight]',
           'data-[readonly]:cursor-default',
@@ -252,7 +252,7 @@ export const RadioRoot = ({
         'relative size-5 rounded-full border bg-surface transition-[background-color,border-color,box-shadow] motion-reduce:transition-none flex items-center justify-center shrink-0 cursor-pointer select-none after:absolute after:-inset-3 after:content-[\'\']',
         error
           ? 'border-error data-[checked]:border-2 data-[checked]:border-error focus-visible:outline-error'
-          : 'border-outline data-[checked]:border-2 data-[checked]:border-primary focus-visible:outline-primary data-[invalid]:border-error data-[invalid]:data-[checked]:border-error data-[invalid]:focus-visible:outline-error',
+          : 'border-outline data-[checked]:border-2 data-[checked]:border-primary focus-visible:outline-focus-ring data-[invalid]:border-error data-[invalid]:data-[checked]:border-error data-[invalid]:focus-visible:outline-error',
         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]',
         'forced-colors:data-[checked]:border-[Highlight]',
         'data-[readonly]:cursor-default',
@@ -501,7 +501,7 @@ export function RadioCard<Value = string>({
           : cn(
               'bg-surface border-2 border-transparent text-on-surface shadow-card hover:shadow-ambient-hover hover:border-outline-variant/50 forced-colors:border-[CanvasText]',
               'has-[[data-card-trigger][data-checked]]:bg-primary-container has-[[data-card-trigger][data-checked]]:border-primary has-[[data-card-trigger][data-checked]]:shadow-card',
-              'has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-primary',
+              'has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-2 has-[[data-card-trigger]:focus-visible]:outline-focus-ring',
               'has-[[data-card-trigger][data-invalid]]:border-error has-[[data-card-trigger][data-invalid][data-checked]]:bg-error-container has-[[data-card-trigger][data-invalid][data-checked]]:border-error has-[[data-card-trigger][data-invalid]:focus-visible]:outline-error'
             ),
         'has-[[data-card-trigger][data-checked]]:forced-colors:border-[Highlight]',

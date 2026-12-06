@@ -70,7 +70,7 @@ export const AccordionTrigger = ({ children, className, hideChevron = false, ren
       className={composeClassName(
         cn(
           'flex items-center justify-between w-full py-4 min-h-[48px] font-heading text-base font-semibold text-on-surface hover:text-primary transition-colors motion-reduce:transition-none cursor-pointer text-start group rounded',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
           'disabled:cursor-not-allowed disabled:opacity-50'
         ),
         className

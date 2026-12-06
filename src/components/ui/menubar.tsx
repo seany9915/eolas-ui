@@ -125,7 +125,7 @@ export function MenubarTrigger<Payload = unknown>(
         render
           ? className
           : composeClassName(
-              'relative inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] min-w-[44px] rounded font-label text-sm font-semibold transition-colors motion-reduce:transition-none cursor-pointer select-none outline-none after:absolute after:-inset-y-1 after:inset-x-0 after:content-[\'\'] text-on-surface-variant hover:text-on-surface hover:bg-state-hover data-[popup-open]:bg-state-hover data-[popup-open]:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed',
+              'relative inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] min-w-[44px] rounded font-label text-sm font-semibold transition-colors motion-reduce:transition-none cursor-pointer select-none outline-none after:absolute after:-inset-y-1 after:inset-x-0 after:content-[\'\'] text-on-surface-variant hover:text-on-surface hover:bg-state-hover data-[popup-open]:bg-state-hover data-[popup-open]:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-50 disabled:cursor-not-allowed',
               className
             )
       }

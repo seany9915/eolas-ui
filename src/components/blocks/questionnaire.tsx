@@ -1425,7 +1425,7 @@ export const QuestionnaireChoice = (
             'transition-colors duration-quick ease-standard motion-reduce:transition-none',
             // Focus vs Selection Distinction per DESIGN.md:
             // Floating 2px focus ring with outline-offset: 2px
-            'focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2',
+            'focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2',
             // Constant 2px border eliminates 1px layout shift when toggling selection
             isSelected
               ? 'border-2 border-primary bg-primary-container text-on-primary-container'

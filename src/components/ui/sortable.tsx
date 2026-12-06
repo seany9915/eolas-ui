@@ -217,7 +217,7 @@ export const SortableItem = (
           'relative flex min-w-0 items-center gap-3 rounded-md border border-outline-variant bg-surface p-3 text-on-surface',
           orientation !== 'horizontal' && 'w-full',
           'transition-[border-color,background-color,box-shadow,opacity] duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
           isDragging && hasOverlay && 'transition-none border-dashed border-outline-variant bg-surface-container-low [&>*]:opacity-0',
           isDragging && !hasOverlay && 'z-10 border-primary outline-2 -outline-offset-1 outline-primary bg-surface shadow-modal',
           disabled && 'cursor-not-allowed opacity-50',
@@ -262,7 +262,7 @@ export const SortableHandle = (
           'cursor-grab active:cursor-grabbing touch-none select-none',
           'hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high active:text-on-surface',
           'transition-[background-color,color] duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
           'disabled:cursor-not-allowed disabled:opacity-40',
           className
         ),

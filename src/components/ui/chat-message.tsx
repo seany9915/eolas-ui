@@ -252,6 +252,8 @@ const ChatMessageBubble = ({ role, variant, align, children, className, ref, ...
       }
     })();
 
+    const isOnPrimary = resolvedVariant === 'default' && resolvedAlign === 'end';
+
     return (
       <div
         ref={ref}
@@ -259,6 +261,7 @@ const ChatMessageBubble = ({ role, variant, align, children, className, ref, ...
         data-role={resolvedRole}
         data-align={resolvedAlign}
         data-variant={resolvedVariant}
+        data-tone={isOnPrimary ? 'on-primary' : undefined}
         className={cn(
           'relative flex flex-col min-w-0 p-4 text-base font-sans leading-relaxed transition-colors motion-reduce:transition-none',
           cornerClass,
@@ -641,7 +644,9 @@ export const ChatMessage = (
                   className="text-xs gap-1 h-8 min-h-[32px] px-2"
                 >
                   <Icon name={copied ? 'check' : 'content_copy'} size="xs" aria-hidden="true" />
-                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                  <TextSwap states={['Copy', 'Copied']} align="start">
+                    {copied ? 'Copied' : 'Copy'}
+                  </TextSwap>
                 </Button>
               </Tooltip>
             )}
