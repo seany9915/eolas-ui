@@ -35,8 +35,7 @@ export interface SuggestionChipsRootProps extends React.HTMLAttributes<HTMLDivEl
   className?: string;
 }
 
-const SuggestionChipsRoot = React.forwardRef<HTMLDivElement, SuggestionChipsRootProps>(
-  ({ children, label, align = 'start', className, ...props }, ref) => {
+const SuggestionChipsRoot = ({ children, label, align = 'start', className, ref, ...props }: SuggestionChipsRootProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -56,8 +55,7 @@ const SuggestionChipsRoot = React.forwardRef<HTMLDivElement, SuggestionChipsRoot
         {children}
       </div>
     );
-  }
-);
+  };
 SuggestionChipsRoot.displayName = 'SuggestionChips.Root';
 
 export type SuggestionChipsLayout = 'wrap' | 'scroll' | 'stack' | 'responsive';
@@ -71,8 +69,7 @@ export interface SuggestionChipsListProps extends React.HTMLAttributes<HTMLDivEl
   className?: string;
 }
 
-const SuggestionChipsList = React.forwardRef<HTMLDivElement, SuggestionChipsListProps>(
-  ({ children, layout = 'wrap', align = 'start', className, onKeyDown, ...props }, ref) => {
+const SuggestionChipsList = ({ children, layout = 'wrap', align = 'start', className, onKeyDown, ref, ...props }: SuggestionChipsListProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const listRef = React.useRef<HTMLDivElement | null>(null);
 
     const setCombinedRef = useMergedRefs(listRef, ref);
@@ -168,8 +165,7 @@ const SuggestionChipsList = React.forwardRef<HTMLDivElement, SuggestionChipsList
         </div>
       </SuggestionChipsListContext.Provider>
     );
-  }
-);
+  };
 SuggestionChipsList.displayName = 'SuggestionChips.List';
 
 export interface SuggestionChipProps
@@ -183,8 +179,7 @@ export interface SuggestionChipProps
   children?: React.ReactNode;
 }
 
-const SuggestionChip = React.forwardRef<HTMLButtonElement, SuggestionChipProps>(
-  (
+const SuggestionChip = (
     {
       suggestion = '',
       onSelect,
@@ -193,9 +188,9 @@ const SuggestionChip = React.forwardRef<HTMLButtonElement, SuggestionChipProps>(
       showArrow = false,
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: SuggestionChipProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const item: SuggestionItem =
       typeof suggestion === 'string'
@@ -369,8 +364,7 @@ const SuggestionChip = React.forwardRef<HTMLButtonElement, SuggestionChipProps>(
         )}
       </Button>
     );
-  }
-);
+  };
 SuggestionChip.displayName = 'SuggestionChip';
 
 export interface SuggestionChipsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onSelect'> {
@@ -384,8 +378,7 @@ export interface SuggestionChipsProps extends Omit<React.HTMLAttributes<HTMLDivE
   children?: React.ReactNode;
 }
 
-const SuggestionChipsComponent = React.forwardRef<HTMLDivElement, SuggestionChipsProps>(
-  (
+const SuggestionChipsComponent = (
     {
       suggestions,
       onSelect = () => {},
@@ -395,9 +388,9 @@ const SuggestionChipsComponent = React.forwardRef<HTMLDivElement, SuggestionChip
       variant = 'compact',
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: SuggestionChipsProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     if (!children && (!suggestions || suggestions.length === 0)) return null;
 
@@ -416,8 +409,7 @@ const SuggestionChipsComponent = React.forwardRef<HTMLDivElement, SuggestionChip
         </SuggestionChipsList>
       </SuggestionChipsRoot>
     );
-  }
-);
+  };
 SuggestionChipsComponent.displayName = 'SuggestionChips';
 
 export interface SuggestionChipsGroupProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -425,8 +417,7 @@ export interface SuggestionChipsGroupProps extends React.HTMLAttributes<HTMLDivE
   children: React.ReactNode;
 }
 
-const SuggestionChipsGroup = React.forwardRef<HTMLDivElement, SuggestionChipsGroupProps>(
-  ({ label, children, className, ...props }, ref) => (
+const SuggestionChipsGroup = ({ label, children, className, ref, ...props }: SuggestionChipsGroupProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div ref={ref} data-slot="suggestion-chips-group" className={cn('flex flex-col gap-1.5 w-full', className)} {...props}>
       {label && (
         <span className="font-heading text-xs font-semibold text-on-surface-variant select-none px-0.5">
@@ -435,8 +426,7 @@ const SuggestionChipsGroup = React.forwardRef<HTMLDivElement, SuggestionChipsGro
       )}
       <div className="flex flex-wrap gap-x-2 gap-y-3">{children}</div>
     </div>
-  )
-);
+  );
 SuggestionChipsGroup.displayName = 'SuggestionChips.Group';
 
 export const SuggestionChips = Object.assign(SuggestionChipsComponent, {

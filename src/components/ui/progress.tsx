@@ -36,8 +36,7 @@ const sizeClasses: Record<'sm' | 'md' | 'lg', string> = {
   lg: 'h-3',
 };
 
-const ProgressComponent = React.forwardRef<HTMLDivElement, ProgressProps>(
-  (
+const ProgressComponent = (
     {
       value,
       max = 100,
@@ -54,9 +53,9 @@ const ProgressComponent = React.forwardRef<HTMLDivElement, ProgressProps>(
       'aria-labelledby': ariaLabelledBy,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ProgressProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const isIndeterminate =
       value === null || value === undefined || !Number.isFinite(value);
@@ -138,53 +137,40 @@ const ProgressComponent = React.forwardRef<HTMLDivElement, ProgressProps>(
         </BaseProgress.Track>
       </BaseProgress.Root>
     );
-  }
-);
+  };
 ProgressComponent.displayName = 'Progress';
 
-export const ProgressRoot = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseProgress.Root>
->(({ className, ...props }, ref) => (
+export const ProgressRoot = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseProgress.Root> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseProgress.Root
     ref={ref}
     data-slot="progress"
     className={composeClassName('flex flex-col gap-1.5 w-full', className)}
     {...props}
   />
-));
+);
 ProgressRoot.displayName = 'ProgressRoot';
 
-export const ProgressLabel = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<typeof BaseProgress.Label>
->(({ className, ...props }, ref) => (
+export const ProgressLabel = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseProgress.Label> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <BaseProgress.Label
     ref={ref}
     data-slot="progress-label"
     className={composeClassName('font-label text-sm font-semibold text-on-surface', className)}
     {...props}
   />
-));
+);
 ProgressLabel.displayName = 'ProgressLabel';
 
-export const ProgressValue = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<typeof BaseProgress.Value>
->(({ className, ...props }, ref) => (
+export const ProgressValue = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseProgress.Value> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <BaseProgress.Value
     ref={ref}
     data-slot="progress-value"
     className={composeClassName('font-mono text-sm font-bold text-on-surface tabular-nums', className)}
     {...props}
   />
-));
+);
 ProgressValue.displayName = 'ProgressValue';
 
-export const ProgressTrack = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseProgress.Track> & { size?: 'sm' | 'md' | 'lg' }
->(({ className, size = 'md', ...props }, ref) => (
+export const ProgressTrack = ({ className, size = 'md', ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseProgress.Track> & { size?: 'sm' | 'md' | 'lg' }) & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseProgress.Track
     ref={ref}
     data-slot="progress-track"
@@ -197,13 +183,10 @@ export const ProgressTrack = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 ProgressTrack.displayName = 'ProgressTrack';
 
-export const ProgressIndicator = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseProgress.Indicator>
->(({ className, ...props }, ref) => (
+export const ProgressIndicator = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseProgress.Indicator> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseProgress.Indicator
     ref={ref}
     data-slot="progress-indicator"
@@ -213,7 +196,7 @@ export const ProgressIndicator = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 ProgressIndicator.displayName = 'ProgressIndicator';
 
 // Compound export mapping Base UI primitives

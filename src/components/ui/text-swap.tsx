@@ -47,8 +47,7 @@ export interface TextSwapProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 type SwapPhase = 'idle' | 'exit' | 'enter-start' | 'enter';
 
-export const TextSwap = React.forwardRef<HTMLSpanElement, TextSwapProps>(
-  ({ children, states, align = 'center', swapKey, duration = 150, translateY = 4, className, style, ...props }, ref) => {
+export const TextSwap = ({ children, states, align = 'center', swapKey, duration = 150, translateY = 4, className, style, ref, ...props }: TextSwapProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     const [displayedText, setDisplayedText] = React.useState<React.ReactNode>(children);
     const [phase, setPhase] = React.useState<SwapPhase>('idle');
     const spanRef = React.useRef<HTMLSpanElement | null>(null);
@@ -93,44 +92,46 @@ export const TextSwap = React.forwardRef<HTMLSpanElement, TextSwapProps>(
           ? children
           : undefined;
 
-    const prevKeyRef = React.useRef<string | number | undefined>(resolvedKey);
+    const [prevKey, setPrevKey] = React.useState<string | number | undefined>(resolvedKey);
+    const [swapGeneration, setSwapGeneration] = React.useState(0);
+
+    if (resolvedKey !== prevKey) {
+      setPrevKey(resolvedKey);
+      if (prefersReducedMotion()) {
+        setDisplayedText(children);
+        setPhase('idle');
+      } else {
+        setPhase('exit');
+        setSwapGeneration((g) => g + 1);
+      }
+    } else if (phase === 'idle' && displayedText !== children) {
+      setDisplayedText(children);
+    }
 
     React.useEffect(() => {
-      if (resolvedKey !== prevKeyRef.current) {
-        prevKeyRef.current = resolvedKey;
-
-        // Check prefers-reduced-motion
+      if (swapGeneration === 0 || prefersReducedMotion()) {
         clearScheduledTimers();
-
-        if (prefersReducedMotion()) {
-          setDisplayedText(children);
-          setPhase('idle');
-          return;
-        }
-
-        const swapDuration = durationRef.current;
-
-        // Phase 1: Start exit of old text
-        setPhase('exit');
-
-        exitTimerRef.current = window.setTimeout(() => {
-          // Phase 2: Swap text and commit enter-start frame before animating in
-          setDisplayedText(latestChildrenRef.current);
-          setPhase('enter-start');
-
-          rafRef.current = requestAnimationFrame(() => {
-            raf2Ref.current = requestAnimationFrame(() => {
-              setPhase('enter');
-              settleTimerRef.current = window.setTimeout(() => {
-                setPhase('idle');
-              }, durationRef.current);
-            });
-          });
-        }, swapDuration);
-      } else if (phase === 'idle') {
-        setDisplayedText(children);
+        return;
       }
-    }, [resolvedKey, children, phase, clearScheduledTimers]);
+
+      clearScheduledTimers();
+      const swapDuration = durationRef.current;
+
+      exitTimerRef.current = window.setTimeout(() => {
+        // Phase 2: Swap text and commit enter-start frame before animating in
+        setDisplayedText(latestChildrenRef.current);
+        setPhase('enter-start');
+
+        rafRef.current = requestAnimationFrame(() => {
+          raf2Ref.current = requestAnimationFrame(() => {
+            setPhase('enter');
+            settleTimerRef.current = window.setTimeout(() => {
+              setPhase('idle');
+            }, durationRef.current);
+          });
+        });
+      }, swapDuration);
+    }, [resolvedKey, swapGeneration, clearScheduledTimers]);
 
     const isExit = phase === 'exit';
     const isEnterStart = phase === 'enter-start';
@@ -203,8 +204,7 @@ export const TextSwap = React.forwardRef<HTMLSpanElement, TextSwapProps>(
         {displayedText}
       </span>
     );
-  }
-);
+  };
 
 TextSwap.displayName = 'TextSwap';
 

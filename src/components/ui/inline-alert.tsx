@@ -51,50 +51,43 @@ export interface InlineAlertTitleProps extends React.HTMLAttributes<HTMLHeadingE
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'div';
 }
 
-export const InlineAlertTitle = React.forwardRef<HTMLHeadingElement, InlineAlertTitleProps>(
-  ({ className, as: Tag = 'h3', ...props }, ref) => (
+export const InlineAlertTitle = ({ className, as: Tag = 'h3', ref, ...props }: InlineAlertTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => (
     <Tag
       ref={ref}
       data-slot="inline-alert-title"
       className={cn('font-heading text-base font-bold text-on-surface mb-1 text-balance', className)}
       {...props}
     />
-  )
-);
+  );
 InlineAlertTitle.displayName = 'InlineAlertTitle';
 
 export interface InlineAlertDescriptionProps extends React.HTMLAttributes<HTMLDivElement> {}
 
-export const InlineAlertDescription = React.forwardRef<HTMLDivElement, InlineAlertDescriptionProps>(
-  ({ className, ...props }, ref) => (
+export const InlineAlertDescription = ({ className, ref, ...props }: InlineAlertDescriptionProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="inline-alert-description"
       className={cn('font-sans text-base text-on-surface-variant leading-relaxed text-pretty', className)}
       {...props}
     />
-  )
-);
+  );
 InlineAlertDescription.displayName = 'InlineAlertDescription';
 
 export interface InlineAlertActionProps extends React.HTMLAttributes<HTMLDivElement> {}
 
-export const InlineAlertAction = React.forwardRef<HTMLDivElement, InlineAlertActionProps>(
-  ({ className, ...props }, ref) => (
+export const InlineAlertAction = ({ className, ref, ...props }: InlineAlertActionProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="inline-alert-action"
       className={cn('mt-3 flex flex-wrap items-center gap-3', className)}
       {...props}
     />
-  )
-);
+  );
 InlineAlertAction.displayName = 'InlineAlertAction';
 
 export interface InlineAlertCloseProps extends React.ComponentPropsWithoutRef<typeof BaseButton> {}
 
-export const InlineAlertClose = React.forwardRef<HTMLButtonElement, InlineAlertCloseProps>(
-  ({ className, children, render, nativeButton, type, ...props }, ref) => {
+export const InlineAlertClose = ({ className, children, render, nativeButton, type, ref, ...props }: InlineAlertCloseProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const resolvedNativeButton = resolveNativeButton(render, nativeButton);
     const resolvedType = type ?? (resolvedNativeButton === false ? undefined : 'button');
     return (
@@ -114,8 +107,7 @@ export const InlineAlertClose = React.forwardRef<HTMLButtonElement, InlineAlertC
         {children ?? <Icon name="close" size="md" aria-hidden="true" />}
       </BaseButton>
     );
-  }
-);
+  };
 InlineAlertClose.displayName = 'InlineAlertClose';
 
 const surfaceWashBg: Record<InlineAlertRole, string> = {
@@ -146,7 +138,7 @@ const defaultIcons: Record<InlineAlertRole, string> = {
   success: 'check_circle',
 };
 
-const InlineAlertComponent = React.forwardRef<HTMLDivElement, InlineAlertProps>(({
+const InlineAlertComponent = ({
   title,
   titleAs = 'h3',
   children,
@@ -159,8 +151,9 @@ const InlineAlertComponent = React.forwardRef<HTMLDivElement, InlineAlertProps>(
   action,
   onClose,
   className,
+  ref,
   ...props
-}, ref) => {
+}: InlineAlertProps & { ref?: React.Ref<HTMLDivElement> }) => {
   // Resolve role: explicit tone/role take priority, fallback to variant, default to 'neutral'
   const resolvedRole: InlineAlertRole = tone ?? role ?? (
     variant === 'destructive' ? 'error' : variant === 'default' ? 'neutral' : (variant ?? 'neutral')
@@ -256,7 +249,7 @@ const InlineAlertComponent = React.forwardRef<HTMLDivElement, InlineAlertProps>(
       )}
     </div>
   );
-});
+};
 
 InlineAlertComponent.displayName = 'InlineAlert';
 

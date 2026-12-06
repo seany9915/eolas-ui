@@ -27,15 +27,13 @@ export interface InlineCitationCarouselProps extends React.HTMLAttributes<HTMLDi
   className?: string;
 }
 
-const InlineCitationCarouselRoot = React.forwardRef<HTMLDivElement, InlineCitationCarouselProps>(
-  ({ children, className, ...props }, ref) => {
+const InlineCitationCarouselRoot = ({ children, className, ref, ...props }: InlineCitationCarouselProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <Carousel ref={ref} opts={{ loop: false }} className={cn('w-full', className)} {...props}>
         {children}
       </Carousel>
     );
-  }
-);
+  };
 InlineCitationCarouselRoot.displayName = 'InlineCitationCarousel';
 
 const InlineCitationCarouselContent = CarouselContent;
@@ -46,8 +44,7 @@ export interface InlineCitationCarouselHeaderProps extends React.HTMLAttributes<
   className?: string;
 }
 
-const InlineCitationCarouselHeader = React.forwardRef<HTMLDivElement, InlineCitationCarouselHeaderProps>(
-  ({ children, className, ...props }, ref) => {
+const InlineCitationCarouselHeader = ({ children, className, ref, ...props }: InlineCitationCarouselHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -57,8 +54,7 @@ const InlineCitationCarouselHeader = React.forwardRef<HTMLDivElement, InlineCita
         {children}
       </div>
     );
-  }
-);
+  };
 InlineCitationCarouselHeader.displayName = 'InlineCitationCarouselHeader';
 
 export interface InlineCitationCarouselIndexProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -66,8 +62,7 @@ export interface InlineCitationCarouselIndexProps extends React.HTMLAttributes<H
   className?: string;
 }
 
-const InlineCitationCarouselIndex = React.forwardRef<HTMLSpanElement, InlineCitationCarouselIndexProps>(
-  ({ total, className, ...props }, ref) => {
+const InlineCitationCarouselIndex = ({ total, className, ref, ...props }: InlineCitationCarouselIndexProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     const { selectedIndex } = useCarousel();
 
     return (
@@ -79,8 +74,7 @@ const InlineCitationCarouselIndex = React.forwardRef<HTMLSpanElement, InlineCita
         Source {selectedIndex + 1} of {total}
       </span>
     );
-  }
-);
+  };
 InlineCitationCarouselIndex.displayName = 'InlineCitationCarouselIndex';
 
 export interface InlineCitationCarouselNavProps
@@ -88,8 +82,7 @@ export interface InlineCitationCarouselNavProps
   className?: string;
 }
 
-const InlineCitationCarouselPrev = React.forwardRef<HTMLButtonElement, InlineCitationCarouselNavProps>(
-  ({ className, onClick, ...props }, ref) => {
+const InlineCitationCarouselPrev = ({ className, onClick, ref, ...props }: InlineCitationCarouselNavProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const { scrollPrev, canScrollPrev } = useCarousel();
 
     return (
@@ -113,12 +106,10 @@ const InlineCitationCarouselPrev = React.forwardRef<HTMLButtonElement, InlineCit
         <Icon name="chevron_left" size="xs" directional aria-hidden="true" />
       </Button>
     );
-  }
-);
+  };
 InlineCitationCarouselPrev.displayName = 'InlineCitationCarouselPrev';
 
-const InlineCitationCarouselNext = React.forwardRef<HTMLButtonElement, InlineCitationCarouselNavProps>(
-  ({ className, onClick, ...props }, ref) => {
+const InlineCitationCarouselNext = ({ className, onClick, ref, ...props }: InlineCitationCarouselNavProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const { scrollNext, canScrollNext } = useCarousel();
 
     return (
@@ -142,8 +133,7 @@ const InlineCitationCarouselNext = React.forwardRef<HTMLButtonElement, InlineCit
         <Icon name="chevron_right" size="xs" directional aria-hidden="true" />
       </Button>
     );
-  }
-);
+  };
 InlineCitationCarouselNext.displayName = 'InlineCitationCarouselNext';
 
 export const InlineCitationCarousel = Object.assign(InlineCitationCarouselRoot, {

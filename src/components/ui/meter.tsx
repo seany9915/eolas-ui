@@ -36,12 +36,9 @@ const MeterContext = React.createContext<{ colorRole: NonNullable<MeterProps['co
   colorRole: 'primary',
 });
 
-export const MeterRoot = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMeter.Root> & {
+export const MeterRoot = ({ className, colorRole = 'primary', ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseMeter.Root> & {
     colorRole?: MeterProps['colorRole'];
-  }
->(({ className, colorRole = 'primary', ...props }, ref) => {
+  }) & { ref?: React.Ref<HTMLDivElement> }) => {
   const meterContextValue = React.useMemo(() => ({ colorRole }), [colorRole]);
 
   return (
@@ -54,39 +51,30 @@ export const MeterRoot = React.forwardRef<
       />
     </MeterContext.Provider>
   );
-});
+};
 MeterRoot.displayName = 'MeterRoot';
 
-export const MeterLabel = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<typeof BaseMeter.Label>
->(({ className, ...props }, ref) => (
+export const MeterLabel = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMeter.Label> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <BaseMeter.Label
     ref={ref}
     data-slot="meter-label"
     className={composeClassName('font-label text-sm font-semibold text-on-surface', className)}
     {...props}
   />
-));
+);
 MeterLabel.displayName = 'MeterLabel';
 
-export const MeterValue = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<typeof BaseMeter.Value>
->(({ className, ...props }, ref) => (
+export const MeterValue = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMeter.Value> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <BaseMeter.Value
     ref={ref}
     data-slot="meter-value"
     className={composeClassName('font-mono text-sm font-bold text-on-surface tabular-nums', className)}
     {...props}
   />
-));
+);
 MeterValue.displayName = 'MeterValue';
 
-export const MeterTrack = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMeter.Track>
->(({ className, ...props }, ref) => (
+export const MeterTrack = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMeter.Track> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseMeter.Track
     ref={ref}
     data-slot="meter-track"
@@ -96,15 +84,12 @@ export const MeterTrack = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 MeterTrack.displayName = 'MeterTrack';
 
-export const MeterIndicator = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMeter.Indicator> & {
+export const MeterIndicator = ({ className, colorRole: colorRoleProp, ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseMeter.Indicator> & {
     colorRole?: MeterProps['colorRole'];
-  }
->(({ className, colorRole: colorRoleProp, ...props }, ref) => {
+  }) & { ref?: React.Ref<HTMLDivElement> }) => {
   const { colorRole: contextColorRole } = React.useContext(MeterContext);
   const resolvedRole = colorRoleProp ?? contextColorRole;
   return (
@@ -121,10 +106,10 @@ export const MeterIndicator = React.forwardRef<
       {...props}
     />
   );
-});
+};
 MeterIndicator.displayName = 'MeterIndicator';
 
-const MeterComponent = React.forwardRef<HTMLDivElement, MeterProps>(({
+const MeterComponent = ({
   value,
   min = 0,
   max = 100,
@@ -137,8 +122,9 @@ const MeterComponent = React.forwardRef<HTMLDivElement, MeterProps>(({
   children,
   className,
   colorRole = 'primary',
+  ref,
   ...props
-}, ref) => {
+}: MeterProps & { ref?: React.Ref<HTMLDivElement> }) => {
   // Composable compound usage
   if (children) {
     return (
@@ -196,7 +182,7 @@ const MeterComponent = React.forwardRef<HTMLDivElement, MeterProps>(({
       </MeterTrack>
     </MeterRoot>
   );
-});
+};
 
 MeterComponent.displayName = 'Meter';
 

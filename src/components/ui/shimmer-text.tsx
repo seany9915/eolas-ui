@@ -29,8 +29,7 @@ export interface ShimmerTextProps extends React.HTMLAttributes<HTMLElement> {
   className?: string;
 }
 
-export const ShimmerText = React.forwardRef<HTMLElement, ShimmerTextProps>(
-  (
+export const ShimmerText = (
     {
       children,
       as: Component = 'span',
@@ -39,9 +38,9 @@ export const ShimmerText = React.forwardRef<HTMLElement, ShimmerTextProps>(
       duration = 2200,
       className,
       style,
+      ref,
       ...props
-    },
-    ref
+    }: ShimmerTextProps & { ref?: React.Ref<HTMLElement> }
   ) => {
     const highlightColor =
       variant === 'secondary'
@@ -81,8 +80,7 @@ export const ShimmerText = React.forwardRef<HTMLElement, ShimmerTextProps>(
         {children}
       </Component>
     );
-  }
-);
+  };
 
 ShimmerText.displayName = 'ShimmerText';
 

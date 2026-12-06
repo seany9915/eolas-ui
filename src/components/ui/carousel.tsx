@@ -78,11 +78,7 @@ const ARROW_KEY_WIDGET_SELECTOR = [
   '[role="grid"]',
 ].join(',');
 
-const CarouselComponent = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & CarouselProps
->(
-  (
+const CarouselComponent = (
     {
       orientation = 'horizontal',
       opts,
@@ -91,9 +87,9 @@ const CarouselComponent = React.forwardRef<
       className,
       children,
       onKeyDown,
+      ref,
       ...props
-    },
-    ref
+    }: (React.HTMLAttributes<HTMLDivElement> & CarouselProps) & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const contextDir = useDirection();
     const resolvedDirection =
@@ -236,14 +232,10 @@ const CarouselComponent = React.forwardRef<
         </div>
       </CarouselContext.Provider>
     );
-  }
-);
+  };
 CarouselComponent.displayName = 'Carousel';
 
-export const CarouselContent = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+export const CarouselContent = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
   const { carouselRef, orientation } = useCarousel();
 
   return (
@@ -268,13 +260,10 @@ export const CarouselContent = React.forwardRef<
       />
     </div>
   );
-});
+};
 CarouselContent.displayName = 'CarouselContent';
 
-export const CarouselItem = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+export const CarouselItem = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
   const { orientation } = useCarousel();
 
   return (
@@ -291,7 +280,7 @@ export const CarouselItem = React.forwardRef<
       {...props}
     />
   );
-});
+};
 CarouselItem.displayName = 'CarouselItem';
 
 export interface CarouselControlProps
@@ -299,10 +288,7 @@ export interface CarouselControlProps
   position?: 'floating' | 'inline';
 }
 
-export const CarouselPrevious = React.forwardRef<
-  HTMLButtonElement,
-  CarouselControlProps
->(({ className, variant = 'outline', colorRole = 'neutral', size = 'icon', position, onClick, disabled, ...props }, ref) => {
+export const CarouselPrevious = ({ className, variant = 'outline', colorRole = 'neutral', size = 'icon', position, onClick, disabled, ref, ...props }: CarouselControlProps & { ref?: React.Ref<HTMLButtonElement> }) => {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel();
 
   const isInline =
@@ -353,13 +339,10 @@ export const CarouselPrevious = React.forwardRef<
       />
     </Button>
   );
-});
+};
 CarouselPrevious.displayName = 'CarouselPrevious';
 
-export const CarouselNext = React.forwardRef<
-  HTMLButtonElement,
-  CarouselControlProps
->(({ className, variant = 'outline', colorRole = 'neutral', size = 'icon', position, onClick, disabled, ...props }, ref) => {
+export const CarouselNext = ({ className, variant = 'outline', colorRole = 'neutral', size = 'icon', position, onClick, disabled, ref, ...props }: CarouselControlProps & { ref?: React.Ref<HTMLButtonElement> }) => {
   const { orientation, scrollNext, canScrollNext } = useCarousel();
 
   const isInline =
@@ -410,7 +393,7 @@ export const CarouselNext = React.forwardRef<
       />
     </Button>
   );
-});
+};
 CarouselNext.displayName = 'CarouselNext';
 
 export interface CarouselProgressBarProps
@@ -418,10 +401,7 @@ export interface CarouselProgressBarProps
   indicatorClassName?: string;
 }
 
-export const CarouselProgressBar = React.forwardRef<
-  HTMLDivElement,
-  CarouselProgressBarProps
->(({ className, indicatorClassName, ...props }, ref) => {
+export const CarouselProgressBar = ({ className, indicatorClassName, ref, ...props }: CarouselProgressBarProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const { scrollSnaps, selectedIndex } = useCarousel();
 
   const total = scrollSnaps.length || 1;
@@ -450,7 +430,7 @@ export const CarouselProgressBar = React.forwardRef<
       />
     </div>
   );
-});
+};
 CarouselProgressBar.displayName = 'CarouselProgressBar';
 
 export interface CarouselCounterProps
@@ -458,10 +438,7 @@ export interface CarouselCounterProps
   format?: (current: number, total: number) => string;
 }
 
-export const CarouselCounter = React.forwardRef<
-  HTMLSpanElement,
-  CarouselCounterProps
->(({ className, format, ...props }, ref) => {
+export const CarouselCounter = ({ className, format, ref, ...props }: CarouselCounterProps & { ref?: React.Ref<HTMLSpanElement> }) => {
   const { scrollSnaps, selectedIndex } = useCarousel();
   const current = selectedIndex + 1;
   const total = scrollSnaps.length || 1;
@@ -481,7 +458,7 @@ export const CarouselCounter = React.forwardRef<
       {text}
     </span>
   );
-});
+};
 CarouselCounter.displayName = 'CarouselCounter';
 
 export interface CarouselControlsProps
@@ -489,10 +466,7 @@ export interface CarouselControlsProps
   children?: React.ReactNode;
 }
 
-export const CarouselControls = React.forwardRef<
-  HTMLDivElement,
-  CarouselControlsProps
->(({ className, children, ...props }, ref) => {
+export const CarouselControls = ({ className, children, ref, ...props }: CarouselControlsProps & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <div
       ref={ref}
@@ -502,13 +476,10 @@ export const CarouselControls = React.forwardRef<
       {children}
     </div>
   );
-});
+};
 CarouselControls.displayName = 'CarouselControls';
 
-export const CarouselDots = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+export const CarouselDots = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
   const { scrollSnaps, selectedIndex, scrollTo } = useCarousel();
 
   if (scrollSnaps.length <= 1) {
@@ -550,7 +521,7 @@ export const CarouselDots = React.forwardRef<
       })}
     </div>
   );
-});
+};
 CarouselDots.displayName = 'CarouselDots';
 
 // Compound export mapping Base UI / shadcn style conventions

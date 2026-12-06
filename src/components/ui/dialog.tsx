@@ -71,21 +71,16 @@ export const dialogSizeClasses: Record<string, string> = {
   fullscreen: 'max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] h-full',
 };
 
-export const DialogPortal = React.forwardRef<HTMLDivElement, BaseDialog.Portal.Props>(
-  ({ container, keepMounted, children, ...props }, ref) => (
+export const DialogPortal = ({ container, keepMounted, children, ref, ...props }: BaseDialog.Portal.Props & { ref?: React.Ref<HTMLDivElement> }) => (
     <DialogPortalScopeContext.Provider value={Boolean(container)}>
       <BaseDialog.Portal ref={ref} container={container} keepMounted={keepMounted} {...props}>
         {children}
       </BaseDialog.Portal>
     </DialogPortalScopeContext.Provider>
-  )
-);
+  );
 DialogPortal.displayName = 'DialogPortal';
 
-export const DialogBackdrop = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseDialog.Backdrop>
->(({ className, ...props }, ref) => {
+export const DialogBackdrop = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDialog.Backdrop> & { ref?: React.Ref<HTMLDivElement> }) => {
   const isScoped = React.useContext(DialogPortalScopeContext);
   return (
     <BaseDialog.Backdrop
@@ -101,7 +96,7 @@ export const DialogBackdrop = React.forwardRef<
       {...props}
     />
   );
-});
+};
 DialogBackdrop.displayName = 'DialogBackdrop';
 
 export interface DialogViewportProps
@@ -112,8 +107,7 @@ export interface DialogViewportProps
   modal?: boolean | 'trap-focus';
 }
 
-export const DialogViewport = React.forwardRef<HTMLDivElement, DialogViewportProps>(
-  ({ className, scroll = 'inside', flush = false, size = 'md', modal, ...props }, ref) => {
+export const DialogViewport = ({ className, scroll = 'inside', flush = false, size = 'md', modal, ref, ...props }: DialogViewportProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { modal: contextModal } = React.useContext(DialogContext);
     const isScoped = React.useContext(DialogPortalScopeContext);
     const resolvedModal = modal ?? contextModal;
@@ -138,8 +132,7 @@ export const DialogViewport = React.forwardRef<HTMLDivElement, DialogViewportPro
         {...props}
       />
     );
-  }
-);
+  };
 DialogViewport.displayName = 'DialogViewport';
 
 export interface DialogPopupProps
@@ -149,8 +142,7 @@ export interface DialogPopupProps
   scroll?: 'inside' | 'outside';
 }
 
-export const DialogPopup = React.forwardRef<HTMLDivElement, DialogPopupProps>(
-  ({ className, size = 'md', flush = false, scroll = 'inside', ...props }, ref) => {
+export const DialogPopup = ({ className, size = 'md', flush = false, scroll = 'inside', ref, ...props }: DialogPopupProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const isOutsideScroll = scroll === 'outside';
     const isEdgeToEdge = flush && size === 'fullscreen';
 
@@ -175,8 +167,7 @@ export const DialogPopup = React.forwardRef<HTMLDivElement, DialogPopupProps>(
         {...props}
       />
     );
-  }
-);
+  };
 DialogPopup.displayName = 'DialogPopup';
 
 export function DialogRoot<Payload = unknown>({
@@ -191,10 +182,10 @@ export function DialogRoot<Payload = unknown>({
   );
 }
 
-function DialogComponentInner<Payload = unknown>(
-  rawProps: DialogProps<Payload>,
-  ref: React.ForwardedRef<HTMLDivElement>
-): React.JSX.Element {
+function DialogComponent<Payload = unknown>({
+  ref,
+  ...rawProps
+}: DialogProps<Payload> & { ref?: React.Ref<HTMLDivElement> }): React.JSX.Element {
   const isShorthand =
     'title' in rawProps ||
     'description' in rawProps ||
@@ -355,9 +346,6 @@ function DialogComponentInner<Payload = unknown>(
   );
 }
 
-const DialogComponent = React.forwardRef(DialogComponentInner) as (<Payload = unknown>(
-  props: DialogProps<Payload> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
 DialogComponent.displayName = 'Dialog';
 
 const DialogContentContext = React.createContext<{ hasCloseButton: boolean }>({
@@ -379,8 +367,7 @@ export interface DialogContentProps
 }
 
 // Standard composable compound slots
-export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
-  (
+export const DialogContent = (
     {
       className,
       children,
@@ -393,9 +380,9 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
       container,
       containerClassName,
       backdropClassName,
+      ref,
       ...props
-    },
-    ref
+    }: DialogContentProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const { modal } = React.useContext(DialogContext);
     const shouldRenderBackdrop = showBackdrop ?? modal !== false;
@@ -432,15 +419,13 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
         </DialogViewport>
       </DialogPortal>
     );
-  }
-);
+  };
 DialogContent.displayName = 'DialogContent';
 
 export type DialogTriggerProps<Payload = unknown> = BaseDialog.Trigger.Props<Payload>;
 
-export const DialogTrigger = React.forwardRef(function DialogTrigger<Payload = unknown>(
-  { render, nativeButton, ...props }: DialogTriggerProps<Payload>,
-  ref: React.ForwardedRef<HTMLButtonElement>
+export function DialogTrigger<Payload = unknown>(
+  { render, nativeButton, ref, ...props }: DialogTriggerProps<Payload> & { ref?: React.Ref<HTMLButtonElement> }
 ) {
   return (
     <BaseDialog.Trigger
@@ -451,13 +436,10 @@ export const DialogTrigger = React.forwardRef(function DialogTrigger<Payload = u
       {...props}
     />
   );
-}) as (<Payload = unknown>(
-  props: DialogTriggerProps<Payload> & React.RefAttributes<HTMLButtonElement>
-) => React.JSX.Element) & { displayName?: string };
+}
 DialogTrigger.displayName = 'DialogTrigger';
 
-export const DialogHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => {
+export const DialogHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
     const { hasCloseButton } = React.useContext(DialogContentContext);
     return (
       <div
@@ -467,54 +449,40 @@ export const DialogHeader = React.forwardRef<HTMLDivElement, React.HTMLAttribute
         {...props}
       />
     );
-  }
-);
+  };
 DialogHeader.displayName = 'DialogHeader';
 
-export const DialogBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const DialogBody = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div ref={ref} data-slot="dialog-body" className={cn('py-2', className)} {...props} />
-  )
-);
+  );
 DialogBody.displayName = 'DialogBody';
 
-export const DialogFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const DialogFooter = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div ref={ref} data-slot="dialog-footer" className={cn('flex flex-wrap items-center justify-end gap-3 mt-6', className)} {...props} />
-  )
-);
+  );
 DialogFooter.displayName = 'DialogFooter';
 
-export const DialogTitle = React.forwardRef<
-  HTMLHeadingElement,
-  React.ComponentPropsWithoutRef<typeof BaseDialog.Title>
->(({ className, ...props }, ref) => (
+export const DialogTitle = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDialog.Title> & { ref?: React.Ref<HTMLHeadingElement> }) => (
   <BaseDialog.Title
     ref={ref}
     data-slot="dialog-title"
     className={composeClassName('text-headline-sm text-on-surface', className)}
     {...props}
   />
-));
+);
 DialogTitle.displayName = 'DialogTitle';
 
-export const DialogDescription = React.forwardRef<
-  HTMLParagraphElement,
-  React.ComponentPropsWithoutRef<typeof BaseDialog.Description>
->(({ className, ...props }, ref) => (
+export const DialogDescription = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDialog.Description> & { ref?: React.Ref<HTMLParagraphElement> }) => (
   <BaseDialog.Description
     ref={ref}
     data-slot="dialog-description"
     className={composeClassName('font-sans text-base text-on-surface-variant leading-relaxed text-pretty', className)}
     {...props}
   />
-));
+);
 DialogDescription.displayName = 'DialogDescription';
 
-export const DialogClose = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BaseDialog.Close>
->(({ className, children, render, nativeButton, 'aria-label': ariaLabel, ...props }, ref) => (
+export const DialogClose = ({ className, children, render, nativeButton, 'aria-label': ariaLabel, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDialog.Close> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BaseDialog.Close
     ref={ref}
     data-slot="dialog-close"
@@ -533,7 +501,7 @@ export const DialogClose = React.forwardRef<
   >
     {children ?? (render ? undefined : <Icon name="close" size="md" aria-hidden="true" />)}
   </BaseDialog.Close>
-));
+);
 DialogClose.displayName = 'DialogClose';
 
 // Compound Base UI exports

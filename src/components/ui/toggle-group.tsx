@@ -58,7 +58,7 @@ export interface ToggleGroupItemProps<Value extends string = string>
   size?: ToggleGroupSize;
 }
 
-function ToggleGroupItemInner<Value extends string = string>(
+export function ToggleGroupItem<Value extends string = string>(
   {
     value,
     ariaLabel,
@@ -71,9 +71,9 @@ function ToggleGroupItemInner<Value extends string = string>(
     render,
     nativeButton,
     className,
+    ref,
     ...props
-  }: ToggleGroupItemProps<Value>,
-  ref: React.ForwardedRef<HTMLButtonElement>
+  }: ToggleGroupItemProps<Value> & { ref?: React.Ref<HTMLButtonElement> }
 ) {
     void variant; // Destructured to avoid forwarding deprecated prop to the DOM button
     const groupContext = React.useContext(ToggleGroupContext);
@@ -143,11 +143,6 @@ function ToggleGroupItemInner<Value extends string = string>(
   );
 }
 
-export const ToggleGroupItem = React.forwardRef(ToggleGroupItemInner) as (<
-  Value extends string = string,
->(
-  props: ToggleGroupItemProps<Value> & React.RefAttributes<HTMLButtonElement>
-) => React.ReactNode) & { displayName?: string };
 ToggleGroupItem.displayName = 'ToggleGroupItem';
 
 export interface ToggleGroupItemData<Value extends string = string> {
@@ -201,11 +196,11 @@ export type ToggleGroupProps<Value extends string = string> =
   | ToggleGroupSingleProps<Value>
   | ToggleGroupMultipleProps<Value>;
 
-function ToggleGroupComponentInner<Value extends string = string>(
-  props: ToggleGroupProps<Value>,
-  ref: React.ForwardedRef<HTMLDivElement>
+function ToggleGroupComponent<Value extends string = string>(
+  props: ToggleGroupProps<Value> & { ref?: React.Ref<HTMLDivElement> }
 ) {
     const {
+      ref,
       type,
       value,
       defaultValue,
@@ -347,11 +342,6 @@ function ToggleGroupComponentInner<Value extends string = string>(
     );
 }
 
-const ToggleGroupComponent = React.forwardRef(ToggleGroupComponentInner) as (<
-  Value extends string = string,
->(
-  props: ToggleGroupProps<Value> & React.RefAttributes<HTMLDivElement>
-) => React.ReactNode) & { displayName?: string };
 ToggleGroupComponent.displayName = 'ToggleGroup';
 
 // Compound export mapping Base UI primitives

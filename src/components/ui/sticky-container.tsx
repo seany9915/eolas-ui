@@ -51,8 +51,7 @@ function getScrollParent(node: Node | null): Element | null {
   return getScrollParent(node.parentNode);
 }
 
-export const StickyContainer = React.forwardRef<HTMLDivElement, StickyContainerProps>(
-  (
+export const StickyContainer = (
     {
       topOffset = 0,
       zIndex = 20,
@@ -62,23 +61,24 @@ export const StickyContainer = React.forwardRef<HTMLDivElement, StickyContainerP
       className,
       children,
       style,
+      ref,
       ...props
-    },
-    ref
+    }: StickyContainerProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const sentinelRef = React.useRef<HTMLDivElement>(null);
     const containerRef = React.useRef<HTMLDivElement | null>(null);
     const onStuckChangeRef = React.useRef(onStuckChange);
-    onStuckChangeRef.current = onStuckChange;
+    React.useEffect(() => {
+      onStuckChangeRef.current = onStuckChange;
+    });
 
     const [isStuckFallback, setIsStuckFallback] = React.useState<boolean>(false);
-    const [supportsScrollState, setSupportsScrollState] = React.useState<boolean>(false);
-
-    React.useEffect(() => {
-      if (typeof CSS !== 'undefined' && typeof CSS.supports === 'function') {
-        setSupportsScrollState(CSS.supports('container-type', 'scroll-state'));
-      }
-    }, []);
+    const [supportsScrollState] = React.useState<boolean>(
+      () =>
+        typeof CSS !== 'undefined' &&
+        typeof CSS.supports === 'function' &&
+        CSS.supports('container-type', 'scroll-state')
+    );
 
     const needsJsTracking = !supportsScrollState || Boolean(onStuckChange) || Boolean(stuckClassName);
 
@@ -86,7 +86,6 @@ export const StickyContainer = React.forwardRef<HTMLDivElement, StickyContainerP
 
     React.useEffect(() => {
       if (!needsJsTracking) {
-        setIsStuckFallback(false);
         return;
       }
 
@@ -151,6 +150,8 @@ export const StickyContainer = React.forwardRef<HTMLDivElement, StickyContainerP
       };
     }, [topOffset, needsJsTracking]);
 
+    const isStuck = needsJsTracking && isStuckFallback;
+
     const stickyElement = (
       <div
         ref={setContainerRef}
@@ -166,7 +167,7 @@ export const StickyContainer = React.forwardRef<HTMLDivElement, StickyContainerP
         <div
           className={cn(
             'sticky-nav-inner w-full transition-[background-color,border-color,box-shadow] duration-[var(--duration-quick)] ease-[var(--ease-standard)]',
-            isStuckFallback && (!supportsScrollState ? cn('is-stuck', stuckClassName) : stuckClassName),
+            isStuck && (!supportsScrollState ? cn('is-stuck', stuckClassName) : stuckClassName),
             innerClassName
           )}
         >
@@ -191,6 +192,5 @@ export const StickyContainer = React.forwardRef<HTMLDivElement, StickyContainerP
         {stickyElement}
       </>
     );
-  }
-);
+  };
 StickyContainer.displayName = 'StickyContainer';

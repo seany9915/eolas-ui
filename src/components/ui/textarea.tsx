@@ -37,8 +37,7 @@ export interface TextareaProps
   style?: BaseField.Control.Props['style'];
 }
 
-const TextareaComponent = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  (
+const TextareaComponent = (
     {
       className,
       style,
@@ -53,9 +52,9 @@ const TextareaComponent = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       autoFocus,
       onValueChange,
       'aria-invalid': ariaInvalid,
+      ref,
       ...props
-    },
-    ref
+    }: TextareaProps & { ref?: React.Ref<HTMLTextAreaElement> }
   ) => {
     const baseClasses = cn(
       'w-full font-sans text-base',
@@ -98,8 +97,7 @@ const TextareaComponent = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         render={<textarea ref={ref} data-slot="textarea" {...invalidProps} {...props} />}
       />
     );
-  }
-);
+  };
 TextareaComponent.displayName = 'Textarea';
 
 export const Textarea = TextareaComponent;

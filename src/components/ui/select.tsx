@@ -93,9 +93,9 @@ export interface SelectProps<Value = string, Multiple extends boolean | undefine
 }
 
 const SelectTriggerRefContext =
-  React.createContext<React.ForwardedRef<HTMLButtonElement> | null>(null);
+  React.createContext<React.Ref<HTMLButtonElement> | null>(null);
 
-function SelectComponentInner<Value = string, Multiple extends boolean | undefined = false>(
+export function SelectComponent<Value = string, Multiple extends boolean | undefined = false>(
   {
     label,
     options,
@@ -154,8 +154,8 @@ function SelectComponentInner<Value = string, Multiple extends boolean | undefin
     size = 'md',
     children,
     className,
-  }: SelectProps<Value, Multiple>,
-  ref: React.ForwardedRef<HTMLButtonElement>
+    ref,
+  }: SelectProps<Value, Multiple> & { ref?: React.Ref<HTMLButtonElement> }
 ): React.JSX.Element {
   const handleValueChange = (
     newVal: SelectOutputValue<Value, Multiple> | (Multiple extends true ? never : null),
@@ -197,7 +197,7 @@ function SelectComponentInner<Value = string, Multiple extends boolean | undefin
   // If children are provided, this is a compound Select (e.g. <Select><SelectTrigger/><SelectContent/></Select>)
   if (children) {
     return (
-      <SelectTriggerRefContext.Provider value={ref}>
+      <SelectTriggerRefContext.Provider value={ref ?? null}>
         <BaseSelect.Root<Value, Multiple>
           id={id}
           value={value}
@@ -386,26 +386,17 @@ function SelectComponentInner<Value = string, Multiple extends boolean | undefin
   );
 }
 
-export const SelectComponent = React.forwardRef(SelectComponentInner) as (<
-  Value = string,
-  Multiple extends boolean | undefined = false
->(
-  props: SelectProps<Value, Multiple> & React.RefAttributes<HTMLButtonElement>
-) => React.JSX.Element) & { displayName?: string };
 SelectComponent.displayName = 'Select';
 
 export interface SelectPortalProps extends React.ComponentPropsWithoutRef<typeof BaseSelect.Portal> {}
 
-export const SelectPortal = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Portal>,
-  SelectPortalProps
->(({ container, children, ...props }, ref) => (
+export const SelectPortal = ({ container, children, ref, ...props }: SelectPortalProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Portal>> }) => (
   <SelectPortalScopeContext.Provider value={Boolean(container)}>
     <BaseSelect.Portal ref={ref} container={container} {...props}>
       {children}
     </BaseSelect.Portal>
   </SelectPortalScopeContext.Provider>
-));
+);
 SelectPortal.displayName = 'SelectPortal';
 
 // Compound Subcomponents for Compositional API
@@ -417,10 +408,7 @@ export interface SelectTriggerProps
   icon?: React.ReactNode;
 }
 
-export const SelectTrigger = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Trigger>,
-  SelectTriggerProps
->(({ className, children, error, size = 'md', showIcon, icon, render, nativeButton, ...props }, ref) => {
+export const SelectTrigger = ({ className, children, error, size = 'md', showIcon, icon, render, nativeButton, ref, ...props }: SelectTriggerProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Trigger>> }) => {
   const rootTriggerRef = React.useContext(SelectTriggerRefContext);
   const mergedRef = useMergedRefs(rootTriggerRef, ref);
   const shouldShowIcon = showIcon ?? !render;
@@ -480,16 +468,13 @@ export const SelectTrigger = React.forwardRef<
       )}
     </BaseSelect.Trigger>
   );
-});
+};
 SelectTrigger.displayName = 'SelectTrigger';
 
 export interface SelectValueProps
   extends React.ComponentPropsWithoutRef<typeof BaseSelect.Value> {}
 
-export const SelectValue = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Value>,
-  SelectValueProps
->(({ className, placeholder, children, ...props }, ref) => (
+export const SelectValue = ({ className, placeholder, children, ref, ...props }: SelectValueProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Value>> }) => (
   <BaseSelect.Value
     ref={ref}
     data-slot="select-value"
@@ -499,7 +484,7 @@ export const SelectValue = React.forwardRef<
   >
     {children}
   </BaseSelect.Value>
-));
+);
 SelectValue.displayName = 'SelectValue';
 
 export interface SelectContentProps
@@ -532,10 +517,7 @@ export interface SelectContentProps
 export interface SelectPositionerProps
   extends React.ComponentPropsWithoutRef<typeof BaseSelect.Positioner> {}
 
-export const SelectPositioner = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Positioner>,
-  SelectPositionerProps
->(({ className, side = 'bottom', align = 'start', sideOffset = 4, collisionPadding = 8, alignItemWithTrigger = false, ...props }, ref) => (
+export const SelectPositioner = ({ className, side = 'bottom', align = 'start', sideOffset = 4, collisionPadding = 8, alignItemWithTrigger = false, ref, ...props }: SelectPositionerProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Positioner>> }) => (
   <SelectPositionerModeContext.Provider value={alignItemWithTrigger}>
     <BaseSelect.Positioner
       ref={ref}
@@ -548,16 +530,13 @@ export const SelectPositioner = React.forwardRef<
       {...props}
     />
   </SelectPositionerModeContext.Provider>
-));
+);
 SelectPositioner.displayName = 'SelectPositioner';
 
 export interface SelectPopupProps
   extends React.ComponentPropsWithoutRef<typeof BaseSelect.Popup> {}
 
-export const SelectPopup = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Popup>,
-  SelectPopupProps
->(({ className, ...props }, ref) => (
+export const SelectPopup = ({ className, ref, ...props }: SelectPopupProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Popup>> }) => (
   <BaseSelect.Popup
     ref={ref}
     data-slot="select-content"
@@ -567,7 +546,7 @@ export const SelectPopup = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 SelectPopup.displayName = 'SelectPopup';
 
 export interface SelectListProps
@@ -581,10 +560,7 @@ export interface SelectListProps
   scrollAreaClassName?: string;
 }
 
-export const SelectList = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.List>,
-  SelectListProps
->(({ className, scrollable, scrollAreaClassName, ...props }, ref) => {
+export const SelectList = ({ className, scrollable, scrollAreaClassName, ref, ...props }: SelectListProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.List>> }) => {
   const isItemAligned = React.useContext(SelectPositionerModeContext);
   const useScrollArea = scrollable ?? !isItemAligned;
 
@@ -625,14 +601,10 @@ export const SelectList = React.forwardRef<
       />
     </ScrollArea>
   );
-});
+};
 SelectList.displayName = 'SelectList';
 
-export const SelectContent = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Popup>,
-  SelectContentProps
->(
-  (
+export const SelectContent = (
     {
       className,
       container,
@@ -659,9 +631,9 @@ export const SelectContent = React.forwardRef<
       hasArrow = false,
       scrollable,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: SelectContentProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Popup>> }
   ) => {
     const isItemAligned = alignItemWithTrigger ?? (position === 'item-aligned');
     const showScrollArrows = withScrollArrows ?? isItemAligned;
@@ -714,33 +686,26 @@ export const SelectContent = React.forwardRef<
         </SelectPositioner>
       </SelectPortal>
     );
-  }
-);
+  };
 SelectContent.displayName = 'SelectContent';
 
 export interface SelectItemTextProps
   extends React.ComponentPropsWithoutRef<typeof BaseSelect.ItemText> {}
 
-export const SelectItemText = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.ItemText>,
-  SelectItemTextProps
->(({ className, ...props }, ref) => (
+export const SelectItemText = ({ className, ref, ...props }: SelectItemTextProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.ItemText>> }) => (
   <BaseSelect.ItemText
     ref={ref}
     data-slot="select-item-text"
     className={composeClassName('truncate', className)}
     {...props}
   />
-));
+);
 SelectItemText.displayName = 'SelectItemText';
 
 export interface SelectItemIndicatorProps
   extends React.ComponentPropsWithoutRef<typeof BaseSelect.ItemIndicator> {}
 
-export const SelectItemIndicator = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.ItemIndicator>,
-  SelectItemIndicatorProps
->(({ className, children, ...props }, ref) => (
+export const SelectItemIndicator = ({ className, children, ref, ...props }: SelectItemIndicatorProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.ItemIndicator>> }) => (
   <BaseSelect.ItemIndicator
     ref={ref}
     data-slot="select-item-indicator"
@@ -749,7 +714,7 @@ export const SelectItemIndicator = React.forwardRef<
   >
     {children ?? <Icon name="check" size="xs" aria-hidden="true" />}
   </BaseSelect.ItemIndicator>
-));
+);
 SelectItemIndicator.displayName = 'SelectItemIndicator';
 
 export interface SelectItemProps
@@ -759,10 +724,7 @@ export interface SelectItemProps
   indicator?: React.ReactNode;
 }
 
-export const SelectItem = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Item>,
-  SelectItemProps
->(({ className, children, indicatorPosition = 'end', showIndicator = true, indicator, ...props }, ref) => {
+export const SelectItem = ({ className, children, indicatorPosition = 'end', showIndicator = true, indicator, ref, ...props }: SelectItemProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Item>> }) => {
   const { hasItemText, hasItemIndicator } = React.useMemo(() => {
     let foundText = false;
     let foundIndicator = false;
@@ -820,13 +782,10 @@ export const SelectItem = React.forwardRef<
       )}
     </BaseSelect.Item>
   );
-});
+};
 SelectItem.displayName = 'SelectItem';
 
-export const SelectBackdrop = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Backdrop>,
-  React.ComponentPropsWithoutRef<typeof BaseSelect.Backdrop>
->(({ className, ...props }, ref) => {
+export const SelectBackdrop = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSelect.Backdrop> & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Backdrop>> }) => {
   const isScoped = React.useContext(SelectPortalScopeContext);
 
   return (
@@ -843,34 +802,25 @@ export const SelectBackdrop = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SelectBackdrop.displayName = 'SelectBackdrop';
 
-export const SelectLabel = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Label>,
-  React.ComponentPropsWithoutRef<typeof BaseSelect.Label>
->(({ className, ...props }, ref) => (
+export const SelectLabel = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSelect.Label> & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Label>> }) => (
   <BaseSelect.Label
     ref={ref}
     data-slot="select-label"
     className={composeClassName('font-label text-sm font-semibold text-on-surface cursor-pointer select-none', className)}
     {...props}
   />
-));
+);
 SelectLabel.displayName = 'SelectLabel';
 
-export const SelectGroup = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Group>,
-  React.ComponentPropsWithoutRef<typeof BaseSelect.Group>
->(({ className, ...props }, ref) => (
+export const SelectGroup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSelect.Group> & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Group>> }) => (
   <BaseSelect.Group ref={ref} data-slot="select-group" className={composeClassName('flex flex-col gap-1 py-1', className)} {...props} />
-));
+);
 SelectGroup.displayName = 'SelectGroup';
 
-export const SelectGroupLabel = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.GroupLabel>,
-  React.ComponentPropsWithoutRef<typeof BaseSelect.GroupLabel>
->(({ className, ...props }, ref) => (
+export const SelectGroupLabel = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSelect.GroupLabel> & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.GroupLabel>> }) => (
   <BaseSelect.GroupLabel
     ref={ref}
     data-slot="select-group-label"
@@ -880,26 +830,20 @@ export const SelectGroupLabel = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 SelectGroupLabel.displayName = 'SelectGroupLabel';
 
-export const SelectSeparator = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Separator>,
-  React.ComponentPropsWithoutRef<typeof BaseSelect.Separator>
->(({ className, ...props }, ref) => (
+export const SelectSeparator = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSelect.Separator> & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Separator>> }) => (
   <BaseSelect.Separator
     ref={ref}
     data-slot="select-separator"
     className={composeClassName('h-px my-1 bg-outline-variant/60 -mx-1', className)}
     {...props}
   />
-));
+);
 SelectSeparator.displayName = 'SelectSeparator';
 
-export const SelectArrow = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Arrow>,
-  React.ComponentPropsWithoutRef<typeof BaseSelect.Arrow>
->(({ className, children, ...props }, ref) => (
+export const SelectArrow = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSelect.Arrow> & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Arrow>> }) => (
   <BaseSelect.Arrow
     ref={ref}
     className={composeClassName(
@@ -925,13 +869,10 @@ export const SelectArrow = React.forwardRef<
       </svg>
     )}
   </BaseSelect.Arrow>
-));
+);
 SelectArrow.displayName = 'SelectArrow';
 
-export const SelectScrollUpArrow = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.ScrollUpArrow>,
-  React.ComponentPropsWithoutRef<typeof BaseSelect.ScrollUpArrow>
->(({ className, children, ...props }, ref) => (
+export const SelectScrollUpArrow = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSelect.ScrollUpArrow> & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.ScrollUpArrow>> }) => (
   <BaseSelect.ScrollUpArrow
     ref={ref}
     data-slot="select-scroll-up-button"
@@ -943,13 +884,10 @@ export const SelectScrollUpArrow = React.forwardRef<
   >
     {children ?? <Icon name="keyboard_arrow_up" size="xs" aria-hidden="true" />}
   </BaseSelect.ScrollUpArrow>
-));
+);
 SelectScrollUpArrow.displayName = 'SelectScrollUpArrow';
 
-export const SelectScrollDownArrow = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.ScrollDownArrow>,
-  React.ComponentPropsWithoutRef<typeof BaseSelect.ScrollDownArrow>
->(({ className, children, ...props }, ref) => (
+export const SelectScrollDownArrow = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSelect.ScrollDownArrow> & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.ScrollDownArrow>> }) => (
   <BaseSelect.ScrollDownArrow
     ref={ref}
     data-slot="select-scroll-down-button"
@@ -961,13 +899,10 @@ export const SelectScrollDownArrow = React.forwardRef<
   >
     {children ?? <Icon name="keyboard_arrow_down" size="xs" aria-hidden="true" />}
   </BaseSelect.ScrollDownArrow>
-));
+);
 SelectScrollDownArrow.displayName = 'SelectScrollDownArrow';
 
-export const SelectIcon = React.forwardRef<
-  React.ComponentRef<typeof BaseSelect.Icon>,
-  React.ComponentPropsWithoutRef<typeof BaseSelect.Icon>
->(({ className, children, ...props }, ref) => (
+export const SelectIcon = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSelect.Icon> & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Icon>> }) => (
   <BaseSelect.Icon
     ref={ref}
     data-slot="select-icon"
@@ -976,7 +911,7 @@ export const SelectIcon = React.forwardRef<
   >
     {children ?? <Icon name="unfold_more" size="sm" aria-hidden="true" />}
   </BaseSelect.Icon>
-));
+);
 SelectIcon.displayName = 'SelectIcon';
 
 // Compound export mapping Base UI primitives & composite wrappers

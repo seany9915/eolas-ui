@@ -41,8 +41,7 @@ export interface ToolbarRootProps
   children?: React.ReactNode;
 }
 
-export const ToolbarRoot = React.forwardRef<HTMLDivElement, ToolbarRootProps>(
-  (
+export const ToolbarRoot = (
     {
       orientation = 'horizontal',
       variant = 'default',
@@ -50,9 +49,9 @@ export const ToolbarRoot = React.forwardRef<HTMLDivElement, ToolbarRootProps>(
       disabled = false,
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: ToolbarRootProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const toolbarContextValue = React.useMemo(() => ({ orientation }), [orientation]);
 
@@ -81,8 +80,7 @@ export const ToolbarRoot = React.forwardRef<HTMLDivElement, ToolbarRootProps>(
         </BaseToolbar.Root>
       </ToolbarContext.Provider>
     );
-  }
-);
+  };
 ToolbarRoot.displayName = 'ToolbarRoot';
 
 export interface ToolbarButtonProps
@@ -95,8 +93,7 @@ export interface ToolbarButtonProps
   unstyled?: boolean;
 }
 
-export const ToolbarButton = React.forwardRef<HTMLButtonElement, ToolbarButtonProps>(
-  (
+export const ToolbarButton = (
     {
       active,
       tooltip,
@@ -109,9 +106,9 @@ export const ToolbarButton = React.forwardRef<HTMLButtonElement, ToolbarButtonPr
       nativeButton,
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: ToolbarButtonProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const context = React.useContext(ToolbarContext);
 
@@ -169,15 +166,13 @@ export const ToolbarButton = React.forwardRef<HTMLButtonElement, ToolbarButtonPr
     }
 
     return button;
-  }
-);
+  };
 ToolbarButton.displayName = 'ToolbarButton';
 
 export interface ToolbarGroupProps
   extends React.ComponentPropsWithoutRef<typeof BaseToolbar.Group> {}
 
-export const ToolbarGroup = React.forwardRef<HTMLDivElement, ToolbarGroupProps>(
-  ({ className, children, disabled = false, ...props }, ref) => {
+export const ToolbarGroup = ({ className, children, disabled = false, ref, ...props }: ToolbarGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const context = React.useContext(ToolbarContext);
     return (
       <BaseToolbar.Group
@@ -196,15 +191,13 @@ export const ToolbarGroup = React.forwardRef<HTMLDivElement, ToolbarGroupProps>(
         {children}
       </BaseToolbar.Group>
     );
-  }
-);
+  };
 ToolbarGroup.displayName = 'ToolbarGroup';
 
 export interface ToolbarSeparatorProps
   extends React.ComponentPropsWithoutRef<typeof BaseToolbar.Separator> {}
 
-export const ToolbarSeparator = React.forwardRef<HTMLDivElement, ToolbarSeparatorProps>(
-  ({ orientation, className, ...props }, ref) => {
+export const ToolbarSeparator = ({ orientation, className, ref, ...props }: ToolbarSeparatorProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const context = React.useContext(ToolbarContext);
     const effectiveOrientation =
       orientation ?? (context.orientation === 'horizontal' ? 'vertical' : 'horizontal');
@@ -223,8 +216,7 @@ export const ToolbarSeparator = React.forwardRef<HTMLDivElement, ToolbarSeparato
         {...props}
       />
     );
-  }
-);
+  };
 ToolbarSeparator.displayName = 'ToolbarSeparator';
 
 export interface ToolbarLinkProps
@@ -232,8 +224,7 @@ export interface ToolbarLinkProps
   size?: 'sm' | 'md' | 'lg';
 }
 
-export const ToolbarLink = React.forwardRef<HTMLAnchorElement, ToolbarLinkProps>(
-  ({ size = 'md', className, children, ...props }, ref) => {
+export const ToolbarLink = ({ size = 'md', className, children, ref, ...props }: ToolbarLinkProps & { ref?: React.Ref<HTMLAnchorElement> }) => {
     const sizeClasses = {
       sm: 'h-11 px-3 min-w-11 min-h-11 text-xs',
       md: 'h-11 px-3 min-w-11 min-h-11 text-sm',
@@ -258,15 +249,13 @@ export const ToolbarLink = React.forwardRef<HTMLAnchorElement, ToolbarLinkProps>
         {children}
       </BaseToolbar.Link>
     );
-  }
-);
+  };
 ToolbarLink.displayName = 'ToolbarLink';
 
 export interface ToolbarInputProps
   extends React.ComponentPropsWithoutRef<typeof BaseToolbar.Input> {}
 
-export const ToolbarInput = React.forwardRef<HTMLInputElement, ToolbarInputProps>(
-  ({ disabled = false, focusableWhenDisabled = true, className, ...props }, ref) => {
+export const ToolbarInput = ({ disabled = false, focusableWhenDisabled = true, className, ref, ...props }: ToolbarInputProps & { ref?: React.Ref<HTMLInputElement> }) => {
     return (
       <BaseToolbar.Input
         ref={ref}
@@ -284,8 +273,7 @@ export const ToolbarInput = React.forwardRef<HTMLInputElement, ToolbarInputProps
         {...props}
       />
     );
-  }
-);
+  };
 ToolbarInput.displayName = 'ToolbarInput';
 
 export interface ToolbarAction {
@@ -305,8 +293,7 @@ export interface ToolbarProps
   children?: React.ReactNode;
 }
 
-const ToolbarComponent = React.forwardRef<HTMLDivElement, ToolbarProps>(
-  (
+const ToolbarComponent = (
     {
       actions,
       variant = 'default',
@@ -315,9 +302,9 @@ const ToolbarComponent = React.forwardRef<HTMLDivElement, ToolbarProps>(
       disabled = false,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ToolbarProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     return (
       <ToolbarRoot
@@ -345,8 +332,7 @@ const ToolbarComponent = React.forwardRef<HTMLDivElement, ToolbarProps>(
             ))}
       </ToolbarRoot>
     );
-  }
-);
+  };
 ToolbarComponent.displayName = 'Toolbar';
 
 // Compound export mapping Base UI primitives & wrappers

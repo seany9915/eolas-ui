@@ -49,8 +49,7 @@ export interface TextsRevealLineProps extends React.HTMLAttributes<HTMLDivElemen
  * Rises 12px with micro-blur over 500ms using transitions.dev tuning.
  * Decouples on exit: fades in-place with no reverse Y-movement over 200ms.
  */
-export const TextsRevealLine = React.forwardRef<HTMLDivElement, TextsRevealLineProps>(
-  ({ children, index = 0, className, style, ...props }, ref) => {
+export const TextsRevealLine = ({ children, index = 0, className, style, ref, ...props }: TextsRevealLineProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { show, hasEntered } = React.useContext(TextsRevealContext);
 
     // Stagger Cap Rule: cap index at 4 (5th item) to ensure total delay <= 200ms
@@ -84,24 +83,18 @@ export const TextsRevealLine = React.forwardRef<HTMLDivElement, TextsRevealLineP
         {children}
       </div>
     );
-  }
-);
+  };
 
 TextsRevealLine.displayName = 'TextsRevealLine';
 
-export const TextsRevealComponent = React.forwardRef<HTMLDivElement, TextsRevealProps>(
-  ({ children, show = true, animateOnMount = false, className, ...props }, ref) => {
-    const [hasEntered, setHasEntered] = React.useState(show && !animateOnMount);
-    const [mounted, setMounted] = React.useState(!animateOnMount);
+export const TextsRevealComponent = ({ children, show = true, animateOnMount = false, className, ref, ...props }: TextsRevealProps & { ref?: React.Ref<HTMLDivElement> }) => {
+    const [mounted, setMounted] = React.useState(() => !animateOnMount || prefersReducedMotion());
+    const [hasEntered, setHasEntered] = React.useState(
+      () => show && (!animateOnMount || prefersReducedMotion())
+    );
 
     React.useEffect(() => {
       if (mounted) return;
-
-      if (prefersReducedMotion()) {
-        setMounted(true);
-        if (show) setHasEntered(true);
-        return;
-      }
 
       const raf = window.requestAnimationFrame(() => {
         setMounted(true);
@@ -111,19 +104,23 @@ export const TextsRevealComponent = React.forwardRef<HTMLDivElement, TextsReveal
     }, [mounted, show]);
 
     const visible = show && mounted;
+    const [prevVisible, setPrevVisible] = React.useState(visible);
+
+    if (visible !== prevVisible) {
+      setPrevVisible(visible);
+      if (visible) {
+        setHasEntered(true);
+      }
+    }
 
     React.useEffect(() => {
-      if (!mounted) return;
-      if (show) {
-        setHasEntered(true);
-      } else {
-        // Reset hasEntered after exit fade completes (200ms) so subsequent entrance replays the rise
-        const timer = setTimeout(() => {
-          setHasEntered(false);
-        }, 200);
-        return () => clearTimeout(timer);
-      }
-    }, [show, mounted]);
+      if (visible || !hasEntered) return;
+      // Reset hasEntered after exit fade completes (200ms) so subsequent entrance replays the rise
+      const timer = setTimeout(() => {
+        setHasEntered(false);
+      }, 200);
+      return () => clearTimeout(timer);
+    }, [visible, hasEntered]);
 
     const contextValue = React.useMemo<TextsRevealContextValue>(
       () => ({ show: visible, hasEntered }),
@@ -148,8 +145,7 @@ export const TextsRevealComponent = React.forwardRef<HTMLDivElement, TextsReveal
         </div>
       </TextsRevealContext.Provider>
     );
-  }
-);
+  };
 
 TextsRevealComponent.displayName = 'TextsReveal';
 

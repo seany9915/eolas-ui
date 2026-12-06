@@ -110,8 +110,7 @@ export interface ToolRootProps
   className?: string;
 }
 
-const ToolRoot = React.forwardRef<HTMLDivElement, ToolRootProps>(
-  ({ status = 'complete', variant, children, className, open, defaultOpen, onOpenChange, disabled, ...props }, ref) => {
+const ToolRoot = ({ status = 'complete', variant, children, className, open, defaultOpen, onOpenChange, disabled, ref, ...props }: ToolRootProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'default');
 
@@ -145,8 +144,7 @@ const ToolRoot = React.forwardRef<HTMLDivElement, ToolRootProps>(
         </Trace>
       </ToolContext.Provider>
     );
-  }
-);
+  };
 ToolRoot.displayName = 'Tool.Root';
 
 export interface ToolHeaderProps
@@ -159,8 +157,7 @@ export interface ToolHeaderProps
   className?: string;
 }
 
-const ToolHeader = React.forwardRef<HTMLButtonElement, ToolHeaderProps>(
-  ({ name, status = 'complete', duration, iconName, children, className, ...props }, ref) => {
+const ToolHeader = ({ name, status = 'complete', duration, iconName, children, className, ref, ...props }: ToolHeaderProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     return (
       <TraceCollapsibleTrigger
         ref={ref}
@@ -180,8 +177,7 @@ const ToolHeader = React.forwardRef<HTMLButtonElement, ToolHeaderProps>(
         </ToolLineRow>
       </TraceCollapsibleTrigger>
     );
-  }
-);
+  };
 ToolHeader.displayName = 'Tool.Header';
 
 export interface ToolContentProps
@@ -190,8 +186,7 @@ export interface ToolContentProps
   className?: string;
 }
 
-const ToolContent = React.forwardRef<HTMLDivElement, ToolContentProps>(
-  ({ children, className, ...props }, ref) => {
+const ToolContent = ({ children, className, ref, ...props }: ToolContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { variant } = React.useContext(ToolContext);
     const isGhost = variant === 'ghost' || variant === 'unboxed';
 
@@ -213,8 +208,7 @@ const ToolContent = React.forwardRef<HTMLDivElement, ToolContentProps>(
         </div>
       </TraceCollapsibleContent>
     );
-  }
-);
+  };
 ToolContent.displayName = 'Tool.Content';
 
 function safeStringify(value: unknown): string {
@@ -252,8 +246,7 @@ export interface ToolInputProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-const ToolInput = React.forwardRef<HTMLDivElement, ToolInputProps>(
-  ({ input, title = 'Arguments', children, className, ...props }, ref) => {
+const ToolInput = ({ input, title = 'Arguments', children, className, ref, ...props }: ToolInputProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const codeString = React.useMemo(() => safeStringify(input), [input]);
 
     return (
@@ -276,8 +269,7 @@ const ToolInput = React.forwardRef<HTMLDivElement, ToolInputProps>(
         ) : null}
       </div>
     );
-  }
-);
+  };
 ToolInput.displayName = 'Tool.Input';
 
 export interface ToolOutputProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -287,8 +279,7 @@ export interface ToolOutputProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-const ToolOutput = React.forwardRef<HTMLDivElement, ToolOutputProps>(
-  ({ output, title = 'Result', children, className, ...props }, ref) => {
+const ToolOutput = ({ output, title = 'Result', children, className, ref, ...props }: ToolOutputProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const codeString = React.useMemo(() => safeStringify(output), [output]);
 
     return (
@@ -311,8 +302,7 @@ const ToolOutput = React.forwardRef<HTMLDivElement, ToolOutputProps>(
         ) : null}
       </div>
     );
-  }
-);
+  };
 ToolOutput.displayName = 'Tool.Output';
 
 export interface ToolErrorProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'role'> {
@@ -322,8 +312,7 @@ export interface ToolErrorProps extends Omit<React.HTMLAttributes<HTMLDivElement
   className?: string;
 }
 
-const ToolError = React.forwardRef<HTMLDivElement, ToolErrorProps>(
-  ({ error, title = 'Error', children, className, ...props }, ref) => {
+const ToolError = ({ error, title = 'Error', children, className, ref, ...props }: ToolErrorProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <InlineAlert
         ref={ref}
@@ -335,8 +324,7 @@ const ToolError = React.forwardRef<HTMLDivElement, ToolErrorProps>(
         {children || error}
       </InlineAlert>
     );
-  }
-);
+  };
 ToolError.displayName = 'Tool.Error';
 
 /* -------------------------------------------------------------------------------------------------
@@ -356,8 +344,7 @@ export interface ToolProps {
   children?: React.ReactNode;
 }
 
-const ToolComponent = React.forwardRef<HTMLDivElement, ToolProps>(
-  (
+const ToolComponent = (
     {
       name,
       status = 'complete',
@@ -370,9 +357,9 @@ const ToolComponent = React.forwardRef<HTMLDivElement, ToolProps>(
       defaultOpen = false,
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: ToolProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'default');
@@ -442,8 +429,7 @@ const ToolComponent = React.forwardRef<HTMLDivElement, ToolProps>(
         </ToolContent>
       </ToolRoot>
     );
-  }
-);
+  };
 ToolComponent.displayName = 'Tool';
 
 /* -------------------------------------------------------------------------------------------------

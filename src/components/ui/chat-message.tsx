@@ -57,8 +57,7 @@ function containsAvatarChild(nodes: React.ReactNode): boolean {
   });
 }
 
-const ChatMessageRoot = React.forwardRef<HTMLDivElement, ChatMessageRootProps>(
-  ({ role = 'assistant', align, children, className, ...props }, ref) => {
+const ChatMessageRoot = ({ role = 'assistant', align, children, className, ref, ...props }: ChatMessageRootProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const resolvedAlign = align ?? (role === 'user' ? 'end' : 'start');
     const hasAvatarChild = containsAvatarChild(children);
 
@@ -107,8 +106,7 @@ const ChatMessageRoot = React.forwardRef<HTMLDivElement, ChatMessageRootProps>(
         </div>
       </ChatMessageContext.Provider>
     );
-  }
-);
+  };
 ChatMessageRoot.displayName = 'ChatMessage.Root';
 
 export interface ChatMessageHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -122,8 +120,7 @@ export interface ChatMessageHeaderProps extends React.HTMLAttributes<HTMLDivElem
   className?: string;
 }
 
-const ChatMessageHeader = React.forwardRef<HTMLDivElement, ChatMessageHeaderProps>(
-  ({ role, authorName, timestamp, botType, botState, botPaused, children, className, ...props }, ref) => {
+const ChatMessageHeader = ({ role, authorName, timestamp, botType, botState, botPaused, children, className, ref, ...props }: ChatMessageHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const chatContext = useChatMessageContext();
     const resolvedRole: ChatRole = role ?? (chatContext.inMessage ? chatContext.role : 'assistant');
     const defaultName = resolvedRole === 'user' ? 'You' : resolvedRole === 'assistant' ? 'Assistant' : 'System';
@@ -188,8 +185,7 @@ const ChatMessageHeader = React.forwardRef<HTMLDivElement, ChatMessageHeaderProp
         {children}
       </div>
     );
-  }
-);
+  };
 ChatMessageHeader.displayName = 'ChatMessage.Header';
 
 export type BubbleVariant =
@@ -210,8 +206,7 @@ export interface ChatMessageBubbleProps extends React.HTMLAttributes<HTMLDivElem
   className?: string;
 }
 
-const ChatMessageBubble = React.forwardRef<HTMLDivElement, ChatMessageBubbleProps>(
-  ({ role, variant, align, children, className, ...props }, ref) => {
+const ChatMessageBubble = ({ role, variant, align, children, className, ref, ...props }: ChatMessageBubbleProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const chatContext = useChatMessageContext();
     const resolvedRole = role ?? (chatContext.inMessage ? chatContext.role : undefined);
     const resolvedAlign = align ?? (resolvedRole === 'user' ? 'end' : 'start');
@@ -275,8 +270,7 @@ const ChatMessageBubble = React.forwardRef<HTMLDivElement, ChatMessageBubbleProp
         {children}
       </div>
     );
-  }
-);
+  };
 ChatMessageBubble.displayName = 'ChatMessage.Bubble';
 
 export interface BubbleContentProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -284,8 +278,7 @@ export interface BubbleContentProps extends React.HTMLAttributes<HTMLDivElement>
   className?: string;
 }
 
-const BubbleContent = React.forwardRef<HTMLDivElement, BubbleContentProps>(
-  ({ children, className, ...props }, ref) => (
+const BubbleContent = ({ children, className, ref, ...props }: BubbleContentProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="bubble-content"
@@ -294,8 +287,7 @@ const BubbleContent = React.forwardRef<HTMLDivElement, BubbleContentProps>(
     >
       {children}
     </div>
-  )
-);
+  );
 BubbleContent.displayName = 'Bubble.Content';
 
 export interface BubbleReactionsProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -305,8 +297,7 @@ export interface BubbleReactionsProps extends React.HTMLAttributes<HTMLDivElemen
   className?: string;
 }
 
-const BubbleReactions = React.forwardRef<HTMLDivElement, BubbleReactionsProps>(
-  ({ side = 'bottom', align = 'start', children, className, ...props }, ref) => (
+const BubbleReactions = ({ side = 'bottom', align = 'start', children, className, ref, ...props }: BubbleReactionsProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="bubble-reactions"
@@ -322,8 +313,7 @@ const BubbleReactions = React.forwardRef<HTMLDivElement, BubbleReactionsProps>(
     >
       {children}
     </div>
-  )
-);
+  );
 BubbleReactions.displayName = 'Bubble.Reactions';
 
 export interface BubbleGroupProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -332,8 +322,7 @@ export interface BubbleGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-const BubbleGroup = React.forwardRef<HTMLDivElement, BubbleGroupProps>(
-  ({ align, children, className, ...props }, ref) => {
+const BubbleGroup = ({ align, children, className, ref, ...props }: BubbleGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const chatContext = useChatMessageContext();
     const resolvedAlign = align ?? (chatContext.inMessage && chatContext.role === 'user' ? 'end' : 'start');
 
@@ -353,8 +342,7 @@ const BubbleGroup = React.forwardRef<HTMLDivElement, BubbleGroupProps>(
         {children}
       </div>
     );
-  }
-);
+  };
 BubbleGroup.displayName = 'Bubble.Group';
 
 export interface ChatMessageAvatarProps
@@ -368,8 +356,7 @@ export interface ChatMessageAvatarProps
   className?: string;
 }
 
-const ChatMessageAvatar = React.forwardRef<HTMLElement, ChatMessageAvatarProps>(
-  ({ role, botType, src, name, fallback, children, className, ...props }, ref) => {
+const ChatMessageAvatar = ({ role, botType, src, name, fallback, children, className, ref, ...props }: ChatMessageAvatarProps & { ref?: React.Ref<HTMLElement> }) => {
     const chatContext = useChatMessageContext();
     const resolvedRole: ChatRole = role ?? (chatContext.inMessage ? chatContext.role : 'assistant');
 
@@ -425,8 +412,7 @@ const ChatMessageAvatar = React.forwardRef<HTMLElement, ChatMessageAvatarProps>(
         {...props}
       />
     );
-  }
-);
+  };
 ChatMessageAvatar.displayName = 'ChatMessage.Avatar';
 
 export interface ChatMessageGroupProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -434,8 +420,7 @@ export interface ChatMessageGroupProps extends React.HTMLAttributes<HTMLDivEleme
   className?: string;
 }
 
-const ChatMessageGroup = React.forwardRef<HTMLDivElement, ChatMessageGroupProps>(
-  ({ children, className, ...props }, ref) => {
+const ChatMessageGroup = ({ children, className, ref, ...props }: ChatMessageGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -446,8 +431,7 @@ const ChatMessageGroup = React.forwardRef<HTMLDivElement, ChatMessageGroupProps>
         {children}
       </div>
     );
-  }
-);
+  };
 ChatMessageGroup.displayName = 'ChatMessage.Group';
 
 export interface ChatMessageAttachmentsProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -455,8 +439,7 @@ export interface ChatMessageAttachmentsProps extends React.HTMLAttributes<HTMLDi
   className?: string;
 }
 
-const ChatMessageAttachments = React.forwardRef<HTMLDivElement, ChatMessageAttachmentsProps>(
-  ({ children, className, ...props }, ref) => {
+const ChatMessageAttachments = ({ children, className, ref, ...props }: ChatMessageAttachmentsProps & { ref?: React.Ref<HTMLDivElement> }) => {
     if (!children) return null;
     return (
       <div
@@ -468,8 +451,7 @@ const ChatMessageAttachments = React.forwardRef<HTMLDivElement, ChatMessageAttac
         {children}
       </div>
     );
-  }
-);
+  };
 ChatMessageAttachments.displayName = 'ChatMessage.Attachments';
 
 export interface ChatMessageActionsProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -477,8 +459,7 @@ export interface ChatMessageActionsProps extends React.HTMLAttributes<HTMLDivEle
   className?: string;
 }
 
-const ChatMessageActions = React.forwardRef<HTMLDivElement, ChatMessageActionsProps>(
-  ({ children, className, ...props }, ref) => {
+const ChatMessageActions = ({ children, className, ref, ...props }: ChatMessageActionsProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -492,8 +473,7 @@ const ChatMessageActions = React.forwardRef<HTMLDivElement, ChatMessageActionsPr
         {children}
       </div>
     );
-  }
-);
+  };
 ChatMessageActions.displayName = 'ChatMessage.Actions';
 
 export interface ChatMessageProps
@@ -525,8 +505,7 @@ export interface ChatMessageProps
   className?: string;
 }
 
-export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
-  (
+export const ChatMessage = (
     {
       role: roleProp,
       align,
@@ -553,9 +532,9 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
       onRetry,
       extraActions,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ChatMessageProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const role: ChatRole = roleProp ?? (align === 'end' ? 'user' : 'assistant');
     const resolvedVariant = variant ?? (role === 'assistant' ? 'ghost' : 'card');
@@ -727,8 +706,7 @@ export const ChatMessage = React.forwardRef<HTMLDivElement, ChatMessageProps>(
         )}
       </ChatMessageRoot>
     );
-  }
-);
+  };
 ChatMessage.displayName = 'ChatMessage';
 
 export interface ChatMessageContentWrapperProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -736,8 +714,7 @@ export interface ChatMessageContentWrapperProps extends React.HTMLAttributes<HTM
   className?: string;
 }
 
-const ChatMessageContentWrapper = React.forwardRef<HTMLDivElement, ChatMessageContentWrapperProps>(
-  ({ children, className, ...props }, ref) => (
+const ChatMessageContentWrapper = ({ children, className, ref, ...props }: ChatMessageContentWrapperProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="message-content"
@@ -746,8 +723,7 @@ const ChatMessageContentWrapper = React.forwardRef<HTMLDivElement, ChatMessageCo
     >
       {children}
     </div>
-  )
-);
+  );
 ChatMessageContentWrapper.displayName = 'ChatMessage.ContentWrapper';
 
 /* -------------------------------------------------------------------------------------------------

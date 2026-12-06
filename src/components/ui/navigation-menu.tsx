@@ -36,10 +36,7 @@ export interface NavigationMenuListProps
   bordered?: boolean;
 }
 
-export const NavigationMenuList = React.forwardRef<
-  HTMLUListElement,
-  NavigationMenuListProps
->(({ className, bordered = false, ...props }, ref) => {
+export const NavigationMenuList = ({ className, bordered = false, ref, ...props }: NavigationMenuListProps & { ref?: React.Ref<HTMLUListElement> }) => {
   const orientation = React.useContext(NavigationMenuOrientationContext);
   const isVertical = orientation === 'vertical';
 
@@ -63,22 +60,19 @@ export const NavigationMenuList = React.forwardRef<
       {...props}
     />
   );
-});
+};
 NavigationMenuList.displayName = 'NavigationMenuList';
 
 export const NavigationMenuItemPrimitive = BaseNavigationMenu.Item;
 
-export const NavigationMenuItemComponent = React.forwardRef<
-  HTMLLIElement,
-  React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Item>
->(({ className, ...props }, ref) => (
+export const NavigationMenuItemComponent = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Item> & { ref?: React.Ref<HTMLLIElement> }) => (
   <BaseNavigationMenu.Item
     ref={ref}
     data-slot="navigation-menu-item"
     className={composeClassName('shrink-0', className)}
     {...props}
   />
-));
+);
 NavigationMenuItemComponent.displayName = 'NavigationMenuItem';
 
 export interface NavigationMenuTriggerProps
@@ -86,10 +80,7 @@ export interface NavigationMenuTriggerProps
   active?: boolean;
 }
 
-export const NavigationMenuTrigger = React.forwardRef<
-  HTMLButtonElement,
-  NavigationMenuTriggerProps
->(({ className, children, active = false, render, nativeButton, ...props }, ref) => (
+export const NavigationMenuTrigger = ({ className, children, active = false, render, nativeButton, ref, ...props }: NavigationMenuTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BaseNavigationMenu.Trigger
     ref={ref}
     data-slot="navigation-menu-trigger"
@@ -112,13 +103,10 @@ export const NavigationMenuTrigger = React.forwardRef<
   >
     {children}
   </BaseNavigationMenu.Trigger>
-));
+);
 NavigationMenuTrigger.displayName = 'NavigationMenuTrigger';
 
-export const NavigationMenuContent = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Content>
->(({ className, ...props }, ref) => (
+export const NavigationMenuContent = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Content> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseNavigationMenu.Content
     ref={ref}
     data-slot="navigation-menu-content"
@@ -141,7 +129,7 @@ export const NavigationMenuContent = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 NavigationMenuContent.displayName = 'NavigationMenuContent';
 
 export interface NavigationMenuLinkProps
@@ -150,10 +138,7 @@ export interface NavigationMenuLinkProps
   variant?: 'default' | 'bar';
 }
 
-export const NavigationMenuLink = React.forwardRef<
-  HTMLAnchorElement,
-  NavigationMenuLinkProps
->(({ className, active = false, variant = 'default', href, ...props }, ref) => {
+export const NavigationMenuLink = ({ className, active = false, variant = 'default', href, ref, ...props }: NavigationMenuLinkProps & { ref?: React.Ref<HTMLAnchorElement> }) => {
   const isBar = variant === 'bar';
   const safeHref = href === undefined ? undefined : sanitizeUrl(href);
 
@@ -184,13 +169,10 @@ export const NavigationMenuLink = React.forwardRef<
       {...props}
     />
   );
-});
+};
 NavigationMenuLink.displayName = 'NavigationMenuLink';
 
-export const NavigationMenuPositioner = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Positioner>
->(({ className, sideOffset = 8, collisionPadding = 8, ...props }, ref) => (
+export const NavigationMenuPositioner = ({ className, sideOffset = 8, collisionPadding = 8, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Positioner> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseNavigationMenu.Positioner
     ref={ref}
     data-slot="navigation-menu-positioner"
@@ -205,13 +187,10 @@ export const NavigationMenuPositioner = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 NavigationMenuPositioner.displayName = 'NavigationMenuPositioner';
 
-export const NavigationMenuPopup = React.forwardRef<
-  HTMLElement,
-  React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Popup>
->(({ className, ...props }, ref) => (
+export const NavigationMenuPopup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Popup> & { ref?: React.Ref<HTMLElement> }) => (
   <BaseNavigationMenu.Popup
     ref={ref}
     data-slot="navigation-menu-popup"
@@ -228,26 +207,20 @@ export const NavigationMenuPopup = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 NavigationMenuPopup.displayName = 'NavigationMenuPopup';
 
-export const NavigationMenuViewport = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Viewport>
->(({ className, ...props }, ref) => (
+export const NavigationMenuViewport = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Viewport> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseNavigationMenu.Viewport
     ref={ref}
     data-slot="navigation-menu-viewport"
     className={composeClassName('relative size-full overflow-hidden rounded-[inherit]', className)}
     {...props}
   />
-));
+);
 NavigationMenuViewport.displayName = 'NavigationMenuViewport';
 
-export const NavigationMenuArrow = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Arrow>
->(({ className, children, ...props }, ref) => (
+export const NavigationMenuArrow = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Arrow> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseNavigationMenu.Arrow
     ref={ref}
     data-slot="navigation-menu-arrow"
@@ -273,13 +246,10 @@ export const NavigationMenuArrow = React.forwardRef<
       </svg>
     )}
   </BaseNavigationMenu.Arrow>
-));
+);
 NavigationMenuArrow.displayName = 'NavigationMenuArrow';
 
-export const NavigationMenuIcon = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Icon>
->(({ className, children, ...props }, ref) => (
+export const NavigationMenuIcon = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Icon> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <BaseNavigationMenu.Icon
     ref={ref}
     data-slot="navigation-menu-icon"
@@ -291,12 +261,11 @@ export const NavigationMenuIcon = React.forwardRef<
   >
     {children ?? <Icon name="expand_more" size="sm" />}
   </BaseNavigationMenu.Icon>
-));
+);
 NavigationMenuIcon.displayName = 'NavigationMenuIcon';
 
-function NavigationMenuRootInner<Value = string>(
-  { orientation = 'horizontal', ...props }: BaseNavigationMenu.Root.Props<Value>,
-  ref: React.ForwardedRef<HTMLElement>
+export function NavigationMenuRoot<Value = string>(
+  { orientation = 'horizontal', ref, ...props }: BaseNavigationMenu.Root.Props<Value> & { ref?: React.Ref<HTMLElement> }
 ): React.JSX.Element {
   return (
     <NavigationMenuOrientationContext.Provider value={orientation}>
@@ -305,9 +274,6 @@ function NavigationMenuRootInner<Value = string>(
   );
 }
 
-export const NavigationMenuRoot = React.forwardRef(NavigationMenuRootInner) as (<Value = string>(
-  props: BaseNavigationMenu.Root.Props<Value> & React.RefAttributes<HTMLElement>
-) => React.JSX.Element) & { displayName?: string };
 NavigationMenuRoot.displayName = 'NavigationMenuRoot';
 
 export interface NavigationMenuProps<Value = string>
@@ -333,7 +299,7 @@ export interface NavigationMenuProps<Value = string>
   children?: React.ReactNode;
 }
 
-function NavigationMenuComponentInner<Value = string>(
+export function NavigationMenuComponent<Value = string>(
   {
     items,
     activeId,
@@ -355,9 +321,9 @@ function NavigationMenuComponentInner<Value = string>(
     bordered = false,
     children,
     className,
+    ref,
     ...props
-  }: NavigationMenuProps<Value>,
-  ref: React.ForwardedRef<HTMLElement>
+  }: NavigationMenuProps<Value> & { ref?: React.Ref<HTMLElement> }
 ): React.JSX.Element {
   return (
     <NavigationMenuRoot<Value>
@@ -506,10 +472,6 @@ function NavigationMenuComponentInner<Value = string>(
     </NavigationMenuRoot>
   );
 }
-
-export const NavigationMenuComponent = React.forwardRef(NavigationMenuComponentInner) as <Value = string>(
-  props: NavigationMenuProps<Value> & React.RefAttributes<HTMLElement>
-) => React.JSX.Element;
 
 // Compound export mapping Base UI primitives
 export const NavigationMenu = Object.assign(NavigationMenuComponent, {

@@ -2340,7 +2340,7 @@
     "name": "radio",
     "type": "registry:ui",
     "title": "Radio",
-    "description": "Radio & RadioGroup primitives (@base-ui/react/radio, @base-ui/react/radio-group).",
+    "description": "Radio, RadioGroup, RadioCard & RadioCardGroup primitives (@base-ui/react/radio, @base-ui/react/radio-group).",
     "categories": [
       "inputs"
     ],
@@ -2360,8 +2360,9 @@
     ],
     "meta": {
       "taxonomy": [
-        "Use RadioGroup for selecting a single option from a visible list of 2-7 mutually exclusive choices.",
-        "Supports roving tabindex arrow key navigation.",
+        "Use RadioGroup / Radio (or RadioGroupItem) for selecting a single option from a visible list of 2-7 mutually exclusive choices.",
+        "Use RadioCardGroup / RadioCard for rich 1-of-N Selectable Cards following DESIGN.md's stretched-link ARIA pattern (outer container stays non-interactive with :has([data-card-trigger]:focus-visible) ring scoping so nested controls keep independent focus and semantic content stays intact for assistive tech).",
+        "Supports roving tabindex arrow key navigation and full Base UI Field.Root / Fieldset.Root integration.",
         "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, flush primary indicator, and WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets."
       ]
     }

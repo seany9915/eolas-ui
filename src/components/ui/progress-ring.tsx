@@ -49,8 +49,7 @@ const colorStyles: Record<ProgressRingColor, { indicator: string; track: string 
   error: { indicator: 'text-error', track: 'text-surface-container-high' },
 };
 
-const ProgressRingComponent = React.forwardRef<HTMLDivElement, ProgressRingProps>(
-  (
+const ProgressRingComponent = (
     {
       value = 0,
       max = 100,
@@ -68,9 +67,9 @@ const ProgressRingComponent = React.forwardRef<HTMLDivElement, ProgressRingProps
       locale,
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
+      ref,
       ...props
-    },
-    ref
+    }: ProgressRingProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const config = sizeConfig[size] || sizeConfig.md;
     const strokeWidth = customStroke ?? config.defaultStroke;
@@ -169,8 +168,7 @@ const ProgressRingComponent = React.forwardRef<HTMLDivElement, ProgressRingProps
         </div>
       </BaseProgress.Root>
     );
-  }
-);
+  };
 
 ProgressRingComponent.displayName = 'ProgressRing';
 

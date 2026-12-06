@@ -298,8 +298,7 @@ export interface SanitizedHtmlProps extends React.HTMLAttributes<HTMLDivElement>
 /**
  * Accessible React component for securely rendering untrusted rich text markup.
  */
-export const SanitizedHtml = React.forwardRef<HTMLDivElement, SanitizedHtmlProps>(
-  ({ html, config, className, ...props }, ref) => {
+export const SanitizedHtml = ({ html, config, className, ref, ...props }: SanitizedHtmlProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const containerRef = React.useRef<HTMLDivElement | null>(null);
 
     React.useImperativeHandle(ref, () => containerRef.current as HTMLDivElement);
@@ -315,6 +314,5 @@ export const SanitizedHtml = React.forwardRef<HTMLDivElement, SanitizedHtmlProps
       className,
       ...props,
     });
-  }
-);
+  };
 SanitizedHtml.displayName = 'SanitizedHtml';

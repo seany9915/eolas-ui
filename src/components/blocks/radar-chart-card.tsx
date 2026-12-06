@@ -44,8 +44,7 @@ export interface RadarChartCardProps
   chartLabel?: string;
 }
 
-export const RadarChartCard = React.forwardRef<HTMLDivElement, RadarChartCardProps>(
-  (
+export const RadarChartCard = (
     {
       title,
       description,
@@ -63,9 +62,9 @@ export const RadarChartCard = React.forwardRef<HTMLDivElement, RadarChartCardPro
       chartLabel,
       contentClassName,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: RadarChartCardProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const prefersReducedMotion = usePrefersReducedMotion();
     const shouldShowLegend = showLegend ?? series.length > 1;
@@ -132,6 +131,5 @@ export const RadarChartCard = React.forwardRef<HTMLDivElement, RadarChartCardPro
         </ChartContainer>
       </ChartCard>
     );
-  }
-);
+  };
 RadarChartCard.displayName = 'RadarChartCard';

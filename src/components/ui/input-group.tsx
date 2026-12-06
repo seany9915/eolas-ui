@@ -54,8 +54,7 @@ export interface InputGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   invalid?: boolean;
 }
 
-export const InputGroupRoot = React.forwardRef<HTMLDivElement, InputGroupProps>(
-  (
+export const InputGroupRoot = (
     {
       className,
       variant = 'default',
@@ -65,9 +64,9 @@ export const InputGroupRoot = React.forwardRef<HTMLDivElement, InputGroupProps>(
       invalid = false,
       render,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: InputGroupProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const isGhost = variant === 'ghost' || variant === 'unboxed';
     const isFloating = floating || variant === 'floating';
@@ -133,8 +132,7 @@ export const InputGroupRoot = React.forwardRef<HTMLDivElement, InputGroupProps>(
         })}
       </InputGroupContext.Provider>
     );
-  }
-);
+  };
 InputGroupRoot.displayName = 'InputGroup';
 
 // ============================================================================
@@ -144,8 +142,7 @@ InputGroupRoot.displayName = 'InputGroup';
 export interface InputGroupInputProps
   extends React.ComponentPropsWithoutRef<typeof BaseInput> {}
 
-export const InputGroupInput = React.forwardRef<HTMLInputElement, InputGroupInputProps>(
-  ({ className, disabled, ...props }, ref) => {
+export const InputGroupInput = ({ className, disabled, ref, ...props }: InputGroupInputProps & { ref?: React.Ref<HTMLInputElement> }) => {
     const { size, disabled: groupDisabled } = React.useContext(InputGroupContext);
 
     return (
@@ -168,8 +165,7 @@ export const InputGroupInput = React.forwardRef<HTMLInputElement, InputGroupInpu
         {...props}
       />
     );
-  }
-);
+  };
 InputGroupInput.displayName = 'InputGroupInput';
 
 // ============================================================================
@@ -185,8 +181,7 @@ export interface InputGroupTextareaProps
   maxHeight?: number | string;
 }
 
-export const InputGroupTextarea = React.forwardRef<HTMLTextAreaElement, InputGroupTextareaProps>(
-  (
+export const InputGroupTextarea = (
     {
       className,
       onSubmit,
@@ -200,9 +195,9 @@ export const InputGroupTextarea = React.forwardRef<HTMLTextAreaElement, InputGro
       render,
       disabled,
       style,
+      ref,
       ...props
-    },
-    ref
+    }: InputGroupTextareaProps & { ref?: React.Ref<HTMLTextAreaElement> }
   ) => {
     const { disabled: groupDisabled } = React.useContext(InputGroupContext);
     const isDisabled = disabled ?? groupDisabled;
@@ -288,8 +283,7 @@ export const InputGroupTextarea = React.forwardRef<HTMLTextAreaElement, InputGro
         {...props}
       />
     );
-  }
-);
+  };
 InputGroupTextarea.displayName = 'InputGroupTextarea';
 
 // ============================================================================
@@ -310,8 +304,7 @@ export interface InputGroupAddonProps extends React.HTMLAttributes<HTMLDivElemen
   align?: InputGroupAddonAlign;
 }
 
-export const InputGroupAddon = React.forwardRef<HTMLDivElement, InputGroupAddonProps>(
-  ({ className, align = 'inline-start', render, children, onClick, ...props }, ref) => {
+export const InputGroupAddon = ({ className, align = 'inline-start', render, children, onClick, ref, ...props }: InputGroupAddonProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const alignClasses = cn(
       align === 'inline-start' && 'flex items-center gap-2 ps-3 pe-1 text-on-surface-variant select-none shrink-0',
       align === 'inline-end' && 'flex items-center gap-2 pe-3 ps-1 ms-auto text-on-surface-variant select-none shrink-0',
@@ -345,8 +338,7 @@ export const InputGroupAddon = React.forwardRef<HTMLDivElement, InputGroupAddonP
         ...props,
       },
     });
-  }
-);
+  };
 InputGroupAddon.displayName = 'InputGroupAddon';
 
 // ============================================================================
@@ -362,8 +354,7 @@ export interface InputGroupButtonProps
   size?: InputGroupButtonSize;
 }
 
-export const InputGroupButton = React.forwardRef<HTMLButtonElement, InputGroupButtonProps>(
-  (
+export const InputGroupButton = (
     {
       className,
       variant = 'ghost',
@@ -371,9 +362,9 @@ export const InputGroupButton = React.forwardRef<HTMLButtonElement, InputGroupBu
       size = 'xs',
       type = 'button',
       children,
+      ref,
       ...props
-    },
-    ref
+    }: InputGroupButtonProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     // Map custom input group icon sizes to button styling (vertical hit expansion avoids overlapping adjacent buttons)
     const sizeClasses = cn(
@@ -406,8 +397,7 @@ export const InputGroupButton = React.forwardRef<HTMLButtonElement, InputGroupBu
         {children}
       </Button>
     );
-  }
-);
+  };
 InputGroupButton.displayName = 'InputGroupButton';
 
 // ============================================================================
@@ -418,8 +408,7 @@ export interface InputGroupTextProps extends React.HTMLAttributes<HTMLSpanElemen
   render?: useRender.RenderProp;
 }
 
-export const InputGroupText = React.forwardRef<HTMLSpanElement, InputGroupTextProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const InputGroupText = ({ className, render, children, ref, ...props }: InputGroupTextProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     return useRender({
       render,
       ref,
@@ -434,8 +423,7 @@ export const InputGroupText = React.forwardRef<HTMLSpanElement, InputGroupTextPr
         ...props,
       },
     });
-  }
-);
+  };
 InputGroupText.displayName = 'InputGroupText';
 
 // ============================================================================

@@ -48,8 +48,7 @@ export interface LineChartCardProps
   chartLabel?: string;
 }
 
-export const LineChartCard = React.forwardRef<HTMLDivElement, LineChartCardProps>(
-  (
+export const LineChartCard = (
     {
       title,
       description,
@@ -69,9 +68,9 @@ export const LineChartCard = React.forwardRef<HTMLDivElement, LineChartCardProps
       chartLabel,
       contentClassName,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: LineChartCardProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const prefersReducedMotion = usePrefersReducedMotion();
     const shouldShowLegend = showLegend ?? series.length > 1;
@@ -167,6 +166,5 @@ export const LineChartCard = React.forwardRef<HTMLDivElement, LineChartCardProps
         </ChartContainer>
       </ChartCard>
     );
-  }
-);
+  };
 LineChartCard.displayName = 'LineChartCard';

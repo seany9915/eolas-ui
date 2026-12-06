@@ -36,8 +36,7 @@ const toastIconStyles: Record<string, { name: string; badge: string }> = {
 /**
  * Static / Standalone Toast component for isolated use
  */
-const ToastComponent = React.forwardRef<HTMLDivElement, ToastProps>(
-  (
+const ToastComponent = (
     {
       title,
       description,
@@ -46,9 +45,9 @@ const ToastComponent = React.forwardRef<HTMLDivElement, ToastProps>(
       closeLabel = 'Dismiss toast',
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ToastProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const currentIcon = toastIconStyles[type] || toastIconStyles.info;
     const toastId = React.useId();
@@ -116,8 +115,7 @@ const ToastComponent = React.forwardRef<HTMLDivElement, ToastProps>(
         </BaseToast.Root>
       </BaseToast.Provider>
     );
-  }
-);
+  };
 ToastComponent.displayName = 'Toast';
 
 export interface ToastActionConfig {
@@ -339,10 +337,7 @@ function isActionConfig(action: ToastActionOption): action is ToastActionConfig 
   return typeof action === 'object' && action !== null && 'label' in action && 'onClick' in action;
 }
 
-export const ToastPositioner = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseToast.Positioner>
->(({ className, collisionPadding = 8, ...props }, ref) => (
+export const ToastPositioner = ({ className, collisionPadding = 8, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseToast.Positioner> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseToast.Positioner
     ref={ref}
     data-slot="toast-positioner"
@@ -353,13 +348,10 @@ export const ToastPositioner = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 ToastPositioner.displayName = 'ToastPositioner';
 
-export const ToastArrow = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseToast.Arrow>
->(({ className, children, ...props }, ref) => (
+export const ToastArrow = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseToast.Arrow> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseToast.Arrow
     ref={ref}
     data-slot="toast-arrow"
@@ -378,7 +370,7 @@ export const ToastArrow = React.forwardRef<
       </svg>
     )}
   </BaseToast.Arrow>
-));
+);
 ToastArrow.displayName = 'ToastArrow';
 
 /**
@@ -651,10 +643,7 @@ export const Toaster: React.FC<ToasterProps> = ({
   );
 };
 
-export const ToastRoot = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseToast.Root>
->(({ className, toast, ...props }, ref) => (
+export const ToastRoot = ({ className, toast, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseToast.Root> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseToast.Root
     ref={ref}
     data-slot="toast"
@@ -665,52 +654,40 @@ export const ToastRoot = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 ToastRoot.displayName = 'ToastRoot';
 
-export const ToastContent = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseToast.Content>
->(({ className, ...props }, ref) => (
+export const ToastContent = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseToast.Content> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseToast.Content
     ref={ref}
     data-slot="toast-content"
     className={composeClassName('flex items-start gap-3 w-full min-w-0', className)}
     {...props}
   />
-));
+);
 ToastContent.displayName = 'ToastContent';
 
-export const ToastTitle = React.forwardRef<
-  HTMLHeadingElement,
-  React.ComponentPropsWithoutRef<typeof BaseToast.Title>
->(({ className, ...props }, ref) => (
+export const ToastTitle = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseToast.Title> & { ref?: React.Ref<HTMLHeadingElement> }) => (
   <BaseToast.Title
     ref={ref}
     data-slot="toast-title"
     className={composeClassName('font-heading text-sm font-bold text-on-surface leading-snug', className)}
     {...props}
   />
-));
+);
 ToastTitle.displayName = 'ToastTitle';
 
-export const ToastDescription = React.forwardRef<
-  HTMLParagraphElement,
-  React.ComponentPropsWithoutRef<typeof BaseToast.Description>
->(({ className, ...props }, ref) => (
+export const ToastDescription = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseToast.Description> & { ref?: React.Ref<HTMLParagraphElement> }) => (
   <BaseToast.Description
     ref={ref}
     data-slot="toast-description"
     className={composeClassName('font-sans text-sm text-on-surface-variant leading-normal break-words', className)}
     {...props}
   />
-));
+);
 ToastDescription.displayName = 'ToastDescription';
 
-export const ToastClose = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BaseToast.Close>
->(({ className, children, render, nativeButton, 'aria-label': ariaLabel = 'Dismiss toast', ...props }, ref) => (
+export const ToastClose = ({ className, children, render, nativeButton, 'aria-label': ariaLabel = 'Dismiss toast', ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseToast.Close> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BaseToast.Close
     ref={ref}
     data-slot="toast-close"
@@ -733,13 +710,10 @@ export const ToastClose = React.forwardRef<
       <Icon name="close" size="sm" aria-hidden="true" />
     )}
   </BaseToast.Close>
-));
+);
 ToastClose.displayName = 'ToastClose';
 
-export const ToastAction = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BaseToast.Action>
->(({ className, render, nativeButton, ...props }, ref) => (
+export const ToastAction = ({ className, render, nativeButton, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseToast.Action> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BaseToast.Action
     ref={ref}
     data-slot="toast-action"
@@ -755,13 +729,10 @@ export const ToastAction = React.forwardRef<
     }
     {...props}
   />
-));
+);
 ToastAction.displayName = 'ToastAction';
 
-export const ToastViewport = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseToast.Viewport>
->(({ className, ...props }, ref) => (
+export const ToastViewport = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseToast.Viewport> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseToast.Viewport
     ref={ref}
     data-slot="toast-viewport"
@@ -771,7 +742,7 @@ export const ToastViewport = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 ToastViewport.displayName = 'ToastViewport';
 
 export const ToastProvider = BaseToast.Provider;

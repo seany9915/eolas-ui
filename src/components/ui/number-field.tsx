@@ -32,7 +32,7 @@ const numberFieldSizeStyles: Record<NumberFieldSize, { group: string; button: st
   lg: { group: 'h-14 min-h-14', button: 'h-full w-14 min-w-14 shrink-0', input: 'h-full text-lg' },
 };
 
-const NumberFieldComponent = React.forwardRef<HTMLDivElement, NumberFieldProps>(({
+const NumberFieldComponent = ({
   label,
   description,
   error,
@@ -47,8 +47,9 @@ const NumberFieldComponent = React.forwardRef<HTMLDivElement, NumberFieldProps>(
   id,
   children,
   className,
+  ref,
   ...props
-}, ref) => {
+}: NumberFieldProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const generatedId = React.useId();
   const inputId = id || generatedId;
   const descriptionId = description ? `${inputId}-description` : undefined;
@@ -157,27 +158,21 @@ const NumberFieldComponent = React.forwardRef<HTMLDivElement, NumberFieldProps>(
       )}
     </BaseNumberField.Root>
   );
-});
+};
 
 NumberFieldComponent.displayName = 'NumberField';
 
-export const NumberFieldRoot = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseNumberField.Root>
->(({ className, ...props }, ref) => (
+export const NumberFieldRoot = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNumberField.Root> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseNumberField.Root
     ref={ref}
     data-slot="number-field"
     className={composeClassName('flex flex-col items-start gap-1.5 w-fit max-w-full', className)}
     {...props}
   />
-));
+);
 NumberFieldRoot.displayName = 'NumberFieldRoot';
 
-export const NumberFieldGroup = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseNumberField.Group> & { size?: NumberFieldSize; error?: boolean }
->(({ className, size = 'md', error, ...props }, ref) => (
+export const NumberFieldGroup = ({ className, size = 'md', error, ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseNumberField.Group> & { size?: NumberFieldSize; error?: boolean }) & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseNumberField.Group
     ref={ref}
     data-slot="number-field-group"
@@ -195,13 +190,10 @@ export const NumberFieldGroup = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 NumberFieldGroup.displayName = 'NumberFieldGroup';
 
-export const NumberFieldInput = React.forwardRef<
-  HTMLInputElement,
-  React.ComponentPropsWithoutRef<typeof BaseNumberField.Input> & { inputSize?: NumberFieldSize }
->(({ className, inputSize = 'md', ...props }, ref) => (
+export const NumberFieldInput = ({ className, inputSize = 'md', ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseNumberField.Input> & { inputSize?: NumberFieldSize }) & { ref?: React.Ref<HTMLInputElement> }) => (
   <BaseNumberField.Input
     ref={ref}
     data-slot="number-field-input"
@@ -214,13 +206,10 @@ export const NumberFieldInput = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 NumberFieldInput.displayName = 'NumberFieldInput';
 
-export const NumberFieldDecrement = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BaseNumberField.Decrement> & { size?: NumberFieldSize }
->(({ className, size = 'md', children, render, nativeButton, 'aria-label': ariaLabel = 'Decrease value', ...props }, ref) => (
+export const NumberFieldDecrement = ({ className, size = 'md', children, render, nativeButton, 'aria-label': ariaLabel = 'Decrease value', ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseNumberField.Decrement> & { size?: NumberFieldSize }) & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BaseNumberField.Decrement
     ref={ref}
     data-slot="number-field-decrement"
@@ -246,13 +235,10 @@ export const NumberFieldDecrement = React.forwardRef<
       <Icon name="remove" size="sm" aria-hidden="true" />
     )}
   </BaseNumberField.Decrement>
-));
+);
 NumberFieldDecrement.displayName = 'NumberFieldDecrement';
 
-export const NumberFieldIncrement = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BaseNumberField.Increment> & { size?: NumberFieldSize }
->(({ className, size = 'md', children, render, nativeButton, 'aria-label': ariaLabel = 'Increase value', ...props }, ref) => (
+export const NumberFieldIncrement = ({ className, size = 'md', children, render, nativeButton, 'aria-label': ariaLabel = 'Increase value', ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseNumberField.Increment> & { size?: NumberFieldSize }) & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BaseNumberField.Increment
     ref={ref}
     data-slot="number-field-increment"
@@ -278,26 +264,20 @@ export const NumberFieldIncrement = React.forwardRef<
       <Icon name="add" size="sm" aria-hidden="true" />
     )}
   </BaseNumberField.Increment>
-));
+);
 NumberFieldIncrement.displayName = 'NumberFieldIncrement';
 
-export const NumberFieldScrubArea = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<typeof BaseNumberField.ScrubArea>
->(({ className, ...props }, ref) => (
+export const NumberFieldScrubArea = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNumberField.ScrubArea> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <BaseNumberField.ScrubArea
     ref={ref}
     data-slot="number-field-scrub-area"
     className={composeClassName('cursor-ew-resize select-none', className)}
     {...props}
   />
-));
+);
 NumberFieldScrubArea.displayName = 'NumberFieldScrubArea';
 
-export const NumberFieldScrubAreaCursor = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<typeof BaseNumberField.ScrubAreaCursor>
->(({ className, children, ...props }, ref) => (
+export const NumberFieldScrubAreaCursor = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNumberField.ScrubAreaCursor> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <BaseNumberField.ScrubAreaCursor
     ref={ref}
     data-slot="number-field-scrub-area-cursor"
@@ -323,7 +303,7 @@ export const NumberFieldScrubAreaCursor = React.forwardRef<
       </svg>
     )}
   </BaseNumberField.ScrubAreaCursor>
-));
+);
 NumberFieldScrubAreaCursor.displayName = 'NumberFieldScrubAreaCursor';
 
 // Compound export mapping Base UI primitives

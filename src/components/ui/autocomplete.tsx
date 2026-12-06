@@ -189,7 +189,7 @@ export interface AutocompleteProps<ItemValue = AutocompleteOption>
   className?: string;
 }
 
-function AutocompleteComponentInner<ItemValue = AutocompleteOption>(
+export function AutocompleteComponent<ItemValue = AutocompleteOption>(
   {
     label,
     description,
@@ -267,9 +267,9 @@ function AutocompleteComponentInner<ItemValue = AutocompleteOption>(
     inputRef,
     children,
     className,
+    ref,
     ...props
-  }: AutocompleteProps<ItemValue>,
-  ref: React.ForwardedRef<HTMLDivElement>
+  }: AutocompleteProps<ItemValue> & { ref?: React.Ref<HTMLDivElement> }
 ): React.JSX.Element {
   const generatedId = React.useId();
   const autocompleteId = id || `autocomplete-${generatedId}`;
@@ -684,20 +684,13 @@ function AutocompleteComponentInner<ItemValue = AutocompleteOption>(
   );
 }
 
-export const AutocompleteComponent = React.forwardRef(AutocompleteComponentInner) as (<
-  ItemValue = AutocompleteOption
->(
-  props: AutocompleteProps<ItemValue> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
-
 AutocompleteComponent.displayName = 'Autocomplete';
 
 // --- STYLED SUBCOMPONENTS ---
 
 export interface AutocompleteLabelProps extends React.ComponentPropsWithoutRef<'label'> {}
 
-export const AutocompleteLabel = React.forwardRef<HTMLLabelElement, AutocompleteLabelProps>(
-  ({ className, children, ...props }, ref) => (
+export const AutocompleteLabel = ({ className, children, ref, ...props }: AutocompleteLabelProps & { ref?: React.Ref<HTMLLabelElement> }) => (
     // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- Reusable label primitive; htmlFor/control association is supplied by callers
     <label
       ref={ref}
@@ -706,8 +699,7 @@ export const AutocompleteLabel = React.forwardRef<HTMLLabelElement, Autocomplete
     >
       {children}
     </label>
-  )
-);
+  );
 AutocompleteLabel.displayName = 'AutocompleteLabel';
 
 export interface AutocompleteInputGroupProps
@@ -715,10 +707,7 @@ export interface AutocompleteInputGroupProps
   size?: 'sm' | 'md' | 'lg';
 }
 
-export const AutocompleteInputGroup = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.InputGroup>,
-  AutocompleteInputGroupProps
->(({ className, size = 'md', ...props }, ref) => (
+export const AutocompleteInputGroup = ({ className, size = 'md', ref, ...props }: AutocompleteInputGroupProps & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.InputGroup>> }) => (
   <BaseAutocomplete.InputGroup
     data-slot="autocomplete-input-group"
     ref={ref}
@@ -737,7 +726,7 @@ export const AutocompleteInputGroup = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 AutocompleteInputGroup.displayName = 'AutocompleteInputGroup';
 
 export interface AutocompleteInputProps
@@ -745,10 +734,7 @@ export interface AutocompleteInputProps
   size?: 'sm' | 'md' | 'lg';
 }
 
-export const AutocompleteInput = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Input>,
-  AutocompleteInputProps
->(({ className, size = 'md', enterKeyHint = 'search', ...props }, ref) => (
+export const AutocompleteInput = ({ className, size = 'md', enterKeyHint = 'search', ref, ...props }: AutocompleteInputProps & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Input>> }) => (
   <BaseAutocomplete.Input
     data-slot="autocomplete-input"
     ref={ref}
@@ -767,13 +753,10 @@ export const AutocompleteInput = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 AutocompleteInput.displayName = 'AutocompleteInput';
 
-export const AutocompleteTrigger = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Trigger>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Trigger>
->(({ className, children, render, nativeButton, 'aria-label': ariaLabel = 'Show suggestions', ...props }, ref) => (
+export const AutocompleteTrigger = ({ className, children, render, nativeButton, 'aria-label': ariaLabel = 'Show suggestions', ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Trigger> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Trigger>> }) => (
   <BaseAutocomplete.Trigger
     ref={ref}
     data-slot="autocomplete-trigger"
@@ -800,13 +783,10 @@ export const AutocompleteTrigger = React.forwardRef<
       <Icon name="arrow_drop_down" size="md" className="select-none" aria-hidden="true" />
     )}
   </BaseAutocomplete.Trigger>
-));
+);
 AutocompleteTrigger.displayName = 'AutocompleteTrigger';
 
-export const AutocompleteIcon = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Icon>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Icon>
->(({ className, children, ...props }, ref) => (
+export const AutocompleteIcon = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Icon> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Icon>> }) => (
   <BaseAutocomplete.Icon
     ref={ref}
     className={composeClassName('shrink-0 text-on-surface-variant flex items-center justify-center select-none', className)}
@@ -814,13 +794,10 @@ export const AutocompleteIcon = React.forwardRef<
   >
     {children ?? <Icon name="search" size="md" aria-hidden="true" />}
   </BaseAutocomplete.Icon>
-));
+);
 AutocompleteIcon.displayName = 'AutocompleteIcon';
 
-export const AutocompleteClear = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Clear>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Clear>
->(({ className, children, render, nativeButton, 'aria-label': ariaLabel = 'Clear input', ...props }, ref) => (
+export const AutocompleteClear = ({ className, children, render, nativeButton, 'aria-label': ariaLabel = 'Clear input', ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Clear> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Clear>> }) => (
   <BaseAutocomplete.Clear
     ref={ref}
     data-slot="autocomplete-clear"
@@ -848,28 +825,22 @@ export const AutocompleteClear = React.forwardRef<
       <Icon name="close" size="md" className="select-none" aria-hidden="true" />
     )}
   </BaseAutocomplete.Clear>
-));
+);
 AutocompleteClear.displayName = 'AutocompleteClear';
 
 export interface AutocompletePortalProps
   extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Portal> {}
 
-export const AutocompletePortal = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Portal>,
-  AutocompletePortalProps
->(({ container, children, ...props }, ref) => (
+export const AutocompletePortal = ({ container, children, ref, ...props }: AutocompletePortalProps & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Portal>> }) => (
   <AutocompletePortalScopeContext.Provider value={Boolean(container)}>
     <BaseAutocomplete.Portal ref={ref} container={container} {...props}>
       {children}
     </BaseAutocomplete.Portal>
   </AutocompletePortalScopeContext.Provider>
-));
+);
 AutocompletePortal.displayName = 'AutocompletePortal';
 
-export const AutocompletePositioner = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Positioner>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Positioner>
->(({ className, sideOffset = 4, collisionPadding = 8, ...props }, ref) => (
+export const AutocompletePositioner = ({ className, sideOffset = 4, collisionPadding = 8, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Positioner> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Positioner>> }) => (
   <BaseAutocomplete.Positioner
     ref={ref}
     sideOffset={sideOffset}
@@ -877,13 +848,10 @@ export const AutocompletePositioner = React.forwardRef<
     className={composeClassName('z-50 outline-none', className)}
     {...props}
   />
-));
+);
 AutocompletePositioner.displayName = 'AutocompletePositioner';
 
-export const AutocompletePopup = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Popup>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Popup>
->(({ className, ...props }, ref) => (
+export const AutocompletePopup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Popup> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Popup>> }) => (
   <BaseAutocomplete.Popup
     ref={ref}
     data-slot="autocomplete-content"
@@ -898,13 +866,10 @@ export const AutocompletePopup = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 AutocompletePopup.displayName = 'AutocompletePopup';
 
-export const AutocompleteArrow = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Arrow>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Arrow>
->(({ className, children, ...props }, ref) => (
+export const AutocompleteArrow = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Arrow> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Arrow>> }) => (
   <BaseAutocomplete.Arrow
     ref={ref}
     className={composeClassName(
@@ -930,13 +895,10 @@ export const AutocompleteArrow = React.forwardRef<
       </svg>
     )}
   </BaseAutocomplete.Arrow>
-));
+);
 AutocompleteArrow.displayName = 'AutocompleteArrow';
 
-export const AutocompleteBackdrop = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Backdrop>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Backdrop>
->(({ className, ...props }, ref) => {
+export const AutocompleteBackdrop = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Backdrop> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Backdrop>> }) => {
   const isScoped = React.useContext(AutocompletePortalScopeContext);
 
   return (
@@ -953,13 +915,10 @@ export const AutocompleteBackdrop = React.forwardRef<
       {...props}
     />
   );
-});
+};
 AutocompleteBackdrop.displayName = 'AutocompleteBackdrop';
 
-export const AutocompleteEmpty = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Empty>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Empty>
->(({ className, children, ...props }, ref) => (
+export const AutocompleteEmpty = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Empty> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Empty>> }) => (
   <BaseAutocomplete.Empty
     ref={ref}
     className={composeClassName(
@@ -973,7 +932,7 @@ export const AutocompleteEmpty = React.forwardRef<
   >
     {children ?? 'No matching suggestions found'}
   </BaseAutocomplete.Empty>
-));
+);
 AutocompleteEmpty.displayName = 'AutocompleteEmpty';
 
 export interface AutocompleteListProps
@@ -982,10 +941,7 @@ export interface AutocompleteListProps
   scrollable?: boolean;
 }
 
-export const AutocompleteList = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.List>,
-  AutocompleteListProps
->(({ className, scrollable = true, ...props }, ref) => {
+export const AutocompleteList = ({ className, scrollable = true, ref, ...props }: AutocompleteListProps & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.List>> }) => {
   if (!scrollable) {
     return (
       <BaseAutocomplete.List
@@ -1020,13 +976,10 @@ export const AutocompleteList = React.forwardRef<
       />
     </ScrollArea>
   );
-});
+};
 AutocompleteList.displayName = 'AutocompleteList';
 
-export const AutocompleteItem = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Item>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Item>
->(({ className, children, ...props }, ref) => {
+export const AutocompleteItem = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Item> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Item>> }) => {
   const itemValue = props.value;
   return (
     <BaseAutocomplete.Item
@@ -1050,21 +1003,15 @@ export const AutocompleteItem = React.forwardRef<
         ) : null)}
     </BaseAutocomplete.Item>
   );
-});
+};
 AutocompleteItem.displayName = 'AutocompleteItem';
 
-export const AutocompleteGroup = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Group>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Group>
->(({ className, ...props }, ref) => (
+export const AutocompleteGroup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Group> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Group>> }) => (
   <BaseAutocomplete.Group ref={ref} className={composeClassName('flex flex-col gap-1 py-1', className)} {...props} />
-));
+);
 AutocompleteGroup.displayName = 'AutocompleteGroup';
 
-export const AutocompleteGroupLabel = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.GroupLabel>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.GroupLabel>
->(({ className, ...props }, ref) => (
+export const AutocompleteGroupLabel = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.GroupLabel> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.GroupLabel>> }) => (
   <BaseAutocomplete.GroupLabel
     ref={ref}
     className={composeClassName(
@@ -1073,35 +1020,26 @@ export const AutocompleteGroupLabel = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 AutocompleteGroupLabel.displayName = 'AutocompleteGroupLabel';
 
-export const AutocompleteSeparator = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Separator>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Separator>
->(({ className, ...props }, ref) => (
+export const AutocompleteSeparator = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Separator> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Separator>> }) => (
   <BaseAutocomplete.Separator
     ref={ref}
     className={composeClassName('h-px my-1 bg-outline-variant/60 -mx-1', className)}
     {...props}
   />
-));
+);
 AutocompleteSeparator.displayName = 'AutocompleteSeparator';
 
-export const AutocompleteRow = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Row>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Row>
->(({ className, ...props }, ref) => (
+export const AutocompleteRow = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Row> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Row>> }) => (
   <BaseAutocomplete.Row ref={ref} className={composeClassName('flex items-center gap-1', className)} {...props} />
-));
+);
 AutocompleteRow.displayName = 'AutocompleteRow';
 
-export const AutocompleteStatus = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Status>,
-  React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Status>
->(({ className, ...props }, ref) => (
+export const AutocompleteStatus = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Status> & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Status>> }) => (
   <BaseAutocomplete.Status ref={ref} className={composeClassName('sr-only', className)} {...props} />
-));
+);
 AutocompleteStatus.displayName = 'AutocompleteStatus';
 
 export interface AutocompleteContentProps extends React.ComponentPropsWithoutRef<typeof BaseAutocomplete.Popup> {
@@ -1125,11 +1063,7 @@ export interface AutocompleteContentProps extends React.ComponentPropsWithoutRef
   hasArrow?: boolean;
 }
 
-export const AutocompleteContent = React.forwardRef<
-  React.ComponentRef<typeof BaseAutocomplete.Popup>,
-  AutocompleteContentProps
->(
-  (
+export const AutocompleteContent = (
     {
       container,
       keepMounted,
@@ -1151,9 +1085,9 @@ export const AutocompleteContent = React.forwardRef<
       hasArrow = false,
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: AutocompleteContentProps & { ref?: React.Ref<React.ComponentRef<typeof BaseAutocomplete.Popup>> }
   ) => (
     <AutocompletePortal container={container} keepMounted={keepMounted}>
       {showBackdrop && <AutocompleteBackdrop className={backdropClassName} />}
@@ -1178,8 +1112,7 @@ export const AutocompleteContent = React.forwardRef<
         </AutocompletePopup>
       </AutocompletePositioner>
     </AutocompletePortal>
-  )
-);
+  );
 AutocompleteContent.displayName = 'AutocompleteContent';
 
 // Compound Base UI exports

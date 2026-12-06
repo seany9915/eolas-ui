@@ -31,8 +31,7 @@ export interface NotificationBadgeProps extends React.HTMLAttributes<HTMLSpanEle
   className?: string;
 }
 
-export const NotificationBadge = React.forwardRef<HTMLSpanElement, NotificationBadgeProps>(
-  (
+export const NotificationBadge = (
     {
       count,
       dot = false,
@@ -41,9 +40,9 @@ export const NotificationBadge = React.forwardRef<HTMLSpanElement, NotificationB
       srLabel,
       announce = false,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: NotificationBadgeProps & { ref?: React.Ref<HTMLSpanElement> }
   ) => {
     const hasDot = Boolean(dot);
     const hasCount = !hasDot && count !== undefined && count !== null && count !== '';
@@ -96,8 +95,7 @@ export const NotificationBadge = React.forwardRef<HTMLSpanElement, NotificationB
         </span>
       </>
     );
-  }
-);
+  };
 
 NotificationBadge.displayName = 'NotificationBadge';
 

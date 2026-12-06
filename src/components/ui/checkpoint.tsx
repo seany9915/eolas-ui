@@ -30,8 +30,7 @@ export interface CheckpointRootProps extends React.HTMLAttributes<HTMLDivElement
   className?: string;
 }
 
-const CheckpointRoot = React.forwardRef<HTMLDivElement, CheckpointRootProps>(
-  ({ variant = 'separator', children, className, role, ...props }, ref) => {
+const CheckpointRoot = ({ variant = 'separator', children, className, role, ref, ...props }: CheckpointRootProps & { ref?: React.Ref<HTMLDivElement> }) => {
     if (variant === 'default') {
       return (
         <div
@@ -86,8 +85,7 @@ const CheckpointRoot = React.forwardRef<HTMLDivElement, CheckpointRootProps>(
         </div>
       </div>
     );
-  }
-);
+  };
 CheckpointRoot.displayName = 'Checkpoint.Root';
 
 export interface CheckpointIconProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -96,8 +94,7 @@ export interface CheckpointIconProps extends React.HTMLAttributes<HTMLSpanElemen
   className?: string;
 }
 
-const CheckpointIcon = React.forwardRef<HTMLSpanElement, CheckpointIconProps>(
-  ({ name = 'bookmark', children, className, ...props }, ref) => {
+const CheckpointIcon = ({ name = 'bookmark', children, className, ref, ...props }: CheckpointIconProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     return (
       <span
         ref={ref}
@@ -109,8 +106,7 @@ const CheckpointIcon = React.forwardRef<HTMLSpanElement, CheckpointIconProps>(
         {children ?? <Icon name={name} size="xs" />}
       </span>
     );
-  }
-);
+  };
 CheckpointIcon.displayName = 'Checkpoint.Icon';
 
 export interface CheckpointTitleProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -118,8 +114,7 @@ export interface CheckpointTitleProps extends React.HTMLAttributes<HTMLSpanEleme
   className?: string;
 }
 
-const CheckpointTitle = React.forwardRef<HTMLSpanElement, CheckpointTitleProps>(
-  ({ children, className, ...props }, ref) => {
+const CheckpointTitle = ({ children, className, ref, ...props }: CheckpointTitleProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     return (
       <span
         ref={ref}
@@ -130,8 +125,7 @@ const CheckpointTitle = React.forwardRef<HTMLSpanElement, CheckpointTitleProps>(
         {children}
       </span>
     );
-  }
-);
+  };
 CheckpointTitle.displayName = 'Checkpoint.Title';
 
 export interface CheckpointDescriptionProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -139,8 +133,7 @@ export interface CheckpointDescriptionProps extends React.HTMLAttributes<HTMLSpa
   className?: string;
 }
 
-const CheckpointDescription = React.forwardRef<HTMLSpanElement, CheckpointDescriptionProps>(
-  ({ children, className, ...props }, ref) => {
+const CheckpointDescription = ({ children, className, ref, ...props }: CheckpointDescriptionProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     return (
       <span
         ref={ref}
@@ -151,8 +144,7 @@ const CheckpointDescription = React.forwardRef<HTMLSpanElement, CheckpointDescri
         {children}
       </span>
     );
-  }
-);
+  };
 CheckpointDescription.displayName = 'Checkpoint.Description';
 
 export interface CheckpointTimestampProps extends React.TimeHTMLAttributes<HTMLTimeElement> {
@@ -160,8 +152,7 @@ export interface CheckpointTimestampProps extends React.TimeHTMLAttributes<HTMLT
   className?: string;
 }
 
-const CheckpointTimestamp = React.forwardRef<HTMLTimeElement, CheckpointTimestampProps>(
-  ({ timestamp, className, ...props }, ref) => {
+const CheckpointTimestamp = ({ timestamp, className, ref, ...props }: CheckpointTimestampProps & { ref?: React.Ref<HTMLTimeElement> }) => {
     const { formatted, isoDateTime } = React.useMemo(() => {
       if (typeof timestamp === 'number') {
         const date = new Date(timestamp);
@@ -195,8 +186,7 @@ const CheckpointTimestamp = React.forwardRef<HTMLTimeElement, CheckpointTimestam
         {formatted}
       </time>
     );
-  }
-);
+  };
 CheckpointTimestamp.displayName = 'Checkpoint.Timestamp';
 
 export interface CheckpointTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -207,8 +197,7 @@ export interface CheckpointTriggerProps extends React.ButtonHTMLAttributes<HTMLB
   children?: React.ReactNode;
 }
 
-const CheckpointTrigger = React.forwardRef<HTMLButtonElement, CheckpointTriggerProps>(
-  ({ onRestore, onClick, label = 'Restore', disabled = false, className, children, ...props }, ref) => {
+const CheckpointTrigger = ({ onRestore, onClick, label = 'Restore', disabled = false, className, children, ref, ...props }: CheckpointTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
       onClick?.(e);
       onRestore?.();
@@ -232,8 +221,7 @@ const CheckpointTrigger = React.forwardRef<HTMLButtonElement, CheckpointTriggerP
         <span>{children || label}</span>
       </Button>
     );
-  }
-);
+  };
 CheckpointTrigger.displayName = 'Checkpoint.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
@@ -252,8 +240,7 @@ export interface CheckpointProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
 }
 
-const CheckpointComponent = React.forwardRef<HTMLDivElement, CheckpointProps>(
-  (
+const CheckpointComponent = (
     {
       label,
       turn,
@@ -265,9 +252,9 @@ const CheckpointComponent = React.forwardRef<HTMLDivElement, CheckpointProps>(
       disabled = false,
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: CheckpointProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const defaultLabel = turn !== undefined ? `Checkpoint: Turn ${turn}` : 'Checkpoint';
     const displayLabel = label || defaultLabel;
@@ -300,8 +287,7 @@ const CheckpointComponent = React.forwardRef<HTMLDivElement, CheckpointProps>(
         )}
       </CheckpointRoot>
     );
-  }
-);
+  };
 CheckpointComponent.displayName = 'Checkpoint';
 
 /* -------------------------------------------------------------------------------------------------
@@ -309,11 +295,9 @@ CheckpointComponent.displayName = 'Checkpoint';
  * -----------------------------------------------------------------------------------------------*/
 export interface MarkerProps extends CheckpointRootProps {}
 
-const MarkerRoot = React.forwardRef<HTMLDivElement, MarkerProps>(
-  ({ variant = 'default', ...props }, ref) => {
+const MarkerRoot = ({ variant = 'default', ref, ...props }: MarkerProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return <CheckpointRoot ref={ref} variant={variant} {...props} />;
-  }
-);
+  };
 MarkerRoot.displayName = 'Marker';
 
 const Marker = Object.assign(MarkerRoot, {

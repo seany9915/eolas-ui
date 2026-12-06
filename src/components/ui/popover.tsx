@@ -101,24 +101,23 @@ const basePositionerClasses =
 const basePopupClasses =
   'relative flex flex-col w-80 max-w-full max-h-[var(--available-height)] rounded bg-surface border border-outline-variant shadow-ambient focus:outline-none transition-[opacity,transform,width,height] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-medium)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-medium)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none data-[instant]:transition-none data-[instant]:transform-none';
 
-export const PopoverPortal = Object.assign(
-  React.forwardRef<HTMLDivElement, BasePopover.Portal.Props>(
-    ({ container, keepMounted, children, ...props }, ref) => (
-      <PopoverPortalScopeContext.Provider value={Boolean(container)}>
-        <BasePopover.Portal ref={ref} container={container} keepMounted={keepMounted} {...props}>
-          {children}
-        </BasePopover.Portal>
-      </PopoverPortalScopeContext.Provider>
-    )
-  ),
-  { [POPOVER_PART]: true }
+const PopoverPortalComponent = ({
+  container,
+  keepMounted,
+  children,
+  ref,
+  ...props
+}: BasePopover.Portal.Props & { ref?: React.Ref<HTMLDivElement> }) => (
+  <PopoverPortalScopeContext.Provider value={Boolean(container)}>
+    <BasePopover.Portal ref={ref} container={container} keepMounted={keepMounted} {...props}>
+      {children}
+    </BasePopover.Portal>
+  </PopoverPortalScopeContext.Provider>
 );
-PopoverPortal.displayName = 'PopoverPortal';
+PopoverPortalComponent.displayName = 'PopoverPortal';
+export const PopoverPortal = Object.assign(PopoverPortalComponent, { [POPOVER_PART]: true });
 
-export const PopoverBackdrop = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BasePopover.Backdrop>
->(({ className, ...props }, ref) => {
+export const PopoverBackdrop = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BasePopover.Backdrop> & { ref?: React.Ref<HTMLDivElement> }) => {
   const isScoped = React.useContext(PopoverPortalScopeContext);
   return (
     <BasePopover.Backdrop
@@ -134,40 +133,48 @@ export const PopoverBackdrop = React.forwardRef<
       {...props}
     />
   );
-});
+};
 PopoverBackdrop.displayName = 'PopoverBackdrop';
 
-export const PopoverPositioner = Object.assign(
-  React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<typeof BasePopover.Positioner>>(
-    ({ className, sideOffset = 8, collisionPadding = 8, ...props }, ref) => (
-      <BasePopover.Positioner
-        ref={ref}
-        data-slot="popover-positioner"
-        sideOffset={sideOffset}
-        collisionPadding={collisionPadding}
-        className={composeClassName(basePositionerClasses, className)}
-        {...props}
-      />
-    )
-  ),
-  { [POPOVER_PART]: true }
+const PopoverPositionerComponent = ({
+  className,
+  sideOffset = 8,
+  collisionPadding = 8,
+  ref,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof BasePopover.Positioner> & {
+  ref?: React.Ref<HTMLDivElement>;
+}) => (
+  <BasePopover.Positioner
+    ref={ref}
+    data-slot="popover-positioner"
+    sideOffset={sideOffset}
+    collisionPadding={collisionPadding}
+    className={composeClassName(basePositionerClasses, className)}
+    {...props}
+  />
 );
-PopoverPositioner.displayName = 'PopoverPositioner';
+PopoverPositionerComponent.displayName = 'PopoverPositioner';
+export const PopoverPositioner = Object.assign(PopoverPositionerComponent, {
+  [POPOVER_PART]: true,
+});
 
-export const PopoverPopup = Object.assign(
-  React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<typeof BasePopover.Popup>>(
-    ({ className, ...props }, ref) => (
-      <BasePopover.Popup
-        ref={ref}
-        data-slot="popover-content"
-        className={composeClassName(basePopupClasses, className)}
-        {...props}
-      />
-    )
-  ),
-  { [POPOVER_PART]: true }
+const PopoverPopupComponent = ({
+  className,
+  ref,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof BasePopover.Popup> & {
+  ref?: React.Ref<HTMLDivElement>;
+}) => (
+  <BasePopover.Popup
+    ref={ref}
+    data-slot="popover-content"
+    className={composeClassName(basePopupClasses, className)}
+    {...props}
+  />
 );
-PopoverPopup.displayName = 'PopoverPopup';
+PopoverPopupComponent.displayName = 'PopoverPopup';
+export const PopoverPopup = Object.assign(PopoverPopupComponent, { [POPOVER_PART]: true });
 
 export function PopoverRoot<Payload = unknown>({
   modal = false,
@@ -181,7 +188,7 @@ export function PopoverRoot<Payload = unknown>({
   );
 }
 
-function PopoverComponentInner<Payload = unknown>(
+export function PopoverComponent<Payload = unknown>(
   {
     label,
     trigger,
@@ -224,8 +231,8 @@ function PopoverComponentInner<Payload = unknown>(
     backdropClassName,
     containerClassName,
     className,
-  }: PopoverProps<Payload>,
-  ref: React.ForwardedRef<HTMLDivElement>
+    ref,
+  }: PopoverProps<Payload> & { ref?: React.Ref<HTMLDivElement> }
 ): React.JSX.Element {
   const generatedId = React.useId();
   const popoverId = `popover-${generatedId}`;
@@ -381,15 +388,10 @@ function PopoverComponentInner<Payload = unknown>(
   return rootContent;
 }
 
-export const PopoverComponent = React.forwardRef(PopoverComponentInner) as (<Payload = unknown>(
-  props: PopoverProps<Payload> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
-
 export interface PopoverArrowProps
   extends React.ComponentPropsWithoutRef<typeof BasePopover.Arrow> {}
 
-export const PopoverArrow = React.forwardRef<HTMLDivElement, PopoverArrowProps>(
-  ({ className, children, ...props }, ref) => (
+export const PopoverArrow = ({ className, children, ref, ...props }: PopoverArrowProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BasePopover.Arrow
       ref={ref}
       data-slot="popover-arrow"
@@ -414,8 +416,7 @@ export const PopoverArrow = React.forwardRef<HTMLDivElement, PopoverArrowProps>(
         </svg>
       )}
     </BasePopover.Arrow>
-  )
-);
+  );
 PopoverArrow.displayName = 'PopoverArrow';
 
 export interface PopoverContentProps
@@ -442,36 +443,32 @@ export interface PopoverContentProps
   keepMounted?: boolean;
 }
 
-export const PopoverContent = Object.assign(
-  React.forwardRef<HTMLDivElement, PopoverContentProps>(
-    (
-      {
-        className,
-        children,
-        side,
-        align,
-        sideOffset = 8,
-        alignOffset,
-        anchor,
-        positionMethod,
-        sticky,
-        collisionPadding = 8,
-        collisionBoundary,
-        collisionAvoidance,
-        arrowPadding,
-        disableAnchorTracking,
-        showArrow = true,
-        showBackdrop,
-        scrollable = true,
-        backdropClassName,
-        containerClassName,
-        portal = true,
-        container,
-        keepMounted,
-        ...props
-      },
-      ref
-    ) => {
+const PopoverContentComponent = ({
+  className,
+  children,
+  side,
+  align,
+  sideOffset = 8,
+  alignOffset,
+  anchor,
+  positionMethod,
+  sticky,
+  collisionPadding = 8,
+  collisionBoundary,
+  collisionAvoidance,
+  arrowPadding,
+  disableAnchorTracking,
+  showArrow = true,
+  showBackdrop,
+  scrollable = true,
+  backdropClassName,
+  containerClassName,
+  portal = true,
+  container,
+  keepMounted,
+  ref,
+  ...props
+}: PopoverContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
       const { modal } = usePopoverContext();
       const shouldRenderBackdrop = showBackdrop ?? modal === true;
       const childList = React.Children.toArray(children);
@@ -537,88 +534,78 @@ export const PopoverContent = Object.assign(
           {content}
         </PopoverPortal>
       );
-    }
-  ),
-  { [POPOVER_PART]: true }
-);
-PopoverContent.displayName = 'PopoverContent';
+};
+PopoverContentComponent.displayName = 'PopoverContent';
+export const PopoverContent = Object.assign(PopoverContentComponent, { [POPOVER_PART]: true });
 
 export type PopoverTriggerProps<Payload = unknown> = BasePopover.Trigger.Props<Payload>;
 
-export const PopoverTrigger = Object.assign(
-  React.forwardRef(function PopoverTrigger<Payload = unknown>(
-    { className, children, openOnHover, delay, closeDelay, render, nativeButton, ...props }: PopoverTriggerProps<Payload>,
-    ref: React.ForwardedRef<HTMLButtonElement>
-  ) {
-    const context = usePopoverContext();
-    const resolvedOpenOnHover = openOnHover ?? context.openOnHover;
-    const resolvedDelay = delay ?? context.delay;
-    const resolvedCloseDelay = closeDelay ?? context.closeDelay;
+function PopoverTriggerComponent<Payload = unknown>({
+  className,
+  children,
+  openOnHover,
+  delay,
+  closeDelay,
+  render,
+  nativeButton,
+  ref,
+  ...props
+}: PopoverTriggerProps<Payload> & { ref?: React.Ref<HTMLButtonElement> }): React.JSX.Element {
+  const context = usePopoverContext();
+  const resolvedOpenOnHover = openOnHover ?? context.openOnHover;
+  const resolvedDelay = delay ?? context.delay;
+  const resolvedCloseDelay = closeDelay ?? context.closeDelay;
 
-    return (
-      <BasePopover.Trigger
-        ref={ref}
-        data-slot="popover-trigger"
-        render={render}
-        nativeButton={resolveNativeButton(render, nativeButton)}
-        openOnHover={resolvedOpenOnHover}
-        {...(resolvedDelay !== undefined ? { delay: resolvedDelay } : {})}
-        {...(resolvedCloseDelay !== undefined ? { closeDelay: resolvedCloseDelay } : {})}
-        className={className}
-        {...props}
-      >
-        {children}
-      </BasePopover.Trigger>
-    );
-  }) as (<Payload = unknown>(
-    props: PopoverTriggerProps<Payload> & React.RefAttributes<HTMLButtonElement>
-  ) => React.JSX.Element) & { displayName?: string },
-  { [POPOVER_PART]: true }
-);
-PopoverTrigger.displayName = 'PopoverTrigger';
+  return (
+    <BasePopover.Trigger
+      ref={ref}
+      data-slot="popover-trigger"
+      render={render}
+      nativeButton={resolveNativeButton(render, nativeButton)}
+      openOnHover={resolvedOpenOnHover}
+      {...(resolvedDelay !== undefined ? { delay: resolvedDelay } : {})}
+      {...(resolvedCloseDelay !== undefined ? { closeDelay: resolvedCloseDelay } : {})}
+      className={className}
+      {...props}
+    >
+      {children}
+    </BasePopover.Trigger>
+  );
+}
+PopoverTriggerComponent.displayName = 'PopoverTrigger';
+export const PopoverTrigger = Object.assign(PopoverTriggerComponent, { [POPOVER_PART]: true });
 
-export const PopoverHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const PopoverHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="popover-header"
       className={cn('flex flex-col gap-1 text-start mb-3', className)}
       {...props}
     />
-  )
-);
+  );
 PopoverHeader.displayName = 'PopoverHeader';
 
-export const PopoverTitle = React.forwardRef<
-  HTMLHeadingElement,
-  React.ComponentPropsWithoutRef<typeof BasePopover.Title>
->(({ className, ...props }, ref) => (
+export const PopoverTitle = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BasePopover.Title> & { ref?: React.Ref<HTMLHeadingElement> }) => (
   <BasePopover.Title
     ref={ref}
     data-slot="popover-title"
     className={composeClassName('font-heading text-base font-bold text-on-surface mb-1.5', className)}
     {...props}
   />
-));
+);
 PopoverTitle.displayName = 'PopoverTitle';
 
-export const PopoverDescription = React.forwardRef<
-  HTMLParagraphElement,
-  React.ComponentPropsWithoutRef<typeof BasePopover.Description>
->(({ className, ...props }, ref) => (
+export const PopoverDescription = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BasePopover.Description> & { ref?: React.Ref<HTMLParagraphElement> }) => (
   <BasePopover.Description
     ref={ref}
     data-slot="popover-description"
     className={composeClassName('font-sans text-sm text-on-surface-variant mb-3 leading-relaxed', className)}
     {...props}
   />
-));
+);
 PopoverDescription.displayName = 'PopoverDescription';
 
-export const PopoverClose = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BasePopover.Close>
->(({ className, render, nativeButton, ...props }, ref) => (
+export const PopoverClose = ({ className, render, nativeButton, ref, ...props }: React.ComponentPropsWithoutRef<typeof BasePopover.Close> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BasePopover.Close
     ref={ref}
     data-slot="popover-close"
@@ -634,20 +621,17 @@ export const PopoverClose = React.forwardRef<
     }
     {...props}
   />
-));
+);
 PopoverClose.displayName = 'PopoverClose';
 
-export const PopoverViewport = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BasePopover.Viewport>
->(({ className, ...props }, ref) => (
+export const PopoverViewport = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BasePopover.Viewport> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BasePopover.Viewport
     ref={ref}
     data-slot="popover-viewport"
     className={composeClassName('relative size-full overflow-hidden rounded-[inherit]', className)}
     {...props}
   />
-));
+);
 PopoverViewport.displayName = 'PopoverViewport';
 
 // Compound export mapping Base UI primitives

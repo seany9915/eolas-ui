@@ -42,8 +42,7 @@ export interface CollapsiblePanelProps extends React.ComponentPropsWithoutRef<ty
   unstyled?: boolean;
 }
 
-export const CollapsiblePanel = React.forwardRef<HTMLDivElement, CollapsiblePanelProps>(
-  ({ children, className, contentClassName, unstyled = false, hiddenUntilFound, keepMounted, ...props }, ref) => {
+export const CollapsiblePanel = ({ children, className, contentClassName, unstyled = false, hiddenUntilFound, keepMounted, ref, ...props }: CollapsiblePanelProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const context = React.useContext(CollapsibleContext);
     const resolvedHiddenUntilFound = hiddenUntilFound ?? context.hiddenUntilFound;
     const resolvedKeepMounted = keepMounted ?? context.keepMounted;
@@ -72,8 +71,7 @@ export const CollapsiblePanel = React.forwardRef<HTMLDivElement, CollapsiblePane
         </div>
       </BaseCollapsible.Panel>
     );
-  }
-);
+  };
 CollapsiblePanel.displayName = 'CollapsiblePanel';
 
 export const CollapsibleContent = CollapsiblePanel;
@@ -84,8 +82,7 @@ export interface CollapsibleTriggerProps extends React.ComponentPropsWithoutRef<
   hideChevron?: boolean;
 }
 
-export const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, CollapsibleTriggerProps>(
-  ({ children, className, hideChevron, render, nativeButton, ...props }, ref) => {
+export const CollapsibleTrigger = ({ children, className, hideChevron, render, nativeButton, ref, ...props }: CollapsibleTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const shouldShowChevron = hideChevron !== undefined ? !hideChevron : !render;
     return (
       <BaseCollapsible.Trigger
@@ -118,11 +115,10 @@ export const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, Collapsibl
         )}
       </BaseCollapsible.Trigger>
     );
-  }
-);
+  };
 CollapsibleTrigger.displayName = 'CollapsibleTrigger';
 
-const CollapsibleComponent = React.forwardRef<HTMLDivElement, CollapsibleProps>(({
+const CollapsibleComponent = ({
   title,
   children,
   defaultOpen = false,
@@ -133,8 +129,9 @@ const CollapsibleComponent = React.forwardRef<HTMLDivElement, CollapsibleProps>(
   keepMounted,
   variant,
   className,
+  ref,
   ...props
-}, ref) => {
+}: CollapsibleProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const isCard = variant === 'card' || (variant === undefined && Boolean(title));
 
   const collapsibleContextValue = React.useMemo(
@@ -176,7 +173,7 @@ const CollapsibleComponent = React.forwardRef<HTMLDivElement, CollapsibleProps>(
       </BaseCollapsible.Root>
     </CollapsibleContext.Provider>
   );
-});
+};
 CollapsibleComponent.displayName = 'Collapsible';
 
 // Compound export mapping Base UI primitives

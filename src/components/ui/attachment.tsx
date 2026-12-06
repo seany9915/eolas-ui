@@ -68,8 +68,7 @@ export interface AttachmentGroupProps extends React.HTMLAttributes<HTMLDivElemen
   scrollable?: boolean;
 }
 
-export const AttachmentGroup = React.forwardRef<HTMLDivElement, AttachmentGroupProps>(
-  ({ className, scrollable = true, render, children, ...props }, ref) => {
+export const AttachmentGroup = ({ className, scrollable = true, render, children, ref, ...props }: AttachmentGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { ref: scrollFadeRef } = useHorizontalScrollFade<HTMLDivElement>(ref, {
       disabled: !scrollable,
     });
@@ -93,8 +92,7 @@ export const AttachmentGroup = React.forwardRef<HTMLDivElement, AttachmentGroupP
         ...props,
       },
     });
-  }
-);
+  };
 AttachmentGroup.displayName = 'AttachmentGroup';
 
 // ============================================================================
@@ -114,8 +112,7 @@ export interface AttachmentProps extends React.HTMLAttributes<HTMLDivElement> {
   size?: AttachmentSize;
 }
 
-export const AttachmentRoot = React.forwardRef<HTMLDivElement, AttachmentProps>(
-  (
+export const AttachmentRoot = (
     {
       className,
       render,
@@ -123,9 +120,9 @@ export const AttachmentRoot = React.forwardRef<HTMLDivElement, AttachmentProps>(
       state = 'done',
       orientation = 'horizontal',
       size = 'default',
+      ref,
       ...props
-    },
-    ref
+    }: AttachmentProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const isCompact = size === 'sm' || size === 'xs';
     const isError = state === 'error';
@@ -181,8 +178,7 @@ export const AttachmentRoot = React.forwardRef<HTMLDivElement, AttachmentProps>(
         })}
       </AttachmentContext.Provider>
     );
-  }
-);
+  };
 AttachmentRoot.displayName = 'Attachment';
 
 // ============================================================================
@@ -201,8 +197,7 @@ export interface AttachmentMediaProps extends React.HTMLAttributes<HTMLDivElemen
   variant?: AttachmentMediaVariant;
 }
 
-export const AttachmentMedia = React.forwardRef<HTMLDivElement, AttachmentMediaProps>(
-  ({ className, variant = 'default', render, children, ...props }, ref) => {
+export const AttachmentMedia = ({ className, variant = 'default', render, children, ref, ...props }: AttachmentMediaProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { size } = useAttachment();
     const isImage = variant === 'image';
     const isMicro = size === 'xs';
@@ -235,8 +230,7 @@ export const AttachmentMedia = React.forwardRef<HTMLDivElement, AttachmentMediaP
         ...props,
       },
     });
-  }
-);
+  };
 AttachmentMedia.displayName = 'AttachmentMedia';
 
 // ============================================================================
@@ -247,8 +241,7 @@ export interface AttachmentContentProps extends React.HTMLAttributes<HTMLDivElem
   render?: useRender.RenderProp;
 }
 
-export const AttachmentContent = React.forwardRef<HTMLDivElement, AttachmentContentProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const AttachmentContent = ({ className, render, children, ref, ...props }: AttachmentContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return useRender({
       render,
       ref,
@@ -260,8 +253,7 @@ export const AttachmentContent = React.forwardRef<HTMLDivElement, AttachmentCont
         ...props,
       },
     });
-  }
-);
+  };
 AttachmentContent.displayName = 'AttachmentContent';
 
 // ============================================================================
@@ -272,8 +264,7 @@ export interface AttachmentTitleProps extends React.HTMLAttributes<HTMLSpanEleme
   render?: useRender.RenderProp;
 }
 
-export const AttachmentTitle = React.forwardRef<HTMLSpanElement, AttachmentTitleProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const AttachmentTitle = ({ className, render, children, ref, ...props }: AttachmentTitleProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     const { size, state } = useAttachment();
     const isCompact = size === 'sm' || size === 'xs';
     const isShimmering = state === 'uploading' || state === 'processing';
@@ -306,8 +297,7 @@ export const AttachmentTitle = React.forwardRef<HTMLSpanElement, AttachmentTitle
         ...props,
       },
     });
-  }
-);
+  };
 AttachmentTitle.displayName = 'AttachmentTitle';
 
 // ============================================================================
@@ -318,8 +308,7 @@ export interface AttachmentDescriptionProps extends React.HTMLAttributes<HTMLSpa
   render?: useRender.RenderProp;
 }
 
-export const AttachmentDescription = React.forwardRef<HTMLSpanElement, AttachmentDescriptionProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const AttachmentDescription = ({ className, render, children, ref, ...props }: AttachmentDescriptionProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     return useRender({
       render,
       ref,
@@ -335,8 +324,7 @@ export const AttachmentDescription = React.forwardRef<HTMLSpanElement, Attachmen
         ...props,
       },
     });
-  }
-);
+  };
 AttachmentDescription.displayName = 'AttachmentDescription';
 
 // ============================================================================
@@ -347,8 +335,7 @@ export interface AttachmentActionsProps extends React.HTMLAttributes<HTMLDivElem
   render?: useRender.RenderProp;
 }
 
-export const AttachmentActions = React.forwardRef<HTMLDivElement, AttachmentActionsProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const AttachmentActions = ({ className, render, children, ref, ...props }: AttachmentActionsProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { orientation } = useAttachment();
     const isVertical = orientation === 'vertical';
 
@@ -367,8 +354,7 @@ export const AttachmentActions = React.forwardRef<HTMLDivElement, AttachmentActi
         ...props,
       },
     });
-  }
-);
+  };
 AttachmentActions.displayName = 'AttachmentActions';
 
 // ============================================================================
@@ -379,8 +365,7 @@ export interface AttachmentActionProps extends Omit<ButtonProps, 'colorRole'> {
   colorRole?: ButtonProps['colorRole'];
 }
 
-export const AttachmentAction = React.forwardRef<HTMLButtonElement, AttachmentActionProps>(
-  (
+export const AttachmentAction = (
     {
       className,
       variant = 'ghost',
@@ -388,9 +373,9 @@ export const AttachmentAction = React.forwardRef<HTMLButtonElement, AttachmentAc
       size = 'icon',
       type = 'button',
       onClick,
+      ref,
       ...props
-    },
-    ref
+    }: AttachmentActionProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const { size: attachmentSize } = useAttachment();
     const isMicro = attachmentSize === 'xs';
@@ -416,8 +401,7 @@ export const AttachmentAction = React.forwardRef<HTMLButtonElement, AttachmentAc
         {...props}
       />
     );
-  }
-);
+  };
 AttachmentAction.displayName = 'AttachmentAction';
 
 // ============================================================================
@@ -432,8 +416,7 @@ export interface AttachmentTriggerProps
   render?: useRender.RenderProp;
 }
 
-export const AttachmentTrigger = React.forwardRef<HTMLElement, AttachmentTriggerProps>(
-  ({ className, render, href, target, rel, type, children, ...props }, ref) => {
+export const AttachmentTrigger = ({ className, render, href, target, rel, type, children, ref, ...props }: AttachmentTriggerProps & { ref?: React.Ref<HTMLElement> }) => {
     const safeHref = sanitizeUrl(href);
     const isAnchor = Boolean(safeHref);
     const resolvedRel =
@@ -467,8 +450,7 @@ export const AttachmentTrigger = React.forwardRef<HTMLElement, AttachmentTrigger
         ...props,
       },
     });
-  }
-);
+  };
 AttachmentTrigger.displayName = 'AttachmentTrigger';
 
 // ============================================================================

@@ -91,16 +91,13 @@ export function useChart() {
   return context;
 }
 
-export const ChartContainer = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentProps<'div'> & {
+export const ChartContainer = ({ id, className, children, config, styleNonce, role, ref, ...props }: (React.ComponentProps<'div'> & {
     config: ChartConfig;
     styleNonce?: string;
     children: React.ComponentProps<
       typeof RechartsPrimitive.ResponsiveContainer
     >['children'];
-  }
->(({ id, className, children, config, styleNonce, role, ...props }, ref) => {
+  }) & { ref?: React.Ref<HTMLDivElement> }) => {
   const uniqueId = React.useId();
   const chartId = `chart-${id || uniqueId.replace(/:/g, '')}`;
   const resolvedRole =
@@ -128,7 +125,7 @@ export const ChartContainer = React.forwardRef<
       </div>
     </ChartContext.Provider>
   );
-});
+};
 ChartContainer.displayName = 'Chart';
 
 const SAFE_CSS_KEY_RE = /^[a-zA-Z0-9_-]+$/;
@@ -261,11 +258,7 @@ export interface ChartTooltipContentProps
   totalLabel?: string;
 }
 
-export const ChartTooltipContent = React.forwardRef<
-  HTMLDivElement,
-  ChartTooltipContentProps
->(
-  (
+export const ChartTooltipContent = (
     {
       active,
       payload,
@@ -283,9 +276,9 @@ export const ChartTooltipContent = React.forwardRef<
       labelKey,
       showTotal = false,
       totalLabel = 'Total',
+      ref,
       ...props
-    },
-    ref
+    }: ChartTooltipContentProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const { config } = useChart();
 
@@ -441,8 +434,7 @@ export const ChartTooltipContent = React.forwardRef<
         </div>
       </div>
     );
-  }
-);
+  };
 ChartTooltipContent.displayName = 'ChartTooltip';
 
 export const ChartLegend = RechartsPrimitive.Legend;
@@ -490,11 +482,7 @@ function pickLegendDivProps(props: Record<string, unknown>): React.HTMLAttribute
   return domProps as React.HTMLAttributes<HTMLDivElement>;
 }
 
-export const ChartLegendContent = React.forwardRef<
-  HTMLDivElement,
-  ChartLegendContentProps
->(
-  (
+export const ChartLegendContent = (
     {
       className,
       hideIcon = false,
@@ -505,9 +493,9 @@ export const ChartLegendContent = React.forwardRef<
       onItemClick,
       role = 'list',
       'aria-label': ariaLabel = 'Chart legend',
+      ref,
       ...props
-    },
-    ref
+    }: ChartLegendContentProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const { config } = useChart();
 
@@ -597,8 +585,7 @@ export const ChartLegendContent = React.forwardRef<
         })}
       </div>
     );
-  }
-);
+  };
 ChartLegendContent.displayName = 'ChartLegend';
 
 function getPayloadConfigFromPayload(

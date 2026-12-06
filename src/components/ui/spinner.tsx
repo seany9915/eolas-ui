@@ -30,8 +30,7 @@ const sizeClasses: Record<SpinnerSize, string> = {
   xl: 'size-8',
 };
 
-export const Spinner = React.forwardRef<SVGSVGElement, SpinnerProps>(
-  ({ className, size = 'sm', label = 'Loading', ...props }, ref) => {
+export const Spinner = ({ className, size = 'sm', label = 'Loading', ref, ...props }: SpinnerProps & { ref?: React.Ref<SVGSVGElement> }) => {
     return (
       <svg
         ref={ref}
@@ -55,8 +54,7 @@ export const Spinner = React.forwardRef<SVGSVGElement, SpinnerProps>(
         <path d="M12 3a9 9 0 0 1 9 9" />
       </svg>
     );
-  }
-);
+  };
 Spinner.displayName = 'Spinner';
 
 export default Spinner;

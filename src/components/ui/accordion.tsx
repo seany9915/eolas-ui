@@ -28,8 +28,7 @@ export interface AccordionItemProps extends React.ComponentPropsWithoutRef<typeo
   children?: React.ReactNode;
 }
 
-export const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
-  ({ className, children, ...props }, ref) => (
+export const AccordionItem = ({ className, children, ref, ...props }: AccordionItemProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseAccordion.Item
       ref={ref}
       data-slot="accordion-item"
@@ -38,16 +37,14 @@ export const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps
     >
       {children}
     </BaseAccordion.Item>
-  )
-);
+  );
 AccordionItem.displayName = 'AccordionItem';
 
 export interface AccordionHeaderProps extends React.ComponentPropsWithoutRef<typeof BaseAccordion.Header> {
   children?: React.ReactNode;
 }
 
-export const AccordionHeader = React.forwardRef<HTMLHeadingElement, AccordionHeaderProps>(
-  ({ className, children, ...props }, ref) => (
+export const AccordionHeader = ({ className, children, ref, ...props }: AccordionHeaderProps & { ref?: React.Ref<HTMLHeadingElement> }) => (
     <BaseAccordion.Header
       ref={ref}
       data-slot="accordion-header"
@@ -56,8 +53,7 @@ export const AccordionHeader = React.forwardRef<HTMLHeadingElement, AccordionHea
     >
       {children}
     </BaseAccordion.Header>
-  )
-);
+  );
 AccordionHeader.displayName = 'AccordionHeader';
 
 export interface AccordionTriggerProps extends React.ComponentPropsWithoutRef<typeof BaseAccordion.Trigger> {
@@ -65,8 +61,7 @@ export interface AccordionTriggerProps extends React.ComponentPropsWithoutRef<ty
   hideChevron?: boolean;
 }
 
-export const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerProps>(
-  ({ children, className, hideChevron = false, render, nativeButton, ...props }, ref) => (
+export const AccordionTrigger = ({ children, className, hideChevron = false, render, nativeButton, ref, ...props }: AccordionTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => (
     <BaseAccordion.Trigger
       ref={ref}
       data-slot="accordion-trigger"
@@ -92,8 +87,7 @@ export const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTri
         />
       )}
     </BaseAccordion.Trigger>
-  )
-);
+  );
 AccordionTrigger.displayName = 'AccordionTrigger';
 
 export interface AccordionPanelProps extends React.ComponentPropsWithoutRef<typeof BaseAccordion.Panel> {
@@ -102,8 +96,7 @@ export interface AccordionPanelProps extends React.ComponentPropsWithoutRef<type
   unstyled?: boolean;
 }
 
-export const AccordionPanel = React.forwardRef<HTMLDivElement, AccordionPanelProps>(
-  ({ children, className, contentClassName, unstyled = false, ...props }, ref) => (
+export const AccordionPanel = ({ children, className, contentClassName, unstyled = false, ref, ...props }: AccordionPanelProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseAccordion.Panel
       ref={ref}
       data-slot="accordion-content"
@@ -124,8 +117,7 @@ export const AccordionPanel = React.forwardRef<HTMLDivElement, AccordionPanelPro
         {children}
       </div>
     </BaseAccordion.Panel>
-  )
-);
+  );
 AccordionPanel.displayName = 'AccordionPanel';
 
 export const AccordionContent = AccordionPanel;
@@ -159,7 +151,7 @@ export interface AccordionProps
   children?: React.ReactNode;
 }
 
-const AccordionComponent = React.forwardRef<HTMLDivElement, AccordionProps>(({
+const AccordionComponent = ({
   items,
   level = 1,
   value,
@@ -175,8 +167,9 @@ const AccordionComponent = React.forwardRef<HTMLDivElement, AccordionProps>(({
   keepMounted,
   children,
   className,
+  ref,
   ...props
-}, ref) => {
+}: AccordionProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const isMultiple = type ? type === 'multiple' : !!multiple;
 
   const normalizedValue = React.useMemo(() => {
@@ -254,7 +247,7 @@ const AccordionComponent = React.forwardRef<HTMLDivElement, AccordionProps>(({
           ))}
     </BaseAccordion.Root>
   );
-});
+};
 AccordionComponent.displayName = 'Accordion';
 
 // Compound export mapping Base UI primitives

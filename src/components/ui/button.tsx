@@ -174,8 +174,7 @@ export function buttonVariants({
   );
 }
 
-const ButtonComponent = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  (
+const ButtonComponent = (
     {
       variant,
       colorRole,
@@ -189,9 +188,9 @@ const ButtonComponent = React.forwardRef<HTMLButtonElement, ButtonProps>(
       nativeButton,
       render,
       loading = false,
+      ref,
       ...props
-    },
-    ref
+    }: ButtonProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const isActuallyDisabled = disabled || loading;
     const isFocusableWhenDisabled =
@@ -248,8 +247,7 @@ const ButtonComponent = React.forwardRef<HTMLButtonElement, ButtonProps>(
         )}
       </BaseButton>
     );
-  }
-);
+  };
 ButtonComponent.displayName = 'Button';
 
 export interface UnstyledButtonProps extends ButtonProps {}
@@ -262,11 +260,9 @@ export interface UnstyledButtonProps extends ButtonProps {}
  * enforcing height, padding, or background chrome.
  * Ideal for stretched-link card triggers, table column headers, and custom row actions.
  */
-export const UnstyledButton = React.forwardRef<HTMLButtonElement, UnstyledButtonProps>(
-  ({ variant = 'unstyled', ...props }, ref) => {
+export const UnstyledButton = ({ variant = 'unstyled', ref, ...props }: UnstyledButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     return <ButtonComponent ref={ref} variant={variant} {...props} />;
-  }
-);
+  };
 UnstyledButton.displayName = 'UnstyledButton';
 
 // Compound export mapping Base UI primitives

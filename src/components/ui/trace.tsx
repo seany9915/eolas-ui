@@ -78,8 +78,7 @@ export interface TraceRootProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-export const TraceRoot = React.forwardRef<HTMLDivElement, TraceRootProps>(
-  ({ variant, children, className, role, ...props }, ref) => {
+export const TraceRoot = ({ variant, children, className, role, ref, ...props }: TraceRootProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const chatContext = useChatMessageContext();
     const parentTrace = useTraceContext();
     const isNested = parentTrace.isNested;
@@ -132,8 +131,7 @@ export const TraceRoot = React.forwardRef<HTMLDivElement, TraceRootProps>(
         </div>
       </TraceContext.Provider>
     );
-  }
-);
+  };
 TraceRoot.displayName = 'Trace.Root';
 
 /* -------------------------------------------------------------------------------------------------
@@ -146,8 +144,7 @@ export interface TraceLineProps extends React.HTMLAttributes<HTMLElement> {
   className?: string;
 }
 
-export const TraceLine = React.forwardRef<HTMLDivElement, TraceLineProps>(
-  ({ status = 'default', render, children, className, ...props }, ref) => {
+export const TraceLine = ({ status = 'default', render, children, className, ref, ...props }: TraceLineProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const traceLineContextValue = React.useMemo(() => ({ status }), [status]);
     const content = (
       <TraceLineContext.Provider value={traceLineContextValue}>{children}</TraceLineContext.Provider>
@@ -170,8 +167,7 @@ export const TraceLine = React.forwardRef<HTMLDivElement, TraceLineProps>(
         ...props,
       },
     });
-  }
-);
+  };
 TraceLine.displayName = 'Trace.Line';
 
 /* -------------------------------------------------------------------------------------------------
@@ -186,8 +182,7 @@ export interface TraceIconProps extends React.HTMLAttributes<HTMLSpanElement> {
   className?: string;
 }
 
-export const TraceIcon = React.forwardRef<HTMLSpanElement, TraceIconProps>(
-  (
+export const TraceIcon = (
     {
       name,
       status: explicitStatus,
@@ -195,9 +190,9 @@ export const TraceIcon = React.forwardRef<HTMLSpanElement, TraceIconProps>(
       variant,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: TraceIconProps & { ref?: React.Ref<HTMLSpanElement> }
   ) => {
     const lineCtx = useTraceLineContext();
     const rawStatus = explicitStatus ?? lineCtx.status ?? 'default';
@@ -273,8 +268,7 @@ export const TraceIcon = React.forwardRef<HTMLSpanElement, TraceIconProps>(
         )}
       </span>
     );
-  }
-);
+  };
 TraceIcon.displayName = 'Trace.Icon';
 
 /* -------------------------------------------------------------------------------------------------
@@ -286,8 +280,7 @@ export interface TraceBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   className?: string;
 }
 
-export const TraceBadge = React.forwardRef<HTMLSpanElement, TraceBadgeProps>(
-  ({ status: explicitStatus, children, className, ...props }, ref) => {
+export const TraceBadge = ({ status: explicitStatus, children, className, ref, ...props }: TraceBadgeProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     const lineCtx = useTraceLineContext();
     const rawStatus = explicitStatus ?? lineCtx.status ?? 'default';
     const isComplete =
@@ -317,8 +310,7 @@ export const TraceBadge = React.forwardRef<HTMLSpanElement, TraceBadgeProps>(
         {children}
       </span>
     );
-  }
-);
+  };
 TraceBadge.displayName = 'Trace.Badge';
 
 /* -------------------------------------------------------------------------------------------------
@@ -331,8 +323,7 @@ export interface TraceTitleProps extends React.HTMLAttributes<HTMLSpanElement> {
   wrap?: boolean;
 }
 
-export const TraceTitle = React.forwardRef<HTMLSpanElement, TraceTitleProps>(
-  ({ children, className, shimmer, wrap = false, ...props }, ref) => {
+export const TraceTitle = ({ children, className, shimmer, wrap = false, ref, ...props }: TraceTitleProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     const lineCtx = useTraceLineContext();
     const shouldShimmer = shimmer ?? (lineCtx.status === 'running');
     const isError = lineCtx.status === 'error';
@@ -364,8 +355,7 @@ export const TraceTitle = React.forwardRef<HTMLSpanElement, TraceTitleProps>(
         {content}
       </span>
     );
-  }
-);
+  };
 TraceTitle.displayName = 'Trace.Title';
 
 /* -------------------------------------------------------------------------------------------------
@@ -377,8 +367,7 @@ export interface TraceDescriptionProps extends React.HTMLAttributes<HTMLSpanElem
   className?: string;
 }
 
-export const TraceDescription = React.forwardRef<HTMLSpanElement, TraceDescriptionProps>(
-  ({ children, duration, className, ...props }, ref) => {
+export const TraceDescription = ({ children, duration, className, ref, ...props }: TraceDescriptionProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     const formattedDuration = typeof duration === 'number' ? `${duration.toFixed(1)}s` : duration;
     const content =
       children ??
@@ -399,8 +388,7 @@ export const TraceDescription = React.forwardRef<HTMLSpanElement, TraceDescripti
         {content}
       </span>
     );
-  }
-);
+  };
 TraceDescription.displayName = 'Trace.Description';
 
 /* -------------------------------------------------------------------------------------------------
@@ -411,8 +399,7 @@ export interface TraceCollapsibleProps
   children?: React.ReactNode;
 }
 
-export const TraceCollapsible = React.forwardRef<HTMLDivElement, TraceCollapsibleProps>(
-  ({ open, defaultOpen = false, onOpenChange, disabled, children, className, ...props }, ref) => {
+export const TraceCollapsible = ({ open, defaultOpen = false, onOpenChange, disabled, children, className, ref, ...props }: TraceCollapsibleProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <BaseCollapsible.Root
         ref={ref}
@@ -427,8 +414,7 @@ export const TraceCollapsible = React.forwardRef<HTMLDivElement, TraceCollapsibl
         {children}
       </BaseCollapsible.Root>
     );
-  }
-);
+  };
 TraceCollapsible.displayName = 'Trace.Collapsible';
 
 export interface TraceCollapsibleTriggerProps
@@ -437,10 +423,7 @@ export interface TraceCollapsibleTriggerProps
   hideChevron?: boolean;
 }
 
-export const TraceCollapsibleTrigger = React.forwardRef<
-  HTMLButtonElement,
-  TraceCollapsibleTriggerProps
->(({ children, className, hideChevron = false, ...props }, ref) => {
+export const TraceCollapsibleTrigger = ({ children, className, hideChevron = false, ref, ...props }: TraceCollapsibleTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
   return (
     <BaseCollapsible.Trigger
       ref={ref}
@@ -467,7 +450,7 @@ export const TraceCollapsibleTrigger = React.forwardRef<
       )}
     </BaseCollapsible.Trigger>
   );
-});
+};
 TraceCollapsibleTrigger.displayName = 'Trace.CollapsibleTrigger';
 
 export interface TraceCollapsibleContentProps
@@ -479,10 +462,7 @@ export interface TraceCollapsibleContentProps
 
 const NESTED_TRACE_CONTEXT = { isNested: true } as const;
 
-export const TraceCollapsibleContent = React.forwardRef<
-  HTMLDivElement,
-  TraceCollapsibleContentProps
->(({ children, className, unstyled = false, variant = 'default', ...props }, ref) => {
+export const TraceCollapsibleContent = ({ children, className, unstyled = false, variant = 'default', ref, ...props }: TraceCollapsibleContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const isFlush = variant === 'flush';
   const isUnboxed = variant === 'unboxed';
 
@@ -514,7 +494,7 @@ export const TraceCollapsibleContent = React.forwardRef<
       </BaseCollapsible.Panel>
     </TraceContext.Provider>
   );
-});
+};
 TraceCollapsibleContent.displayName = 'Trace.CollapsibleContent';
 
 /* -------------------------------------------------------------------------------------------------
@@ -525,8 +505,7 @@ export interface TraceActionsProps extends React.HTMLAttributes<HTMLDivElement> 
   className?: string;
 }
 
-export const TraceActions = React.forwardRef<HTMLDivElement, TraceActionsProps>(
-  ({ children, className, ...props }, ref) => {
+export const TraceActions = ({ children, className, ref, ...props }: TraceActionsProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -537,8 +516,7 @@ export const TraceActions = React.forwardRef<HTMLDivElement, TraceActionsProps>(
         {children}
       </div>
     );
-  }
-);
+  };
 TraceActions.displayName = 'Trace.Actions';
 
 export interface TraceActionProps
@@ -549,8 +527,7 @@ export interface TraceActionProps
   className?: string;
 }
 
-export const TraceAction = React.forwardRef<HTMLButtonElement, TraceActionProps>(
-  ({ label, icon, children, onClick, disabled, className, ...props }, ref) => {
+export const TraceAction = ({ label, icon, children, onClick, disabled, className, ref, ...props }: TraceActionProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     return (
       <Button
         ref={ref}
@@ -575,8 +552,7 @@ export const TraceAction = React.forwardRef<HTMLButtonElement, TraceActionProps>
         {children ?? (icon ? <Icon name={icon} size="xs" aria-hidden="true" /> : null)}
       </Button>
     );
-  }
-);
+  };
 TraceAction.displayName = 'Trace.Action';
 
 /* -------------------------------------------------------------------------------------------------
@@ -586,8 +562,7 @@ export interface TraceSeparatorProps extends React.HTMLAttributes<HTMLDivElement
   className?: string;
 }
 
-export const TraceSeparator = React.forwardRef<HTMLDivElement, TraceSeparatorProps>(
-  ({ className, ...props }, ref) => (
+export const TraceSeparator = ({ className, ref, ...props }: TraceSeparatorProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       role="separator"
@@ -595,20 +570,17 @@ export const TraceSeparator = React.forwardRef<HTMLDivElement, TraceSeparatorPro
       className={cn('h-px w-full bg-outline-variant/40 my-1', className)}
       {...props}
     />
-  )
-);
+  );
 TraceSeparator.displayName = 'Trace.Separator';
 
-export const TraceHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const TraceHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="trace-header"
       className={cn('flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[44px] w-full', className)}
       {...props}
     />
-  )
-);
+  );
 TraceHeader.displayName = 'Trace.Header';
 export const TraceBody = TraceCollapsibleContent;
 

@@ -47,8 +47,7 @@ export interface AreaChartCardProps
   chartLabel?: string;
 }
 
-export const AreaChartCard = React.forwardRef<HTMLDivElement, AreaChartCardProps>(
-  (
+export const AreaChartCard = (
     {
       title,
       description,
@@ -68,9 +67,9 @@ export const AreaChartCard = React.forwardRef<HTMLDivElement, AreaChartCardProps
       chartLabel,
       contentClassName,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: AreaChartCardProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const prefersReducedMotion = usePrefersReducedMotion();
     const gradientIdPrefix = React.useId().replace(/:/g, '');
@@ -182,6 +181,5 @@ export const AreaChartCard = React.forwardRef<HTMLDivElement, AreaChartCardProps
         </ChartContainer>
       </ChartCard>
     );
-  }
-);
+  };
 AreaChartCard.displayName = 'AreaChartCard';

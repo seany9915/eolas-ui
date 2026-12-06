@@ -72,8 +72,7 @@ export interface ReasoningTriggerProps
   className?: string;
 }
 
-export const ReasoningTrigger = React.forwardRef<HTMLButtonElement, ReasoningTriggerProps>(
-  ({ children, className, ...props }, ref) => {
+export const ReasoningTrigger = ({ children, className, ref, ...props }: ReasoningTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const { computedStatus, displayTitle, formattedDuration } = useReasoning();
     const isRunning = computedStatus === 'running';
 
@@ -104,8 +103,7 @@ export const ReasoningTrigger = React.forwardRef<HTMLButtonElement, ReasoningTri
         )}
       </TraceCollapsibleTrigger>
     );
-  }
-);
+  };
 ReasoningTrigger.displayName = 'ReasoningTrigger';
 
 export interface ReasoningCopyButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'value'> {
@@ -113,8 +111,7 @@ export interface ReasoningCopyButtonProps extends Omit<React.ButtonHTMLAttribute
   className?: string;
 }
 
-export const ReasoningCopyButton = React.forwardRef<HTMLButtonElement, ReasoningCopyButtonProps>(
-  ({ value, className, onClick, ...props }, ref) => {
+export const ReasoningCopyButton = ({ value, className, onClick, ref, ...props }: ReasoningCopyButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const { copied, copy } = useCopyToClipboard();
 
     const handleCopy = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -138,8 +135,7 @@ export const ReasoningCopyButton = React.forwardRef<HTMLButtonElement, Reasoning
         <Icon name={copied ? 'check' : 'content_copy'} size="xs" aria-hidden="true" />
       </Button>
     );
-  }
-);
+  };
 ReasoningCopyButton.displayName = 'ReasoningCopyButton';
 
 /* -------------------------------------------------------------------------------------------------
@@ -150,8 +146,7 @@ export interface ReasoningContentProps extends React.HTMLAttributes<HTMLDivEleme
   className?: string;
 }
 
-export const ReasoningContent = React.forwardRef<HTMLDivElement, ReasoningContentProps>(
-  ({ children, className, ...props }, ref) => {
+export const ReasoningContent = ({ children, className, ref, ...props }: ReasoningContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <TraceCollapsibleContent ref={ref} variant="flush" className={className} {...props}>
         <div className="px-3.5 py-3">
@@ -161,8 +156,7 @@ export const ReasoningContent = React.forwardRef<HTMLDivElement, ReasoningConten
         </div>
       </TraceCollapsibleContent>
     );
-  }
-);
+  };
 ReasoningContent.displayName = 'ReasoningContent';
 
 /* -------------------------------------------------------------------------------------------------
@@ -181,8 +175,7 @@ export interface ReasoningProps extends Omit<React.HTMLAttributes<HTMLDivElement
   className?: string;
 }
 
-export const ReasoningRoot = React.forwardRef<HTMLDivElement, ReasoningProps>(
-  (
+export const ReasoningRoot = (
     {
       isStreaming = false,
       status,
@@ -194,9 +187,9 @@ export const ReasoningRoot = React.forwardRef<HTMLDivElement, ReasoningProps>(
       children,
       variant,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ReasoningProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'embedded');
@@ -271,20 +264,17 @@ export const ReasoningRoot = React.forwardRef<HTMLDivElement, ReasoningProps>(
         </div>
       </ReasoningContext.Provider>
     );
-  }
-);
+  };
 ReasoningRoot.displayName = 'Reasoning';
 
-export const ReasoningHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const ReasoningHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="reasoning-header"
       className={cn('flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[44px] w-full', className)}
       {...props}
     />
-  )
-);
+  );
 ReasoningHeader.displayName = 'ReasoningHeader';
 
 /* -------------------------------------------------------------------------------------------------

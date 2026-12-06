@@ -31,8 +31,7 @@ export interface ErrorShakeProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 
-export const ErrorShake = React.forwardRef<HTMLDivElement, ErrorShakeProps>(
-  (
+export const ErrorShake = (
     {
       shake,
       errorMessage,
@@ -42,12 +41,13 @@ export const ErrorShake = React.forwardRef<HTMLDivElement, ErrorShakeProps>(
       onRevert,
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: ErrorShakeProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
-    const [isShaking, setIsShaking] = React.useState(false);
+    const [isShaking, setIsShaking] = React.useState(Boolean(shake));
     const [hasActiveError, setHasActiveError] = React.useState(Boolean(shake));
+    const [prevShake, setPrevShake] = React.useState(shake);
     const shakeTargetRef = React.useRef<HTMLDivElement | null>(null);
     const onShakeEndRef = React.useRef(onShakeEnd);
     const onRevertRef = React.useRef(onRevert);
@@ -56,10 +56,19 @@ export const ErrorShake = React.forwardRef<HTMLDivElement, ErrorShakeProps>(
       onRevertRef.current = onRevert;
     });
 
-    React.useEffect(() => {
+    if (prevShake !== shake) {
+      setPrevShake(shake);
       if (!shake) {
         setHasActiveError(false);
         setIsShaking(false);
+      } else {
+        setIsShaking(true);
+        setHasActiveError(true);
+      }
+    }
+
+    React.useEffect(() => {
+      if (!shake) {
         return;
       }
 
@@ -70,9 +79,6 @@ export const ErrorShake = React.forwardRef<HTMLDivElement, ErrorShakeProps>(
         void el.offsetWidth;
         el.classList.add('animate-error-shake');
       }
-
-      setIsShaking(true);
-      setHasActiveError(true);
 
       const shakeTimer = setTimeout(() => {
         setIsShaking(false);
@@ -132,8 +138,7 @@ export const ErrorShake = React.forwardRef<HTMLDivElement, ErrorShakeProps>(
         </p>
       </div>
     );
-  }
-);
+  };
 
 ErrorShake.displayName = 'ErrorShake';
 

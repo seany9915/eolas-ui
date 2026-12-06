@@ -92,7 +92,7 @@ export interface ScrollAreaProps
   > & { [key: `data-${string}`]: string | number | boolean | undefined };
 }
 
-const ScrollAreaComponent = React.forwardRef<HTMLDivElement, ScrollAreaProps>(({
+const ScrollAreaComponent = ({
   children,
   maxHeight,
   orientation = 'vertical',
@@ -108,8 +108,9 @@ const ScrollAreaComponent = React.forwardRef<HTMLDivElement, ScrollAreaProps>(({
   viewportProps,
   contentProps,
   style,
+  ref,
   ...props
-}, ref) => {
+}: ScrollAreaProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const showVertical = orientation === 'vertical' || orientation === 'both';
   const showHorizontal = orientation === 'horizontal' || orientation === 'both';
 
@@ -222,21 +223,18 @@ const ScrollAreaComponent = React.forwardRef<HTMLDivElement, ScrollAreaProps>(({
       )}
     </BaseScrollArea.Root>
   );
-});
+};
 
 ScrollAreaComponent.displayName = 'ScrollArea';
 
-export const ScrollAreaRoot = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseScrollArea.Root>
->(({ className, ...props }, ref) => (
+export const ScrollAreaRoot = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseScrollArea.Root> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseScrollArea.Root
     ref={ref}
     data-slot="scroll-area"
     className={composeClassName(ROOT_BASE_CLASSES, className)}
     {...props}
   />
-));
+);
 ScrollAreaRoot.displayName = 'ScrollAreaRoot';
 
 export interface ScrollAreaViewportProps
@@ -245,8 +243,7 @@ export interface ScrollAreaViewportProps
   fadeOrientation?: ScrollAreaOrientation;
 }
 
-export const ScrollAreaViewport = React.forwardRef<HTMLDivElement, ScrollAreaViewportProps>(
-  ({ className, fade = false, fadeOrientation = 'vertical', ...props }, ref) => (
+export const ScrollAreaViewport = ({ className, fade = false, fadeOrientation = 'vertical', ref, ...props }: ScrollAreaViewportProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseScrollArea.Viewport
       ref={ref}
       data-slot="scroll-area-viewport"
@@ -256,8 +253,7 @@ export const ScrollAreaViewport = React.forwardRef<HTMLDivElement, ScrollAreaVie
       )}
       {...props}
     />
-  )
-);
+  );
 ScrollAreaViewport.displayName = 'ScrollAreaViewport';
 
 export interface ScrollAreaScrollbarProps
@@ -265,8 +261,7 @@ export interface ScrollAreaScrollbarProps
   visibility?: ScrollAreaScrollbarVisibility;
 }
 
-export const ScrollAreaScrollbar = React.forwardRef<HTMLDivElement, ScrollAreaScrollbarProps>(
-  ({ className, orientation = 'vertical', visibility = 'auto', ...props }, ref) => (
+export const ScrollAreaScrollbar = ({ className, orientation = 'vertical', visibility = 'auto', ref, ...props }: ScrollAreaScrollbarProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseScrollArea.Scrollbar
       ref={ref}
       data-slot="scroll-area-scrollbar"
@@ -281,42 +276,32 @@ export const ScrollAreaScrollbar = React.forwardRef<HTMLDivElement, ScrollAreaSc
       )}
       {...props}
     />
-  )
-);
+  );
 ScrollAreaScrollbar.displayName = 'ScrollAreaScrollbar';
 
-export const ScrollAreaThumb = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseScrollArea.Thumb>
->(({ className, ...props }, ref) => (
+export const ScrollAreaThumb = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseScrollArea.Thumb> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseScrollArea.Thumb
     ref={ref}
     data-slot="scroll-area-thumb"
     className={composeClassName(THUMB_BASE_CLASSES, className)}
     {...props}
   />
-));
+);
 ScrollAreaThumb.displayName = 'ScrollAreaThumb';
 
-export const ScrollAreaContent = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseScrollArea.Content>
->((props, ref) => (
+export const ScrollAreaContent = ({ ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseScrollArea.Content> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseScrollArea.Content ref={ref} data-slot="scroll-area-content" {...props} />
-));
+);
 ScrollAreaContent.displayName = 'ScrollAreaContent';
 
-export const ScrollAreaCorner = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseScrollArea.Corner>
->(({ className, ...props }, ref) => (
+export const ScrollAreaCorner = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseScrollArea.Corner> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseScrollArea.Corner
     ref={ref}
     data-slot="scroll-area-corner"
     className={composeClassName('bg-transparent', className)}
     {...props}
   />
-));
+);
 ScrollAreaCorner.displayName = 'ScrollAreaCorner';
 
 // Compound export mapping Base UI primitives

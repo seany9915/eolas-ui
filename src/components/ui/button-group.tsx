@@ -28,8 +28,7 @@ const ButtonGroupContext = React.createContext<{ orientation: 'horizontal' | 've
   orientation: 'horizontal',
 });
 
-export const ButtonGroupRoot = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
-  ({ className, orientation = 'horizontal', children, ...props }, ref) => {
+export const ButtonGroupRoot = ({ className, orientation = 'horizontal', children, ref, ...props }: ButtonGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const isHorizontal = orientation === 'horizontal';
     const { ref: groupRef } = useHorizontalScrollFade<HTMLDivElement>(ref, {
       disabled: !isHorizontal,
@@ -78,8 +77,7 @@ export const ButtonGroupRoot = React.forwardRef<HTMLDivElement, ButtonGroupProps
         </div>
       </ButtonGroupContext.Provider>
     );
-  }
-);
+  };
 ButtonGroupRoot.displayName = 'ButtonGroup';
 
 /* -------------------------------------------------------------------------------------------------
@@ -90,8 +88,7 @@ export interface ButtonGroupSeparatorProps
   orientation?: 'horizontal' | 'vertical';
 }
 
-export const ButtonGroupSeparator = React.forwardRef<HTMLDivElement, ButtonGroupSeparatorProps>(
-  ({ className, orientation: orientationProp, decorative = false, ...props }, ref) => {
+export const ButtonGroupSeparator = ({ className, orientation: orientationProp, decorative = false, ref, ...props }: ButtonGroupSeparatorProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const context = React.useContext(ButtonGroupContext);
     const resolvedOrientation =
       orientationProp ?? (context.orientation === 'horizontal' ? 'vertical' : 'horizontal');
@@ -112,8 +109,7 @@ export const ButtonGroupSeparator = React.forwardRef<HTMLDivElement, ButtonGroup
         {...props}
       />
     );
-  }
-);
+  };
 ButtonGroupSeparator.displayName = 'ButtonGroupSeparator';
 
 /* -------------------------------------------------------------------------------------------------
@@ -130,8 +126,7 @@ const textSizeClasses: Record<'sm' | 'md' | 'lg', string> = {
   lg: 'min-h-14 px-5 py-3 text-sm',
 };
 
-export const ButtonGroupText = React.forwardRef<HTMLDivElement, ButtonGroupTextProps>(
-  ({ className, size = 'md', render, children, ...props }, ref) =>
+export const ButtonGroupText = ({ className, size = 'md', render, children, ref, ...props }: ButtonGroupTextProps & { ref?: React.Ref<HTMLDivElement> }) =>
     useRender({
       render,
       ref,
@@ -146,8 +141,7 @@ export const ButtonGroupText = React.forwardRef<HTMLDivElement, ButtonGroupTextP
         children,
         ...props,
       },
-    })
-);
+    });
 ButtonGroupText.displayName = 'ButtonGroupText';
 
 /* -------------------------------------------------------------------------------------------------

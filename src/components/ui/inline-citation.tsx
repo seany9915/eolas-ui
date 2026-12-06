@@ -140,8 +140,7 @@ export interface InlineCitationTextProps extends React.HTMLAttributes<HTMLSpanEl
   className?: string;
 }
 
-const InlineCitationText = React.forwardRef<HTMLSpanElement, InlineCitationTextProps>(
-  ({ children, className, ...props }, ref) => {
+const InlineCitationText = ({ children, className, ref, ...props }: InlineCitationTextProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     return (
       <span
         ref={ref}
@@ -154,8 +153,7 @@ const InlineCitationText = React.forwardRef<HTMLSpanElement, InlineCitationTextP
         {children}
       </span>
     );
-  }
-);
+  };
 InlineCitationText.displayName = 'InlineCitationText';
 
 /* -------------------------------------------------------------------------------------------------
@@ -172,7 +170,7 @@ export interface InlineCitationCardTriggerProps<Payload = unknown>
   href?: string;
 }
 
-const InlineCitationCardTrigger = React.forwardRef(function InlineCitationCardTrigger<Payload = unknown>(
+function InlineCitationCardTrigger<Payload = unknown>(
   {
     children,
     index,
@@ -182,9 +180,9 @@ const InlineCitationCardTrigger = React.forwardRef(function InlineCitationCardTr
     closeDelay: propCloseDelay,
     className,
     render,
+    ref,
     ...props
-  }: InlineCitationCardTriggerProps<Payload>,
-  ref: React.ForwardedRef<HTMLElement>
+  }: InlineCitationCardTriggerProps<Payload> & { ref?: React.Ref<HTMLElement> }
 ) {
   const context = useInlineCitation();
   const isPopover = context?.mode === 'popover';
@@ -257,9 +255,7 @@ const InlineCitationCardTrigger = React.forwardRef(function InlineCitationCardTr
       {triggerContent}
     </BasePreviewCard.Trigger>
   );
-}) as (<Payload = unknown>(
-  props: InlineCitationCardTriggerProps<Payload> & React.RefAttributes<HTMLElement>
-) => React.JSX.Element) & { displayName?: string };
+}
 InlineCitationCardTrigger.displayName = 'InlineCitationCardTrigger';
 
 /* -------------------------------------------------------------------------------------------------
@@ -285,8 +281,7 @@ export interface InlineCitationCardProps
   hasArrow?: boolean;
 }
 
-const InlineCitationCard = React.forwardRef<HTMLDivElement, InlineCitationCardProps>(
-  (
+const InlineCitationCard = (
     {
       children,
       className,
@@ -305,9 +300,9 @@ const InlineCitationCard = React.forwardRef<HTMLDivElement, InlineCitationCardPr
       disableAnchorTracking,
       positionerClassName,
       hasArrow = false,
+      ref,
       ...props
-    },
-    ref
+    }: InlineCitationCardProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const isPopover = useInlineCitation()?.mode === 'popover';
     const positionerBaseClasses =
@@ -414,8 +409,7 @@ const InlineCitationCard = React.forwardRef<HTMLDivElement, InlineCitationCardPr
         </BasePreviewCard.Positioner>
       </BasePreviewCard.Portal>
     );
-  }
-);
+  };
 InlineCitationCard.displayName = 'InlineCitationCard';
 
 /* -------------------------------------------------------------------------------------------------
@@ -426,15 +420,13 @@ export interface InlineCitationCardBodyProps extends React.HTMLAttributes<HTMLDi
   className?: string;
 }
 
-const InlineCitationCardBody = React.forwardRef<HTMLDivElement, InlineCitationCardBodyProps>(
-  ({ children, className, ...props }, ref) => {
+const InlineCitationCardBody = ({ children, className, ref, ...props }: InlineCitationCardBodyProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div ref={ref} className={cn('flex flex-col gap-2.5 text-xs', className)} {...props}>
         {children}
       </div>
     );
-  }
-);
+  };
 InlineCitationCardBody.displayName = 'InlineCitationCardBody';
 
 /* -------------------------------------------------------------------------------------------------
@@ -447,8 +439,7 @@ export interface InlineCitationIconProps extends React.HTMLAttributes<HTMLSpanEl
   className?: string;
 }
 
-const InlineCitationIcon = React.forwardRef<HTMLSpanElement, InlineCitationIconProps>(
-  ({ name = 'menu_book', src, alt = '', className, ...props }, ref) => {
+const InlineCitationIcon = ({ name = 'menu_book', src, alt = '', className, ref, ...props }: InlineCitationIconProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     const safeSrc = sanitizeUrl(src);
     if (safeSrc) {
       return (
@@ -472,8 +463,7 @@ const InlineCitationIcon = React.forwardRef<HTMLSpanElement, InlineCitationIconP
         {...props}
       />
     );
-  }
-);
+  };
 InlineCitationIcon.displayName = 'InlineCitation.Icon';
 
 /* -------------------------------------------------------------------------------------------------
@@ -489,8 +479,7 @@ export interface InlineCitationSourceProps extends React.HTMLAttributes<HTMLDivE
   className?: string;
 }
 
-const InlineCitationSource = React.forwardRef<HTMLDivElement, InlineCitationSourceProps>(
-  ({ title, url, domain, authorOrDate, icon, favicon, className, ...props }, ref) => {
+const InlineCitationSource = ({ title, url, domain, authorOrDate, icon, favicon, className, ref, ...props }: InlineCitationSourceProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const safeUrl = sanitizeUrl(url);
     const safeFavicon = sanitizeUrl(favicon);
     const displayDomain =
@@ -540,8 +529,7 @@ const InlineCitationSource = React.forwardRef<HTMLDivElement, InlineCitationSour
         )}
       </div>
     );
-  }
-);
+  };
 InlineCitationSource.displayName = 'InlineCitationSource';
 
 /* -------------------------------------------------------------------------------------------------
@@ -552,8 +540,7 @@ export interface InlineCitationQuoteProps extends React.HTMLAttributes<HTMLQuote
   className?: string;
 }
 
-const InlineCitationQuote = React.forwardRef<HTMLQuoteElement, InlineCitationQuoteProps>(
-  ({ children, className, ...props }, ref) => {
+const InlineCitationQuote = ({ children, className, ref, ...props }: InlineCitationQuoteProps & { ref?: React.Ref<HTMLQuoteElement> }) => {
     return (
       <blockquote
         ref={ref}
@@ -566,8 +553,7 @@ const InlineCitationQuote = React.forwardRef<HTMLQuoteElement, InlineCitationQuo
         &ldquo;{children}&rdquo;
       </blockquote>
     );
-  }
-);
+  };
 InlineCitationQuote.displayName = 'InlineCitationQuote';
 
 /* -------------------------------------------------------------------------------------------------
@@ -577,15 +563,13 @@ export interface InlineCitationSkeletonProps extends React.HTMLAttributes<HTMLDi
   className?: string;
 }
 
-const InlineCitationSkeleton = React.forwardRef<HTMLDivElement, InlineCitationSkeletonProps>(
-  ({ className, ...props }, ref) => (
+const InlineCitationSkeleton = ({ className, ref, ...props }: InlineCitationSkeletonProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div ref={ref} className={cn('flex flex-col gap-2 p-1', className)} {...props}>
       <Skeleton className="h-4 w-3/4" />
       <Skeleton className="h-3 w-1/2" />
       <Skeleton className="h-10 w-full" />
     </div>
-  )
-);
+  );
 InlineCitationSkeleton.displayName = 'InlineCitationSkeleton';
 
 /* -------------------------------------------------------------------------------------------------
@@ -663,8 +647,7 @@ export interface InlineCitationBadgeProps {
   className?: string;
 }
 
-export const InlineCitationBadge = React.forwardRef<HTMLElement, InlineCitationBadgeProps>(
-  ({ index, source, sources, label, className }, ref) => {
+export const InlineCitationBadge = ({ index, source, sources, label, className, ref }: InlineCitationBadgeProps & { ref?: React.Ref<HTMLElement> }) => {
     const items = sources && sources.length > 0 ? sources : source ? [source] : [];
 
     if (items.length === 0) return null;
@@ -716,8 +699,7 @@ export const InlineCitationBadge = React.forwardRef<HTMLElement, InlineCitationB
         </InlineCitationCard>
       </InlineCitationRoot>
     );
-  }
-);
+  };
 InlineCitationBadge.displayName = 'InlineCitationBadge';
 
 /* -------------------------------------------------------------------------------------------------

@@ -65,8 +65,7 @@ function renderFallbackHighlightedString(
   return { nodes: parts, count: ranges.length };
 }
 
-export const TextHighlight = React.forwardRef<HTMLDivElement, TextHighlightProps>(
-  (
+export const TextHighlight = (
     {
       query,
       highlightName = 'search-results',
@@ -74,9 +73,9 @@ export const TextHighlight = React.forwardRef<HTMLDivElement, TextHighlightProps
       announceMatches = true,
       className,
       children,
+      ref: forwardedRef,
       ...props
-    },
-    forwardedRef
+    }: TextHighlightProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const [containerEl, setContainerEl] = React.useState<HTMLDivElement | null>(null);
 
@@ -118,8 +117,7 @@ export const TextHighlight = React.forwardRef<HTMLDivElement, TextHighlightProps
         {fallbackResult ? fallbackResult.nodes : children}
       </div>
     );
-  }
-);
+  };
 TextHighlight.displayName = 'TextHighlight';
 
 export { useTextHighlight };

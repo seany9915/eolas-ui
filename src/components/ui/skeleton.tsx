@@ -25,8 +25,7 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLElement> {
  * Complies with DESIGN.md line 566 (surface-container-high toned pulse, never generic gray).
  * Supports Base UI polymorphic composition via the `render` prop.
  */
-const SkeletonRoot = React.forwardRef<HTMLElement, SkeletonProps>(
-  ({ as: Component = 'div', render, className, ...props }, ref) => {
+const SkeletonRoot = ({ as: Component = 'div', render, className, ref, ...props }: SkeletonProps & { ref?: React.Ref<HTMLElement> }) => {
     return useRender({
       render,
       ref,
@@ -43,8 +42,7 @@ const SkeletonRoot = React.forwardRef<HTMLElement, SkeletonProps>(
         ...props,
       },
     });
-  }
-);
+  };
 
 SkeletonRoot.displayName = 'Skeleton';
 
@@ -69,8 +67,7 @@ export interface SkeletonRevealProps extends React.HTMLAttributes<HTMLDivElement
  * When loading completes, smoothly cross-fades the skeleton to content with a 2px
  * micro-blur to eliminate layout snap.
  */
-export const SkeletonReveal = React.forwardRef<HTMLDivElement, SkeletonRevealProps>(
-  (
+export const SkeletonReveal = (
     {
       loading,
       skeleton,
@@ -79,24 +76,23 @@ export const SkeletonReveal = React.forwardRef<HTMLDivElement, SkeletonRevealPro
       render,
       className,
       style,
+      ref,
       ...props
-    },
-    ref
+    }: SkeletonRevealProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
-    const prevLoadingRef = React.useRef(loading);
+    const [prevLoading, setPrevLoading] = React.useState(loading);
     const [isTransitioning, setIsTransitioning] = React.useState(false);
 
+    if (prevLoading !== loading) {
+      setPrevLoading(loading);
+      setIsTransitioning(!prefersReducedMotion());
+    }
+
     React.useEffect(() => {
-      if (prevLoadingRef.current === loading) return;
-      prevLoadingRef.current = loading;
-      if (prefersReducedMotion()) {
-        setIsTransitioning(false);
-        return;
-      }
-      setIsTransitioning(true);
+      if (!isTransitioning) return;
       const timer = window.setTimeout(() => setIsTransitioning(false), duration);
       return () => window.clearTimeout(timer);
-    }, [loading, duration]);
+    }, [isTransitioning, loading, duration]);
 
     const revealStyle: React.CSSProperties | undefined =
       duration !== 400 || style
@@ -155,8 +151,7 @@ export const SkeletonReveal = React.forwardRef<HTMLDivElement, SkeletonRevealPro
         ...props,
       },
     });
-  }
-);
+  };
 
 SkeletonReveal.displayName = 'SkeletonReveal';
 

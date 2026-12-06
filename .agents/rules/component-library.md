@@ -15,7 +15,7 @@ Standardizes on **Base UI** (`@base-ui/react`) across 3 strict one-way layers: `
 
 ## Primitive-Check-First Workflow (Mandatory)
 - **Button `colorRole` vs `variant`:** `Button` separates emphasis (`variant="filled" | "soft" | "outline" | "text"`) from palette role (`colorRole`); Emerald (`#00796B`) needs explicit `colorRole="secondary"`, while secondary exit actions ("Cancel", "Back") use `colorRole="neutral"`.
-- **Base UI primitives:** Accordion, Alert Dialog, Autocomplete, Avatar, Button, Checkbox, Checkbox Group, Collapsible, Combobox, Context Menu, Dialog, Drawer, Field, Fieldset, Form, Input, Menu, Menubar, Meter, Navigation Menu, Number Field, OTP Field, Popover, Preview Card, Progress, Radio, Scroll Area, Select, Separator, Slider, Switch, Tabs, Toast, Toggle, Toggle Group, Toolbar, Tooltip.
+- **Base UI primitives:** Accordion, Alert Dialog, Autocomplete, Avatar, Button, Checkbox, Checkbox Group, Collapsible, Combobox, Context Menu, Dialog, Drawer, Field, Fieldset, Form, Input, Menu, Menubar, Meter, Navigation Menu, Number Field, OTP Field, Popover, Preview Card, Progress, Radio (`RadioCard`, `RadioCardGroup`), Scroll Area, Select, Separator, Slider, Switch, Tabs, Toast, Toggle, Toggle Group, Toolbar, Tooltip.
 - **Custom `ui/` primitives:** Card, Badge, Chip, InlineAlert, Icon, ClinicianTip, ThinkingOrb, BotAvatar, Avatar.Button, Breadcrumb, Pagination, Empty, Resizable, Attachment, Trace, InputGroup, Confirmation, and motion primitives (`Skeleton`, `TextSwap`, `NotificationBadge`, `TextsReveal`, `NumberPopIn`, `SpinningCounter`, `ShimmerText`, `ErrorShake`, `SuccessCheck`).
 
 1. **Inventory** `src/components/ui/` and `src/components/blocks/` first.

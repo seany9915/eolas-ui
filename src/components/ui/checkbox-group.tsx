@@ -38,8 +38,7 @@ export interface CheckboxGroupProps
   children?: React.ReactNode;
 }
 
-const CheckboxGroupComponent = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
-  (
+const CheckboxGroupComponent = (
     {
       label,
       description,
@@ -53,9 +52,9 @@ const CheckboxGroupComponent = React.forwardRef<HTMLDivElement, CheckboxGroupPro
       disabled = false,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: CheckboxGroupProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const generatedId = React.useId();
     const labelId = label ? `${generatedId}-label` : undefined;
@@ -121,8 +120,7 @@ const CheckboxGroupComponent = React.forwardRef<HTMLDivElement, CheckboxGroupPro
         )}
       </BaseCheckboxGroup>
     );
-  }
-);
+  };
 CheckboxGroupComponent.displayName = 'CheckboxGroup';
 
 // Compound export mapping Base UI primitives

@@ -198,8 +198,7 @@ function buildColumnsFromParts(parts: Intl.NumberFormatPart[]): KeyedColumn[] {
   return [...intColumns, ...fracColumns];
 }
 
-export const SpinningCounter = React.forwardRef<HTMLSpanElement, SpinningCounterProps>(
-  (
+export const SpinningCounter = (
     {
       value,
       prefix = '',
@@ -214,9 +213,9 @@ export const SpinningCounter = React.forwardRef<HTMLSpanElement, SpinningCounter
       'aria-live': ariaLive,
       className,
       style,
+      ref,
       ...props
-    },
-    ref
+    }: SpinningCounterProps & { ref?: React.Ref<HTMLSpanElement> }
   ) => {
     const safeValue = Number.isFinite(value) ? value : 0;
 
@@ -279,8 +278,7 @@ export const SpinningCounter = React.forwardRef<HTMLSpanElement, SpinningCounter
         )}
       </span>
     );
-  }
-);
+  };
 
 SpinningCounter.displayName = 'SpinningCounter';
 

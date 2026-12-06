@@ -32,8 +32,7 @@ export interface DeferredViewProps extends React.HTMLAttributes<HTMLDivElement> 
   className?: string;
 }
 
-export const DeferredView = React.forwardRef<HTMLDivElement, DeferredViewProps>(
-  (
+export const DeferredView = (
     {
       mode = 'auto',
       estimatedHeight,
@@ -41,9 +40,9 @@ export const DeferredView = React.forwardRef<HTMLDivElement, DeferredViewProps>(
       children,
       className,
       style,
+      ref,
       ...props
-    },
-    ref
+    }: DeferredViewProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const intrinsicHeight = typeof estimatedHeight === 'number' ? `${estimatedHeight}px` : estimatedHeight;
     const intrinsicWidth = typeof estimatedWidth === 'number' ? `${estimatedWidth}px` : estimatedWidth;
@@ -72,8 +71,7 @@ export const DeferredView = React.forwardRef<HTMLDivElement, DeferredViewProps>(
         {children}
       </div>
     );
-  }
-);
+  };
 
 DeferredView.displayName = 'DeferredView';
 

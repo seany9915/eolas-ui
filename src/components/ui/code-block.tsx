@@ -52,8 +52,7 @@ export interface CodeBlockProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: CodeBlockVariant;
 }
 
-const CodeBlockRoot = React.forwardRef<HTMLDivElement, CodeBlockProps>(
-  ({ children, className, language, size = 'default', variant = 'default', ...props }, ref) => {
+const CodeBlockRoot = ({ children, className, language, size = 'default', variant = 'default', ref, ...props }: CodeBlockProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const contextValue = React.useMemo<CodeBlockContextValue>(
       () => ({ size, variant }),
       [size, variant]
@@ -82,8 +81,7 @@ const CodeBlockRoot = React.forwardRef<HTMLDivElement, CodeBlockProps>(
         </div>
       </CodeBlockContext.Provider>
     );
-  }
-);
+  };
 CodeBlockRoot.displayName = 'CodeBlock';
 
 /* -------------------------------------------------------------------------------------------------
@@ -94,8 +92,7 @@ export interface CodeBlockHeaderProps extends React.HTMLAttributes<HTMLDivElemen
   className?: string;
 }
 
-export const CodeBlockHeader = React.forwardRef<HTMLDivElement, CodeBlockHeaderProps>(
-  ({ children, className, ...props }, ref) => {
+export const CodeBlockHeader = ({ children, className, ref, ...props }: CodeBlockHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { size, variant } = React.useContext(CodeBlockContext);
 
     return (
@@ -115,8 +112,7 @@ export const CodeBlockHeader = React.forwardRef<HTMLDivElement, CodeBlockHeaderP
         {children}
       </div>
     );
-  }
-);
+  };
 CodeBlockHeader.displayName = 'CodeBlockHeader';
 
 /* -------------------------------------------------------------------------------------------------
@@ -127,8 +123,7 @@ export interface CodeBlockTitleProps extends React.HTMLAttributes<HTMLSpanElemen
   className?: string;
 }
 
-export const CodeBlockTitle = React.forwardRef<HTMLSpanElement, CodeBlockTitleProps>(
-  ({ children, className, ...props }, ref) => {
+export const CodeBlockTitle = ({ children, className, ref, ...props }: CodeBlockTitleProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     return (
       <span
         ref={ref}
@@ -139,8 +134,7 @@ export const CodeBlockTitle = React.forwardRef<HTMLSpanElement, CodeBlockTitlePr
         {children}
       </span>
     );
-  }
-);
+  };
 CodeBlockTitle.displayName = 'CodeBlockTitle';
 
 /* -------------------------------------------------------------------------------------------------
@@ -152,8 +146,7 @@ export interface CodeBlockActionsProps extends React.HTMLAttributes<HTMLDivEleme
   floating?: boolean;
 }
 
-export const CodeBlockActions = React.forwardRef<HTMLDivElement, CodeBlockActionsProps>(
-  ({ children, className, floating = false, ...props }, ref) => {
+export const CodeBlockActions = ({ children, className, floating = false, ref, ...props }: CodeBlockActionsProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -171,8 +164,7 @@ export const CodeBlockActions = React.forwardRef<HTMLDivElement, CodeBlockAction
         {children}
       </div>
     );
-  }
-);
+  };
 CodeBlockActions.displayName = 'CodeBlockActions';
 
 /* -------------------------------------------------------------------------------------------------
@@ -187,8 +179,7 @@ export interface CodeBlockCopyButtonProps
   children?: React.ReactNode;
 }
 
-export const CodeBlockCopyButton = React.forwardRef<HTMLButtonElement, CodeBlockCopyButtonProps>(
-  ({ value, label = 'Copy code', copiedLabel = 'Copied to clipboard', className, onClick, ...props }, ref) => {
+export const CodeBlockCopyButton = ({ value, label = 'Copy code', copiedLabel = 'Copied to clipboard', className, onClick, ref, ...props }: CodeBlockCopyButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const { copied, copy } = useCopyToClipboard();
 
     const handleCopy: NonNullable<CodeBlockCopyButtonProps['onClick']> = async (e) => {
@@ -221,8 +212,7 @@ export const CodeBlockCopyButton = React.forwardRef<HTMLButtonElement, CodeBlock
         </Button>
       </Tooltip>
     );
-  }
-);
+  };
 CodeBlockCopyButton.displayName = 'CodeBlockCopyButton';
 
 /* -------------------------------------------------------------------------------------------------
@@ -236,8 +226,7 @@ export interface CodeBlockContentProps extends React.HTMLAttributes<HTMLPreEleme
   startLine?: number;
 }
 
-export const CodeBlockContent = React.forwardRef<HTMLPreElement, CodeBlockContentProps>(
-  ({ children, className, wrap = false, lineNumbers = false, startLine = 1, ...props }, ref) => {
+export const CodeBlockContent = ({ children, className, wrap = false, lineNumbers = false, startLine = 1, ref, ...props }: CodeBlockContentProps & { ref?: React.Ref<HTMLPreElement> }) => {
     const { size, variant } = React.useContext(CodeBlockContext);
 
     const renderedChildren = React.useMemo(() => {
@@ -287,8 +276,7 @@ export const CodeBlockContent = React.forwardRef<HTMLPreElement, CodeBlockConten
         </pre>
       </ScrollArea>
     );
-  }
-);
+  };
 CodeBlockContent.displayName = 'CodeBlockContent';
 
 /* -------------------------------------------------------------------------------------------------
@@ -301,8 +289,7 @@ export interface CodeBlockLineProps extends React.HTMLAttributes<HTMLDivElement>
   className?: string;
 }
 
-export const CodeBlockLine = React.forwardRef<HTMLDivElement, CodeBlockLineProps>(
-  ({ lineNumber, variant, children, className, ...props }, ref) => {
+export const CodeBlockLine = ({ lineNumber, variant, children, className, ref, ...props }: CodeBlockLineProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -329,8 +316,7 @@ export const CodeBlockLine = React.forwardRef<HTMLDivElement, CodeBlockLineProps
         <span className="flex-1 min-w-0">{children}</span>
       </div>
     );
-  }
-);
+  };
 CodeBlockLine.displayName = 'CodeBlockLine';
 
 /* -------------------------------------------------------------------------------------------------
@@ -341,8 +327,7 @@ export interface CodeBlockFooterProps extends React.HTMLAttributes<HTMLDivElemen
   className?: string;
 }
 
-export const CodeBlockFooter = React.forwardRef<HTMLDivElement, CodeBlockFooterProps>(
-  ({ children, className, ...props }, ref) => {
+export const CodeBlockFooter = ({ children, className, ref, ...props }: CodeBlockFooterProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { size, variant } = React.useContext(CodeBlockContext);
 
     return (
@@ -362,8 +347,7 @@ export const CodeBlockFooter = React.forwardRef<HTMLDivElement, CodeBlockFooterP
         {children}
       </div>
     );
-  }
-);
+  };
 CodeBlockFooter.displayName = 'CodeBlockFooter';
 
 /* -------------------------------------------------------------------------------------------------

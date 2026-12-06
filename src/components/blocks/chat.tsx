@@ -68,8 +68,7 @@ export interface ChatHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-export const ChatHeader = React.forwardRef<HTMLDivElement, ChatHeaderProps>(
-  ({ title, titleAs = 'h3', subtitle, actions, children, className, ...props }, ref) => {
+export const ChatHeader = ({ title, titleAs = 'h3', subtitle, actions, children, className, ref, ...props }: ChatHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const TitleTag = titleAs;
     return (
       <div
@@ -92,8 +91,7 @@ export const ChatHeader = React.forwardRef<HTMLDivElement, ChatHeaderProps>(
         )}
       </div>
     );
-  }
-);
+  };
 ChatHeader.displayName = 'ChatHeader';
 
 /* -------------------------------------------------------------------------------------------------
@@ -104,8 +102,7 @@ export interface ChatMessagesProps extends React.HTMLAttributes<HTMLDivElement> 
   showScrollButton?: boolean;
 }
 
-export const ChatMessages = React.forwardRef<HTMLDivElement, ChatMessagesProps>(
-  ({ children, showScrollButton = true, className, ...props }, ref) => {
+export const ChatMessages = ({ children, showScrollButton = true, className, ref, ...props }: ChatMessagesProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <MessageScroller variant="default" className="flex-1 min-h-0">
         <MessageScrollerViewport
@@ -120,8 +117,7 @@ export const ChatMessages = React.forwardRef<HTMLDivElement, ChatMessagesProps>(
         {showScrollButton && <MessageScrollerButton />}
       </MessageScroller>
     );
-  }
-);
+  };
 ChatMessages.displayName = 'ChatMessages';
 
 /* -------------------------------------------------------------------------------------------------
@@ -131,8 +127,7 @@ export interface ChatFooterProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
 }
 
-export const ChatFooter = React.forwardRef<HTMLDivElement, ChatFooterProps>(
-  ({ children, className, ...props }, ref) => {
+export const ChatFooter = ({ children, className, ref, ...props }: ChatFooterProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -146,8 +141,7 @@ export const ChatFooter = React.forwardRef<HTMLDivElement, ChatFooterProps>(
         <div className="pb-safe">{children}</div>
       </div>
     );
-  }
-);
+  };
 ChatFooter.displayName = 'ChatFooter';
 
 /* -------------------------------------------------------------------------------------------------
@@ -163,8 +157,7 @@ export interface ChatStatusProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
 }
 
-export const ChatStatus = React.forwardRef<HTMLDivElement, ChatStatusProps>(
-  (
+export const ChatStatus = (
     {
       status,
       isStreaming = false,
@@ -172,9 +165,9 @@ export const ChatStatus = React.forwardRef<HTMLDivElement, ChatStatusProps>(
       live = true,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ChatStatusProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     if (!status && !children && !isStreaming) return null;
     return (
@@ -201,12 +194,10 @@ export const ChatStatus = React.forwardRef<HTMLDivElement, ChatStatusProps>(
         )}
       </div>
     );
-  }
-);
+  };
 ChatStatus.displayName = 'ChatStatus';
 
-export const ChatScrollAnchor = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const ChatScrollAnchor = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="chat-scroll-anchor"
@@ -214,8 +205,7 @@ export const ChatScrollAnchor = React.forwardRef<HTMLDivElement, React.HTMLAttri
       aria-hidden="true"
       {...props}
     />
-  )
-);
+  );
 ChatScrollAnchor.displayName = 'ChatScrollAnchor';
 
 /* -------------------------------------------------------------------------------------------------
@@ -274,8 +264,7 @@ const variantStyles: Record<NonNullable<ChatProps['variant']>, string> = {
   unboxed: 'rounded-none border-0 bg-transparent',
 };
 
-const ChatRoot = React.forwardRef<HTMLDivElement, ChatProps>(
-  (
+const ChatRoot = (
     {
       children,
       variant = 'card',
@@ -319,9 +308,9 @@ const ChatRoot = React.forwardRef<HTMLDivElement, ChatProps>(
       stopLabel,
       autoScroll = true,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ChatProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const [internalValue, setInternalValue] = React.useState('');
 
@@ -542,8 +531,7 @@ const ChatRoot = React.forwardRef<HTMLDivElement, ChatProps>(
         </div>
       </MessageScrollerProvider>
     );
-  }
-);
+  };
 ChatRoot.displayName = 'Chat';
 
 /* -------------------------------------------------------------------------------------------------

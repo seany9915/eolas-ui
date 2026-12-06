@@ -64,8 +64,7 @@ export interface ChainOfThoughtStepProps extends React.HTMLAttributes<HTMLDivEle
   className?: string;
 }
 
-export const ChainOfThoughtStep = React.forwardRef<HTMLDivElement, ChainOfThoughtStepProps>(
-  ({ title, description, status = 'complete', icon, duration, wrap = false, children, className, ...props }, ref) => {
+export const ChainOfThoughtStep = ({ title, description, status = 'complete', icon, duration, wrap = false, children, className, ref, ...props }: ChainOfThoughtStepProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const formattedDuration =
       typeof duration === 'number' ? `${duration.toFixed(1)}s` : duration;
 
@@ -130,8 +129,7 @@ export const ChainOfThoughtStep = React.forwardRef<HTMLDivElement, ChainOfThough
         {renderStepContent()}
       </TraceLine>
     );
-  }
-);
+  };
 ChainOfThoughtStep.displayName = 'ChainOfThoughtStep';
 
 /* -------------------------------------------------------------------------------------------------
@@ -147,8 +145,7 @@ export interface ChainOfThoughtHeaderProps
   className?: string;
 }
 
-export const ChainOfThoughtHeader = React.forwardRef<HTMLButtonElement, ChainOfThoughtHeaderProps>(
-  (
+export const ChainOfThoughtHeader = (
     {
       title = 'Reasoning steps',
       stepCount,
@@ -156,9 +153,9 @@ export const ChainOfThoughtHeader = React.forwardRef<HTMLButtonElement, ChainOfT
       badgeLabel,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ChainOfThoughtHeaderProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const { isStreaming } = useChainOfThought();
     const status = propStatus ?? (isStreaming ? 'running' : 'complete');
@@ -187,8 +184,7 @@ export const ChainOfThoughtHeader = React.forwardRef<HTMLButtonElement, ChainOfT
         )}
       </TraceCollapsibleTrigger>
     );
-  }
-);
+  };
 ChainOfThoughtHeader.displayName = 'ChainOfThoughtHeader';
 
 export const ChainOfThoughtTrigger = ChainOfThoughtHeader;
@@ -201,15 +197,13 @@ export interface ChainOfThoughtContentProps extends React.HTMLAttributes<HTMLDiv
   className?: string;
 }
 
-export const ChainOfThoughtContent = React.forwardRef<HTMLDivElement, ChainOfThoughtContentProps>(
-  ({ children, className, ...props }, ref) => {
+export const ChainOfThoughtContent = ({ children, className, ref, ...props }: ChainOfThoughtContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <TraceCollapsibleContent ref={ref} variant="flush" className={className} {...props}>
         <div className="divide-y divide-outline-variant/30">{children}</div>
       </TraceCollapsibleContent>
     );
-  }
-);
+  };
 ChainOfThoughtContent.displayName = 'ChainOfThoughtContent';
 
 /* -------------------------------------------------------------------------------------------------
@@ -225,8 +219,7 @@ export interface ChainOfThoughtProps extends React.HTMLAttributes<HTMLDivElement
   className?: string;
 }
 
-export const ChainOfThoughtRoot = React.forwardRef<HTMLDivElement, ChainOfThoughtProps>(
-  (
+export const ChainOfThoughtRoot = (
     {
       defaultOpen,
       open,
@@ -235,9 +228,9 @@ export const ChainOfThoughtRoot = React.forwardRef<HTMLDivElement, ChainOfThough
       variant,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ChainOfThoughtProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'embedded');
@@ -263,8 +256,7 @@ export const ChainOfThoughtRoot = React.forwardRef<HTMLDivElement, ChainOfThough
         </div>
       </ChainOfThoughtContext.Provider>
     );
-  }
-);
+  };
 ChainOfThoughtRoot.displayName = 'ChainOfThought';
 
 /* -------------------------------------------------------------------------------------------------

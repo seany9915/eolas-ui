@@ -55,8 +55,7 @@ export interface ChartCardProps
   children?: React.ReactNode;
 }
 
-export const ChartCard = React.forwardRef<HTMLDivElement, ChartCardProps>(
-  (
+export const ChartCard = (
     {
       title,
       titleBadge,
@@ -77,9 +76,9 @@ export const ChartCard = React.forwardRef<HTMLDivElement, ChartCardProps>(
       skeletonShape = 'rect',
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: ChartCardProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const hasFooter = Boolean(trend || footer);
 
@@ -184,8 +183,7 @@ export const ChartCard = React.forwardRef<HTMLDivElement, ChartCardProps>(
         ) : null}
       </Card>
     );
-  }
-);
+  };
 
 ChartCard.displayName = 'ChartCard';
 

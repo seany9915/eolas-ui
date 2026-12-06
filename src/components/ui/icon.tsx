@@ -214,7 +214,7 @@ const sizeOpsz: Record<IconSize, number> = {
   inline: 20,
 };
 
-const BaseIcon = React.forwardRef<HTMLSpanElement, IconProps>(({
+const BaseIcon = ({
   name,
   size = 'lg',
   filled = false,
@@ -223,8 +223,9 @@ const BaseIcon = React.forwardRef<HTMLSpanElement, IconProps>(({
   className,
   style,
   role,
+  ref,
   ...props
-}, ref) => {
+}: IconProps & { ref?: React.Ref<HTMLSpanElement> }) => {
   const hasAriaLabel = Boolean(props['aria-label']);
   const isDecorative = !srLabel && !hasAriaLabel;
   const glyphStyle: React.CSSProperties = {
@@ -288,7 +289,7 @@ const BaseIcon = React.forwardRef<HTMLSpanElement, IconProps>(({
       {name}
     </span>
   );
-});
+};
 
 BaseIcon.displayName = 'Icon';
 
@@ -310,7 +311,7 @@ export interface ToggleIconProps extends Omit<React.HTMLAttributes<HTMLSpanEleme
  * ToggleIcon seamlessly morphs between two icon states (e.g. copy -> check, mute -> unmute)
  * using an aligned single-cell grid, avoiding layout shift and providing a calibrated cross-fade.
  */
-export const ToggleIcon = React.forwardRef<HTMLSpanElement, ToggleIconProps>(({
+export const ToggleIcon = ({
   active,
   onName,
   offName,
@@ -322,8 +323,9 @@ export const ToggleIcon = React.forwardRef<HTMLSpanElement, ToggleIconProps>(({
   directional = false,
   className,
   role,
+  ref,
   ...props
-}, ref) => {
+}: ToggleIconProps & { ref?: React.Ref<HTMLSpanElement> }) => {
   const hasAriaLabel = Boolean(props['aria-label']);
   const activeLabel = srLabel ?? (active ? onLabel : offLabel);
   const isDecorative = !activeLabel && !hasAriaLabel;
@@ -366,7 +368,7 @@ export const ToggleIcon = React.forwardRef<HTMLSpanElement, ToggleIconProps>(({
       {activeLabel && <span className="sr-only">{activeLabel}</span>}
     </span>
   );
-});
+};
 
 ToggleIcon.displayName = 'ToggleIcon';
 
@@ -383,7 +385,7 @@ export interface CrossFadeIconProps extends Omit<React.HTMLAttributes<HTMLSpanEl
  * CrossFadeIcon smoothly transitions whenever the icon name changes dynamically,
  * fading out the previous symbol while scaling in the new symbol.
  */
-export const CrossFadeIcon = React.forwardRef<HTMLSpanElement, CrossFadeIconProps>(({
+export const CrossFadeIcon = ({
   name,
   size = 'lg',
   filled = false,
@@ -391,8 +393,9 @@ export const CrossFadeIcon = React.forwardRef<HTMLSpanElement, CrossFadeIconProp
   srLabel,
   className,
   role,
+  ref,
   ...props
-}, ref) => {
+}: CrossFadeIconProps & { ref?: React.Ref<HTMLSpanElement> }) => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [currentName, setCurrentName] = React.useState(name);
   const [prevName, setPrevName] = React.useState<string | null>(null);
@@ -467,7 +470,7 @@ export const CrossFadeIcon = React.forwardRef<HTMLSpanElement, CrossFadeIconProp
       {srLabel && <span className="sr-only">{srLabel}</span>}
     </span>
   );
-});
+};
 
 CrossFadeIcon.displayName = 'CrossFadeIcon';
 

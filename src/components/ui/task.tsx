@@ -49,8 +49,7 @@ export interface TaskItemProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-export const TaskItem = React.forwardRef<HTMLDivElement, TaskItemProps>(
-  ({ title, description, status = 'complete', icon, duration, href, children, className, ...props }, ref) => {
+export const TaskItem = ({ title, description, status = 'complete', icon, duration, href, children, className, ref, ...props }: TaskItemProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const safeHref = sanitizeUrl(href);
     const formattedDuration =
       typeof duration === 'number' ? `${duration.toFixed(1)}s` : duration;
@@ -129,8 +128,7 @@ export const TaskItem = React.forwardRef<HTMLDivElement, TaskItemProps>(
     }
 
     return itemLine;
-  }
-);
+  };
 TaskItem.displayName = 'TaskItem';
 
 /* -------------------------------------------------------------------------------------------------
@@ -146,8 +144,7 @@ export interface TaskTriggerProps
   className?: string;
 }
 
-export const TaskTrigger = React.forwardRef<HTMLButtonElement, TaskTriggerProps>(
-  (
+export const TaskTrigger = (
     {
       title = 'Agent task in progress',
       status = 'complete',
@@ -155,9 +152,9 @@ export const TaskTrigger = React.forwardRef<HTMLButtonElement, TaskTriggerProps>
       icon,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: TaskTriggerProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const formattedDuration =
       typeof duration === 'number' ? `${duration.toFixed(1)}s` : duration;
@@ -182,8 +179,7 @@ export const TaskTrigger = React.forwardRef<HTMLButtonElement, TaskTriggerProps>
         )}
       </TraceCollapsibleTrigger>
     );
-  }
-);
+  };
 TaskTrigger.displayName = 'TaskTrigger';
 
 /* -------------------------------------------------------------------------------------------------
@@ -194,15 +190,13 @@ export interface TaskContentProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-export const TaskContent = React.forwardRef<HTMLDivElement, TaskContentProps>(
-  ({ children, className, ...props }, ref) => {
+export const TaskContent = ({ children, className, ref, ...props }: TaskContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <TraceCollapsibleContent ref={ref} variant="flush" className={className} {...props}>
         <div className="divide-y divide-outline-variant/30">{children}</div>
       </TraceCollapsibleContent>
     );
-  }
-);
+  };
 TaskContent.displayName = 'TaskContent';
 
 /* -------------------------------------------------------------------------------------------------
@@ -217,8 +211,7 @@ export interface TaskProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-export const TaskRoot = React.forwardRef<HTMLDivElement, TaskProps>(
-  (
+export const TaskRoot = (
     {
       defaultOpen = true,
       open,
@@ -226,9 +219,9 @@ export const TaskRoot = React.forwardRef<HTMLDivElement, TaskProps>(
       variant,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: TaskProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'embedded');
@@ -246,20 +239,17 @@ export const TaskRoot = React.forwardRef<HTMLDivElement, TaskProps>(
         </Trace>
       </div>
     );
-  }
-);
+  };
 TaskRoot.displayName = 'Task';
 
-export const TaskHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const TaskHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="task-header"
       className={cn('flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[44px] w-full', className)}
       {...props}
     />
-  )
-);
+  );
 TaskHeader.displayName = 'TaskHeader';
 export const TaskTitle = TraceTitle;
 export const TaskDescription = TraceDescription;

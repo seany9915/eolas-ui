@@ -53,8 +53,7 @@ const NativeViewTransition = React.ViewTransition;
  * preserving block/flex/grid layout semantics (no forced `inline-block`) and
  * full backward compatibility with imperative `document.startViewTransition`.
  */
-export const ViewTransition = React.forwardRef<HTMLDivElement, ViewTransitionProps>(
-  (
+export const ViewTransition = (
     {
       name,
       defaultTransition,
@@ -69,9 +68,9 @@ export const ViewTransition = React.forwardRef<HTMLDivElement, ViewTransitionPro
       className,
       style,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: ViewTransitionProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     // Only apply CSS viewTransitionName directly when React 19 <ViewTransition> is unavailable;
     // otherwise React 19 manages view-transition-name on the child DOM node automatically.
@@ -116,8 +115,7 @@ export const ViewTransition = React.forwardRef<HTMLDivElement, ViewTransitionPro
     }
 
     return wrapped;
-  }
-);
+  };
 ViewTransition.displayName = 'ViewTransition';
 
 export interface ViewTransitionTriggerProps
@@ -133,8 +131,7 @@ export interface ViewTransitionTriggerProps
 /**
  * Interactive button executing updates inside a View Transition.
  */
-export const ViewTransitionTrigger = React.forwardRef<HTMLButtonElement, ViewTransitionTriggerProps>(
-  (
+export const ViewTransitionTrigger = (
     {
       onTransition,
       transitionOptions,
@@ -145,9 +142,9 @@ export const ViewTransitionTrigger = React.forwardRef<HTMLButtonElement, ViewTra
       nativeButton,
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: ViewTransitionTriggerProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const { startTransition, isTransitioning } = useViewTransition();
     const resolvedNativeButton = resolveNativeButton(render, nativeButton);
@@ -180,8 +177,7 @@ export const ViewTransitionTrigger = React.forwardRef<HTMLButtonElement, ViewTra
         {children}
       </BaseButton>
     );
-  }
-);
+  };
 ViewTransitionTrigger.displayName = 'ViewTransitionTrigger';
 
 export { useViewTransition, startScopedViewTransition };

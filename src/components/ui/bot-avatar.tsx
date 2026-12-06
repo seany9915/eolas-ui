@@ -67,8 +67,7 @@ export interface BotAvatarProps extends React.HTMLAttributes<HTMLDivElement> {
  * - "Calm" mode to prevent jarring playful motion during acute or distressing moments.
  * - Automatic compliance with prefers-reduced-motion.
  */
-export const BotAvatar = React.forwardRef<HTMLDivElement, BotAvatarProps>(
-  (
+export const BotAvatar = (
     {
       type = 'clover',
       state = 'default',
@@ -86,9 +85,9 @@ export const BotAvatar = React.forwardRef<HTMLDivElement, BotAvatarProps>(
       className,
       'aria-label': ariaLabelProp,
       role: roleProp,
+      ref,
       ...props
-    },
-    ref
+    }: BotAvatarProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const prefersReducedMotion = usePrefersReducedMotion();
     const isPaused = prefersReducedMotion || explicitPaused === true;
@@ -141,7 +140,6 @@ export const BotAvatar = React.forwardRef<HTMLDivElement, BotAvatarProps>(
         )}
       </div>
     );
-  }
-);
+  };
 
 BotAvatar.displayName = 'BotAvatar';

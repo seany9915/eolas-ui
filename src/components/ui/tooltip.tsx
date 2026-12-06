@@ -70,8 +70,7 @@ export interface TooltipProps<Payload = unknown> {
 export interface TooltipArrowProps
   extends React.ComponentPropsWithoutRef<typeof BaseTooltip.Arrow> {}
 
-export const TooltipArrow = React.forwardRef<HTMLDivElement, TooltipArrowProps>(
-  ({ className, children, ...props }, ref) => (
+export const TooltipArrow = ({ className, children, ref, ...props }: TooltipArrowProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseTooltip.Arrow
       ref={ref}
       data-slot="tooltip-arrow"
@@ -96,14 +95,10 @@ export const TooltipArrow = React.forwardRef<HTMLDivElement, TooltipArrowProps>(
         </svg>
       )}
     </BaseTooltip.Arrow>
-  )
-);
+  );
 TooltipArrow.displayName = 'TooltipArrow';
 
-export const TooltipPositioner = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseTooltip.Positioner>
->(({ className, side = 'top', align = 'center', sideOffset = 6, collisionPadding = 8, ...props }, ref) => (
+export const TooltipPositioner = ({ className, side = 'top', align = 'center', sideOffset = 6, collisionPadding = 8, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseTooltip.Positioner> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseTooltip.Positioner
     ref={ref}
     data-slot="tooltip-positioner"
@@ -117,13 +112,10 @@ export const TooltipPositioner = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 TooltipPositioner.displayName = 'TooltipPositioner';
 
-export const TooltipPopup = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseTooltip.Popup>
->(({ className, ...props }, ref) => (
+export const TooltipPopup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseTooltip.Popup> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseTooltip.Popup
     ref={ref}
     data-slot="tooltip-content"
@@ -134,10 +126,10 @@ export const TooltipPopup = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 TooltipPopup.displayName = 'TooltipPopup';
 
-function TooltipComponentInner<Payload = unknown>(
+export function TooltipComponent<Payload = unknown>(
   {
     content,
     children,
@@ -171,8 +163,8 @@ function TooltipComponentInner<Payload = unknown>(
     container,
     keepMounted,
     className,
-  }: TooltipProps<Payload>,
-  ref: React.ForwardedRef<HTMLDivElement>
+    ref,
+  }: TooltipProps<Payload> & { ref?: React.Ref<HTMLDivElement> }
 ): React.JSX.Element {
   const contextValue = React.useMemo<TooltipContextValue>(
     () => ({ delay, closeDelay, closeOnClick }),
@@ -253,15 +245,10 @@ function TooltipComponentInner<Payload = unknown>(
   );
 }
 
-export const TooltipComponent = React.forwardRef(TooltipComponentInner) as (<Payload = unknown>(
-  props: TooltipProps<Payload> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
-
 export type TooltipTriggerProps<Payload = unknown> = BaseTooltip.Trigger.Props<Payload>;
 
-export const TooltipTrigger = React.forwardRef(function TooltipTrigger<Payload = unknown>(
-  { className, children, delay, closeDelay, closeOnClick, render, ...props }: TooltipTriggerProps<Payload>,
-  ref: React.ForwardedRef<HTMLButtonElement>
+export function TooltipTrigger<Payload = unknown>(
+  { className, children, delay, closeDelay, closeOnClick, render, ref, ...props }: TooltipTriggerProps<Payload> & { ref?: React.Ref<HTMLButtonElement> }
 ) {
   const context = React.useContext(TooltipContext);
   const resolvedDelay = delay ?? context.delay;
@@ -289,9 +276,7 @@ export const TooltipTrigger = React.forwardRef(function TooltipTrigger<Payload =
       {children}
     </BaseTooltip.Trigger>
   );
-}) as (<Payload = unknown>(
-  props: TooltipTriggerProps<Payload> & React.RefAttributes<HTMLButtonElement>
-) => React.JSX.Element) & { displayName?: string };
+}
 TooltipTrigger.displayName = 'TooltipTrigger';
 
 export interface TooltipContentProps
@@ -314,8 +299,7 @@ export interface TooltipContentProps
   keepMounted?: boolean;
 }
 
-export const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentProps>(
-  (
+export const TooltipContent = (
     {
       className,
       children,
@@ -335,9 +319,9 @@ export const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentPro
       portal = true,
       container,
       keepMounted,
+      ref,
       ...props
-    },
-    ref
+    }: TooltipContentProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const hasExplicitArrow = React.Children.toArray(children).some(
       (child) =>
@@ -376,21 +360,17 @@ export const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentPro
         {content}
       </BaseTooltip.Portal>
     );
-  }
-);
+  };
 TooltipContent.displayName = 'TooltipContent';
 
-export const TooltipViewport = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseTooltip.Viewport>
->(({ className, ...props }, ref) => (
+export const TooltipViewport = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseTooltip.Viewport> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseTooltip.Viewport
     ref={ref}
     data-slot="tooltip-viewport"
     className={composeClassName('relative size-full overflow-hidden rounded-[inherit]', className)}
     {...props}
   />
-));
+);
 TooltipViewport.displayName = 'TooltipViewport';
 
 // Compound export mapping Base UI primitives

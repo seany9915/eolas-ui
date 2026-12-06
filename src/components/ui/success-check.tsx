@@ -42,8 +42,7 @@ const EXPECTED_ANIMATIONS = new Set([
   't-check-draw',
 ]);
 
-export const SuccessCheck = React.forwardRef<HTMLDivElement, SuccessCheckProps>(
-  (
+export const SuccessCheck = (
     {
       size = 'md',
       trigger = true,
@@ -51,9 +50,9 @@ export const SuccessCheck = React.forwardRef<HTMLDivElement, SuccessCheckProps>(
       onAnimationEnd,
       className,
       style,
+      ref,
       ...props
-    },
-    ref
+    }: SuccessCheckProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const dimension = typeof size === 'number' ? size : SIZE_MAP[size] ?? 40;
     const strokeWidth = dimension <= 24 ? 2.5 : dimension <= 40 ? 3 : 3.5;
@@ -148,8 +147,7 @@ export const SuccessCheck = React.forwardRef<HTMLDivElement, SuccessCheckProps>(
         </svg>
       </div>
     );
-  }
-);
+  };
 
 SuccessCheck.displayName = 'SuccessCheck';
 

@@ -35,8 +35,7 @@ export interface EmptyProps extends React.HTMLAttributes<HTMLDivElement> {
   action?: React.ReactNode;
 }
 
-export const EmptyComponent = React.forwardRef<HTMLDivElement, EmptyProps>(
-  (
+export const EmptyComponent = (
     {
       className,
       variant = 'default',
@@ -47,9 +46,9 @@ export const EmptyComponent = React.forwardRef<HTMLDivElement, EmptyProps>(
       description,
       action,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: EmptyProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const isFlush = variant === 'flush' || variant === 'unboxed';
     const isDashed = variant === 'dashed';
@@ -93,8 +92,7 @@ export const EmptyComponent = React.forwardRef<HTMLDivElement, EmptyProps>(
         </div>
       </div>
     );
-  }
-);
+  };
 EmptyComponent.displayName = 'Empty';
 
 /* -------------------------------------------------------------------------------------------------
@@ -102,8 +100,7 @@ EmptyComponent.displayName = 'Empty';
  * -----------------------------------------------------------------------------------------------*/
 export interface EmptyHeaderProps extends React.HTMLAttributes<HTMLDivElement> {}
 
-export const EmptyHeader = React.forwardRef<HTMLDivElement, EmptyHeaderProps>(
-  ({ className, ...props }, ref) => {
+export const EmptyHeader = ({ className, ref, ...props }: EmptyHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -112,8 +109,7 @@ export const EmptyHeader = React.forwardRef<HTMLDivElement, EmptyHeaderProps>(
         {...props}
       />
     );
-  }
-);
+  };
 EmptyHeader.displayName = 'EmptyHeader';
 
 /* -------------------------------------------------------------------------------------------------
@@ -123,8 +119,7 @@ export interface EmptyMediaProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'icon';
 }
 
-export const EmptyMedia = React.forwardRef<HTMLDivElement, EmptyMediaProps>(
-  ({ className, variant = 'default', ...props }, ref) => {
+export const EmptyMedia = ({ className, variant = 'default', ref, ...props }: EmptyMediaProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -138,8 +133,7 @@ export const EmptyMedia = React.forwardRef<HTMLDivElement, EmptyMediaProps>(
         {...props}
       />
     );
-  }
-);
+  };
 EmptyMedia.displayName = 'EmptyMedia';
 
 /* -------------------------------------------------------------------------------------------------
@@ -149,8 +143,7 @@ export interface EmptyTitleProps extends React.HTMLAttributes<HTMLHeadingElement
   as?: 'h2' | 'h3' | 'h4' | 'p';
 }
 
-export const EmptyTitle = React.forwardRef<HTMLHeadingElement, EmptyTitleProps>(
-  ({ className, as: Tag = 'h3', children, ...props }, ref) => {
+export const EmptyTitle = ({ className, as: Tag = 'h3', children, ref, ...props }: EmptyTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
     return (
       <Tag
         ref={ref}
@@ -164,8 +157,7 @@ export const EmptyTitle = React.forwardRef<HTMLHeadingElement, EmptyTitleProps>(
         {children}
       </Tag>
     );
-  }
-);
+  };
 EmptyTitle.displayName = 'EmptyTitle';
 
 /* -------------------------------------------------------------------------------------------------
@@ -173,8 +165,7 @@ EmptyTitle.displayName = 'EmptyTitle';
  * -----------------------------------------------------------------------------------------------*/
 export interface EmptyDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {}
 
-export const EmptyDescription = React.forwardRef<HTMLParagraphElement, EmptyDescriptionProps>(
-  ({ className, children, ...props }, ref) => {
+export const EmptyDescription = ({ className, children, ref, ...props }: EmptyDescriptionProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
     return (
       <p
         ref={ref}
@@ -188,8 +179,7 @@ export const EmptyDescription = React.forwardRef<HTMLParagraphElement, EmptyDesc
         {children}
       </p>
     );
-  }
-);
+  };
 EmptyDescription.displayName = 'EmptyDescription';
 
 /* -------------------------------------------------------------------------------------------------
@@ -197,8 +187,7 @@ EmptyDescription.displayName = 'EmptyDescription';
  * -----------------------------------------------------------------------------------------------*/
 export interface EmptyContentProps extends React.HTMLAttributes<HTMLDivElement> {}
 
-export const EmptyContent = React.forwardRef<HTMLDivElement, EmptyContentProps>(
-  ({ className, children, ...props }, ref) => {
+export const EmptyContent = ({ className, children, ref, ...props }: EmptyContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -209,8 +198,7 @@ export const EmptyContent = React.forwardRef<HTMLDivElement, EmptyContentProps>(
         {children}
       </div>
     );
-  }
-);
+  };
 EmptyContent.displayName = 'EmptyContent';
 
 /* -------------------------------------------------------------------------------------------------

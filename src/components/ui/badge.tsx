@@ -155,8 +155,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children?: React.ReactNode;
 }
 
-export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  (
+export const Badge = (
     {
       variant = 'outline',
       colorRole = 'primary',
@@ -167,9 +166,9 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
       render,
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: BadgeProps & { ref?: React.Ref<HTMLSpanElement> }
   ) => {
     const isFilledDot =
       variant === 'filled' ||
@@ -230,8 +229,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         ...props,
       },
     });
-  }
-);
+  };
 Badge.displayName = 'Badge';
 
 export default Badge;

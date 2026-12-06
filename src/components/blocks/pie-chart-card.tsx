@@ -60,8 +60,7 @@ export interface PieChartCardProps
   chartLabel?: string;
 }
 
-export const PieChartCard = React.forwardRef<HTMLDivElement, PieChartCardProps>(
-  (
+export const PieChartCard = (
     {
       title,
       description,
@@ -85,9 +84,9 @@ export const PieChartCard = React.forwardRef<HTMLDivElement, PieChartCardProps>(
       chartLabel,
       contentClassName,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: PieChartCardProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const prefersReducedMotion = usePrefersReducedMotion();
     const resolvedContentClassName =
@@ -331,6 +330,5 @@ export const PieChartCard = React.forwardRef<HTMLDivElement, PieChartCardProps>(
         </ChartContainer>
       </ChartCard>
     );
-  }
-);
+  };
 PieChartCard.displayName = 'PieChartCard';

@@ -68,8 +68,7 @@ export interface SourcesRootProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-export const SourcesRoot = React.forwardRef<HTMLDivElement, SourcesRootProps>(
-  ({ children, variant, className, ...props }, ref) => {
+export const SourcesRoot = ({ children, variant, className, ref, ...props }: SourcesRootProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'card');
     const contextValue = React.useMemo<SourcesContextValue>(
@@ -89,8 +88,7 @@ export const SourcesRoot = React.forwardRef<HTMLDivElement, SourcesRootProps>(
         </div>
       </SourcesContext.Provider>
     );
-  }
-);
+  };
 SourcesRoot.displayName = 'Sources.Root';
 
 export interface SourcesTitleProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -98,8 +96,7 @@ export interface SourcesTitleProps extends React.HTMLAttributes<HTMLSpanElement>
   className?: string;
 }
 
-export const SourcesTitle = React.forwardRef<HTMLSpanElement, SourcesTitleProps>(
-  ({ children, className, ...props }, ref) => {
+export const SourcesTitle = ({ children, className, ref, ...props }: SourcesTitleProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     return (
       <span
         ref={ref}
@@ -116,8 +113,7 @@ export const SourcesTitle = React.forwardRef<HTMLSpanElement, SourcesTitleProps>
         <span>{children}</span>
       </span>
     );
-  }
-);
+  };
 SourcesTitle.displayName = 'Sources.Title';
 
 export interface SourcesCountProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -126,8 +122,7 @@ export interface SourcesCountProps extends React.HTMLAttributes<HTMLSpanElement>
   className?: string;
 }
 
-export const SourcesCount = React.forwardRef<HTMLSpanElement, SourcesCountProps>(
-  ({ count, children, className, ...props }, ref) => {
+export const SourcesCount = ({ count, children, className, ref, ...props }: SourcesCountProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     return (
       <span
         ref={ref}
@@ -138,8 +133,7 @@ export const SourcesCount = React.forwardRef<HTMLSpanElement, SourcesCountProps>
         {children ?? count}
       </span>
     );
-  }
-);
+  };
 SourcesCount.displayName = 'Sources.Count';
 
 export interface SourcesTriggerProps
@@ -149,16 +143,15 @@ export interface SourcesTriggerProps
   children?: React.ReactNode;
 }
 
-const SourcesTrigger = React.forwardRef<HTMLButtonElement, SourcesTriggerProps>(
-  (
+const SourcesTrigger = (
     {
       count,
       label = 'Sources',
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: SourcesTriggerProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     return (
       <TraceCollapsibleTrigger
@@ -182,8 +175,7 @@ const SourcesTrigger = React.forwardRef<HTMLButtonElement, SourcesTriggerProps>(
         )}
       </TraceCollapsibleTrigger>
     );
-  }
-);
+  };
 SourcesTrigger.displayName = 'Sources.Trigger';
 
 export interface SourcesListProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -194,8 +186,7 @@ export interface SourcesListProps extends React.HTMLAttributes<HTMLDivElement> {
 // Set when the list is composed inside a compound collapsible Sources tree so it renders as the disclosure panel.
 const SourcesPanelContext = React.createContext(false);
 
-const SourcesList = React.forwardRef<HTMLDivElement, SourcesListProps>(
-  ({ children, className, ...props }, ref) => {
+const SourcesList = ({ children, className, ref, ...props }: SourcesListProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const inPanel = React.useContext(SourcesPanelContext);
     const { variant } = useSourcesContext();
 
@@ -227,8 +218,7 @@ const SourcesList = React.forwardRef<HTMLDivElement, SourcesListProps>(
         </TraceCollapsibleContent>
       </SourcesPanelContext.Provider>
     );
-  }
-);
+  };
 SourcesList.displayName = 'Sources.List';
 
 /* -------------------------------------------------------------------------------------------------
@@ -241,8 +231,7 @@ export interface SourceIconProps extends React.HTMLAttributes<HTMLSpanElement> {
   className?: string;
 }
 
-const SourceIcon = React.forwardRef<HTMLSpanElement, SourceIconProps>(
-  ({ name = 'menu_book', src, alt = '', className, ...props }, ref) => {
+const SourceIcon = ({ name = 'menu_book', src, alt = '', className, ref, ...props }: SourceIconProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     if (src) {
       return (
         <span
@@ -259,8 +248,7 @@ const SourceIcon = React.forwardRef<HTMLSpanElement, SourceIconProps>(
     return (
       <Icon name={name} size="xs" className={cn('shrink-0 text-secondary', className)} aria-hidden="true" {...props} />
     );
-  }
-);
+  };
 SourceIcon.displayName = 'Sources.Icon';
 
 export interface SourcesItemProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -277,8 +265,7 @@ export interface SourcesItemProps extends React.AnchorHTMLAttributes<HTMLAnchorE
   children?: React.ReactNode;
 }
 
-const SourcesItem = React.forwardRef<HTMLAnchorElement, SourcesItemProps>(
-  (
+const SourcesItem = (
     {
       citation,
       href,
@@ -291,9 +278,9 @@ const SourcesItem = React.forwardRef<HTMLAnchorElement, SourcesItemProps>(
       variant: propVariant,
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: SourcesItemProps & { ref?: React.Ref<HTMLAnchorElement> }
   ) => {
     const context = useSourcesContext();
     const activeVariant = propVariant || context.variant || 'card';
@@ -414,8 +401,7 @@ const SourcesItem = React.forwardRef<HTMLAnchorElement, SourcesItemProps>(
         </a>
       </Tooltip>
     );
-  }
-);
+  };
 SourcesItem.displayName = 'Sources.Item';
 
 export interface SourcesCitationRefProps extends React.HTMLAttributes<HTMLElement> {
@@ -425,8 +411,7 @@ export interface SourcesCitationRefProps extends React.HTMLAttributes<HTMLElemen
   className?: string;
 }
 
-export const SourcesCitationRef = React.forwardRef<HTMLButtonElement, SourcesCitationRefProps>(
-  ({ index, title, href, className, ...props }, ref) => {
+export const SourcesCitationRef = ({ index, title, href, className, ref, ...props }: SourcesCitationRefProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const tooltipText = title ? `[${index}] ${title}` : `Citation [${index}]`;
 
     const badgeContent = (
@@ -477,8 +462,7 @@ export const SourcesCitationRef = React.forwardRef<HTMLButtonElement, SourcesCit
         )}
       </Tooltip>
     );
-  }
-);
+  };
 SourcesCitationRef.displayName = 'Sources.CitationRef';
 
 export interface SourcesProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
@@ -494,8 +478,7 @@ export interface SourcesProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   className?: string;
 }
 
-const SourcesComponent = React.forwardRef<HTMLDivElement, SourcesProps>(
-  (
+const SourcesComponent = (
     {
       sources,
       children,
@@ -507,9 +490,9 @@ const SourcesComponent = React.forwardRef<HTMLDivElement, SourcesProps>(
       variant,
       dedupe = true,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: SourcesProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'card');
@@ -600,22 +583,19 @@ const SourcesComponent = React.forwardRef<HTMLDivElement, SourcesProps>(
         </Trace>
       </SourcesRoot>
     );
-  }
-);
+  };
 SourcesComponent.displayName = 'Sources';
 
 export interface SourcesSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-const SourcesSkeleton = React.forwardRef<HTMLDivElement, SourcesSkeletonProps>(
-  ({ className, ...props }, ref) => (
+const SourcesSkeleton = ({ className, ref, ...props }: SourcesSkeletonProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div ref={ref} className={cn('flex items-center gap-2 py-1', className)} {...props}>
       <Skeleton className="h-4 w-28" />
       <Skeleton className="h-5 w-6 rounded-full" />
     </div>
-  )
-);
+  );
 SourcesSkeleton.displayName = 'SourcesSkeleton';
 
 export const Sources = Object.assign(SourcesComponent, {

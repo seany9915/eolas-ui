@@ -49,13 +49,12 @@ export type ModelSelectorRootProps<
   Item = Value
 > = ComboboxProps<Value, Multiple, Item>;
 
-function ModelSelectorRootInner<
+function ModelSelectorRoot<
   Value = string,
   Multiple extends boolean | undefined = false,
   Item = Value
 >(
-  { children, className, ...props }: ModelSelectorRootProps<Value, Multiple, Item>,
-  ref: React.ForwardedRef<HTMLDivElement>
+  { children, className, ref, ...props }: ModelSelectorRootProps<Value, Multiple, Item> & { ref?: React.Ref<HTMLDivElement> }
 ): React.JSX.Element {
   return (
     <Combobox<Value, Multiple, Item>
@@ -69,13 +68,6 @@ function ModelSelectorRootInner<
   );
 }
 
-const ModelSelectorRoot = React.forwardRef(ModelSelectorRootInner) as (<
-  Value = string,
-  Multiple extends boolean | undefined = false,
-  Item = Value
->(
-  props: ModelSelectorRootProps<Value, Multiple, Item> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
 ModelSelectorRoot.displayName = 'ModelSelector.Root';
 
 export const EFFORT_OPTIONS: SelectOption[] = [
@@ -97,8 +89,7 @@ export interface ModelSelectorModelProps
   className?: string;
 }
 
-const ModelSelectorModel = React.forwardRef<HTMLDivElement, ModelSelectorModelProps>(
-  (
+const ModelSelectorModel = (
     {
       value: valueProp,
       defaultValue,
@@ -108,9 +99,9 @@ const ModelSelectorModel = React.forwardRef<HTMLDivElement, ModelSelectorModelPr
       size = 'sm',
       placeholder = 'Select model',
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ModelSelectorModelProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const hasModels = models.length > 0;
     const modelItems = React.useMemo(
@@ -185,8 +176,7 @@ const ModelSelectorModel = React.forwardRef<HTMLDivElement, ModelSelectorModelPr
         </Combobox>
       </div>
     );
-  }
-);
+  };
 ModelSelectorModel.displayName = 'ModelSelector.Model';
 
 export interface ModelSelectorEffortProps
@@ -201,8 +191,7 @@ export interface ModelSelectorEffortProps
   className?: string;
 }
 
-const ModelSelectorEffort = React.forwardRef<HTMLDivElement, ModelSelectorEffortProps>(
-  (
+const ModelSelectorEffort = (
     {
       value: valueProp,
       defaultValue = 'medium',
@@ -212,9 +201,9 @@ const ModelSelectorEffort = React.forwardRef<HTMLDivElement, ModelSelectorEffort
       size = 'sm',
       placeholder = 'Thinking',
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ModelSelectorEffortProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     return (
       <div
@@ -243,8 +232,7 @@ const ModelSelectorEffort = React.forwardRef<HTMLDivElement, ModelSelectorEffort
         </Tooltip>
       </div>
     );
-  }
-);
+  };
 ModelSelectorEffort.displayName = 'ModelSelector.Effort';
 
 /* -------------------------------------------------------------------------------------------------
@@ -264,8 +252,7 @@ export interface ModelSelectorProps {
   className?: string;
 }
 
-const ModelSelectorComponent = React.forwardRef<HTMLDivElement, ModelSelectorProps>(
-  (
+const ModelSelectorComponent = (
     {
       model,
       defaultModel,
@@ -278,9 +265,9 @@ const ModelSelectorComponent = React.forwardRef<HTMLDivElement, ModelSelectorPro
       disabled = false,
       size = 'sm',
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ModelSelectorProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     return (
       <div
@@ -308,8 +295,7 @@ const ModelSelectorComponent = React.forwardRef<HTMLDivElement, ModelSelectorPro
         )}
       </div>
     );
-  }
-);
+  };
 ModelSelectorComponent.displayName = 'ModelSelector';
 
 /* -------------------------------------------------------------------------------------------------

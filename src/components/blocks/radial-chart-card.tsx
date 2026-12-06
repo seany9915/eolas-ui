@@ -60,8 +60,7 @@ const defaultStatusLabelMap: Record<RadialChartStatus, string> = {
   critical: 'Needs attention',
 };
 
-export const RadialChartCard = React.forwardRef<HTMLDivElement, RadialChartCardProps>(
-  (
+export const RadialChartCard = (
     {
       title,
       description,
@@ -81,9 +80,9 @@ export const RadialChartCard = React.forwardRef<HTMLDivElement, RadialChartCardP
       chartLabel,
       contentClassName = 'h-48 @xs:h-56 w-full',
       className,
+      ref,
       ...props
-    },
-    ref
+    }: RadialChartCardProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const prefersReducedMotion = usePrefersReducedMotion();
     const valueConfig = config.value;
@@ -205,6 +204,5 @@ export const RadialChartCard = React.forwardRef<HTMLDivElement, RadialChartCardP
         </ChartContainer>
       </ChartCard>
     );
-  }
-);
+  };
 RadialChartCard.displayName = 'RadialChartCard';

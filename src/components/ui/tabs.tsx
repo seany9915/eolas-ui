@@ -76,8 +76,7 @@ export interface TabsRootProps<Value extends TabValue = TabValue>
   bordered?: boolean;
 }
 
-export const TabsRoot = React.forwardRef<HTMLDivElement, TabsRootProps<TabValue>>(
-  (
+export const TabsRoot = (
     {
       variant = 'line',
       colorRole = 'primary',
@@ -90,9 +89,9 @@ export const TabsRoot = React.forwardRef<HTMLDivElement, TabsRootProps<TabValue>
       value,
       defaultValue,
       onValueChange,
+      ref,
       ...props
-    },
-    ref
+    }: TabsRootProps<TabValue> & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const tabsContextValue = React.useMemo(
       () => ({ variant, colorRole, size, orientation, showIndicator, bordered }),
@@ -120,8 +119,7 @@ export const TabsRoot = React.forwardRef<HTMLDivElement, TabsRootProps<TabValue>
         </BaseTabs.Root>
       </TabsContext.Provider>
     );
-  }
-);
+  };
 TabsRoot.displayName = 'TabsRoot';
 
 export interface TabsListProps extends React.ComponentPropsWithoutRef<typeof BaseTabs.List> {
@@ -134,8 +132,7 @@ export interface TabsListProps extends React.ComponentPropsWithoutRef<typeof Bas
   indicatorClassName?: string;
 }
 
-export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
-  (
+export const TabsList = (
     {
       children,
       activateOnFocus = false,
@@ -148,9 +145,9 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
       renderBeforeHydration = false,
       indicatorClassName,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: TabsListProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const parentContext = React.useContext(TabsContext);
     const effectiveVariant = variant ?? parentContext.variant ?? 'line';
@@ -290,8 +287,7 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
         </BaseTabs.List>
       </TabsContext.Provider>
     );
-  }
-);
+  };
 TabsList.displayName = 'TabsList';
 
 export interface TabProps extends React.ComponentPropsWithoutRef<typeof BaseTabs.Tab> {
@@ -301,10 +297,8 @@ export interface TabProps extends React.ComponentPropsWithoutRef<typeof BaseTabs
   size?: TabsSize;
 }
 
-export const Tab = React.forwardRef<HTMLButtonElement, TabProps>(
-  (
-    { value, children, icon, disabled, variant, colorRole, size, render, nativeButton, className, ...props },
-    ref
+export const Tab = (
+    { value, children, icon, disabled, variant, colorRole, size, render, nativeButton, className, ref, ...props }: TabProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const context = React.useContext(TabsContext);
     const effectiveVariant = variant ?? context.variant ?? 'line';
@@ -413,8 +407,7 @@ export const Tab = React.forwardRef<HTMLButtonElement, TabProps>(
         {children}
       </BaseTabs.Tab>
     );
-  }
-);
+  };
 Tab.displayName = 'Tab';
 
 export interface TabsPanelProps extends React.ComponentPropsWithoutRef<typeof BaseTabs.Panel> {
@@ -431,8 +424,7 @@ export interface TabsPanelProps extends React.ComponentPropsWithoutRef<typeof Ba
   flush?: boolean;
 }
 
-export const TabsPanel = React.forwardRef<HTMLDivElement, TabsPanelProps>(
-  ({ value, keepMounted = false, hiddenUntilFound = false, flush = false, children, className, ...props }, forwardedRef) => {
+export const TabsPanel = ({ value, keepMounted = false, hiddenUntilFound = false, flush = false, children, className, ref: forwardedRef, ...props }: TabsPanelProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const internalRef = React.useRef<HTMLDivElement>(null);
     const resolvedKeepMounted = hiddenUntilFound || keepMounted;
 
@@ -497,8 +489,7 @@ export const TabsPanel = React.forwardRef<HTMLDivElement, TabsPanelProps>(
         {children}
       </BaseTabs.Panel>
     );
-  }
-);
+  };
 TabsPanel.displayName = 'TabsPanel';
 
 export interface TabsProps<Value extends TabValue = string>
@@ -520,7 +511,7 @@ export interface TabsProps<Value extends TabValue = string>
   panelClassName?: string;
 }
 
-function TabsComponentInner<Value extends TabValue = string>(
+function TabsComponent<Value extends TabValue = string>(
   {
     items,
     tabs,
@@ -543,9 +534,9 @@ function TabsComponentInner<Value extends TabValue = string>(
     className,
     listClassName,
     panelClassName,
+    ref,
     ...props
-  }: TabsProps<Value>,
-  ref: React.ForwardedRef<HTMLDivElement>
+  }: TabsProps<Value> & { ref?: React.Ref<HTMLDivElement> }
 ): React.JSX.Element {
   const tabList = items || tabs;
   const initialValue =
@@ -631,15 +622,9 @@ function TabsComponentInner<Value extends TabValue = string>(
   );
 }
 
-const TabsComponent = React.forwardRef(TabsComponentInner) as (<Value extends TabValue = string>(
-  props: TabsProps<Value> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
 TabsComponent.displayName = 'Tabs';
 
-export const TabsIndicator = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<typeof BaseTabs.Indicator>
->((props, ref) => <BaseTabs.Indicator ref={ref} data-slot="tabs-indicator" {...props} />);
+export const TabsIndicator = ({ ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseTabs.Indicator> & { ref?: React.Ref<HTMLSpanElement> }) => <BaseTabs.Indicator ref={ref} data-slot="tabs-indicator" {...props} />;
 TabsIndicator.displayName = 'TabsIndicator';
 
 // Compound export mapping Base UI primitives & wrappers

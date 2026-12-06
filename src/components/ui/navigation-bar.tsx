@@ -41,8 +41,7 @@ export interface NavigationBarProps extends React.HTMLAttributes<HTMLElement> {
   render?: useRender.RenderProp;
 }
 
-export const NavigationBarRoot = React.forwardRef<HTMLElement, NavigationBarProps>(
-  (
+export const NavigationBarRoot = (
     {
       value: controlledValue,
       defaultValue,
@@ -52,9 +51,9 @@ export const NavigationBarRoot = React.forwardRef<HTMLElement, NavigationBarProp
       className,
       children,
       'aria-label': ariaLabel = 'Primary navigation',
+      ref,
       ...props
-    },
-    ref
+    }: NavigationBarProps & { ref?: React.Ref<HTMLElement> }
   ) => {
     const [uncontrolledValue, setUncontrolledValue] = React.useState<string | undefined>(defaultValue);
     const isControlled = controlledValue !== undefined;
@@ -98,8 +97,7 @@ export const NavigationBarRoot = React.forwardRef<HTMLElement, NavigationBarProp
         {navElement}
       </NavigationBarContext.Provider>
     );
-  }
-);
+  };
 NavigationBarRoot.displayName = 'NavigationBar';
 
 export interface NavigationBarItemProps
@@ -111,8 +109,7 @@ export interface NavigationBarItemProps
   badge?: React.ReactNode;
 }
 
-export const NavigationBarItem = React.forwardRef<HTMLButtonElement, NavigationBarItemProps>(
-  (
+export const NavigationBarItem = (
     {
       value: itemValue,
       active: activeProp,
@@ -125,9 +122,9 @@ export const NavigationBarItem = React.forwardRef<HTMLButtonElement, NavigationB
       type,
       render,
       nativeButton,
+      ref,
       ...props
-    },
-    ref
+    }: NavigationBarItemProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const context = React.useContext(NavigationBarContext);
     const isSelected =
@@ -209,8 +206,7 @@ export const NavigationBarItem = React.forwardRef<HTMLButtonElement, NavigationB
         </BaseButton>
       </NavigationBarItemContext.Provider>
     );
-  }
-);
+  };
 NavigationBarItem.displayName = 'NavigationBarItem';
 
 export interface NavigationBarLabelProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -218,8 +214,7 @@ export interface NavigationBarLabelProps extends React.HTMLAttributes<HTMLSpanEl
   render?: useRender.RenderProp;
 }
 
-export const NavigationBarLabel = React.forwardRef<HTMLSpanElement, NavigationBarLabelProps>(
-  ({ className, active, render, ...props }, ref) => {
+export const NavigationBarLabel = ({ className, active, render, ref, ...props }: NavigationBarLabelProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     const itemContext = React.useContext(NavigationBarItemContext);
     const isActive = active ?? itemContext.isSelected;
 
@@ -238,8 +233,7 @@ export const NavigationBarLabel = React.forwardRef<HTMLSpanElement, NavigationBa
         ...props,
       },
     });
-  }
-);
+  };
 NavigationBarLabel.displayName = 'NavigationBarLabel';
 
 export const NavigationBar = Object.assign(NavigationBarRoot, {

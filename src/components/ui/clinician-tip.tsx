@@ -31,14 +31,15 @@ export interface ClinicianTipProps extends React.HTMLAttributes<HTMLDivElement> 
   children: React.ReactNode;
 }
 
-export const ClinicianTip = React.forwardRef<HTMLDivElement, ClinicianTipProps>(({
+export const ClinicianTip = ({
   variant = 'unboxed',
   icon = 'lightbulb',
   label = 'Clinician tip',
   className,
   children,
+  ref,
   ...props
-}, ref) => {
+}: ClinicianTipProps & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <div
       ref={ref}
@@ -86,6 +87,6 @@ export const ClinicianTip = React.forwardRef<HTMLDivElement, ClinicianTipProps>(
       </div>
     </div>
   );
-});
+};
 
 ClinicianTip.displayName = 'ClinicianTip';

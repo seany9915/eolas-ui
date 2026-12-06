@@ -106,8 +106,7 @@ export interface ItemProps
   render?: useRender.RenderProp;
 }
 
-export const ItemRoot = React.forwardRef<HTMLDivElement, ItemProps>(
-  (
+export const ItemRoot = (
     {
       className,
       variant = 'default',
@@ -117,9 +116,9 @@ export const ItemRoot = React.forwardRef<HTMLDivElement, ItemProps>(
       children,
       onClick,
       onKeyDown,
+      ref,
       ...props
-    },
-    ref
+    }: ItemProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const inGroup = React.useContext(ItemGroupContext);
     // If onClick or render is provided, automatically treat as interactive unless explicitly set to false
@@ -166,8 +165,7 @@ export const ItemRoot = React.forwardRef<HTMLDivElement, ItemProps>(
         ...props,
       },
     });
-  }
-);
+  };
 ItemRoot.displayName = 'Item';
 
 // ============================================================================
@@ -182,8 +180,7 @@ export interface ItemGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   divided?: boolean;
 }
 
-export const ItemGroup = React.forwardRef<HTMLDivElement, ItemGroupProps>(
-  ({ className, divided = false, render, children, ...props }, ref) => {
+export const ItemGroup = ({ className, divided = false, render, children, ref, ...props }: ItemGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const content = (
       <ItemGroupContext.Provider value={true}>{children}</ItemGroupContext.Provider>
     );
@@ -203,8 +200,7 @@ export const ItemGroup = React.forwardRef<HTMLDivElement, ItemGroupProps>(
         ...props,
       },
     });
-  }
-);
+  };
 ItemGroup.displayName = 'ItemGroup';
 
 // ============================================================================
@@ -215,8 +211,7 @@ export interface ItemSeparatorProps extends React.ComponentPropsWithoutRef<typeo
   className?: string;
 }
 
-export const ItemSeparator = React.forwardRef<HTMLDivElement, ItemSeparatorProps>(
-  ({ className, orientation = 'horizontal', role, ...props }, ref) => {
+export const ItemSeparator = ({ className, orientation = 'horizontal', role, ref, ...props }: ItemSeparatorProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const inGroup = React.useContext(ItemGroupContext);
     return (
       <BaseSeparator
@@ -232,8 +227,7 @@ export const ItemSeparator = React.forwardRef<HTMLDivElement, ItemSeparatorProps
         {...props}
       />
     );
-  }
-);
+  };
 ItemSeparator.displayName = 'ItemSeparator';
 
 // ============================================================================
@@ -254,8 +248,7 @@ const mediaVariantStyles: Record<ItemMediaVariant, string> = {
   image: 'size-12 rounded-md overflow-hidden object-cover flex items-center justify-center shrink-0',
 };
 
-export const ItemMedia = React.forwardRef<HTMLDivElement, ItemMediaProps>(
-  ({ className, variant = 'default', render, children, ...props }, ref) => {
+export const ItemMedia = ({ className, variant = 'default', render, children, ref, ...props }: ItemMediaProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return useRender({
       render,
       ref,
@@ -270,8 +263,7 @@ export const ItemMedia = React.forwardRef<HTMLDivElement, ItemMediaProps>(
         ...props,
       },
     });
-  }
-);
+  };
 ItemMedia.displayName = 'ItemMedia';
 
 // ============================================================================
@@ -282,8 +274,7 @@ export interface ItemContentProps extends React.HTMLAttributes<HTMLDivElement> {
   render?: useRender.RenderProp;
 }
 
-export const ItemContent = React.forwardRef<HTMLDivElement, ItemContentProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const ItemContent = ({ className, render, children, ref, ...props }: ItemContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return useRender({
       render,
       ref,
@@ -295,8 +286,7 @@ export const ItemContent = React.forwardRef<HTMLDivElement, ItemContentProps>(
         ...props,
       },
     });
-  }
-);
+  };
 ItemContent.displayName = 'ItemContent';
 
 // ============================================================================
@@ -323,8 +313,7 @@ const titleLinesStyles: Record<ItemTitleLines, string> = {
   none: '',
 };
 
-export const ItemTitle = React.forwardRef<HTMLHeadingElement, ItemTitleProps>(
-  ({ className, as: Tag = 'div', lines = 1, render, children, ...props }, ref) => {
+export const ItemTitle = ({ className, as: Tag = 'div', lines = 1, render, children, ref, ...props }: ItemTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
     return useRender({
       render,
       ref,
@@ -340,8 +329,7 @@ export const ItemTitle = React.forwardRef<HTMLHeadingElement, ItemTitleProps>(
         ...props,
       },
     });
-  }
-);
+  };
 ItemTitle.displayName = 'ItemTitle';
 
 // ============================================================================
@@ -352,8 +340,7 @@ export interface ItemDescriptionProps extends React.HTMLAttributes<HTMLParagraph
   render?: useRender.RenderProp;
 }
 
-export const ItemDescription = React.forwardRef<HTMLParagraphElement, ItemDescriptionProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const ItemDescription = ({ className, render, children, ref, ...props }: ItemDescriptionProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
     return useRender({
       render,
       ref,
@@ -368,8 +355,7 @@ export const ItemDescription = React.forwardRef<HTMLParagraphElement, ItemDescri
         ...props,
       },
     });
-  }
-);
+  };
 ItemDescription.displayName = 'ItemDescription';
 
 // ============================================================================
@@ -380,8 +366,7 @@ export interface ItemActionsProps extends React.HTMLAttributes<HTMLDivElement> {
   render?: useRender.RenderProp;
 }
 
-export const ItemActions = React.forwardRef<HTMLDivElement, ItemActionsProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const ItemActions = ({ className, render, children, ref, ...props }: ItemActionsProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return useRender({
       render,
       ref,
@@ -393,8 +378,7 @@ export const ItemActions = React.forwardRef<HTMLDivElement, ItemActionsProps>(
         ...props,
       },
     });
-  }
-);
+  };
 ItemActions.displayName = 'ItemActions';
 
 // ============================================================================
@@ -410,8 +394,7 @@ export interface ItemTriggerProps
  * Stretches a Base UI button hit area across the entire `<Item>` via `card-link` (::after),
  * allowing sibling buttons in `<Item.Actions>` without nesting interactive controls.
  */
-export const ItemTrigger = React.forwardRef<HTMLButtonElement, ItemTriggerProps>(
-  ({ className, render, nativeButton, ...props }, ref) => (
+export const ItemTrigger = ({ className, render, nativeButton, ref, ...props }: ItemTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => (
     <BaseButton
       ref={ref}
       data-slot="item-trigger"
@@ -424,8 +407,7 @@ export const ItemTrigger = React.forwardRef<HTMLButtonElement, ItemTriggerProps>
       )}
       {...props}
     />
-  )
-);
+  );
 ItemTrigger.displayName = 'ItemTrigger';
 
 export interface ItemLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -436,8 +418,7 @@ export interface ItemLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElem
  * Stretches an anchor link hit area across the entire `<Item>` via `card-link` (::after),
  * allowing sibling buttons in `<Item.Actions>` without nesting interactive controls.
  */
-export const ItemLink = React.forwardRef<HTMLAnchorElement, ItemLinkProps>(
-  ({ className, children, ...props }, ref) => (
+export const ItemLink = ({ className, children, ref, ...props }: ItemLinkProps & { ref?: React.Ref<HTMLAnchorElement> }) => (
     <a
       ref={ref}
       data-slot="item-link"
@@ -450,8 +431,7 @@ export const ItemLink = React.forwardRef<HTMLAnchorElement, ItemLinkProps>(
     >
       {children}
     </a>
-  )
-);
+  );
 ItemLink.displayName = 'ItemLink';
 
 // ============================================================================
@@ -462,8 +442,7 @@ export interface ItemHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
   render?: useRender.RenderProp;
 }
 
-export const ItemHeader = React.forwardRef<HTMLDivElement, ItemHeaderProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const ItemHeader = ({ className, render, children, ref, ...props }: ItemHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return useRender({
       render,
       ref,
@@ -478,8 +457,7 @@ export const ItemHeader = React.forwardRef<HTMLDivElement, ItemHeaderProps>(
         ...props,
       },
     });
-  }
-);
+  };
 ItemHeader.displayName = 'ItemHeader';
 
 // ============================================================================
@@ -490,8 +468,7 @@ export interface ItemFooterProps extends React.HTMLAttributes<HTMLDivElement> {
   render?: useRender.RenderProp;
 }
 
-export const ItemFooter = React.forwardRef<HTMLDivElement, ItemFooterProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const ItemFooter = ({ className, render, children, ref, ...props }: ItemFooterProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return useRender({
       render,
       ref,
@@ -506,8 +483,7 @@ export const ItemFooter = React.forwardRef<HTMLDivElement, ItemFooterProps>(
         ...props,
       },
     });
-  }
-);
+  };
 ItemFooter.displayName = 'ItemFooter';
 
 // ============================================================================

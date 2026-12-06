@@ -33,24 +33,18 @@ export interface MenubarProps extends React.ComponentPropsWithoutRef<typeof Base
 
 export interface MenubarPortalProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Portal> {}
 
-export const MenubarPortal = React.forwardRef<
-  React.ComponentRef<typeof BaseMenu.Portal>,
-  MenubarPortalProps
->(({ container, children, ...props }, ref) => (
+export const MenubarPortal = ({ container, children, ref, ...props }: MenubarPortalProps & { ref?: React.Ref<React.ComponentRef<typeof BaseMenu.Portal>> }) => (
   <MenubarPortalScopeContext.Provider value={Boolean(container)}>
     <BaseMenu.Portal ref={ref} container={container} {...props}>
       {children}
     </BaseMenu.Portal>
   </MenubarPortalScopeContext.Provider>
-));
+);
 MenubarPortal.displayName = 'MenubarPortal';
 
 export interface MenubarBackdropProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Backdrop> {}
 
-export const MenubarBackdrop = React.forwardRef<
-  React.ComponentRef<typeof BaseMenu.Backdrop>,
-  MenubarBackdropProps
->(({ className, ...props }, ref) => {
+export const MenubarBackdrop = ({ className, ref, ...props }: MenubarBackdropProps & { ref?: React.Ref<React.ComponentRef<typeof BaseMenu.Backdrop>> }) => {
   const isScoped = React.useContext(MenubarPortalScopeContext);
 
   return (
@@ -67,7 +61,7 @@ export const MenubarBackdrop = React.forwardRef<
       {...props}
     />
   );
-});
+};
 MenubarBackdrop.displayName = 'MenubarBackdrop';
 
 const basePositionerClasses =
@@ -78,10 +72,7 @@ const basePopupClasses =
 
 export interface MenubarPositionerProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Positioner> {}
 
-export const MenubarPositioner = React.forwardRef<
-  React.ComponentRef<typeof BaseMenu.Positioner>,
-  MenubarPositionerProps
->(({ className, side = 'bottom', sideOffset = 4, align = 'start', collisionPadding = 8, ...props }, ref) => (
+export const MenubarPositioner = ({ className, side = 'bottom', sideOffset = 4, align = 'start', collisionPadding = 8, ref, ...props }: MenubarPositionerProps & { ref?: React.Ref<React.ComponentRef<typeof BaseMenu.Positioner>> }) => (
   <BaseMenu.Positioner
     ref={ref}
     data-slot="menubar-positioner"
@@ -92,44 +83,37 @@ export const MenubarPositioner = React.forwardRef<
     className={composeClassName(basePositionerClasses, className)}
     {...props}
   />
-));
+);
 MenubarPositioner.displayName = 'MenubarPositioner';
 
 export interface MenubarPopupProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Popup> {}
 
-export const MenubarPopup = React.forwardRef<
-  React.ComponentRef<typeof BaseMenu.Popup>,
-  MenubarPopupProps
->(({ className, ...props }, ref) => (
+export const MenubarPopup = ({ className, ref, ...props }: MenubarPopupProps & { ref?: React.Ref<React.ComponentRef<typeof BaseMenu.Popup>> }) => (
   <BaseMenu.Popup
     ref={ref}
     data-slot="menubar-content"
     className={composeClassName(basePopupClasses, className)}
     {...props}
   />
-));
+);
 MenubarPopup.displayName = 'MenubarPopup';
 
 export interface MenubarViewportProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Viewport> {}
 
-export const MenubarViewport = React.forwardRef<
-  React.ComponentRef<typeof BaseMenu.Viewport>,
-  MenubarViewportProps
->(({ className, ...props }, ref) => (
+export const MenubarViewport = ({ className, ref, ...props }: MenubarViewportProps & { ref?: React.Ref<React.ComponentRef<typeof BaseMenu.Viewport>> }) => (
   <BaseMenu.Viewport
     ref={ref}
     data-slot="menubar-viewport"
     className={composeClassName('relative size-full overflow-hidden rounded-[inherit]', className)}
     {...props}
   />
-));
+);
 MenubarViewport.displayName = 'MenubarViewport';
 
 export interface MenubarTriggerProps<Payload = unknown> extends BaseMenu.Trigger.Props<Payload> {}
 
-export const MenubarTrigger = React.forwardRef(function MenubarTrigger<Payload = unknown>(
-  { className, children, render, nativeButton, ...props }: MenubarTriggerProps<Payload>,
-  ref: React.ForwardedRef<HTMLButtonElement>
+export function MenubarTrigger<Payload = unknown>(
+  { className, children, render, nativeButton, ref, ...props }: MenubarTriggerProps<Payload> & { ref?: React.Ref<HTMLButtonElement> }
 ) {
   return (
     <BaseMenu.Trigger
@@ -150,15 +134,12 @@ export const MenubarTrigger = React.forwardRef(function MenubarTrigger<Payload =
       {children}
     </BaseMenu.Trigger>
   );
-}) as (<Payload = unknown>(
-  props: MenubarTriggerProps<Payload> & React.RefAttributes<HTMLButtonElement>
-) => React.JSX.Element) & { displayName?: string };
+}
 MenubarTrigger.displayName = 'MenubarTrigger';
 
 export interface MenubarArrowProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Arrow> {}
 
-export const MenubarArrow = React.forwardRef<HTMLDivElement, MenubarArrowProps>(
-  ({ className, children, ...props }, ref) => (
+export const MenubarArrow = ({ className, children, ref, ...props }: MenubarArrowProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseMenu.Arrow
       ref={ref}
       data-slot="menubar-arrow"
@@ -183,8 +164,7 @@ export const MenubarArrow = React.forwardRef<HTMLDivElement, MenubarArrowProps>(
         </svg>
       )}
     </BaseMenu.Arrow>
-  )
-);
+  );
 MenubarArrow.displayName = 'MenubarArrow';
 
 export interface MenubarContentProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Popup> {
@@ -209,8 +189,7 @@ export interface MenubarContentProps extends React.ComponentPropsWithoutRef<type
   scrollable?: boolean;
 }
 
-export const MenubarContent = React.forwardRef<HTMLDivElement, MenubarContentProps>(
-  (
+export const MenubarContent = (
     {
       className,
       children,
@@ -233,9 +212,9 @@ export const MenubarContent = React.forwardRef<HTMLDivElement, MenubarContentPro
       showBackdrop = false,
       backdropClassName,
       scrollable = true,
+      ref,
       ...props
-    },
-    ref
+    }: MenubarContentProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const childList = React.Children.toArray(children);
     const arrowChildren: React.ReactNode[] = [];
@@ -322,8 +301,7 @@ export const MenubarContent = React.forwardRef<HTMLDivElement, MenubarContentPro
         </MenubarPositioner>
       </MenubarPortal>
     );
-  }
-);
+  };
 MenubarContent.displayName = 'MenubarContent';
 
 export interface MenubarItemProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Item> {
@@ -332,8 +310,7 @@ export interface MenubarItemProps extends React.ComponentPropsWithoutRef<typeof 
   shortcut?: string;
 }
 
-export const MenubarItem = React.forwardRef<HTMLDivElement, MenubarItemProps>(
-  ({ className, destructive, icon, shortcut, children, ...props }, ref) => (
+export const MenubarItem = ({ className, destructive, icon, shortcut, children, ref, ...props }: MenubarItemProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseMenu.Item
       ref={ref}
       data-slot="menubar-item"
@@ -361,17 +338,13 @@ export const MenubarItem = React.forwardRef<HTMLDivElement, MenubarItemProps>(
         </span>
       )}
     </BaseMenu.Item>
-  )
-);
+  );
 MenubarItem.displayName = 'MenubarItem';
 
 export interface MenubarCheckboxItemIndicatorProps
   extends React.ComponentPropsWithoutRef<typeof BaseMenu.CheckboxItemIndicator> {}
 
-export const MenubarCheckboxItemIndicator = React.forwardRef<
-  React.ComponentRef<typeof BaseMenu.CheckboxItemIndicator>,
-  MenubarCheckboxItemIndicatorProps
->(({ className, children, ...props }, ref) => (
+export const MenubarCheckboxItemIndicator = ({ className, children, ref, ...props }: MenubarCheckboxItemIndicatorProps & { ref?: React.Ref<React.ComponentRef<typeof BaseMenu.CheckboxItemIndicator>> }) => (
   <BaseMenu.CheckboxItemIndicator
     ref={ref}
     data-slot="menubar-checkbox-item-indicator"
@@ -380,7 +353,7 @@ export const MenubarCheckboxItemIndicator = React.forwardRef<
   >
     {children ?? <Icon name="check" size="xs" className="font-bold" aria-hidden="true" />}
   </BaseMenu.CheckboxItemIndicator>
-));
+);
 MenubarCheckboxItemIndicator.displayName = 'MenubarCheckboxItemIndicator';
 
 export interface MenubarCheckboxItemProps
@@ -388,8 +361,7 @@ export interface MenubarCheckboxItemProps
   icon?: string;
 }
 
-export const MenubarCheckboxItem = React.forwardRef<HTMLDivElement, MenubarCheckboxItemProps>(
-  ({ className, children, icon, ...props }, ref) => {
+export const MenubarCheckboxItem = ({ className, children, icon, ref, ...props }: MenubarCheckboxItemProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const hasExplicitIndicator = React.useMemo(() => {
       return React.Children.toArray(children).some((child) => {
         if (!React.isValidElement(child)) return false;
@@ -439,17 +411,13 @@ export const MenubarCheckboxItem = React.forwardRef<HTMLDivElement, MenubarCheck
         )}
       </BaseMenu.CheckboxItem>
     );
-  }
-);
+  };
 MenubarCheckboxItem.displayName = 'MenubarCheckboxItem';
 
 export interface MenubarRadioItemIndicatorProps
   extends React.ComponentPropsWithoutRef<typeof BaseMenu.RadioItemIndicator> {}
 
-export const MenubarRadioItemIndicator = React.forwardRef<
-  React.ComponentRef<typeof BaseMenu.RadioItemIndicator>,
-  MenubarRadioItemIndicatorProps
->(({ className, children, ...props }, ref) => (
+export const MenubarRadioItemIndicator = ({ className, children, ref, ...props }: MenubarRadioItemIndicatorProps & { ref?: React.Ref<React.ComponentRef<typeof BaseMenu.RadioItemIndicator>> }) => (
   <BaseMenu.RadioItemIndicator
     ref={ref}
     data-slot="menubar-radio-item-indicator"
@@ -458,7 +426,7 @@ export const MenubarRadioItemIndicator = React.forwardRef<
   >
     {children ?? <Icon name="radio_button_checked" size="xs" className="font-bold" aria-hidden="true" />}
   </BaseMenu.RadioItemIndicator>
-));
+);
 MenubarRadioItemIndicator.displayName = 'MenubarRadioItemIndicator';
 
 export interface MenubarRadioItemProps
@@ -466,8 +434,7 @@ export interface MenubarRadioItemProps
   icon?: string;
 }
 
-export const MenubarRadioItem = React.forwardRef<HTMLDivElement, MenubarRadioItemProps>(
-  ({ className, children, icon, ...props }, ref) => {
+export const MenubarRadioItem = ({ className, children, icon, ref, ...props }: MenubarRadioItemProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const hasExplicitIndicator = React.useMemo(() => {
       return React.Children.toArray(children).some((child) => {
         if (!React.isValidElement(child)) return false;
@@ -517,8 +484,7 @@ export const MenubarRadioItem = React.forwardRef<HTMLDivElement, MenubarRadioIte
         )}
       </BaseMenu.RadioItem>
     );
-  }
-);
+  };
 MenubarRadioItem.displayName = 'MenubarRadioItem';
 
 export interface MenubarSubmenuTriggerProps
@@ -526,8 +492,7 @@ export interface MenubarSubmenuTriggerProps
   icon?: string;
 }
 
-export const MenubarSubmenuTrigger = React.forwardRef<HTMLDivElement, MenubarSubmenuTriggerProps>(
-  ({ className, children, icon, ...props }, ref) => (
+export const MenubarSubmenuTrigger = ({ className, children, icon, ref, ...props }: MenubarSubmenuTriggerProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseMenu.SubmenuTrigger
       ref={ref}
       data-slot="menubar-sub-trigger"
@@ -545,27 +510,20 @@ export const MenubarSubmenuTrigger = React.forwardRef<HTMLDivElement, MenubarSub
       </div>
       <Icon name="chevron_right" size="xs" directional className="text-on-surface-variant shrink-0" aria-hidden="true" />
     </BaseMenu.SubmenuTrigger>
-  )
-);
+  );
 MenubarSubmenuTrigger.displayName = 'MenubarSubmenuTrigger';
 
-export const MenubarSeparator = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.Separator>
->(({ className, ...props }, ref) => (
+export const MenubarSeparator = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.Separator> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseMenu.Separator
     ref={ref}
     data-slot="menubar-separator"
     className={composeClassName('h-px my-1 bg-outline-variant/60 -mx-1', className)}
     {...props}
   />
-));
+);
 MenubarSeparator.displayName = 'MenubarSeparator';
 
-export const MenubarLinkItem = React.forwardRef<
-  HTMLAnchorElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.LinkItem>
->(({ className, href, ...props }, ref) => (
+export const MenubarLinkItem = ({ className, href, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.LinkItem> & { ref?: React.Ref<HTMLAnchorElement> }) => (
   <BaseMenu.LinkItem
     ref={ref}
     data-slot="menubar-link-item"
@@ -576,32 +534,23 @@ export const MenubarLinkItem = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 MenubarLinkItem.displayName = 'MenubarLinkItem';
 
-export const MenubarGroup = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.Group>
->((props, ref) => <BaseMenu.Group ref={ref} data-slot="menubar-group" {...props} />);
+export const MenubarGroup = ({ ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.Group> & { ref?: React.Ref<HTMLDivElement> }) => <BaseMenu.Group ref={ref} data-slot="menubar-group" {...props} />;
 MenubarGroup.displayName = 'MenubarGroup';
 
-export const MenubarGroupLabel = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.GroupLabel>
->(({ className, ...props }, ref) => (
+export const MenubarGroupLabel = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.GroupLabel> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseMenu.GroupLabel
     ref={ref}
     data-slot="menubar-label"
     className={composeClassName('px-3 py-1.5 font-label text-xs font-semibold text-on-surface-variant select-none', className)}
     {...props}
   />
-));
+);
 MenubarGroupLabel.displayName = 'MenubarGroupLabel';
 
-export const MenubarRadioGroup = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.RadioGroup>
->((props, ref) => <BaseMenu.RadioGroup ref={ref} data-slot="menubar-radio-group" {...props} />);
+export const MenubarRadioGroup = ({ ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.RadioGroup> & { ref?: React.Ref<HTMLDivElement> }) => <BaseMenu.RadioGroup ref={ref} data-slot="menubar-radio-group" {...props} />;
 MenubarRadioGroup.displayName = 'MenubarRadioGroup';
 
 export const MenubarSubmenu = BaseMenu.SubmenuRoot;
@@ -612,9 +561,8 @@ export interface MenubarMenuProps<Payload = unknown> extends BaseMenu.Root.Props
   items?: MenubarMenuItem[];
 }
 
-export const MenubarMenu = React.forwardRef(function MenubarMenu<Payload = unknown>(
-  { triggerLabel, items, children, ...menuRootProps }: MenubarMenuProps<Payload>,
-  ref: React.ForwardedRef<HTMLButtonElement>
+export function MenubarMenu<Payload = unknown>(
+  { triggerLabel, items, children, ref, ...menuRootProps }: MenubarMenuProps<Payload> & { ref?: React.Ref<HTMLButtonElement> }
 ) {
   if (triggerLabel) {
     return (
@@ -651,26 +599,20 @@ export const MenubarMenu = React.forwardRef(function MenubarMenu<Payload = unkno
   }
 
   return <BaseMenu.Root<Payload> {...menuRootProps}>{children}</BaseMenu.Root>;
-}) as (<Payload = unknown>(
-  props: MenubarMenuProps<Payload> & React.RefAttributes<HTMLButtonElement>
-) => React.JSX.Element) & { displayName?: string };
+}
 MenubarMenu.displayName = 'MenubarMenu';
 
-export const MenubarShortcut = React.forwardRef<
-  HTMLSpanElement,
-  React.HTMLAttributes<HTMLSpanElement>
->(({ className, ...props }, ref) => (
+export const MenubarShortcut = ({ className, ref, ...props }: React.HTMLAttributes<HTMLSpanElement> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <span
     ref={ref}
     data-slot="menubar-shortcut"
     className={cn('font-mono text-xs text-on-surface-variant font-medium tracking-wider ms-auto', className)}
     {...props}
   />
-));
+);
 MenubarShortcut.displayName = 'MenubarShortcut';
 
-const MenubarComponent = React.forwardRef<HTMLDivElement, MenubarProps>(
-  (
+const MenubarComponent = (
     {
       menus,
       variant = 'default',
@@ -679,9 +621,9 @@ const MenubarComponent = React.forwardRef<HTMLDivElement, MenubarProps>(
       modal = true,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: MenubarProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const variantClasses =
       variant === 'flush'
@@ -711,8 +653,7 @@ const MenubarComponent = React.forwardRef<HTMLDivElement, MenubarProps>(
             ))}
       </BaseMenubar>
     );
-  }
-);
+  };
 
 MenubarComponent.displayName = 'Menubar';
 

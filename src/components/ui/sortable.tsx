@@ -99,8 +99,7 @@ export interface SortableListProps extends React.HTMLAttributes<HTMLDivElement> 
   render?: useRender.RenderProp;
 }
 
-export const SortableList = React.forwardRef<HTMLDivElement, SortableListProps>(
-  ({ className, orientation: orientationProp, render, role = 'list', ...props }, ref) => {
+export const SortableList = ({ className, orientation: orientationProp, render, role = 'list', ref, ...props }: SortableListProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const ctx = React.useContext(SortableContext);
     const orientation = orientationProp ?? ctx.orientation;
     const listContext = React.useMemo(
@@ -138,8 +137,7 @@ export const SortableList = React.forwardRef<HTMLDivElement, SortableListProps>(
       );
 
     return <SortableContext.Provider value={listContext}>{content}</SortableContext.Provider>;
-  }
-);
+  };
 SortableList.displayName = 'Sortable.List';
 
 export interface SortableItemProps
@@ -149,8 +147,7 @@ export interface SortableItemProps
   render?: useRender.RenderProp;
 }
 
-export const SortableItem = React.forwardRef<HTMLDivElement, SortableItemProps>(
-  (
+export const SortableItem = (
     {
       id,
       index,
@@ -169,9 +166,9 @@ export const SortableItem = React.forwardRef<HTMLDivElement, SortableItemProps>(
       render,
       role: roleProp,
       children,
+      ref: forwardedRef,
       ...props
-    },
-    forwardedRef
+    }: SortableItemProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const { orientation, hasOverlay, prefersReducedMotion } = React.useContext(SortableContext);
     const resolvedRole =
@@ -232,8 +229,7 @@ export const SortableItem = React.forwardRef<HTMLDivElement, SortableItemProps>(
     });
 
     return <SortableItemContext.Provider value={itemContext}>{element}</SortableItemContext.Provider>;
-  }
-);
+  };
 SortableItem.displayName = 'Sortable.Item';
 
 export interface SortableHandleProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -243,10 +239,8 @@ export interface SortableHandleProps extends React.ButtonHTMLAttributes<HTMLButt
   render?: useRender.RenderProp;
 }
 
-export const SortableHandle = React.forwardRef<HTMLButtonElement, SortableHandleProps>(
-  (
-    { className, label = 'Reorder item', disabled: disabledProp, render, type, children, ...props },
-    forwardedRef
+export const SortableHandle = (
+    { className, label = 'Reorder item', disabled: disabledProp, render, type, children, ref: forwardedRef, ...props }: SortableHandleProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const { handleRef, disabled: itemDisabled } = useSortableItemContext();
     const disabled = Boolean(disabledProp ?? itemDisabled);
@@ -290,8 +284,7 @@ export const SortableHandle = React.forwardRef<HTMLButtonElement, SortableHandle
         ...props,
       },
     });
-  }
-);
+  };
 SortableHandle.displayName = 'Sortable.Handle';
 
 export type SortableOverlayProps = React.ComponentProps<typeof DragOverlay>;

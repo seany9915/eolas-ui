@@ -150,8 +150,7 @@ function mergeCalendarClassNames(
   return merged as NonNullable<CalendarProps['classNames']>;
 }
 
-export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
-  ({ className, classNames, showOutsideDays = true, components, ...props }, ref) => {
+export const Calendar = ({ className, classNames, showOutsideDays = true, components, ref, ...props }: CalendarProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const mergedClassNames = React.useMemo(
       () => mergeCalendarClassNames(defaultCalendarClassNames, classNames),
       [classNames]
@@ -179,8 +178,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
         />
       </div>
     );
-  }
-);
+  };
 
 Calendar.displayName = 'Calendar';
 

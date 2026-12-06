@@ -41,13 +41,14 @@ const SEPARATOR_CLASSES: Record<'horizontal' | 'vertical', Record<SeparatorSize,
   },
 };
 
-const SeparatorComponent = React.forwardRef<HTMLDivElement, SeparatorProps>(({
+const SeparatorComponent = ({
   orientation = 'horizontal',
   size = 'full',
   decorative = true,
   className,
+  ref,
   ...props
-}, ref) => {
+}: SeparatorProps & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <BaseSeparator
       ref={ref}
@@ -66,7 +67,7 @@ const SeparatorComponent = React.forwardRef<HTMLDivElement, SeparatorProps>(({
       {...props}
     />
   );
-});
+};
 
 SeparatorComponent.displayName = 'Separator';
 

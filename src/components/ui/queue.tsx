@@ -60,8 +60,7 @@ export interface QueueHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-export const QueueHeader = React.forwardRef<HTMLDivElement, QueueHeaderProps>(
-  ({ children, className, ...props }, ref) => {
+export const QueueHeader = ({ children, className, ref, ...props }: QueueHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -72,8 +71,7 @@ export const QueueHeader = React.forwardRef<HTMLDivElement, QueueHeaderProps>(
         {children}
       </div>
     );
-  }
-);
+  };
 QueueHeader.displayName = 'QueueHeader';
 
 export interface QueueTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
@@ -81,8 +79,7 @@ export interface QueueTitleProps extends React.HTMLAttributes<HTMLHeadingElement
   className?: string;
 }
 
-export const QueueTitle = React.forwardRef<HTMLHeadingElement, QueueTitleProps>(
-  ({ children, className, ...props }, ref) => {
+export const QueueTitle = ({ children, className, ref, ...props }: QueueTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
     return (
       <h5
         ref={ref}
@@ -93,8 +90,7 @@ export const QueueTitle = React.forwardRef<HTMLHeadingElement, QueueTitleProps>(
         {children}
       </h5>
     );
-  }
-);
+  };
 QueueTitle.displayName = 'QueueTitle';
 
 /* -------------------------------------------------------------------------------------------------
@@ -111,8 +107,7 @@ export interface QueueItemComponentProps extends Omit<React.HTMLAttributes<HTMLD
   className?: string;
 }
 
-export const QueueItemComponent = React.forwardRef<HTMLDivElement, QueueItemComponentProps>(
-  ({ title, description, status = 'pending', duration, icon, content, className, ...props }, ref) => {
+export const QueueItemComponent = ({ title, description, status = 'pending', duration, icon, content, className, ref, ...props }: QueueItemComponentProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const isCompleted = status === 'complete';
     const isRunning = status === 'running';
     const formattedDuration =
@@ -177,8 +172,7 @@ export const QueueItemComponent = React.forwardRef<HTMLDivElement, QueueItemComp
         )}
       </TraceLine>
     );
-  }
-);
+  };
 QueueItemComponent.displayName = 'QueueItem';
 
 /* -------------------------------------------------------------------------------------------------
@@ -196,8 +190,7 @@ export interface QueueSectionProps extends React.HTMLAttributes<HTMLDivElement> 
   className?: string;
 }
 
-export const QueueSection = React.forwardRef<HTMLDivElement, QueueSectionProps>(
-  (
+export const QueueSection = (
     {
       title,
       countLabel,
@@ -208,9 +201,9 @@ export const QueueSection = React.forwardRef<HTMLDivElement, QueueSectionProps>(
       onOpenChange,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: QueueSectionProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const isCompleted = status === 'complete';
     const defaultIcon = isCompleted ? 'task_alt' : 'pending_actions';
@@ -252,8 +245,7 @@ export const QueueSection = React.forwardRef<HTMLDivElement, QueueSectionProps>(
         </TraceCollapsible>
       </div>
     );
-  }
-);
+  };
 QueueSection.displayName = 'QueueSection';
 
 /* -------------------------------------------------------------------------------------------------
@@ -272,8 +264,7 @@ export interface QueueProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   className?: string;
 }
 
-export const QueueRoot = React.forwardRef<HTMLDivElement, QueueProps>(
-  (
+export const QueueRoot = (
     {
       items = [],
       title,
@@ -285,9 +276,9 @@ export const QueueRoot = React.forwardRef<HTMLDivElement, QueueProps>(
       variant,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: QueueProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'embedded');
@@ -389,8 +380,7 @@ export const QueueRoot = React.forwardRef<HTMLDivElement, QueueProps>(
         </Trace>
       </div>
     );
-  }
-);
+  };
 QueueRoot.displayName = 'QueueRoot';
 
 export interface QueueEmptyProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -400,17 +390,16 @@ export interface QueueEmptyProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
 }
 
-export const QueueEmpty = React.forwardRef<HTMLDivElement, QueueEmptyProps>(
-  (
+export const QueueEmpty = (
     {
       title = 'Queue is empty',
       description = 'No active agent tasks',
       icon = 'inbox',
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: QueueEmptyProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     return (
       <TraceLine ref={ref} data-slot="queue-empty" status="default" className={className} {...props}>
@@ -419,8 +408,7 @@ export const QueueEmpty = React.forwardRef<HTMLDivElement, QueueEmptyProps>(
         {description && <TraceDescription>{description}</TraceDescription>}
       </TraceLine>
     );
-  }
-);
+  };
 QueueEmpty.displayName = 'QueueEmpty';
 
 export const QueueAction = TraceAction;
@@ -430,8 +418,7 @@ export interface QueueListProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
 }
 
-export const QueueList = React.forwardRef<HTMLDivElement, QueueListProps>(
-  ({ children, className, ...props }, ref) => (
+export const QueueList = ({ children, className, ref, ...props }: QueueListProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="queue-list"
@@ -440,8 +427,7 @@ export const QueueList = React.forwardRef<HTMLDivElement, QueueListProps>(
     >
       {children}
     </div>
-  )
-);
+  );
 QueueList.displayName = 'QueueList';
 
 QueueRoot.displayName = 'Queue';

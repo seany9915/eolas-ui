@@ -80,8 +80,7 @@ export interface SupportingPaneBlockProps
   className?: string;
 }
 
-export const SupportingPaneBlock = React.forwardRef<HTMLDivElement, SupportingPaneBlockProps>(
-  (
+export const SupportingPaneBlock = (
     {
       children,
       supportingContent,
@@ -103,9 +102,9 @@ export const SupportingPaneBlock = React.forwardRef<HTMLDivElement, SupportingPa
       supportingActions,
       paneWidthClassName = '@3xl:w-80 @4xl:w-96',
       className,
+      ref,
       ...props
-    },
-    ref
+    }: SupportingPaneBlockProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const hasExplicitDefaultOpen = defaultOpen !== undefined;
     const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen ?? true);
@@ -380,8 +379,7 @@ export const SupportingPaneBlock = React.forwardRef<HTMLDivElement, SupportingPa
         )}
       </div>
     );
-  }
-);
+  };
 SupportingPaneBlock.displayName = 'SupportingPaneBlock';
 
 export default SupportingPaneBlock;

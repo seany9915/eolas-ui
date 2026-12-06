@@ -64,8 +64,7 @@ const positionClasses: Record<ReadingProgressPosition, string> = {
   relative: 'relative w-full',
 };
 
-const ReadingProgressComponent = React.forwardRef<HTMLDivElement, ReadingProgressProps>(
-  (
+const ReadingProgressComponent = (
     {
       target,
       targetRef,
@@ -81,23 +80,20 @@ const ReadingProgressComponent = React.forwardRef<HTMLDivElement, ReadingProgres
       format,
       locale,
       'aria-hidden': ariaHiddenProp,
+      ref,
       ...props
-    },
-    ref
+    }: ReadingProgressProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const [progress, setProgress] = React.useState(0);
     const [announcedProgress, setAnnouncedProgress] = React.useState(0);
-    const [supportsCssScrollTimeline, setSupportsCssScrollTimeline] = React.useState(false);
+    const [supportsCssScrollTimeline] = React.useState<boolean>(
+      () =>
+        typeof window !== 'undefined' &&
+        'CSS' in window &&
+        typeof CSS.supports === 'function' &&
+        CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')
+    );
     const prefersReducedMotion = usePrefersReducedMotion();
-
-    // Feature-detect CSS scroll-driven animations
-    React.useEffect(() => {
-      if (typeof window === 'undefined') return;
-      if ('CSS' in window && typeof CSS.supports === 'function') {
-        const isSupported = CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
-        setSupportsCssScrollTimeline(isSupported);
-      }
-    }, []);
 
     const hasCustomTarget = target !== undefined || targetRef !== undefined;
     const useCssDriven =
@@ -284,8 +280,7 @@ const ReadingProgressComponent = React.forwardRef<HTMLDivElement, ReadingProgres
         )}
       </BaseProgress.Root>
     );
-  }
-);
+  };
 
 ReadingProgressComponent.displayName = 'ReadingProgress';
 

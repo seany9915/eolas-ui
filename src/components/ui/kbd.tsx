@@ -175,8 +175,7 @@ function useIsMacPlatform(platform?: 'mac' | 'other'): boolean {
   return platform ? platform === 'mac' : detectedIsMac;
 }
 
-const KbdComponent = React.forwardRef<HTMLElement, KbdProps>(
-  ({ className, variant = 'default', size = 'md', shortcut, platform, render, children, ...props }, ref) => {
+const KbdComponent = ({ className, variant = 'default', size = 'md', shortcut, platform, render, children, ref, ...props }: KbdProps & { ref?: React.Ref<HTMLElement> }) => {
     const computedClass = kbdVariants({ variant, size, className });
     const isMac = useIsMacPlatform(platform);
     const resolvedPlatform: 'mac' | 'other' = isMac ? 'mac' : 'other';
@@ -194,8 +193,7 @@ const KbdComponent = React.forwardRef<HTMLElement, KbdProps>(
         ...props,
       },
     });
-  }
-);
+  };
 KbdComponent.displayName = 'Kbd';
 
 export interface KbdGroupProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -205,8 +203,7 @@ export interface KbdGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   render?: useRender.RenderProp;
 }
 
-export const KbdGroup = React.forwardRef<HTMLDivElement, KbdGroupProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const KbdGroup = ({ className, render, children, ref, ...props }: KbdGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return useRender({
       render,
       ref,
@@ -218,8 +215,7 @@ export const KbdGroup = React.forwardRef<HTMLDivElement, KbdGroupProps>(
         ...props,
       },
     });
-  }
-);
+  };
 KbdGroup.displayName = 'KbdGroup';
 
 export const Kbd = Object.assign(KbdComponent, {

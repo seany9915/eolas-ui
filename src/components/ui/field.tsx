@@ -28,8 +28,7 @@ export interface FieldRootProps extends React.ComponentPropsWithoutRef<typeof Ba
   orientation?: FieldOrientation;
 }
 
-export const FieldRoot = React.forwardRef<HTMLDivElement, FieldRootProps>(
-  ({ className, orientation = 'vertical', ...props }, ref) => (
+export const FieldRoot = ({ className, orientation = 'vertical', ref, ...props }: FieldRootProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseField.Root
       ref={ref}
       data-slot="field"
@@ -47,18 +46,14 @@ export const FieldRoot = React.forwardRef<HTMLDivElement, FieldRootProps>(
       )}
       {...props}
     />
-  )
-);
+  );
 FieldRoot.displayName = 'FieldRoot';
 
 // ============================================================================
 // Subcomponents
 // ============================================================================
 
-export const FieldLabel = React.forwardRef<
-  HTMLLabelElement,
-  React.ComponentPropsWithoutRef<typeof BaseField.Label>
->(({ className, ...props }, ref) => (
+export const FieldLabel = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseField.Label> & { ref?: React.Ref<HTMLLabelElement> }) => (
   <BaseField.Label
     ref={ref}
     data-slot="field-label"
@@ -68,11 +63,10 @@ export const FieldLabel = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 FieldLabel.displayName = 'FieldLabel';
 
-export const FieldTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const FieldTitle = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="field-title"
@@ -82,14 +76,10 @@ export const FieldTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
       )}
       {...props}
     />
-  )
-);
+  );
 FieldTitle.displayName = 'FieldTitle';
 
-export const FieldDescription = React.forwardRef<
-  HTMLParagraphElement,
-  React.ComponentPropsWithoutRef<typeof BaseField.Description>
->(({ className, ...props }, ref) => (
+export const FieldDescription = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseField.Description> & { ref?: React.Ref<HTMLParagraphElement> }) => (
   <BaseField.Description
     ref={ref}
     data-slot="field-description"
@@ -99,39 +89,34 @@ export const FieldDescription = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 FieldDescription.displayName = 'FieldDescription';
 
-export const FieldContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const FieldContent = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="field-content"
       className={cn('flex flex-col gap-0.5 flex-1 min-w-0', className)}
       {...props}
     />
-  )
-);
+  );
 FieldContent.displayName = 'FieldContent';
 
-export const FieldGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const FieldGroup = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="field-group"
       className={cn('@container/field-group flex flex-col gap-4 w-full', className)}
       {...props}
     />
-  )
-);
+  );
 FieldGroup.displayName = 'FieldGroup';
 
 export interface FieldSeparatorProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
 }
 
-export const FieldSeparator = React.forwardRef<HTMLDivElement, FieldSeparatorProps>(
-  ({ className, children, ...props }, ref) => {
+export const FieldSeparator = ({ className, children, ref, ...props }: FieldSeparatorProps & { ref?: React.Ref<HTMLDivElement> }) => {
     if (children) {
       return (
         <div
@@ -159,14 +144,12 @@ export const FieldSeparator = React.forwardRef<HTMLDivElement, FieldSeparatorPro
         {...props}
       />
     );
-  }
-);
+  };
 FieldSeparator.displayName = 'FieldSeparator';
 
 export type FieldControlProps = React.ComponentPropsWithoutRef<typeof BaseField.Control>;
 
-export const FieldControl = React.forwardRef<HTMLInputElement, FieldControlProps>(
-  ({ children, render, ...props }, ref) => {
+export const FieldControl = ({ children, render, ref, ...props }: FieldControlProps & { ref?: React.Ref<HTMLInputElement> }) => {
     // If a single child React element is passed, use Base UI's polymorphic render prop so that
     // children are not rendered inside the void <input> element.
     if (children && !render && React.isValidElement(children)) {
@@ -190,8 +173,7 @@ export const FieldControl = React.forwardRef<HTMLInputElement, FieldControlProps
         {children}
       </BaseField.Control>
     );
-  }
-);
+  };
 FieldControl.displayName = 'FieldControl';
 
 export interface FieldErrorProps extends React.ComponentPropsWithoutRef<typeof BaseField.Error> {
@@ -203,8 +185,7 @@ export interface FieldErrorProps extends React.ComponentPropsWithoutRef<typeof B
   reserveSpace?: boolean;
 }
 
-export const FieldError = React.forwardRef<HTMLDivElement, FieldErrorProps>(
-  ({ className, children, errors, match, render, reserveSpace = false, ...props }, ref) => {
+export const FieldError = ({ className, children, errors, match, render, reserveSpace = false, ref, ...props }: FieldErrorProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const uniqueErrors = React.useMemo(() => {
       if (!errors?.length) return [];
       const seen = new Set<string>();
@@ -277,23 +258,19 @@ export const FieldError = React.forwardRef<HTMLDivElement, FieldErrorProps>(
     ) : (
       errorElement
     );
-  }
-);
+  };
 FieldError.displayName = 'FieldError';
 
 export const FieldValidity = BaseField.Validity;
 
-export const FieldItem = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseField.Item>
->(({ className, ...props }, ref) => (
+export const FieldItem = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseField.Item> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseField.Item
     ref={ref}
     data-slot="field-item"
     className={composeClassName('flex items-center gap-2', className)}
     {...props}
   />
-));
+);
 FieldItem.displayName = 'FieldItem';
 
 // ============================================================================
@@ -380,8 +357,7 @@ function canAcceptNativeRequired(child: React.ReactNode): child is React.ReactEl
   return Boolean(displayName && REQUIRED_CONTROL_DISPLAY_NAMES.has(displayName));
 }
 
-const FieldComponent = React.forwardRef<HTMLDivElement, FieldProps>(
-  (
+const FieldComponent = (
     {
       label,
       description,
@@ -399,9 +375,9 @@ const FieldComponent = React.forwardRef<HTMLDivElement, FieldProps>(
       validate,
       validationMode,
       validationDebounceTime,
+      ref,
       ...props
-    },
-    ref
+    }: FieldProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const helperText = description ?? hint;
     const isCompoundUsage =
@@ -474,8 +450,7 @@ const FieldComponent = React.forwardRef<HTMLDivElement, FieldProps>(
           ))}
       </FieldRoot>
     );
-  }
-);
+  };
 FieldComponent.displayName = 'Field';
 
 // Compound Object export

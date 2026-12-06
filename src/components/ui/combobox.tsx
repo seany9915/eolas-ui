@@ -146,15 +146,17 @@ export interface ComboboxProps<
   className?: string;
 }
 
-function ComboboxComponentInner<
+function ComboboxComponent<
   Value = string,
   Multiple extends boolean | undefined = false,
   Item = Value
 >(
-  rawProps: ComboboxProps<Value, Multiple, Item>,
-  ref: React.ForwardedRef<HTMLDivElement>
+  rawProps: ComboboxProps<Value, Multiple, Item> & {
+    ref?: React.Ref<HTMLDivElement>;
+  }
 ): React.JSX.Element {
   const {
+    ref,
     label,
     placeholder = 'Select option...',
     options,
@@ -650,14 +652,6 @@ function ComboboxComponentInner<
   );
 }
 
-const ComboboxComponent = React.forwardRef(ComboboxComponentInner) as (<
-  Value = string,
-  Multiple extends boolean | undefined = false,
-  Item = Value
->(
-  props: ComboboxProps<Value, Multiple, Item> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
-
 ComboboxComponent.displayName = 'Combobox';
 
 // Compound Subcomponents for Compositional API
@@ -668,10 +662,7 @@ export interface ComboboxInputProps
   size?: 'sm' | 'md' | 'lg';
 }
 
-export const ComboboxInput = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Input>,
-  ComboboxInputProps
->(({ className, size = 'md', error, ...props }, ref) => (
+export const ComboboxInput = ({ className, size = 'md', error, ref, ...props }: ComboboxInputProps & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Input>> }) => (
   <BaseCombobox.Input
     data-slot="combobox-input"
     ref={ref}
@@ -691,7 +682,7 @@ export const ComboboxInput = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 ComboboxInput.displayName = 'ComboboxInput';
 
 export interface ComboboxTriggerProps
@@ -707,10 +698,7 @@ const triggerSizeClasses: Record<'sm' | 'md' | 'lg', string> = {
   lg: 'h-14 px-5 min-h-[56px] text-base',
 };
 
-export const ComboboxTrigger = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Trigger>,
-  ComboboxTriggerProps
->(({ className, children, showIcon = true, icon, size = 'md', render, nativeButton, ...props }, ref) => {
+export const ComboboxTrigger = ({ className, children, showIcon = true, icon, size = 'md', render, nativeButton, ref, ...props }: ComboboxTriggerProps & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Trigger>> }) => {
   const hasChildren = Boolean(children);
 
   return (
@@ -744,7 +732,7 @@ export const ComboboxTrigger = React.forwardRef<
       )}
     </BaseCombobox.Trigger>
   );
-});
+};
 ComboboxTrigger.displayName = 'ComboboxTrigger';
 
 export interface ComboboxItemProps
@@ -754,10 +742,7 @@ export interface ComboboxItemProps
   indicator?: React.ReactNode;
 }
 
-export const ComboboxItem = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Item>,
-  ComboboxItemProps
->(({ className, children, indicatorPosition = 'end', showIndicator, indicator, ...props }, ref) => {
+export const ComboboxItem = ({ className, children, indicatorPosition = 'end', showIndicator, indicator, ref, ...props }: ComboboxItemProps & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Item>> }) => {
   const isSimpleChild = typeof children === 'string' || typeof children === 'number';
   const shouldRenderIndicator = showIndicator ?? isSimpleChild;
 
@@ -790,16 +775,13 @@ export const ComboboxItem = React.forwardRef<
       )}
     </BaseCombobox.Item>
   );
-});
+};
 ComboboxItem.displayName = 'ComboboxItem';
 
 export interface ComboboxItemIndicatorProps
   extends React.ComponentPropsWithoutRef<typeof BaseCombobox.ItemIndicator> {}
 
-export const ComboboxItemIndicator = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.ItemIndicator>,
-  ComboboxItemIndicatorProps
->(({ className, children, ...props }, ref) => (
+export const ComboboxItemIndicator = ({ className, children, ref, ...props }: ComboboxItemIndicatorProps & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.ItemIndicator>> }) => (
   <BaseCombobox.ItemIndicator
     ref={ref}
     data-slot="combobox-item-indicator"
@@ -808,7 +790,7 @@ export const ComboboxItemIndicator = React.forwardRef<
   >
     {children ?? <Icon name="check" size="xs" className="font-bold" aria-hidden="true" />}
   </BaseCombobox.ItemIndicator>
-));
+);
 ComboboxItemIndicator.displayName = 'ComboboxItemIndicator';
 
 export interface ComboboxContentProps
@@ -832,11 +814,7 @@ export interface ComboboxContentProps
   positionerClassName?: BaseCombobox.Positioner.Props['className'];
 }
 
-export const ComboboxContent = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Popup>,
-  ComboboxContentProps
->(
-  (
+export const ComboboxContent = (
     {
       className,
       container,
@@ -857,9 +835,9 @@ export const ComboboxContent = React.forwardRef<
       disableAnchorTracking,
       positionerClassName,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: ComboboxContentProps & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Popup>> }
   ) => (
     <ComboboxPortal container={container} keepMounted={keepMounted}>
       {showBackdrop && <ComboboxBackdrop className={backdropClassName} />}
@@ -883,14 +861,10 @@ export const ComboboxContent = React.forwardRef<
         </ComboboxPopup>
       </ComboboxPositioner>
     </ComboboxPortal>
-  )
-);
+  );
 ComboboxContent.displayName = 'ComboboxContent';
 
-export const ComboboxClear = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Clear>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Clear>
->(({ className, children, render, nativeButton, 'aria-label': ariaLabel = 'Clear selection', ...props }, ref) => (
+export const ComboboxClear = ({ className, children, render, nativeButton, 'aria-label': ariaLabel = 'Clear selection', ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Clear> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Clear>> }) => (
   <BaseCombobox.Clear
     ref={ref}
     data-slot="combobox-clear"
@@ -913,13 +887,10 @@ export const ComboboxClear = React.forwardRef<
       <Icon name="close" size="sm" aria-hidden="true" />
     )}
   </BaseCombobox.Clear>
-));
+);
 ComboboxClear.displayName = 'ComboboxClear';
 
-export const ComboboxEmpty = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Empty>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Empty>
->(({ className, children, ...props }, ref) => (
+export const ComboboxEmpty = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Empty> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Empty>> }) => (
   <BaseCombobox.Empty
     ref={ref}
     data-slot="combobox-empty"
@@ -934,7 +905,7 @@ export const ComboboxEmpty = React.forwardRef<
   >
     {children ?? 'No matching options found'}
   </BaseCombobox.Empty>
-));
+);
 ComboboxEmpty.displayName = 'ComboboxEmpty';
 
 export interface ComboboxListProps
@@ -943,10 +914,7 @@ export interface ComboboxListProps
   scrollable?: boolean;
 }
 
-export const ComboboxList = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.List>,
-  ComboboxListProps
->(({ className, scrollable = true, ...props }, ref) => {
+export const ComboboxList = ({ className, scrollable = true, ref, ...props }: ComboboxListProps & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.List>> }) => {
   if (!scrollable) {
     return (
       <BaseCombobox.List
@@ -981,13 +949,10 @@ export const ComboboxList = React.forwardRef<
       />
     </ScrollArea>
   );
-});
+};
 ComboboxList.displayName = 'ComboboxList';
 
-export const ComboboxPopup = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Popup>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Popup>
->(({ className, ...props }, ref) => (
+export const ComboboxPopup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Popup> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Popup>> }) => (
   <BaseCombobox.Popup
     ref={ref}
     data-slot="combobox-content"
@@ -997,28 +962,22 @@ export const ComboboxPopup = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 ComboboxPopup.displayName = 'ComboboxPopup';
 
 export interface ComboboxPortalProps
   extends React.ComponentPropsWithoutRef<typeof BaseCombobox.Portal> {}
 
-export const ComboboxPortal = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Portal>,
-  ComboboxPortalProps
->(({ container, children, ...props }, ref) => (
+export const ComboboxPortal = ({ container, children, ref, ...props }: ComboboxPortalProps & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Portal>> }) => (
   <ComboboxPortalScopeContext.Provider value={Boolean(container)}>
     <BaseCombobox.Portal ref={ref} container={container} {...props}>
       {children}
     </BaseCombobox.Portal>
   </ComboboxPortalScopeContext.Provider>
-));
+);
 ComboboxPortal.displayName = 'ComboboxPortal';
 
-export const ComboboxPositioner = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Positioner>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Positioner>
->(({ className, sideOffset = 4, collisionPadding = 8, ...props }, ref) => (
+export const ComboboxPositioner = ({ className, sideOffset = 4, collisionPadding = 8, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Positioner> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Positioner>> }) => (
   <BaseCombobox.Positioner
     ref={ref}
     data-slot="combobox-positioner"
@@ -1027,7 +986,7 @@ export const ComboboxPositioner = React.forwardRef<
     className={composeClassName('z-50 outline-none', className)}
     {...props}
   />
-));
+);
 ComboboxPositioner.displayName = 'ComboboxPositioner';
 
 export interface ComboboxInputGroupProps
@@ -1035,10 +994,7 @@ export interface ComboboxInputGroupProps
   size?: 'sm' | 'md' | 'lg';
 }
 
-export const ComboboxInputGroup = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.InputGroup>,
-  ComboboxInputGroupProps
->(({ className, size = 'md', ...props }, ref) => (
+export const ComboboxInputGroup = ({ className, size = 'md', ref, ...props }: ComboboxInputGroupProps & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.InputGroup>> }) => (
   <BaseCombobox.InputGroup
     data-slot="combobox-input-group"
     ref={ref}
@@ -1057,34 +1013,25 @@ export const ComboboxInputGroup = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 ComboboxInputGroup.displayName = 'ComboboxInputGroup';
 
-export const ComboboxLabel = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Label>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Label>
->(({ className, ...props }, ref) => (
+export const ComboboxLabel = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Label> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Label>> }) => (
   <BaseCombobox.Label
     ref={ref}
     data-slot="combobox-label"
     className={composeClassName('block font-label text-sm font-semibold text-on-surface cursor-pointer select-none', className)}
     {...props}
   />
-));
+);
 ComboboxLabel.displayName = 'ComboboxLabel';
 
-export const ComboboxGroup = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Group>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Group>
->(({ className, ...props }, ref) => (
+export const ComboboxGroup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Group> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Group>> }) => (
   <BaseCombobox.Group ref={ref} data-slot="combobox-group" className={composeClassName('py-1', className)} {...props} />
-));
+);
 ComboboxGroup.displayName = 'ComboboxGroup';
 
-export const ComboboxGroupLabel = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.GroupLabel>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.GroupLabel>
->(({ className, ...props }, ref) => (
+export const ComboboxGroupLabel = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.GroupLabel> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.GroupLabel>> }) => (
   <BaseCombobox.GroupLabel
     ref={ref}
     data-slot="combobox-group-label"
@@ -1094,39 +1041,30 @@ export const ComboboxGroupLabel = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 ComboboxGroupLabel.displayName = 'ComboboxGroupLabel';
 
-export const ComboboxSeparator = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Separator>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Separator>
->(({ className, ...props }, ref) => (
+export const ComboboxSeparator = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Separator> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Separator>> }) => (
   <BaseCombobox.Separator
     ref={ref}
     data-slot="combobox-separator"
     className={composeClassName('h-px my-1 bg-outline-variant/60 -mx-1', className)}
     {...props}
   />
-));
+);
 ComboboxSeparator.displayName = 'ComboboxSeparator';
 
-export const ComboboxChips = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Chips>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Chips>
->(({ className, ...props }, ref) => (
+export const ComboboxChips = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Chips> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Chips>> }) => (
   <BaseCombobox.Chips
     ref={ref}
     data-slot="combobox-chips"
     className={composeClassName('flex flex-wrap items-center gap-2 p-1', className)}
     {...props}
   />
-));
+);
 ComboboxChips.displayName = 'ComboboxChips';
 
-export const ComboboxChip = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Chip>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Chip>
->(({ className, ...props }, ref) => (
+export const ComboboxChip = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Chip> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Chip>> }) => (
   <BaseCombobox.Chip
     ref={ref}
     data-slot="combobox-chip"
@@ -1136,13 +1074,10 @@ export const ComboboxChip = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 ComboboxChip.displayName = 'ComboboxChip';
 
-export const ComboboxChipRemove = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.ChipRemove>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.ChipRemove>
->(({ className, children, render, nativeButton, 'aria-label': ariaLabel = 'Remove', ...props }, ref) => (
+export const ComboboxChipRemove = ({ className, children, render, nativeButton, 'aria-label': ariaLabel = 'Remove', ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.ChipRemove> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.ChipRemove>> }) => (
   <BaseCombobox.ChipRemove
     ref={ref}
     data-slot="combobox-chip-remove"
@@ -1165,13 +1100,10 @@ export const ComboboxChipRemove = React.forwardRef<
       <Icon name="close" size="xs" aria-hidden="true" />
     )}
   </BaseCombobox.ChipRemove>
-));
+);
 ComboboxChipRemove.displayName = 'ComboboxChipRemove';
 
-export const ComboboxBackdrop = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Backdrop>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Backdrop>
->(({ className, ...props }, ref) => {
+export const ComboboxBackdrop = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Backdrop> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Backdrop>> }) => {
   const isScoped = React.useContext(ComboboxPortalScopeContext);
 
   return (
@@ -1188,13 +1120,10 @@ export const ComboboxBackdrop = React.forwardRef<
       {...props}
     />
   );
-});
+};
 ComboboxBackdrop.displayName = 'ComboboxBackdrop';
 
-export const ComboboxArrow = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Arrow>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Arrow>
->(({ className, children, ...props }, ref) => (
+export const ComboboxArrow = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Arrow> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Arrow>> }) => (
   <BaseCombobox.Arrow
     ref={ref}
     data-slot="combobox-arrow"
@@ -1222,13 +1151,10 @@ export const ComboboxArrow = React.forwardRef<
       </svg>
     )}
   </BaseCombobox.Arrow>
-));
+);
 ComboboxArrow.displayName = 'ComboboxArrow';
 
-export const ComboboxIcon = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Icon>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Icon>
->(({ className, children, ...props }, ref) => (
+export const ComboboxIcon = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Icon> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Icon>> }) => (
   <BaseCombobox.Icon
     ref={ref}
     data-slot="combobox-icon"
@@ -1237,23 +1163,17 @@ export const ComboboxIcon = React.forwardRef<
   >
     {children ?? <Icon name="unfold_more" size="md" aria-hidden="true" />}
   </BaseCombobox.Icon>
-));
+);
 ComboboxIcon.displayName = 'ComboboxIcon';
 
-export const ComboboxRow = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Row>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Row>
->(({ className, ...props }, ref) => (
+export const ComboboxRow = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Row> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Row>> }) => (
   <BaseCombobox.Row ref={ref} data-slot="combobox-row" className={composeClassName('flex items-center gap-1', className)} {...props} />
-));
+);
 ComboboxRow.displayName = 'ComboboxRow';
 
-export const ComboboxStatus = React.forwardRef<
-  React.ComponentRef<typeof BaseCombobox.Status>,
-  React.ComponentPropsWithoutRef<typeof BaseCombobox.Status>
->(({ className, ...props }, ref) => (
+export const ComboboxStatus = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseCombobox.Status> & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.Status>> }) => (
   <BaseCombobox.Status ref={ref} data-slot="combobox-status" className={composeClassName('sr-only', className)} {...props} />
-));
+);
 ComboboxStatus.displayName = 'ComboboxStatus';
 
 export function useComboboxAnchor() {

@@ -82,8 +82,7 @@ export interface PromptInputRootProps extends Omit<InputGroupProps, 'onSubmit'> 
   onFormSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;
 }
 
-const PromptInputRoot = React.forwardRef<HTMLDivElement, PromptInputRootProps>(
-  ({ children, className, disabled, variant = 'default', floating = false, asForm = false, onFormSubmit, render, ...props }, ref) => {
+const PromptInputRoot = ({ children, className, disabled, variant = 'default', floating = false, asForm = false, onFormSubmit, render, ref, ...props }: PromptInputRootProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const isGhost = variant === 'ghost' || variant === 'unboxed';
     const isFloating = floating || variant === 'floating';
 
@@ -104,8 +103,7 @@ const PromptInputRoot = React.forwardRef<HTMLDivElement, PromptInputRootProps>(
         {children}
       </InputGroup>
     );
-  }
-);
+  };
 PromptInputRoot.displayName = 'PromptInput.Root';
 
 export interface PromptInputHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -113,8 +111,7 @@ export interface PromptInputHeaderProps extends React.HTMLAttributes<HTMLDivElem
   className?: string;
 }
 
-const PromptInputHeader = React.forwardRef<HTMLDivElement, PromptInputHeaderProps>(
-  ({ children, className, ...props }, ref) => (
+const PromptInputHeader = ({ children, className, ref, ...props }: PromptInputHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <InputGroupAddon
       ref={ref}
       align="block-start"
@@ -124,8 +121,7 @@ const PromptInputHeader = React.forwardRef<HTMLDivElement, PromptInputHeaderProp
     >
       {children}
     </InputGroupAddon>
-  )
-);
+  );
 PromptInputHeader.displayName = 'PromptInput.Header';
 
 export interface PromptInputBodyProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -133,8 +129,7 @@ export interface PromptInputBodyProps extends React.HTMLAttributes<HTMLDivElemen
   className?: string;
 }
 
-const PromptInputBody = React.forwardRef<HTMLDivElement, PromptInputBodyProps>(
-  ({ children, className, ...props }, ref) => (
+const PromptInputBody = ({ children, className, ref, ...props }: PromptInputBodyProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="prompt-input-body"
@@ -143,8 +138,7 @@ const PromptInputBody = React.forwardRef<HTMLDivElement, PromptInputBodyProps>(
     >
       {children}
     </div>
-  )
-);
+  );
 PromptInputBody.displayName = 'PromptInput.Body';
 
 export interface PromptInputButtonProps extends InputGroupButtonProps {
@@ -152,8 +146,7 @@ export interface PromptInputButtonProps extends InputGroupButtonProps {
   tooltip?: React.ReactNode;
 }
 
-const PromptInputButton = React.forwardRef<HTMLButtonElement, PromptInputButtonProps>(
-  ({ tooltip, ...props }, ref) => {
+const PromptInputButton = ({ tooltip, ref, ...props }: PromptInputButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const button = <InputGroupButton ref={ref} {...props} />;
     if (tooltip) {
       return (
@@ -163,8 +156,7 @@ const PromptInputButton = React.forwardRef<HTMLButtonElement, PromptInputButtonP
       );
     }
     return button;
-  }
-);
+  };
 PromptInputButton.displayName = 'PromptInput.Button';
 
 export interface PromptInputAttachmentsProps extends AttachmentGroupProps {
@@ -172,8 +164,7 @@ export interface PromptInputAttachmentsProps extends AttachmentGroupProps {
   className?: string;
 }
 
-const PromptInputAttachments = React.forwardRef<HTMLDivElement, PromptInputAttachmentsProps>(
-  ({ children, className, scrollable = true, ...props }, ref) => {
+const PromptInputAttachments = ({ children, className, scrollable = true, ref, ...props }: PromptInputAttachmentsProps & { ref?: React.Ref<HTMLDivElement> }) => {
     if (!children) return null;
     return (
       <InputGroupAddon align="block-start" className="p-0 border-b-0 pb-1.5">
@@ -188,8 +179,7 @@ const PromptInputAttachments = React.forwardRef<HTMLDivElement, PromptInputAttac
         </AttachmentGroup>
       </InputGroupAddon>
     );
-  }
-);
+  };
 PromptInputAttachments.displayName = 'PromptInput.Attachments';
 
 export interface PromptInputTextareaProps
@@ -208,8 +198,7 @@ export interface PromptInputTextareaProps
  * Textarea field built on InputGroupTextarea so it shares InputGroupContext,
  * auto-growing behavior, paste handling, and IME-safe Enter submission.
  */
-const PromptInputTextarea = React.forwardRef<HTMLTextAreaElement, PromptInputTextareaProps>(
-  (
+const PromptInputTextarea = (
     {
       className,
       style,
@@ -221,9 +210,9 @@ const PromptInputTextarea = React.forwardRef<HTMLTextAreaElement, PromptInputTex
       onChange,
       minRows = 3,
       maxHeight = '12rem',
+      ref,
       ...props
-    },
-    ref
+    }: PromptInputTextareaProps & { ref?: React.Ref<HTMLTextAreaElement> }
   ) => {
     const generatedId = React.useId();
     const historyIndexRef = React.useRef<number>(-1);
@@ -309,8 +298,7 @@ const PromptInputTextarea = React.forwardRef<HTMLTextAreaElement, PromptInputTex
         onKeyDown={handleKeyDown}
       />
     );
-  }
-);
+  };
 PromptInputTextarea.displayName = 'PromptInput.Textarea';
 
 // Prevents double-wrapping InputGroupAddon when PromptInput.Actions is nested inside PromptInput.Footer.
@@ -322,8 +310,7 @@ export interface PromptInputActionsProps extends React.HTMLAttributes<HTMLDivEle
   className?: string;
 }
 
-const PromptInputActions = React.forwardRef<HTMLDivElement, PromptInputActionsProps>(
-  ({ children, align = 'block-end', className, ...props }, ref) => {
+const PromptInputActions = ({ children, align = 'block-end', className, ref, ...props }: PromptInputActionsProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const inFooter = React.useContext(PromptInputFooterContext);
 
     if (inFooter) {
@@ -358,8 +345,7 @@ const PromptInputActions = React.forwardRef<HTMLDivElement, PromptInputActionsPr
         </InputGroupAddon>
       </PromptInputFooterContext.Provider>
     );
-  }
-);
+  };
 PromptInputActions.displayName = 'PromptInput.Actions';
 
 export interface PromptInputToolsProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -367,8 +353,7 @@ export interface PromptInputToolsProps extends React.HTMLAttributes<HTMLDivEleme
   className?: string;
 }
 
-const PromptInputTools = React.forwardRef<HTMLDivElement, PromptInputToolsProps>(
-  ({ children, className, ...props }, ref) => (
+const PromptInputTools = ({ children, className, ref, ...props }: PromptInputToolsProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="prompt-input-tools"
@@ -377,8 +362,7 @@ const PromptInputTools = React.forwardRef<HTMLDivElement, PromptInputToolsProps>
     >
       {children}
     </div>
-  )
-);
+  );
 PromptInputTools.displayName = 'PromptInput.Tools';
 
 export interface PromptInputActionProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -386,8 +370,7 @@ export interface PromptInputActionProps extends React.HTMLAttributes<HTMLDivElem
   className?: string;
 }
 
-const PromptInputAction = React.forwardRef<HTMLDivElement, PromptInputActionProps>(
-  ({ children, className, ...props }, ref) => (
+const PromptInputAction = ({ children, className, ref, ...props }: PromptInputActionProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="prompt-input-action"
@@ -396,8 +379,7 @@ const PromptInputAction = React.forwardRef<HTMLDivElement, PromptInputActionProp
     >
       {children}
     </div>
-  )
-);
+  );
 PromptInputAction.displayName = 'PromptInput.Action';
 
 export interface PromptInputTextProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -405,8 +387,7 @@ export interface PromptInputTextProps extends React.HTMLAttributes<HTMLSpanEleme
   className?: string;
 }
 
-const PromptInputText = React.forwardRef<HTMLSpanElement, PromptInputTextProps>(
-  ({ children, className, ...props }, ref) => (
+const PromptInputText = ({ children, className, ref, ...props }: PromptInputTextProps & { ref?: React.Ref<HTMLSpanElement> }) => (
     <InputGroupText
       ref={ref}
       data-slot="prompt-input-text"
@@ -415,8 +396,7 @@ const PromptInputText = React.forwardRef<HTMLSpanElement, PromptInputTextProps>(
     >
       {children}
     </InputGroupText>
-  )
-);
+  );
 PromptInputText.displayName = 'PromptInput.Text';
 
 /* -------------------------------------------------------------------------------------------------
@@ -440,8 +420,7 @@ export interface PromptInputModelSelectProps
   className?: string;
 }
 
-export const PromptInputModelSelect = React.forwardRef<HTMLButtonElement, PromptInputModelSelectProps>(
-  ({ model, onModelChange, models = [], disabled = false, className, ...props }, ref) => {
+export const PromptInputModelSelect = ({ model, onModelChange, models = [], disabled = false, className, ref, ...props }: PromptInputModelSelectProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const currentModel = models.find((m) => m.id === model);
     const displayName = currentModel?.name || model;
 
@@ -529,8 +508,7 @@ export const PromptInputModelSelect = React.forwardRef<HTMLButtonElement, Prompt
         </MenuContent>
       </Menu>
     );
-  }
-);
+  };
 PromptInputModelSelect.displayName = 'PromptInput.ModelSelect';
 
 /* -------------------------------------------------------------------------------------------------
@@ -552,8 +530,7 @@ export interface PromptInputEffortProps
   className?: string;
 }
 
-export const PromptInputEffort = React.forwardRef<HTMLButtonElement, PromptInputEffortProps>(
-  ({ effort, onEffortChange, options = [], label = 'Thinking', disabled = false, className, onClick, ...props }, ref) => {
+export const PromptInputEffort = ({ effort, onEffortChange, options = [], label = 'Thinking', disabled = false, className, onClick, ref, ...props }: PromptInputEffortProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const isThinkingActive = Boolean(effort && effort !== 'none' && effort !== 'off');
     const activeOption = options.find((o) => o.id === effort);
     const displayValue = activeOption?.label || effort;
@@ -660,8 +637,7 @@ export const PromptInputEffort = React.forwardRef<HTMLButtonElement, PromptInput
         </MenuContent>
       </Menu>
     );
-  }
-);
+  };
 PromptInputEffort.displayName = 'PromptInput.Effort';
 
 /* -------------------------------------------------------------------------------------------------
@@ -677,8 +653,7 @@ export interface PromptInputAttachButtonProps
   className?: string;
 }
 
-export const PromptInputAttachButton = React.forwardRef<HTMLButtonElement, PromptInputAttachButtonProps>(
-  ({ onFilesSelected, accept, multiple = true, disabled = false, label = 'Attach files', className, onClick, ...props }, ref) => {
+export const PromptInputAttachButton = ({ onFilesSelected, accept, multiple = true, disabled = false, label = 'Attach files', className, onClick, ref, ...props }: PromptInputAttachButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const inputRef = React.useRef<HTMLInputElement | null>(null);
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -728,8 +703,7 @@ export const PromptInputAttachButton = React.forwardRef<HTMLButtonElement, Promp
         </Tooltip>
       </>
     );
-  }
-);
+  };
 PromptInputAttachButton.displayName = 'PromptInput.AttachButton';
 
 /* -------------------------------------------------------------------------------------------------
@@ -747,8 +721,7 @@ export interface PromptInputToolToggleProps
   className?: string;
 }
 
-export const PromptInputToolToggle = React.forwardRef<HTMLButtonElement, PromptInputToolToggleProps>(
-  (
+export const PromptInputToolToggle = (
     {
       active,
       onToggle,
@@ -759,9 +732,9 @@ export const PromptInputToolToggle = React.forwardRef<HTMLButtonElement, PromptI
       disabled = false,
       className,
       onClick,
+      ref,
       ...props
-    },
-    ref
+    }: PromptInputToolToggleProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     return (
       <Tooltip content={active ? activeLabel || `${label} (Active)` : `Enable ${label}`}>
@@ -789,8 +762,7 @@ export const PromptInputToolToggle = React.forwardRef<HTMLButtonElement, PromptI
         </Button>
       </Tooltip>
     );
-  }
-);
+  };
 PromptInputToolToggle.displayName = 'PromptInput.ToolToggle';
 
 /* -------------------------------------------------------------------------------------------------
@@ -806,8 +778,7 @@ export interface PromptInputVoiceToggleProps
   className?: string;
 }
 
-export const PromptInputVoiceToggle = React.forwardRef<HTMLButtonElement, PromptInputVoiceToggleProps>(
-  ({ isRecording = false, onToggle, alwaysShowLabel = false, disabled = false, label = 'Voice input', className, onClick, ...props }, ref) => {
+export const PromptInputVoiceToggle = ({ isRecording = false, onToggle, alwaysShowLabel = false, disabled = false, label = 'Voice input', className, onClick, ref, ...props }: PromptInputVoiceToggleProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const visibleLabel = isRecording ? 'Stop' : label === 'Voice input' ? 'Voice' : label;
     const accessibleLabel = isRecording ? 'Stop recording' : label;
 
@@ -842,8 +813,7 @@ export const PromptInputVoiceToggle = React.forwardRef<HTMLButtonElement, Prompt
         </Button>
       </Tooltip>
     );
-  }
-);
+  };
 PromptInputVoiceToggle.displayName = 'PromptInput.VoiceToggle';
 
 /* -------------------------------------------------------------------------------------------------
@@ -855,8 +825,7 @@ export interface PromptInputStopProps extends React.ButtonHTMLAttributes<HTMLBut
   className?: string;
 }
 
-export const PromptInputStop = React.forwardRef<HTMLButtonElement, PromptInputStopProps>(
-  ({ onStop, label = 'Stop', className, onClick, ...props }, ref) => (
+export const PromptInputStop = ({ onStop, label = 'Stop', className, onClick, ref, ...props }: PromptInputStopProps & { ref?: React.Ref<HTMLButtonElement> }) => (
     <Tooltip content={label}>
       <Button
         ref={ref}
@@ -878,8 +847,7 @@ export const PromptInputStop = React.forwardRef<HTMLButtonElement, PromptInputSt
         <span className="size-3 rounded-[2px] bg-current shrink-0" aria-hidden="true" />
       </Button>
     </Tooltip>
-  )
-);
+  );
 PromptInputStop.displayName = 'PromptInput.Stop';
 
 export interface PromptInputCharacterCountProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -888,8 +856,7 @@ export interface PromptInputCharacterCountProps extends React.HTMLAttributes<HTM
   className?: string;
 }
 
-export const PromptInputCharacterCount = React.forwardRef<HTMLSpanElement, PromptInputCharacterCountProps>(
-  ({ current, max, className, ...props }, ref) => {
+export const PromptInputCharacterCount = ({ current, max, className, ref, ...props }: PromptInputCharacterCountProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     const isOverLimit = max !== undefined && current > max;
     const remaining = max !== undefined ? max - current : undefined;
     const thresholdAnnouncement = React.useMemo(() => {
@@ -923,8 +890,7 @@ export const PromptInputCharacterCount = React.forwardRef<HTMLSpanElement, Promp
         )}
       </span>
     );
-  }
-);
+  };
 PromptInputCharacterCount.displayName = 'PromptInput.CharacterCount';
 
 export type PromptInputChatStatus = 'submitted' | 'streaming' | 'ready' | 'error';
@@ -943,8 +909,7 @@ export interface PromptInputSubmitProps extends React.ButtonHTMLAttributes<HTMLB
   className?: string;
 }
 
-const PromptInputSubmit = React.forwardRef<HTMLButtonElement, PromptInputSubmitProps>(
-  (
+const PromptInputSubmit = (
     {
       isLoading = false,
       status,
@@ -957,9 +922,9 @@ const PromptInputSubmit = React.forwardRef<HTMLButtonElement, PromptInputSubmitP
       icon,
       className,
       onClick,
+      ref,
       ...props
-    },
-    ref
+    }: PromptInputSubmitProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     if (status === 'submitted') {
       return (
@@ -1021,8 +986,7 @@ const PromptInputSubmit = React.forwardRef<HTMLButtonElement, PromptInputSubmitP
         </Button>
       </Tooltip>
     );
-  }
-);
+  };
 PromptInputSubmit.displayName = 'PromptInput.Submit';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1071,8 +1035,7 @@ export interface PromptInputCompoundProps extends PromptInputRootProps {
 
 export type PromptInputProps = PromptInputShorthandProps | PromptInputCompoundProps;
 
-const PromptInputShorthand = React.forwardRef<HTMLTextAreaElement, PromptInputShorthandProps>(
-  (
+const PromptInputShorthand = (
     {
       value,
       onValueChange,
@@ -1104,8 +1067,8 @@ const PromptInputShorthand = React.forwardRef<HTMLTextAreaElement, PromptInputSh
       maxHeight = '12rem',
       submitLabel = 'Send',
       stopLabel = 'Stop',
-    },
-    ref
+      ref,
+    }: PromptInputShorthandProps & { ref?: React.Ref<HTMLTextAreaElement> }
   ) => {
     const effectiveLoading = isLoading || status === 'submitted' || status === 'streaming';
     const isSubmitDisabled = disabled || effectiveLoading || !(value?.trim());
@@ -1246,29 +1209,23 @@ const PromptInputShorthand = React.forwardRef<HTMLTextAreaElement, PromptInputSh
         </PromptInputActions>
       </PromptInputRoot>
     );
-  }
-);
+  };
 PromptInputShorthand.displayName = 'PromptInput.Shorthand';
 
-const PromptInputComponent = React.forwardRef<
-  HTMLTextAreaElement | HTMLDivElement,
-  PromptInputProps
->((rawProps, ref) => {
+const PromptInputComponent = (
+  rawProps: PromptInputProps & { ref?: React.Ref<HTMLTextAreaElement | HTMLDivElement> }
+) => {
   if ('children' in rawProps && rawProps.children !== undefined) {
-    return (
-      <PromptInputRoot
-        ref={ref as React.Ref<HTMLDivElement>}
-        {...(rawProps as PromptInputCompoundProps)}
-      />
-    );
+    const { ref, ...compoundProps } = rawProps as PromptInputCompoundProps & {
+      ref?: React.Ref<HTMLDivElement>;
+    };
+    return <PromptInputRoot ref={ref} {...compoundProps} />;
   }
-  return (
-    <PromptInputShorthand
-      ref={ref as React.Ref<HTMLTextAreaElement>}
-      {...(rawProps as PromptInputShorthandProps)}
-    />
-  );
-});
+  const { ref, ...shorthandProps } = rawProps as PromptInputShorthandProps & {
+    ref?: React.Ref<HTMLTextAreaElement>;
+  };
+  return <PromptInputShorthand ref={ref} {...shorthandProps} />;
+};
 PromptInputComponent.displayName = 'PromptInput';
 
 const PromptInputFooter = PromptInputActions;

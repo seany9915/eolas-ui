@@ -204,8 +204,7 @@ export interface SidebarProviderProps extends React.HTMLAttributes<HTMLDivElemen
   embedded?: boolean;
 }
 
-export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderProps>(
-  (
+export const SidebarProvider = (
     {
       defaultOpen = true,
       open: openProp,
@@ -218,9 +217,9 @@ export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderP
       className,
       style,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: SidebarProviderProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const isMobile = useIsMobile(mobileBreakpoint);
     const [openMobile, setOpenMobile] = React.useState(false);
@@ -373,8 +372,7 @@ export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderP
         </TooltipProvider>
       </SidebarContext.Provider>
     );
-  }
-);
+  };
 SidebarProvider.displayName = 'SidebarProvider';
 
 /* -------------------------------------------------------------------------------------------------
@@ -395,8 +393,7 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
   drawerContainer?: BaseDrawer.Portal.Props['container'];
 }
 
-export const SidebarComponent = React.forwardRef<HTMLDivElement, SidebarProps>(
-  (
+export const SidebarComponent = (
     {
       side = 'left',
       variant = 'sidebar',
@@ -410,9 +407,9 @@ export const SidebarComponent = React.forwardRef<HTMLDivElement, SidebarProps>(
       children,
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
+      ref,
       ...props
-    },
-    ref
+    }: SidebarProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const {
       isMobile,
@@ -601,8 +598,7 @@ export const SidebarComponent = React.forwardRef<HTMLDivElement, SidebarProps>(
         </aside>
       </div>
     );
-  }
-);
+  };
 SidebarComponent.displayName = 'Sidebar';
 
 /* -------------------------------------------------------------------------------------------------
@@ -612,8 +608,7 @@ export interface SidebarTriggerProps extends React.ComponentPropsWithoutRef<type
   icon?: React.ReactNode;
 }
 
-export const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTriggerProps>(
-  ({ className, onClick, icon, children, ...props }, ref) => {
+export const SidebarTrigger = ({ className, onClick, icon, children, ref, ...props }: SidebarTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const { toggleSidebar, state, isMobile, mobileBehavior, openMobile } = useSidebar();
     const isOpen = isMobile && mobileBehavior === 'drawer' ? openMobile : state === 'expanded';
     const shortcutLabel =
@@ -646,17 +641,13 @@ export const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTrigger
         </Button>
       </Tooltip>
     );
-  }
-);
+  };
 SidebarTrigger.displayName = 'SidebarTrigger';
 
 /* -------------------------------------------------------------------------------------------------
  * SidebarRail
  * -----------------------------------------------------------------------------------------------*/
-export const SidebarRail = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BaseButton>
->(({ className, render, nativeButton, ...props }, ref) => {
+export const SidebarRail = ({ className, render, nativeButton, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseButton> & { ref?: React.Ref<HTMLButtonElement> }) => {
   const { toggleSidebar, mobileBreakpoint } = useSidebar();
   const { railFlex: desktopFlexClass } = getDesktopBreakpointClasses(mobileBreakpoint);
 
@@ -685,7 +676,7 @@ export const SidebarRail = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SidebarRail.displayName = 'SidebarRail';
 
 /* -------------------------------------------------------------------------------------------------
@@ -697,8 +688,7 @@ export interface SidebarInsetProps extends React.HTMLAttributes<HTMLElement> {
   render?: useRender.RenderProp;
 }
 
-export const SidebarInset = React.forwardRef<HTMLElement, SidebarInsetProps>(
-  ({ className, embedded, render, ...props }, ref) => {
+export const SidebarInset = ({ className, embedded, render, ref, ...props }: SidebarInsetProps & { ref?: React.Ref<HTMLElement> }) => {
     const context = React.useContext(SidebarContext);
     const isEmbedded = embedded ?? context?.isEmbedded ?? className?.includes('h-full') ?? false;
 
@@ -718,17 +708,13 @@ export const SidebarInset = React.forwardRef<HTMLElement, SidebarInsetProps>(
         ...props,
       },
     });
-  }
-);
+  };
 SidebarInset.displayName = 'SidebarInset';
 
 /* -------------------------------------------------------------------------------------------------
  * SidebarInput
  * -----------------------------------------------------------------------------------------------*/
-export const SidebarInput = React.forwardRef<
-  HTMLInputElement,
-  React.ComponentPropsWithoutRef<typeof Input>
->(({ className, ...props }, ref) => {
+export const SidebarInput = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof Input> & { ref?: React.Ref<HTMLInputElement> }) => {
   return (
     <Input
       ref={ref}
@@ -741,16 +727,13 @@ export const SidebarInput = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SidebarInput.displayName = 'SidebarInput';
 
 /* -------------------------------------------------------------------------------------------------
  * SidebarHeader & SidebarFooter
  * -----------------------------------------------------------------------------------------------*/
-export const SidebarHeader = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+export const SidebarHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <div
       ref={ref}
@@ -763,13 +746,10 @@ export const SidebarHeader = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SidebarHeader.displayName = 'SidebarHeader';
 
-export const SidebarFooter = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+export const SidebarFooter = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <div
       ref={ref}
@@ -782,16 +762,13 @@ export const SidebarFooter = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SidebarFooter.displayName = 'SidebarFooter';
 
 /* -------------------------------------------------------------------------------------------------
  * SidebarSeparator
  * -----------------------------------------------------------------------------------------------*/
-export const SidebarSeparator = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof Separator>
->(({ className, ...props }, ref) => {
+export const SidebarSeparator = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof Separator> & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <Separator
       ref={ref}
@@ -801,16 +778,13 @@ export const SidebarSeparator = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SidebarSeparator.displayName = 'SidebarSeparator';
 
 /* -------------------------------------------------------------------------------------------------
  * SidebarContent
  * -----------------------------------------------------------------------------------------------*/
-export const SidebarContent = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, children, ...props }, ref) => {
+export const SidebarContent = ({ className, children, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <ScrollArea
       ref={ref}
@@ -828,16 +802,13 @@ export const SidebarContent = React.forwardRef<
       {children}
     </ScrollArea>
   );
-});
+};
 SidebarContent.displayName = 'SidebarContent';
 
 /* -------------------------------------------------------------------------------------------------
  * SidebarGroup, GroupLabel, GroupAction, GroupContent
  * -----------------------------------------------------------------------------------------------*/
-export const SidebarGroup = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+export const SidebarGroup = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <div
       ref={ref}
@@ -850,15 +821,14 @@ export const SidebarGroup = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SidebarGroup.displayName = 'SidebarGroup';
 
 export interface SidebarGroupLabelProps extends React.HTMLAttributes<HTMLDivElement> {
   render?: useRender.RenderProp;
 }
 
-export const SidebarGroupLabel = React.forwardRef<HTMLDivElement, SidebarGroupLabelProps>(
-  ({ className, render, ...props }, ref) => {
+export const SidebarGroupLabel = ({ className, render, ref, ...props }: SidebarGroupLabelProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const classes = cn(
       'duration-[var(--duration-fast)] flex h-8 max-w-full overflow-hidden shrink-0 items-center rounded-md px-2 text-xs font-semibold font-label text-on-surface-variant select-none outline-none transition-[margin,opacity] ease-[var(--ease-standard)] motion-reduce:transition-none',
       '[&>svg]:size-4 [&>svg]:shrink-0 [&>.material-symbols-outlined]:text-base [&>.material-symbols-outlined]:shrink-0',
@@ -877,16 +847,14 @@ export const SidebarGroupLabel = React.forwardRef<HTMLDivElement, SidebarGroupLa
         ...props,
       },
     });
-  }
-);
+  };
 SidebarGroupLabel.displayName = 'SidebarGroupLabel';
 
 export interface SidebarGroupActionProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   render?: useRender.RenderProp;
 }
 
-export const SidebarGroupAction = React.forwardRef<HTMLButtonElement, SidebarGroupActionProps>(
-  ({ className, render, type, ...props }, ref) => {
+export const SidebarGroupAction = ({ className, render, type, ref, ...props }: SidebarGroupActionProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const isNativeButton = resolveNativeButton(render);
     const resolvedType = type ?? (isNativeButton !== false ? ('button' as const) : undefined);
     const classes = cn(
@@ -907,14 +875,10 @@ export const SidebarGroupAction = React.forwardRef<HTMLButtonElement, SidebarGro
         ...props,
       },
     });
-  }
-);
+  };
 SidebarGroupAction.displayName = 'SidebarGroupAction';
 
-export const SidebarGroupContent = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+export const SidebarGroupContent = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <div
       ref={ref}
@@ -927,16 +891,13 @@ export const SidebarGroupContent = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SidebarGroupContent.displayName = 'SidebarGroupContent';
 
 /* -------------------------------------------------------------------------------------------------
  * SidebarMenu, MenuItem, MenuButton, MenuAction, MenuBadge, MenuSkeleton
  * -----------------------------------------------------------------------------------------------*/
-export const SidebarMenu = React.forwardRef<
-  HTMLUListElement,
-  React.HTMLAttributes<HTMLUListElement>
->(({ className, ...props }, ref) => {
+export const SidebarMenu = ({ className, ref, ...props }: React.HTMLAttributes<HTMLUListElement> & { ref?: React.Ref<HTMLUListElement> }) => {
   return (
     <ul
       ref={ref}
@@ -949,13 +910,10 @@ export const SidebarMenu = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SidebarMenu.displayName = 'SidebarMenu';
 
-export const SidebarMenuItem = React.forwardRef<
-  HTMLLIElement,
-  React.LiHTMLAttributes<HTMLLIElement>
->(({ className, ...props }, ref) => {
+export const SidebarMenuItem = ({ className, ref, ...props }: React.LiHTMLAttributes<HTMLLIElement> & { ref?: React.Ref<HTMLLIElement> }) => {
   return (
     <li
       ref={ref}
@@ -968,7 +926,7 @@ export const SidebarMenuItem = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SidebarMenuItem.displayName = 'SidebarMenuItem';
 
 export interface SidebarMenuButtonVariantsOptions {
@@ -1022,8 +980,7 @@ export interface SidebarMenuButtonProps
   className?: SidebarButtonClassName;
 }
 
-export const SidebarMenuButton = React.forwardRef<HTMLButtonElement, SidebarMenuButtonProps>(
-  (
+export const SidebarMenuButton = (
     {
       isActive = false,
       variant = 'default',
@@ -1033,9 +990,9 @@ export const SidebarMenuButton = React.forwardRef<HTMLButtonElement, SidebarMenu
       render,
       nativeButton,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: SidebarMenuButtonProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const { isMobile, state } = useSidebar();
     const sidebarSide = React.useContext(SidebarSideContext);
@@ -1087,8 +1044,7 @@ export const SidebarMenuButton = React.forwardRef<HTMLButtonElement, SidebarMenu
         {buttonElement}
       </Tooltip>
     );
-  }
-);
+  };
 SidebarMenuButton.displayName = 'SidebarMenuButton';
 
 export interface SidebarMenuActionProps
@@ -1096,8 +1052,7 @@ export interface SidebarMenuActionProps
   showOnHover?: boolean;
 }
 
-export const SidebarMenuAction = React.forwardRef<HTMLButtonElement, SidebarMenuActionProps>(
-  ({ className, showOnHover = false, render, nativeButton, children, ...props }, ref) => {
+export const SidebarMenuAction = ({ className, showOnHover = false, render, nativeButton, children, ref, ...props }: SidebarMenuActionProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const baseClasses = cn(
       'absolute end-1 top-2 flex aspect-square w-7 items-center justify-center rounded p-0 text-on-surface-variant touch-manipulation transition-transform motion-reduce:transition-none hover:bg-state-hover hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
       'after:absolute after:-inset-2 after:content-[\'\']',
@@ -1122,14 +1077,10 @@ export const SidebarMenuAction = React.forwardRef<HTMLButtonElement, SidebarMenu
         {children}
       </BaseButton>
     );
-  }
-);
+  };
 SidebarMenuAction.displayName = 'SidebarMenuAction';
 
-export const SidebarMenuBadge = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+export const SidebarMenuBadge = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <div
       ref={ref}
@@ -1146,17 +1097,14 @@ export const SidebarMenuBadge = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SidebarMenuBadge.displayName = 'SidebarMenuBadge';
 
 export interface SidebarMenuSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   showIcon?: boolean;
 }
 
-export const SidebarMenuSkeleton = React.forwardRef<
-  HTMLDivElement,
-  SidebarMenuSkeletonProps
->(({ className, showIcon = false, ...props }, ref) => {
+export const SidebarMenuSkeleton = ({ className, showIcon = false, ref, ...props }: SidebarMenuSkeletonProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const seedId = React.useId();
   const width = React.useMemo(() => {
     let hash = 0;
@@ -1182,16 +1130,13 @@ export const SidebarMenuSkeleton = React.forwardRef<
       />
     </div>
   );
-});
+};
 SidebarMenuSkeleton.displayName = 'SidebarMenuSkeleton';
 
 /* -------------------------------------------------------------------------------------------------
  * SidebarMenuSub, MenuSubItem, MenuSubButton
  * -----------------------------------------------------------------------------------------------*/
-export const SidebarMenuSub = React.forwardRef<
-  HTMLUListElement,
-  React.HTMLAttributes<HTMLUListElement>
->(({ className, ...props }, ref) => {
+export const SidebarMenuSub = ({ className, ref, ...props }: React.HTMLAttributes<HTMLUListElement> & { ref?: React.Ref<HTMLUListElement> }) => {
   return (
     <ul
       ref={ref}
@@ -1204,15 +1149,12 @@ export const SidebarMenuSub = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SidebarMenuSub.displayName = 'SidebarMenuSub';
 
-export const SidebarMenuSubItem = React.forwardRef<
-  HTMLLIElement,
-  React.LiHTMLAttributes<HTMLLIElement>
->(({ className, ...props }, ref) => (
+export const SidebarMenuSubItem = ({ className, ref, ...props }: React.LiHTMLAttributes<HTMLLIElement> & { ref?: React.Ref<HTMLLIElement> }) => (
   <li ref={ref} data-slot="sidebar-menu-sub-item" className={cn('list-none', className)} {...props} />
-));
+);
 SidebarMenuSubItem.displayName = 'SidebarMenuSubItem';
 
 export interface SidebarMenuSubButtonProps
@@ -1222,11 +1164,7 @@ export interface SidebarMenuSubButtonProps
   className?: SidebarButtonClassName;
 }
 
-export const SidebarMenuSubButton = React.forwardRef<
-  HTMLButtonElement,
-  SidebarMenuSubButtonProps
->(
-  (
+export const SidebarMenuSubButton = (
     {
       size = 'md',
       isActive = false,
@@ -1234,9 +1172,9 @@ export const SidebarMenuSubButton = React.forwardRef<
       render,
       nativeButton,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: SidebarMenuSubButtonProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const {
       ['aria-current']: ariaCurrent,
@@ -1274,8 +1212,7 @@ export const SidebarMenuSubButton = React.forwardRef<
         {children}
       </BaseButton>
     );
-  }
-);
+  };
 SidebarMenuSubButton.displayName = 'SidebarMenuSubButton';
 
 /* -------------------------------------------------------------------------------------------------

@@ -58,25 +58,23 @@ const sizeStyles: Record<ToggleSize, string> = {
   lg: 'min-h-14 px-6 py-3 min-w-[56px] text-base gap-2.5 rounded',
 };
 
-function ToggleComponentInner<Value extends string = string>(
-  {
-    pressed,
-    defaultPressed,
-    onPressedChange,
-    variant = 'default',
-    size = 'md',
-    ariaLabel,
-    'aria-label': ariaLabelProp,
-    children,
-    disabled = false,
-    render,
-    nativeButton,
-    className,
-    value,
-    ...props
-  }: ToggleProps<Value>,
-  ref: React.ForwardedRef<HTMLButtonElement>
-) {
+function ToggleComponent<Value extends string = string>({
+  pressed,
+  defaultPressed,
+  onPressedChange,
+  variant = 'default',
+  size = 'md',
+  ariaLabel,
+  'aria-label': ariaLabelProp,
+  children,
+  disabled = false,
+  render,
+  nativeButton,
+  className,
+  value,
+  ref,
+  ...props
+}: ToggleProps<Value> & { ref?: React.Ref<HTMLButtonElement> }): React.JSX.Element {
   const label = ariaLabel ?? ariaLabelProp;
 
   return (
@@ -110,12 +108,6 @@ function ToggleComponentInner<Value extends string = string>(
     </BaseToggle>
   );
 }
-
-const ToggleComponent = React.forwardRef(ToggleComponentInner) as (<
-  Value extends string = string,
->(
-  props: ToggleProps<Value> & React.RefAttributes<HTMLButtonElement>
-) => React.ReactNode) & { displayName?: string };
 ToggleComponent.displayName = 'Toggle';
 
 // Compound export mapping Base UI primitives

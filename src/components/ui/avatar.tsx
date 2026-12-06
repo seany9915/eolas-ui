@@ -55,14 +55,15 @@ export interface AvatarRootProps extends React.ComponentPropsWithoutRef<typeof B
   children?: React.ReactNode;
 }
 
-export const AvatarRoot = React.forwardRef<HTMLSpanElement, AvatarRootProps>(({
+export const AvatarRoot = ({
   size = 'md',
   customColor,
   className,
   style,
   children,
+  ref,
   ...props
-}, ref) => {
+}: AvatarRootProps & { ref?: React.Ref<HTMLSpanElement> }) => {
   const validCustomColor = customColor && isValidCustomColor(customColor) ? customColor.trim() : undefined;
   const dynamicStyle: AvatarRootProps['style'] = validCustomColor
     ? (() => {
@@ -102,15 +103,16 @@ export const AvatarRoot = React.forwardRef<HTMLSpanElement, AvatarRootProps>(({
       </BaseAvatar.Root>
     </AvatarContext.Provider>
   );
-});
+};
 AvatarRoot.displayName = 'AvatarRoot';
 
 export interface AvatarImageProps extends React.ComponentPropsWithoutRef<typeof BaseAvatar.Image> {}
 
-export const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(({
+export const AvatarImage = ({
   className,
+  ref,
   ...props
-}, ref) => {
+}: AvatarImageProps & { ref?: React.Ref<HTMLImageElement> }) => {
   return (
     <BaseAvatar.Image
       ref={ref}
@@ -122,19 +124,20 @@ export const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
       {...props}
     />
   );
-});
+};
 AvatarImage.displayName = 'AvatarImage';
 
 export interface AvatarFallbackProps extends React.ComponentPropsWithoutRef<typeof BaseAvatar.Fallback> {
   children?: React.ReactNode;
 }
 
-export const AvatarFallback = React.forwardRef<HTMLSpanElement, AvatarFallbackProps>(({
+export const AvatarFallback = ({
   delay = 300,
   className,
   children,
+  ref,
   ...props
-}, ref) => {
+}: AvatarFallbackProps & { ref?: React.Ref<HTMLSpanElement> }) => {
   return (
     <BaseAvatar.Fallback
       ref={ref}
@@ -149,15 +152,16 @@ export const AvatarFallback = React.forwardRef<HTMLSpanElement, AvatarFallbackPr
       {typeof children === 'string' ? takeTwoGraphemes(children) : children}
     </BaseAvatar.Fallback>
   );
-});
+};
 AvatarFallback.displayName = 'AvatarFallback';
 
 export interface AvatarBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {}
 
-export const AvatarBadge = React.forwardRef<HTMLSpanElement, AvatarBadgeProps>(({
+export const AvatarBadge = ({
   className,
+  ref,
   ...props
-}, ref) => (
+}: AvatarBadgeProps & { ref?: React.Ref<HTMLSpanElement> }) => (
   <span
     ref={ref}
     data-slot="avatar-badge"
@@ -169,15 +173,16 @@ export const AvatarBadge = React.forwardRef<HTMLSpanElement, AvatarBadgeProps>((
     )}
     {...props}
   />
-));
+);
 AvatarBadge.displayName = 'AvatarBadge';
 
 export interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {}
 
-export const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(({
+export const AvatarGroup = ({
   className,
+  ref,
   ...props
-}, ref) => (
+}: AvatarGroupProps & { ref?: React.Ref<HTMLDivElement> }) => (
   <div
     ref={ref}
     data-slot="avatar-group"
@@ -187,18 +192,19 @@ export const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(({
     )}
     {...props}
   />
-));
+);
 AvatarGroup.displayName = 'AvatarGroup';
 
 export interface AvatarGroupCountProps extends React.HTMLAttributes<HTMLDivElement> {
   size?: AvatarSize;
 }
 
-export const AvatarGroupCount = React.forwardRef<HTMLDivElement, AvatarGroupCountProps>(({
+export const AvatarGroupCount = ({
   size = 'md',
   className,
+  ref,
   ...props
-}, ref) => (
+}: AvatarGroupCountProps & { ref?: React.Ref<HTMLDivElement> }) => (
   <div
     ref={ref}
     data-slot="avatar-group-count"
@@ -210,7 +216,7 @@ export const AvatarGroupCount = React.forwardRef<HTMLDivElement, AvatarGroupCoun
     )}
     {...props}
   />
-));
+);
 AvatarGroupCount.displayName = 'AvatarGroupCount';
 
 export interface AvatarProps extends React.ComponentPropsWithoutRef<typeof BaseAvatar.Root> {
@@ -229,7 +235,7 @@ export interface AvatarProps extends React.ComponentPropsWithoutRef<typeof BaseA
   children?: React.ReactNode;
 }
 
-const AvatarComponent = React.forwardRef<HTMLSpanElement, AvatarProps>(({
+const AvatarComponent = ({
   src,
   alt = '',
   fallback,
@@ -242,8 +248,9 @@ const AvatarComponent = React.forwardRef<HTMLSpanElement, AvatarProps>(({
   customColor,
   children,
   className,
+  ref,
   ...props
-}, ref) => {
+}: AvatarProps & { ref?: React.Ref<HTMLSpanElement> }) => {
   if (children) {
     return (
       <AvatarRoot ref={ref} size={size} customColor={customColor} className={className} {...props}>
@@ -271,7 +278,7 @@ const AvatarComponent = React.forwardRef<HTMLSpanElement, AvatarProps>(({
       </AvatarFallback>
     </AvatarRoot>
   );
-});
+};
 AvatarComponent.displayName = 'Avatar';
 
 export interface AvatarButtonProps extends React.ComponentPropsWithoutRef<typeof BaseButton> {
@@ -279,15 +286,16 @@ export interface AvatarButtonProps extends React.ComponentPropsWithoutRef<typeof
   label?: string;
 }
 
-export const AvatarButton = React.forwardRef<HTMLButtonElement, AvatarButtonProps>(({
+export const AvatarButton = ({
   avatar,
   label = 'User profile',
   render,
   nativeButton,
   type,
   className,
+  ref,
   ...props
-}, ref) => {
+}: AvatarButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
   const resolvedNativeButton = resolveNativeButton(render, nativeButton);
   const resolvedType = type ?? (resolvedNativeButton === false ? undefined : 'button');
 
@@ -311,7 +319,7 @@ export const AvatarButton = React.forwardRef<HTMLButtonElement, AvatarButtonProp
       <AvatarComponent {...avatar} />
     </BaseButton>
   );
-});
+};
 AvatarButton.displayName = 'AvatarButton';
 
 // Compound export mapping Base UI primitives with default design tokens

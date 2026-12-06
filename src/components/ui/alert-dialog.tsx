@@ -40,21 +40,16 @@ export interface AlertDialogProps<Payload = unknown> {
   className?: BaseAlertDialog.Popup.Props['className'];
 }
 
-export const AlertDialogPortal = React.forwardRef<HTMLDivElement, BaseAlertDialog.Portal.Props>(
-  ({ container, keepMounted, children, ...props }, ref) => (
+export const AlertDialogPortal = ({ container, keepMounted, children, ref, ...props }: BaseAlertDialog.Portal.Props & { ref?: React.Ref<HTMLDivElement> }) => (
     <AlertDialogPortalScopeContext.Provider value={Boolean(container)}>
       <BaseAlertDialog.Portal ref={ref} container={container} keepMounted={keepMounted} {...props}>
         {children}
       </BaseAlertDialog.Portal>
     </AlertDialogPortalScopeContext.Provider>
-  )
-);
+  );
 AlertDialogPortal.displayName = 'AlertDialogPortal';
 
-export const AlertDialogBackdrop = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Backdrop>
->(({ className, ...props }, ref) => {
+export const AlertDialogBackdrop = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Backdrop> & { ref?: React.Ref<HTMLDivElement> }) => {
   const isScoped = React.useContext(AlertDialogPortalScopeContext);
   return (
     <BaseAlertDialog.Backdrop
@@ -70,7 +65,7 @@ export const AlertDialogBackdrop = React.forwardRef<
       {...props}
     />
   );
-});
+};
 AlertDialogBackdrop.displayName = 'AlertDialogBackdrop';
 
 export interface AlertDialogViewportProps
@@ -78,8 +73,7 @@ export interface AlertDialogViewportProps
   scroll?: 'inside' | 'outside';
 }
 
-export const AlertDialogViewport = React.forwardRef<HTMLDivElement, AlertDialogViewportProps>(
-  ({ className, scroll = 'inside', ...props }, ref) => {
+export const AlertDialogViewport = ({ className, scroll = 'inside', ref, ...props }: AlertDialogViewportProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const isScoped = React.useContext(AlertDialogPortalScopeContext);
     const isOutsideScroll = scroll === 'outside';
 
@@ -99,8 +93,7 @@ export const AlertDialogViewport = React.forwardRef<HTMLDivElement, AlertDialogV
         {...props}
       />
     );
-  }
-);
+  };
 AlertDialogViewport.displayName = 'AlertDialogViewport';
 
 export interface AlertDialogPopupProps
@@ -109,8 +102,7 @@ export interface AlertDialogPopupProps
   scroll?: 'inside' | 'outside';
 }
 
-export const AlertDialogPopup = React.forwardRef<HTMLDivElement, AlertDialogPopupProps>(
-  ({ className, size = 'md', scroll = 'inside', ...props }, ref) => {
+export const AlertDialogPopup = ({ className, size = 'md', scroll = 'inside', ref, ...props }: AlertDialogPopupProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const isOutsideScroll = scroll === 'outside';
 
     return (
@@ -128,14 +120,13 @@ export const AlertDialogPopup = React.forwardRef<HTMLDivElement, AlertDialogPopu
         {...props}
       />
     );
-  }
-);
+  };
 AlertDialogPopup.displayName = 'AlertDialogPopup';
 
-function AlertDialogComponentInner<Payload = unknown>(
-  rawProps: AlertDialogProps<Payload>,
-  ref: React.ForwardedRef<HTMLDivElement>
-): React.JSX.Element {
+function AlertDialogComponent<Payload = unknown>({
+  ref,
+  ...rawProps
+}: AlertDialogProps<Payload> & { ref?: React.Ref<HTMLDivElement> }): React.JSX.Element {
   const isShorthand =
     'title' in rawProps ||
     'description' in rawProps ||
@@ -314,9 +305,6 @@ function AlertDialogComponentInner<Payload = unknown>(
   );
 }
 
-const AlertDialogComponent = React.forwardRef(AlertDialogComponentInner) as (<Payload = unknown>(
-  props: AlertDialogProps<Payload> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
 AlertDialogComponent.displayName = 'AlertDialog';
 
 export interface AlertDialogContentProps
@@ -330,8 +318,7 @@ export interface AlertDialogContentProps
 }
 
 // Standard composable compound slots
-export const AlertDialogContent = React.forwardRef<HTMLDivElement, AlertDialogContentProps>(
-  ({ className, children, size = 'md', scroll = 'inside', keepMounted, container, containerClassName, backdropClassName, ...props }, ref) => (
+export const AlertDialogContent = ({ className, children, size = 'md', scroll = 'inside', keepMounted, container, containerClassName, backdropClassName, ref, ...props }: AlertDialogContentProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <AlertDialogPortal container={container} keepMounted={keepMounted}>
       <AlertDialogBackdrop className={backdropClassName} />
       <AlertDialogViewport scroll={scroll} className={containerClassName}>
@@ -340,15 +327,13 @@ export const AlertDialogContent = React.forwardRef<HTMLDivElement, AlertDialogCo
         </AlertDialogPopup>
       </AlertDialogViewport>
     </AlertDialogPortal>
-  )
-);
+  );
 AlertDialogContent.displayName = 'AlertDialogContent';
 
 export type AlertDialogTriggerProps<Payload = unknown> = BaseAlertDialog.Trigger.Props<Payload>;
 
-export const AlertDialogTrigger = React.forwardRef(function AlertDialogTrigger<Payload = unknown>(
-  { render, nativeButton, ...props }: AlertDialogTriggerProps<Payload>,
-  ref: React.ForwardedRef<HTMLButtonElement>
+export function AlertDialogTrigger<Payload = unknown>(
+  { render, nativeButton, ref, ...props }: AlertDialogTriggerProps<Payload> & { ref?: React.Ref<HTMLButtonElement> }
 ) {
   return (
     <BaseAlertDialog.Trigger
@@ -359,20 +344,15 @@ export const AlertDialogTrigger = React.forwardRef(function AlertDialogTrigger<P
       {...props}
     />
   );
-}) as (<Payload = unknown>(
-  props: AlertDialogTriggerProps<Payload> & React.RefAttributes<HTMLButtonElement>
-) => React.JSX.Element) & { displayName?: string };
+}
 AlertDialogTrigger.displayName = 'AlertDialogTrigger';
 
-export const AlertDialogHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const AlertDialogHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div ref={ref} data-slot="alert-dialog-header" className={cn('flex flex-col gap-2 text-start', className)} {...props} />
-  )
-);
+  );
 AlertDialogHeader.displayName = 'AlertDialogHeader';
 
-export const AlertDialogMedia = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const AlertDialogMedia = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="alert-dialog-media"
@@ -382,54 +362,40 @@ export const AlertDialogMedia = React.forwardRef<HTMLDivElement, React.HTMLAttri
       )}
       {...props}
     />
-  )
-);
+  );
 AlertDialogMedia.displayName = 'AlertDialogMedia';
 
-export const AlertDialogBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const AlertDialogBody = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div ref={ref} data-slot="alert-dialog-body" className={cn('py-2 font-sans text-base text-on-surface-variant leading-relaxed', className)} {...props} />
-  )
-);
+  );
 AlertDialogBody.displayName = 'AlertDialogBody';
 
-export const AlertDialogFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const AlertDialogFooter = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div ref={ref} data-slot="alert-dialog-footer" className={cn('flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-outline-variant', className)} {...props} />
-  )
-);
+  );
 AlertDialogFooter.displayName = 'AlertDialogFooter';
 
-export const AlertDialogTitle = React.forwardRef<
-  HTMLHeadingElement,
-  React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Title>
->(({ className, ...props }, ref) => (
+export const AlertDialogTitle = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Title> & { ref?: React.Ref<HTMLHeadingElement> }) => (
   <BaseAlertDialog.Title
     ref={ref}
     data-slot="alert-dialog-title"
     className={composeClassName('text-headline-sm text-on-surface', className)}
     {...props}
   />
-));
+);
 AlertDialogTitle.displayName = 'AlertDialogTitle';
 
-export const AlertDialogDescription = React.forwardRef<
-  HTMLParagraphElement,
-  React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Description>
->(({ className, ...props }, ref) => (
+export const AlertDialogDescription = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Description> & { ref?: React.Ref<HTMLParagraphElement> }) => (
   <BaseAlertDialog.Description
     ref={ref}
     data-slot="alert-dialog-description"
     className={composeClassName('font-sans text-base text-on-surface-variant leading-relaxed text-pretty', className)}
     {...props}
   />
-));
+);
 AlertDialogDescription.displayName = 'AlertDialogDescription';
 
-export const AlertDialogAction = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Close>
->(({ className, render, nativeButton, ...props }, ref) => (
+export const AlertDialogAction = ({ className, render, nativeButton, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Close> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BaseAlertDialog.Close
     ref={ref}
     data-slot="alert-dialog-action"
@@ -445,13 +411,10 @@ export const AlertDialogAction = React.forwardRef<
     }
     {...props}
   />
-));
+);
 AlertDialogAction.displayName = 'AlertDialogAction';
 
-export const AlertDialogCancel = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Close>
->(({ className, render, nativeButton, ...props }, ref) => (
+export const AlertDialogCancel = ({ className, render, nativeButton, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Close> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BaseAlertDialog.Close
     ref={ref}
     data-slot="alert-dialog-cancel"
@@ -467,13 +430,10 @@ export const AlertDialogCancel = React.forwardRef<
     }
     {...props}
   />
-));
+);
 AlertDialogCancel.displayName = 'AlertDialogCancel';
 
-export const AlertDialogClose = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Close>
->(({ className, render, nativeButton, ...props }, ref) => (
+export const AlertDialogClose = ({ className, render, nativeButton, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Close> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BaseAlertDialog.Close
     ref={ref}
     data-slot="alert-dialog-close"
@@ -489,7 +449,7 @@ export const AlertDialogClose = React.forwardRef<
     }
     {...props}
   />
-));
+);
 AlertDialogClose.displayName = 'AlertDialogClose';
 
 // Compound export mapping Base UI primitives

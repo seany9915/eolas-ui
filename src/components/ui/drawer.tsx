@@ -137,8 +137,7 @@ const snapPointDownFlushClasses =
   'pb-[max(0px,calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)+env(safe-area-inset-bottom,0px)))] data-[starting-style]:pb-0 data-[ending-style]:pb-0';
 
 // Visual grab handle pill
-export const DrawerHandlePill = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const DrawerHandlePill = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="drawer-handle-pill"
@@ -149,16 +148,14 @@ export const DrawerHandlePill = React.forwardRef<HTMLDivElement, React.HTMLAttri
       aria-hidden="true"
       {...props}
     />
-  )
-);
+  );
 DrawerHandlePill.displayName = 'DrawerHandlePill';
 
 // Accessible Close button
 export interface DrawerCloseButtonProps
   extends React.ComponentPropsWithoutRef<typeof BaseDrawer.Close> {}
 
-export const DrawerCloseButton = React.forwardRef<HTMLButtonElement, DrawerCloseButtonProps>(
-  ({ className, children, render, nativeButton, 'aria-label': ariaLabel, ...props }, ref) => (
+export const DrawerCloseButton = ({ className, children, render, nativeButton, 'aria-label': ariaLabel, ref, ...props }: DrawerCloseButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => (
     <BaseDrawer.Close
       ref={ref}
       data-slot="drawer-close"
@@ -177,17 +174,16 @@ export const DrawerCloseButton = React.forwardRef<HTMLButtonElement, DrawerClose
     >
       {children || <Icon name="close" size="md" aria-hidden="true" />}
     </BaseDrawer.Close>
-  )
-);
+  );
 DrawerCloseButton.displayName = 'DrawerCloseButton';
 
-export const DrawerTrigger = React.forwardRef(function DrawerTrigger<Payload = unknown>(
+export function DrawerTrigger<Payload = unknown>(
   {
     render,
     nativeButton,
+    ref,
     ...props
-  }: BaseDrawer.Trigger.Props<Payload>,
-  ref: React.ForwardedRef<HTMLButtonElement>
+  }: BaseDrawer.Trigger.Props<Payload> & { ref?: React.Ref<HTMLButtonElement> }
 ) {
   return (
     <BaseDrawer.Trigger
@@ -198,26 +194,19 @@ export const DrawerTrigger = React.forwardRef(function DrawerTrigger<Payload = u
       {...props}
     />
   );
-}) as (<Payload = unknown>(
-  props: BaseDrawer.Trigger.Props<Payload> & React.RefAttributes<HTMLButtonElement>
-) => React.JSX.Element) & { displayName?: string };
+}
 DrawerTrigger.displayName = 'DrawerTrigger';
 
-export const DrawerPortal = React.forwardRef<HTMLDivElement, BaseDrawer.Portal.Props>(
-  ({ container, keepMounted, children, ...props }, ref) => (
+export const DrawerPortal = ({ container, keepMounted, children, ref, ...props }: BaseDrawer.Portal.Props & { ref?: React.Ref<HTMLDivElement> }) => (
     <DrawerPortalScopeContext.Provider value={Boolean(container)}>
       <BaseDrawer.Portal ref={ref} container={container} keepMounted={keepMounted} {...props}>
         {children}
       </BaseDrawer.Portal>
     </DrawerPortalScopeContext.Provider>
-  )
-);
+  );
 DrawerPortal.displayName = 'DrawerPortal';
 
-export const DrawerClose = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BaseDrawer.Close>
->(({ render, nativeButton, ...props }, ref) => (
+export const DrawerClose = ({ render, nativeButton, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDrawer.Close> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <BaseDrawer.Close
     ref={ref}
     data-slot="drawer-close"
@@ -225,12 +214,11 @@ export const DrawerClose = React.forwardRef<
     nativeButton={resolveNativeButton(render, nativeButton)}
     {...props}
   />
-));
+);
 DrawerClose.displayName = 'DrawerClose';
 
 // Standard layout slots
-export const DrawerHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const DrawerHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="drawer-header"
@@ -240,12 +228,10 @@ export const DrawerHeader = React.forwardRef<HTMLDivElement, React.HTMLAttribute
       )}
       {...props}
     />
-  )
-);
+  );
 DrawerHeader.displayName = 'DrawerHeader';
 
-export const DrawerBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, children, ...props }, ref) => (
+export const DrawerBody = ({ className, children, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <ScrollArea
       ref={ref}
       data-slot="drawer-body"
@@ -256,12 +242,10 @@ export const DrawerBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
     >
       {children}
     </ScrollArea>
-  )
-);
+  );
 DrawerBody.displayName = 'DrawerBody';
 
-export const DrawerFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const DrawerFooter = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="drawer-footer"
@@ -271,40 +255,30 @@ export const DrawerFooter = React.forwardRef<HTMLDivElement, React.HTMLAttribute
       )}
       {...props}
     />
-  )
-);
+  );
 DrawerFooter.displayName = 'DrawerFooter';
 
-export const DrawerTitle = React.forwardRef<
-  HTMLHeadingElement,
-  React.ComponentPropsWithoutRef<typeof BaseDrawer.Title>
->(({ className, ...props }, ref) => (
+export const DrawerTitle = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDrawer.Title> & { ref?: React.Ref<HTMLHeadingElement> }) => (
   <BaseDrawer.Title
     ref={ref}
     data-slot="drawer-title"
     className={composeClassName('text-headline-sm text-on-surface', className)}
     {...props}
   />
-));
+);
 DrawerTitle.displayName = 'DrawerTitle';
 
-export const DrawerDescription = React.forwardRef<
-  HTMLParagraphElement,
-  React.ComponentPropsWithoutRef<typeof BaseDrawer.Description>
->(({ className, ...props }, ref) => (
+export const DrawerDescription = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDrawer.Description> & { ref?: React.Ref<HTMLParagraphElement> }) => (
   <BaseDrawer.Description
     ref={ref}
     data-slot="drawer-description"
     className={composeClassName('font-sans text-base text-on-surface-variant leading-relaxed text-pretty', className)}
     {...props}
   />
-));
+);
 DrawerDescription.displayName = 'DrawerDescription';
 
-export const DrawerBackdrop = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseDrawer.Backdrop>
->(({ className, ...props }, ref) => {
+export const DrawerBackdrop = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDrawer.Backdrop> & { ref?: React.Ref<HTMLDivElement> }) => {
   const isScoped = React.useContext(DrawerPortalScopeContext);
   return (
     <BaseDrawer.Backdrop
@@ -320,18 +294,15 @@ export const DrawerBackdrop = React.forwardRef<
       {...props}
     />
   );
-});
+};
 DrawerBackdrop.displayName = 'DrawerBackdrop';
 
 export const DrawerOverlay = DrawerBackdrop;
 
-export const DrawerViewport = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseDrawer.Viewport> & {
+export const DrawerViewport = ({ className, swipeDirection, modal, ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseDrawer.Viewport> & {
     swipeDirection?: DrawerSwipeDirection;
     modal?: boolean | 'trap-focus';
-  }
->(({ className, swipeDirection, modal, ...props }, ref) => {
+  }) & { ref?: React.Ref<HTMLDivElement> }) => {
   const { swipeDirection: contextDirection, modal: contextModal } = React.useContext(DrawerConfigContext);
   const isScoped = React.useContext(DrawerPortalScopeContext);
   const resolvedModal = modal ?? contextModal;
@@ -350,7 +321,7 @@ export const DrawerViewport = React.forwardRef<
       {...props}
     />
   );
-});
+};
 DrawerViewport.displayName = 'DrawerViewport';
 
 function composePopupClassNames(
@@ -369,15 +340,12 @@ function composePopupClassNames(
   return cn(base, first, second);
 }
 
-export const DrawerPopup = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseDrawer.Popup> & {
+export const DrawerPopup = ({ className, swipeDirection, hasSnapPoints: hasSnapPointsProp, flush: flushProp, ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseDrawer.Popup> & {
     swipeDirection?: DrawerSwipeDirection;
     hasSnapPoints?: boolean;
     /** Removes the default 24px frame padding while preserving edge safe-area insets for full-bleed layouts. */
     flush?: boolean;
-  }
->(({ className, swipeDirection, hasSnapPoints: hasSnapPointsProp, flush: flushProp, ...props }, ref) => {
+  }) & { ref?: React.Ref<HTMLDivElement> }) => {
   const {
     swipeDirection: contextDirection,
     hasSnapPoints: contextHasSnapPoints,
@@ -414,20 +382,17 @@ export const DrawerPopup = React.forwardRef<
       {...props}
     />
   );
-});
+};
 DrawerPopup.displayName = 'DrawerPopup';
 
-export const DrawerContent = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseDrawer.Content>
->(({ className, ...props }, ref) => (
+export const DrawerContent = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDrawer.Content> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseDrawer.Content
     ref={ref}
     data-slot="drawer-content"
     className={composeClassName('flex flex-col justify-between flex-1 h-full min-h-0 overflow-hidden', className)}
     {...props}
   />
-));
+);
 DrawerContent.displayName = 'DrawerContent';
 
 // Composable Panel wrapper combining Portal, Backdrop, Viewport, and Popup
@@ -445,8 +410,7 @@ export interface DrawerPanelProps
   container?: BaseDrawer.Portal.Props['container'];
 }
 
-export const DrawerPanel = React.forwardRef<HTMLDivElement, DrawerPanelProps>(
-  (
+export const DrawerPanel = (
     {
       children,
       swipeDirection: swipeDirectionProp,
@@ -458,9 +422,9 @@ export const DrawerPanel = React.forwardRef<HTMLDivElement, DrawerPanelProps>(
       viewportClassName,
       keepMounted,
       container,
+      ref,
       ...props
-    },
-    ref
+    }: DrawerPanelProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const { swipeDirection: contextDirection, modal } = React.useContext(DrawerConfigContext);
     const swipeDirection = swipeDirectionProp ?? contextDirection;
@@ -484,8 +448,7 @@ export const DrawerPanel = React.forwardRef<HTMLDivElement, DrawerPanelProps>(
         </DrawerViewport>
       </DrawerPortal>
     );
-  }
-);
+  };
 DrawerPanel.displayName = 'DrawerPanel';
 
 export function DrawerRoot<Payload = unknown>({
@@ -513,23 +476,17 @@ export function DrawerRoot<Payload = unknown>({
   );
 }
 
-export const DrawerSwipeArea = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseDrawer.SwipeArea>
->(({ className, ...props }, ref) => (
+export const DrawerSwipeArea = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDrawer.SwipeArea> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseDrawer.SwipeArea
     ref={ref}
     data-slot="drawer-swipe-area"
     className={composeClassName('touch-none select-none', className)}
     {...props}
   />
-));
+);
 DrawerSwipeArea.displayName = 'DrawerSwipeArea';
 
-export const DrawerIndent = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseDrawer.Indent>
->(({ className, ...props }, ref) => (
+export const DrawerIndent = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDrawer.Indent> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseDrawer.Indent
     ref={ref}
     data-slot="drawer-indent"
@@ -539,23 +496,20 @@ export const DrawerIndent = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 DrawerIndent.displayName = 'DrawerIndent';
 
-export const DrawerIndentBackground = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseDrawer.IndentBackground>
->(({ className, ...props }, ref) => (
+export const DrawerIndentBackground = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDrawer.IndentBackground> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseDrawer.IndentBackground
     ref={ref}
     data-slot="drawer-indent-background"
     className={composeClassName('absolute inset-0 bg-neutral/90', className)}
     {...props}
   />
-));
+);
 DrawerIndentBackground.displayName = 'DrawerIndentBackground';
 
-function DrawerComponentInner<Payload = unknown>(
+function DrawerComponent<Payload = unknown>(
   {
     open,
     defaultOpen,
@@ -591,9 +545,9 @@ function DrawerComponentInner<Payload = unknown>(
     popupClassName,
     backdropClassName,
     viewportClassName,
+    ref,
     ...props
-  }: DrawerProps<Payload>,
-  ref: React.ForwardedRef<HTMLDivElement>
+  }: DrawerProps<Payload> & { ref?: React.Ref<HTMLDivElement> }
 ): React.JSX.Element {
   const hasSnapPoints = Boolean(snapPoints && snapPoints.length > 0);
   const shouldRenderBackdrop = showBackdrop ?? modal !== false;
@@ -765,9 +719,6 @@ function DrawerComponentInner<Payload = unknown>(
   );
 }
 
-const DrawerComponent = React.forwardRef(DrawerComponentInner) as (<Payload = unknown>(
-  props: DrawerProps<Payload> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
 DrawerComponent.displayName = 'Drawer';
 
 // Compound export mapping Base UI primitives

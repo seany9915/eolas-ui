@@ -20,7 +20,8 @@ import { Combobox } from '@/components/ui/combobox';
 import { Autocomplete } from '@/components/ui/autocomplete';
 import { Checkbox } from '@/components/ui/checkbox';
 import { CheckboxGroup } from '@/components/ui/checkbox-group';
-import { Radio, RadioGroup } from '@/components/ui/radio';
+import { Badge } from '@/components/ui/badge';
+import { Radio, RadioGroup, RadioCard, RadioCardGroup } from '@/components/ui/radio';
 import { Switch } from '@/components/ui/switch';
 import { Toggle } from '@/components/ui/toggle';
 import { ToggleGroup } from '@/components/ui/toggle-group';
@@ -453,31 +454,83 @@ export const CheckboxGroupDemo: React.FC<ComponentDemoProps> = () => {
 
 export const RadioDemo: React.FC<ComponentDemoProps> = () => {
   const [val, setVal] = React.useState('high');
+  const [approach, setApproach] = React.useState('minimal-pairs');
+  const [previewNote, setPreviewNote] = React.useState<string | null>(null);
+
   return (
-    <div className="flex flex-col gap-3 w-full max-w-md mx-auto">
-      <h4 className="font-heading text-xs font-bold text-on-surface-variant">
-        Priority Level
-      </h4>
-      <RadioGroup value={val} onValueChange={setVal} className="flex flex-col gap-2.5">
-        <div className="flex items-center gap-2.5">
-          <Radio value="high" id="high-opt" />
-          <label htmlFor="high-opt" className="font-label text-xs font-medium text-error cursor-pointer">
-            High - Immediate review
-          </label>
+    <div className="flex flex-col gap-6 w-full max-w-2xl mx-auto">
+      <div className="flex flex-col gap-3">
+        <h4 className="font-heading text-xs font-bold text-on-surface-variant">
+          Priority Level (Radio)
+        </h4>
+        <RadioGroup value={val} onValueChange={setVal} className="flex flex-col gap-1">
+          <Radio value="high" label="High - Immediate review" description="Flagged for same-day clinical attention" error />
+          <Radio value="medium" label="Medium - Within 24 hours" />
+          <Radio value="standard" label="Standard - Routine review" />
+        </RadioGroup>
+      </div>
+
+      <div className="flex flex-col gap-3 pt-4 border-t border-outline-variant/50">
+        <div className="flex items-center justify-between gap-2">
+          <h4 className="font-heading text-xs font-bold text-on-surface-variant">
+            Therapy Approach (RadioCardGroup)
+          </h4>
+          {previewNote && (
+            <span className="font-sans text-xs text-on-surface-variant">{previewNote}</span>
+          )}
         </div>
-        <div className="flex items-center gap-2.5">
-          <Radio value="medium" id="medium-opt" />
-          <label htmlFor="medium-opt" className="font-label text-xs font-medium text-warning cursor-pointer">
-            Medium - Within 24 hours
-          </label>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <Radio value="standard" id="standard-opt" />
-          <label htmlFor="standard-opt" className="font-label text-xs font-medium text-on-surface cursor-pointer">
-            Standard - Routine review
-          </label>
-        </div>
-      </RadioGroup>
+        <RadioCardGroup
+          value={approach}
+          onValueChange={setApproach}
+          columns={2}
+          aria-label="Therapy approach"
+        >
+          <RadioCard
+            value="minimal-pairs"
+            title="Minimal Pairs"
+            badge={<Badge variant="soft" colorRole="secondary" size="sm">Recommended</Badge>}
+            description="Contrast word pairs differing by a single phoneme target."
+            action={
+              <Button
+                variant="text"
+                colorRole="neutral"
+                size="icon"
+                aria-label="Preview Minimal Pairs approach"
+                onClick={() => setPreviewNote('Previewing Minimal Pairs sample')}
+              >
+                <Icon name="volume_up" size="sm" aria-hidden="true" />
+              </Button>
+            }
+          />
+          <RadioCard
+            value="maximal-oppositions"
+            title="Maximal Oppositions"
+            description="Pair sounds across multiple articulatory features."
+            action={
+              <Button
+                variant="text"
+                colorRole="neutral"
+                size="icon"
+                aria-label="Preview Maximal Oppositions approach"
+                onClick={() => setPreviewNote('Previewing Maximal Oppositions sample')}
+              >
+                <Icon name="volume_up" size="sm" aria-hidden="true" />
+              </Button>
+            }
+          />
+          <RadioCard
+            value="cycles"
+            title="Cycles Approach"
+            description="Rotate phonological patterns on a scheduled timeline."
+          />
+          <RadioCard
+            value="dttc"
+            title="Motor Cueing (DTTC)"
+            description="Currently unavailable for this caseload tier."
+            disabled
+          />
+        </RadioCardGroup>
+      </div>
     </div>
   );
 };

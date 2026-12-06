@@ -26,8 +26,7 @@ export interface CheckboxProps
   compact?: boolean;
 }
 
-const CheckboxComponent = React.forwardRef<HTMLElement, CheckboxProps>(
-  (
+const CheckboxComponent = (
     {
       label,
       value,
@@ -48,9 +47,9 @@ const CheckboxComponent = React.forwardRef<HTMLElement, CheckboxProps>(
       className,
       inputRef,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: CheckboxProps & { ref?: React.Ref<HTMLElement> }
   ) => {
     const generatedId = React.useId();
     const checkboxId = id || generatedId;
@@ -165,8 +164,7 @@ const CheckboxComponent = React.forwardRef<HTMLElement, CheckboxProps>(
         </div>
       </div>
     );
-  }
-);
+  };
 CheckboxComponent.displayName = 'Checkbox';
 
 // Compound export mapping Base UI primitives

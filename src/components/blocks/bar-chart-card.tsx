@@ -49,8 +49,7 @@ export interface BarChartCardProps
   chartLabel?: string;
 }
 
-export const BarChartCard = React.forwardRef<HTMLDivElement, BarChartCardProps>(
-  (
+export const BarChartCard = (
     {
       title,
       description,
@@ -72,9 +71,9 @@ export const BarChartCard = React.forwardRef<HTMLDivElement, BarChartCardProps>(
       chartLabel,
       contentClassName,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: BarChartCardProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const prefersReducedMotion = usePrefersReducedMotion();
     const isVerticalLayout = layout === 'vertical';
@@ -198,6 +197,5 @@ export const BarChartCard = React.forwardRef<HTMLDivElement, BarChartCardProps>(
         </ChartContainer>
       </ChartCard>
     );
-  }
-);
+  };
 BarChartCard.displayName = 'BarChartCard';

@@ -48,8 +48,7 @@ export interface FilterToolbarProps extends React.HTMLAttributes<HTMLDivElement>
   className?: string;
 }
 
-export const FilterToolbar = React.forwardRef<HTMLDivElement, FilterToolbarProps>(
-  (
+export const FilterToolbar = (
     {
       searchQuery,
       onSearchChange,
@@ -65,9 +64,9 @@ export const FilterToolbar = React.forwardRef<HTMLDivElement, FilterToolbarProps
       removeFilterLabel,
       actions,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: FilterToolbarProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const baseId = React.useId();
     const searchInputId = `${baseId}-search`;
@@ -211,8 +210,7 @@ export const FilterToolbar = React.forwardRef<HTMLDivElement, FilterToolbarProps
         )}
       </div>
     );
-  }
-);
+  };
 FilterToolbar.displayName = 'FilterToolbar';
 
 export default FilterToolbar;

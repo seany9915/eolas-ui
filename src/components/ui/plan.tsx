@@ -85,15 +85,13 @@ export interface PlanTitleProps extends React.HTMLAttributes<HTMLSpanElement> {
   className?: string;
 }
 
-export const PlanTitle = React.forwardRef<HTMLSpanElement, PlanTitleProps>(
-  ({ children, className, ...props }, ref) => {
+export const PlanTitle = ({ children, className, ref, ...props }: PlanTitleProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     return (
       <TraceTitle ref={ref} className={className} {...props}>
         {children}
       </TraceTitle>
     );
-  }
-);
+  };
 PlanTitle.displayName = 'PlanTitle';
 
 export interface PlanDescriptionProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -101,15 +99,13 @@ export interface PlanDescriptionProps extends React.HTMLAttributes<HTMLSpanEleme
   className?: string;
 }
 
-export const PlanDescription = React.forwardRef<HTMLSpanElement, PlanDescriptionProps>(
-  ({ children, className, ...props }, ref) => {
+export const PlanDescription = ({ children, className, ref, ...props }: PlanDescriptionProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     return (
       <TraceDescription ref={ref} className={className} {...props}>
         {children}
       </TraceDescription>
     );
-  }
-);
+  };
 PlanDescription.displayName = 'PlanDescription';
 
 export interface PlanTriggerProps
@@ -120,8 +116,7 @@ export interface PlanTriggerProps
   className?: string;
 }
 
-export const PlanTrigger = React.forwardRef<HTMLButtonElement, PlanTriggerProps>(
-  ({ title = 'Execution Plan', description, children, className, ...props }, ref) => {
+export const PlanTrigger = ({ title = 'Execution Plan', description, children, className, ref, ...props }: PlanTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const { completedCount, totalCount, progressPercent, overallStatus } = usePlan();
 
     return (
@@ -156,20 +151,17 @@ export const PlanTrigger = React.forwardRef<HTMLButtonElement, PlanTriggerProps>
         )}
       </TraceCollapsibleTrigger>
     );
-  }
-);
+  };
 PlanTrigger.displayName = 'PlanTrigger';
 
-export const PlanHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+export const PlanHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="plan-header"
       className={cn('flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[44px] w-full', className)}
       {...props}
     />
-  )
-);
+  );
 PlanHeader.displayName = 'PlanHeader';
 export const PlanAction = TraceAction;
 export const PlanActions = TraceActions;
@@ -179,8 +171,7 @@ export interface PlanContentProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-export const PlanContent = React.forwardRef<HTMLDivElement, PlanContentProps>(
-  ({ children, className, ...props }, ref) => {
+export const PlanContent = ({ children, className, ref, ...props }: PlanContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { progressPercent } = usePlan();
 
     return (
@@ -199,8 +190,7 @@ export const PlanContent = React.forwardRef<HTMLDivElement, PlanContentProps>(
         </div>
       </TraceCollapsibleContent>
     );
-  }
-);
+  };
 PlanContent.displayName = 'PlanContent';
 
 /* -------------------------------------------------------------------------------------------------
@@ -217,8 +207,7 @@ export interface PlanStepProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-export const PlanStep = React.forwardRef<HTMLDivElement, PlanStepProps>(
-  ({ title, description, status = 'pending', stepNumber, duration, details, children, className, ...props }, ref) => {
+export const PlanStep = ({ title, description, status = 'pending', stepNumber, duration, details, children, className, ref, ...props }: PlanStepProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const formattedDuration =
       typeof duration === 'number' ? `${duration.toFixed(1)}s` : duration;
 
@@ -270,8 +259,7 @@ export const PlanStep = React.forwardRef<HTMLDivElement, PlanStepProps>(
     }
 
     return stepLine;
-  }
-);
+  };
 PlanStep.displayName = 'PlanStep';
 
 /* -------------------------------------------------------------------------------------------------
@@ -303,8 +291,7 @@ function collectStepStatuses(children: React.ReactNode): TraceStatus[] {
   return statuses;
 }
 
-export const PlanRoot = React.forwardRef<HTMLDivElement, PlanProps>(
-  (
+export const PlanRoot = (
     {
       title = 'Execution Plan',
       description,
@@ -315,9 +302,9 @@ export const PlanRoot = React.forwardRef<HTMLDivElement, PlanProps>(
       variant,
       children,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: PlanProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'embedded');
@@ -431,8 +418,7 @@ export const PlanRoot = React.forwardRef<HTMLDivElement, PlanProps>(
         </div>
       </PlanContext.Provider>
     );
-  }
-);
+  };
 PlanRoot.displayName = 'Plan';
 
 /* -------------------------------------------------------------------------------------------------

@@ -25,10 +25,7 @@ export interface FieldsetProps extends React.ComponentPropsWithoutRef<typeof Bas
   variant?: FieldsetVariant;
 }
 
-export const FieldsetRoot = React.forwardRef<
-  HTMLFieldSetElement,
-  React.ComponentPropsWithoutRef<typeof BaseFieldset.Root> & { variant?: FieldsetVariant }
->(({ className, variant = 'default', disabled, ...props }, ref) => (
+export const FieldsetRoot = ({ className, variant = 'default', disabled, ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseFieldset.Root> & { variant?: FieldsetVariant }) & { ref?: React.Ref<HTMLFieldSetElement> }) => (
   <BaseFieldset.Root
     ref={ref}
     data-slot="field-set"
@@ -46,15 +43,14 @@ export const FieldsetRoot = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 FieldsetRoot.displayName = 'FieldsetRoot';
 
 export interface FieldsetLegendProps extends React.ComponentPropsWithoutRef<typeof BaseFieldset.Legend> {
   variant?: FieldsetLegendVariant;
 }
 
-export const FieldsetLegend = React.forwardRef<HTMLLegendElement, FieldsetLegendProps>(
-  ({ className, variant = 'legend', ...props }, ref) => (
+export const FieldsetLegend = ({ className, variant = 'legend', ref, ...props }: FieldsetLegendProps & { ref?: React.Ref<HTMLLegendElement> }) => (
     <BaseFieldset.Legend
       ref={ref}
       data-slot="field-legend"
@@ -67,25 +63,20 @@ export const FieldsetLegend = React.forwardRef<HTMLLegendElement, FieldsetLegend
       )}
       {...props}
     />
-  )
-);
+  );
 FieldsetLegend.displayName = 'FieldsetLegend';
 
-export const FieldsetDescription = React.forwardRef<
-  HTMLParagraphElement,
-  React.HTMLAttributes<HTMLParagraphElement>
->(({ className, ...props }, ref) => (
+export const FieldsetDescription = ({ className, ref, ...props }: React.HTMLAttributes<HTMLParagraphElement> & { ref?: React.Ref<HTMLParagraphElement> }) => (
   <p
     ref={ref}
     data-slot="fieldset-description"
     className={cn('font-sans text-sm text-on-surface-variant px-0.5', className)}
     {...props}
   />
-));
+);
 FieldsetDescription.displayName = 'FieldsetDescription';
 
-const FieldsetComponent = React.forwardRef<HTMLFieldSetElement, FieldsetProps>(
-  ({ legend, description, children, variant = 'default', className, disabled, ...props }, ref) => {
+const FieldsetComponent = ({ legend, description, children, variant = 'default', className, disabled, ref, ...props }: FieldsetProps & { ref?: React.Ref<HTMLFieldSetElement> }) => {
     const generatedId = React.useId();
     const descId = description ? `${generatedId}-desc` : undefined;
     const describedBy =
@@ -105,8 +96,7 @@ const FieldsetComponent = React.forwardRef<HTMLFieldSetElement, FieldsetProps>(
         {children}
       </FieldsetRoot>
     );
-  }
-);
+  };
 FieldsetComponent.displayName = 'Fieldset';
 
 // Compound export mapping Base UI primitives

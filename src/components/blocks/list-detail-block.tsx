@@ -155,8 +155,7 @@ function isElementVisible(el: HTMLElement | null): boolean {
   return el.getClientRects().length > 0;
 }
 
-export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockProps>(
-  (
+export const ListDetailBlock = (
     {
       items,
       selectedId,
@@ -200,9 +199,9 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
       className,
       listWidthClassName = '@2xl:w-72 @4xl:w-80',
       children,
+      ref,
       ...props
-    },
-    ref
+    }: ListDetailBlockProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const [internalSelectedId, setInternalSelectedId] = React.useState<string | null>(
       defaultSelectedId
@@ -938,8 +937,7 @@ export const ListDetailBlock = React.forwardRef<HTMLDivElement, ListDetailBlockP
         </div>
       </div>
     );
-  }
-);
+  };
 ListDetailBlock.displayName = 'ListDetailBlock';
 
 export default ListDetailBlock;

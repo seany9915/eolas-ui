@@ -261,8 +261,7 @@ export interface QuestionnaireProps
 
 export type QuestionnaireRootProps = QuestionnaireProps;
 
-export const QuestionnaireRoot = React.forwardRef<HTMLFormElement, QuestionnaireProps>(
-  (
+export const QuestionnaireRoot = (
     {
       className,
       items,
@@ -289,9 +288,9 @@ export const QuestionnaireRoot = React.forwardRef<HTMLFormElement, Questionnaire
       hiddenUntilFound = false,
       messages,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: QuestionnaireProps & { ref?: React.Ref<HTMLFormElement> }
   ) => {
     // Unify alias props
     const controlledItem = controlledItemProp ?? controlledValueProp;
@@ -826,8 +825,7 @@ export const QuestionnaireRoot = React.forwardRef<HTMLFormElement, Questionnaire
         </form>
       </QuestionnaireContext.Provider>
     );
-  }
-);
+  };
 QuestionnaireRoot.displayName = 'QuestionnaireRoot';
 
 /* -------------------------------------------------------------------------------------------------
@@ -840,8 +838,7 @@ export interface QuestionnaireProgressProps extends React.HTMLAttributes<HTMLDiv
   showBar?: boolean;
 }
 
-export const QuestionnaireProgress = React.forwardRef<HTMLDivElement, QuestionnaireProgressProps>(
-  ({ className, format, showIndicator = true, showBar = true, ...props }, ref) => {
+export const QuestionnaireProgress = ({ className, format, showIndicator = true, showBar = true, ref, ...props }: QuestionnaireProgressProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { activeIndex, totalItems, percentage, isLast, messages } = useQuestionnaire();
 
     if (totalItems === 0) return null;
@@ -883,8 +880,7 @@ export const QuestionnaireProgress = React.forwardRef<HTMLDivElement, Questionna
         )}
       </div>
     );
-  }
-);
+  };
 QuestionnaireProgress.displayName = 'QuestionnaireProgress';
 
 /* -------------------------------------------------------------------------------------------------
@@ -901,8 +897,7 @@ export interface QuestionnaireItemProps extends React.HTMLAttributes<HTMLFieldSe
   hiddenUntilFound?: boolean;
 }
 
-export const QuestionnaireItem = React.forwardRef<HTMLFieldSetElement, QuestionnaireItemProps>(
-  (
+export const QuestionnaireItem = (
     {
       className,
       name,
@@ -911,9 +906,9 @@ export const QuestionnaireItem = React.forwardRef<HTMLFieldSetElement, Questionn
       type: typeProp,
       hiddenUntilFound: itemHiddenUntilFound,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: QuestionnaireItemProps & { ref?: React.Ref<HTMLFieldSetElement> }
   ) => {
     const type = resolveItemType(multiple, typeProp);
     const titleId = React.useId();
@@ -1191,8 +1186,7 @@ export const QuestionnaireItem = React.forwardRef<HTMLFieldSetElement, Questionn
         </fieldset>
       </QuestionnaireItemContext.Provider>
     );
-  }
-);
+  };
 QuestionnaireItem.displayName = 'QuestionnaireItem';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1201,8 +1195,7 @@ QuestionnaireItem.displayName = 'QuestionnaireItem';
 
 export interface QuestionnaireTitleProps extends React.HTMLAttributes<HTMLLegendElement> {}
 
-export const QuestionnaireTitle = React.forwardRef<HTMLLegendElement, QuestionnaireTitleProps>(
-  ({ className, children, ...props }, ref) => {
+export const QuestionnaireTitle = ({ className, children, ref, ...props }: QuestionnaireTitleProps & { ref?: React.Ref<HTMLLegendElement> }) => {
     const itemContext = useQuestionnaireItem();
     return (
       <legend
@@ -1217,8 +1210,7 @@ export const QuestionnaireTitle = React.forwardRef<HTMLLegendElement, Questionna
         {children}
       </legend>
     );
-  }
-);
+  };
 QuestionnaireTitle.displayName = 'QuestionnaireTitle';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1228,10 +1220,7 @@ QuestionnaireTitle.displayName = 'QuestionnaireTitle';
 export interface QuestionnaireDescriptionProps
   extends React.HTMLAttributes<HTMLParagraphElement> {}
 
-export const QuestionnaireDescription = React.forwardRef<
-  HTMLParagraphElement,
-  QuestionnaireDescriptionProps
->(({ className, children, ...props }, ref) => {
+export const QuestionnaireDescription = ({ className, children, ref, ...props }: QuestionnaireDescriptionProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
   return (
     <p
       ref={ref}
@@ -1241,7 +1230,7 @@ export const QuestionnaireDescription = React.forwardRef<
       {children}
     </p>
   );
-});
+};
 QuestionnaireDescription.displayName = 'QuestionnaireDescription';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1252,8 +1241,7 @@ export interface QuestionnaireChoicesProps extends React.HTMLAttributes<HTMLDivE
   columns?: 1 | 2 | 3;
 }
 
-export const QuestionnaireChoices = React.forwardRef<HTMLDivElement, QuestionnaireChoicesProps>(
-  ({ className, columns = 1, children, ...props }, ref) => {
+export const QuestionnaireChoices = ({ className, columns = 1, children, ref, ...props }: QuestionnaireChoicesProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const itemContext = useQuestionnaireItem();
     const isMultiple = itemContext?.type === 'multiple';
 
@@ -1274,8 +1262,7 @@ export const QuestionnaireChoices = React.forwardRef<HTMLDivElement, Questionnai
         {children}
       </div>
     );
-  }
-);
+  };
 QuestionnaireChoices.displayName = 'QuestionnaireChoices';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1290,8 +1277,7 @@ export interface QuestionnaireChoiceProps extends React.HTMLAttributes<HTMLDivEl
   disabled?: boolean;
 }
 
-export const QuestionnaireChoice = React.forwardRef<HTMLDivElement, QuestionnaireChoiceProps>(
-  (
+export const QuestionnaireChoice = (
     {
       className,
       value,
@@ -1302,9 +1288,9 @@ export const QuestionnaireChoice = React.forwardRef<HTMLDivElement, Questionnair
       onClick,
       onKeyDown,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: QuestionnaireChoiceProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const rootContext = useQuestionnaire();
     const itemContext = useQuestionnaireItem();
@@ -1463,8 +1449,7 @@ export const QuestionnaireChoice = React.forwardRef<HTMLDivElement, Questionnair
         </div>
       </QuestionnaireChoiceContext.Provider>
     );
-  }
-);
+  };
 QuestionnaireChoice.displayName = 'QuestionnaireChoice';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1473,8 +1458,7 @@ QuestionnaireChoice.displayName = 'QuestionnaireChoice';
 
 export interface QuestionnaireChoiceInputProps extends React.HTMLAttributes<HTMLSpanElement> {}
 
-export const QuestionnaireChoiceInput = React.forwardRef<HTMLSpanElement, QuestionnaireChoiceInputProps>(
-  ({ className, ...props }, ref) => {
+export const QuestionnaireChoiceInput = ({ className, ref, ...props }: QuestionnaireChoiceInputProps & { ref?: React.Ref<HTMLSpanElement> }) => {
     const choiceContext = useQuestionnaireChoice();
     const isSelected = choiceContext?.isSelected ?? false;
     const isMultiple = choiceContext?.isMultiple ?? false;
@@ -1505,8 +1489,7 @@ export const QuestionnaireChoiceInput = React.forwardRef<HTMLSpanElement, Questi
           ))}
       </span>
     );
-  }
-);
+  };
 QuestionnaireChoiceInput.displayName = 'QuestionnaireChoiceInput';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1517,8 +1500,7 @@ export interface QuestionnaireChoiceLabelProps extends React.HTMLAttributes<HTML
   description?: React.ReactNode;
 }
 
-export const QuestionnaireChoiceLabel = React.forwardRef<HTMLDivElement, QuestionnaireChoiceLabelProps>(
-  ({ className, children, description, ...props }, ref) => {
+export const QuestionnaireChoiceLabel = ({ className, children, description, ref, ...props }: QuestionnaireChoiceLabelProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const choiceContext = useQuestionnaireChoice();
     const desc = description ?? choiceContext?.description;
     const isSelected = choiceContext?.isSelected ?? false;
@@ -1547,8 +1529,7 @@ export const QuestionnaireChoiceLabel = React.forwardRef<HTMLDivElement, Questio
         )}
       </div>
     );
-  }
-);
+  };
 QuestionnaireChoiceLabel.displayName = 'QuestionnaireChoiceLabel';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1557,8 +1538,7 @@ QuestionnaireChoiceLabel.displayName = 'QuestionnaireChoiceLabel';
 
 export interface QuestionnaireChoiceShortcutProps extends React.HTMLAttributes<HTMLElement> {}
 
-export const QuestionnaireChoiceShortcut = React.forwardRef<HTMLElement, QuestionnaireChoiceShortcutProps>(
-  ({ className, children, ...props }, ref) => {
+export const QuestionnaireChoiceShortcut = ({ className, children, ref, ...props }: QuestionnaireChoiceShortcutProps & { ref?: React.Ref<HTMLElement> }) => {
     const choiceContext = useQuestionnaireChoice();
     const shortcutKey = children || choiceContext?.shortcutKey;
 
@@ -1569,8 +1549,7 @@ export const QuestionnaireChoiceShortcut = React.forwardRef<HTMLElement, Questio
         {shortcutKey}
       </Kbd>
     );
-  }
-);
+  };
 QuestionnaireChoiceShortcut.displayName = 'QuestionnaireChoiceShortcut';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1584,8 +1563,7 @@ export interface QuestionnaireInputProps
   placeholder?: string;
 }
 
-export const QuestionnaireInput = React.forwardRef<HTMLInputElement, QuestionnaireInputProps>(
-  (
+export const QuestionnaireInput = (
     {
       name,
       label,
@@ -1594,9 +1572,9 @@ export const QuestionnaireInput = React.forwardRef<HTMLInputElement, Questionnai
       value,
       onChange,
       error,
+      ref,
       ...props
-    },
-    ref
+    }: QuestionnaireInputProps & { ref?: React.Ref<HTMLInputElement> }
   ) => {
     const itemContext = useQuestionnaireItem();
     const rootContext = useQuestionnaire();
@@ -1643,8 +1621,7 @@ export const QuestionnaireInput = React.forwardRef<HTMLInputElement, Questionnai
         />
       </Field.Root>
     );
-  }
-);
+  };
 QuestionnaireInput.displayName = 'QuestionnaireInput';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1655,8 +1632,7 @@ export interface QuestionnaireErrorProps extends React.HTMLAttributes<HTMLDivEle
   name?: string;
 }
 
-export const QuestionnaireError = React.forwardRef<HTMLDivElement, QuestionnaireErrorProps>(
-  ({ name, className, children, ...props }, ref) => {
+export const QuestionnaireError = ({ name, className, children, ref, ...props }: QuestionnaireErrorProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const itemContext = useQuestionnaireItem();
     const rootContext = useQuestionnaire();
 
@@ -1691,8 +1667,7 @@ export const QuestionnaireError = React.forwardRef<HTMLDivElement, Questionnaire
         <span>{errorText}</span>
       </div>
     );
-  }
-);
+  };
 QuestionnaireError.displayName = 'QuestionnaireError';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1701,8 +1676,7 @@ QuestionnaireError.displayName = 'QuestionnaireError';
 
 export interface QuestionnaireActionsProps extends React.HTMLAttributes<HTMLDivElement> {}
 
-export const QuestionnaireActions = React.forwardRef<HTMLDivElement, QuestionnaireActionsProps>(
-  ({ className, children, ...props }, ref) => {
+export const QuestionnaireActions = ({ className, children, ref, ...props }: QuestionnaireActionsProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -1715,8 +1689,7 @@ export const QuestionnaireActions = React.forwardRef<HTMLDivElement, Questionnai
         {children}
       </div>
     );
-  }
-);
+  };
 QuestionnaireActions.displayName = 'QuestionnaireActions';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1730,8 +1703,7 @@ export interface QuestionnairePreviousProps
   hideWhenFirst?: boolean;
 }
 
-export const QuestionnairePrevious = React.forwardRef<HTMLButtonElement, QuestionnairePreviousProps>(
-  (
+export const QuestionnairePrevious = (
     {
       className,
       showIcon = true,
@@ -1741,9 +1713,9 @@ export const QuestionnairePrevious = React.forwardRef<HTMLButtonElement, Questio
       disabled,
       onClick,
       type = 'button',
+      ref,
       ...props
-    },
-    ref
+    }: QuestionnairePreviousProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const rootContext = useQuestionnaire();
     const canGoBack = rootContext ? rootContext.canGoBack : false;
@@ -1776,8 +1748,7 @@ export const QuestionnairePrevious = React.forwardRef<HTMLButtonElement, Questio
         <span>{children}</span>
       </Button>
     );
-  }
-);
+  };
 QuestionnairePrevious.displayName = 'QuestionnairePrevious';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1790,8 +1761,7 @@ export interface QuestionnaireSkipProps
   hideWhenDisabled?: boolean;
 }
 
-export const QuestionnaireSkip = React.forwardRef<HTMLButtonElement, QuestionnaireSkipProps>(
-  (
+export const QuestionnaireSkip = (
     {
       className,
       showIcon = true,
@@ -1800,9 +1770,9 @@ export const QuestionnaireSkip = React.forwardRef<HTMLButtonElement, Questionnai
       disabled,
       onClick,
       type = 'button',
+      ref,
       ...props
-    },
-    ref
+    }: QuestionnaireSkipProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const rootContext = useQuestionnaire();
     const canSkip = rootContext ? rootContext.canSkip : true;
@@ -1834,8 +1804,7 @@ export const QuestionnaireSkip = React.forwardRef<HTMLButtonElement, Questionnai
         {showIcon && <Icon name="skip_next" size="md" directional aria-hidden="true" />}
       </Button>
     );
-  }
-);
+  };
 QuestionnaireSkip.displayName = 'QuestionnaireSkip';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1848,8 +1817,7 @@ export interface QuestionnaireNextProps
   hideWhenLast?: boolean;
 }
 
-export const QuestionnaireNext = React.forwardRef<HTMLButtonElement, QuestionnaireNextProps>(
-  (
+export const QuestionnaireNext = (
     {
       className,
       showIcon = true,
@@ -1858,9 +1826,9 @@ export const QuestionnaireNext = React.forwardRef<HTMLButtonElement, Questionnai
       disabled,
       onClick,
       type = 'button',
+      ref,
       ...props
-    },
-    ref
+    }: QuestionnaireNextProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const rootContext = useQuestionnaire();
     const isLast = rootContext ? rootContext.isLast : false;
@@ -1891,8 +1859,7 @@ export const QuestionnaireNext = React.forwardRef<HTMLButtonElement, Questionnai
         {showIcon && <Icon name="arrow_forward" size="md" directional aria-hidden="true" />}
       </Button>
     );
-  }
-);
+  };
 QuestionnaireNext.displayName = 'QuestionnaireNext';
 
 /* -------------------------------------------------------------------------------------------------
@@ -1905,17 +1872,16 @@ export interface QuestionnaireSubmitProps
   showOnlyWhenLast?: boolean;
 }
 
-export const QuestionnaireSubmit = React.forwardRef<HTMLButtonElement, QuestionnaireSubmitProps>(
-  (
+export const QuestionnaireSubmit = (
     {
       className,
       showIcon = true,
       showOnlyWhenLast = true,
       children = 'Submit',
       type = 'submit',
+      ref,
       ...props
-    },
-    ref
+    }: QuestionnaireSubmitProps & { ref?: React.Ref<HTMLButtonElement> }
   ) => {
     const rootContext = useQuestionnaire();
     const isLast = rootContext ? rootContext.isLast : true;
@@ -1938,8 +1904,7 @@ export const QuestionnaireSubmit = React.forwardRef<HTMLButtonElement, Questionn
         {showIcon && <Icon name="check" size="md" aria-hidden="true" />}
       </Button>
     );
-  }
-);
+  };
 QuestionnaireSubmit.displayName = 'QuestionnaireSubmit';
 
 /* -------------------------------------------------------------------------------------------------

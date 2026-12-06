@@ -61,8 +61,7 @@ function getScrollParent(node: Element | null): HTMLElement | null {
   return null;
 }
 
-export const Scrollspy = React.forwardRef<HTMLElement, ScrollspyProps>(
-  (
+export const Scrollspy = (
     {
       items,
       activeId: controlledActiveId,
@@ -73,9 +72,9 @@ export const Scrollspy = React.forwardRef<HTMLElement, ScrollspyProps>(
       activeItemClassName,
       orientation = 'vertical',
       'aria-label': ariaLabel = 'Table of contents',
+      ref,
       ...props
-    },
-    ref
+    }: ScrollspyProps & { ref?: React.Ref<HTMLElement> }
   ) => {
     const navRef = React.useRef<HTMLElement | null>(null);
     const setRefs = useMergedRefs(navRef, ref);
@@ -87,9 +86,11 @@ export const Scrollspy = React.forwardRef<HTMLElement, ScrollspyProps>(
     const activeIdRef = React.useRef(activeId);
     const controlledActiveIdRef = React.useRef(controlledActiveId);
     const onActiveChangeRef = React.useRef(onActiveChange);
-    activeIdRef.current = activeId;
-    controlledActiveIdRef.current = controlledActiveId;
-    onActiveChangeRef.current = onActiveChange;
+    React.useEffect(() => {
+      activeIdRef.current = activeId;
+      controlledActiveIdRef.current = controlledActiveId;
+      onActiveChangeRef.current = onActiveChange;
+    });
 
     // Stable callback so IntersectionObserver / scrollend do not tear down on every active section change
     const handleActiveChange = React.useCallback((newId: string) => {
@@ -219,6 +220,5 @@ export const Scrollspy = React.forwardRef<HTMLElement, ScrollspyProps>(
         })}
       </nav>
     );
-  }
-);
+  };
 Scrollspy.displayName = 'Scrollspy';

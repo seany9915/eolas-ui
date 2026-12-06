@@ -56,8 +56,7 @@ function getPreferredScrollBehavior(): ScrollBehavior {
   return 'smooth';
 }
 
-export const SwipeRevealContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, children, ...props }, ref) => {
+export const SwipeRevealContent = ({ className, children, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -71,16 +70,14 @@ export const SwipeRevealContent = React.forwardRef<HTMLDivElement, React.HTMLAtt
         {children}
       </div>
     );
-  }
-);
+  };
 SwipeRevealContent.displayName = 'SwipeRevealContent';
 
 export interface SwipeRevealPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   side?: 'start' | 'end';
 }
 
-export const SwipeRevealPanel = React.forwardRef<HTMLDivElement, SwipeRevealPanelProps>(
-  ({ className, side = 'end', children, ...props }, ref) => {
+export const SwipeRevealPanel = ({ className, side = 'end', children, ref, ...props }: SwipeRevealPanelProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { openSide } = React.useContext(SwipeRevealContext);
     const isPanelOpen = openSide === side;
 
@@ -101,8 +98,7 @@ export const SwipeRevealPanel = React.forwardRef<HTMLDivElement, SwipeRevealPane
         </div>
       </SwipeRevealPanelSideContext.Provider>
     );
-  }
-);
+  };
 SwipeRevealPanel.displayName = 'SwipeRevealPanel';
 
 export interface SwipeRevealActionProps extends React.ComponentPropsWithoutRef<typeof BaseButton> {
@@ -110,8 +106,7 @@ export interface SwipeRevealActionProps extends React.ComponentPropsWithoutRef<t
   children: React.ReactNode;
 }
 
-export const SwipeRevealAction = React.forwardRef<HTMLButtonElement, SwipeRevealActionProps>(
-  ({ className, variant = 'surface', tabIndex, 'aria-hidden': ariaHiddenProp, children, ...props }, ref) => {
+export const SwipeRevealAction = ({ className, variant = 'surface', tabIndex, 'aria-hidden': ariaHiddenProp, children, ref, ...props }: SwipeRevealActionProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const { openSide, isOpen } = React.useContext(SwipeRevealContext);
     const panelSide = React.useContext(SwipeRevealPanelSideContext);
     const isRevealed = panelSide !== null ? openSide === panelSide : isOpen;
@@ -141,12 +136,10 @@ export const SwipeRevealAction = React.forwardRef<HTMLButtonElement, SwipeReveal
         {children}
       </BaseButton>
     );
-  }
-);
+  };
 SwipeRevealAction.displayName = 'SwipeRevealAction';
 
-const SwipeRevealComponent = React.forwardRef<HTMLDivElement, SwipeRevealProps>(
-  (
+const SwipeRevealComponent = (
     {
       className,
       children,
@@ -156,16 +149,18 @@ const SwipeRevealComponent = React.forwardRef<HTMLDivElement, SwipeRevealProps>(
       showToggle = true,
       toggleLabel = 'Row actions',
       onOpenChange,
+      ref,
       ...props
-    },
-    ref
+    }: SwipeRevealProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const scrollerRef = React.useRef<HTMLDivElement>(null);
     const contentRef = React.useRef<HTMLDivElement>(null);
     const startPanelRef = React.useRef<HTMLDivElement>(null);
     const endPanelRef = React.useRef<HTMLDivElement>(null);
     const onOpenChangeRef = React.useRef(onOpenChange);
-    onOpenChangeRef.current = onOpenChange;
+    React.useEffect(() => {
+      onOpenChangeRef.current = onOpenChange;
+    });
 
     const panelId = React.useId();
     const [openSide, setOpenSide] = React.useState<SwipeRevealOpenSide>('none');
@@ -375,8 +370,7 @@ const SwipeRevealComponent = React.forwardRef<HTMLDivElement, SwipeRevealProps>(
         </div>
       </SwipeRevealContext.Provider>
     );
-  }
-);
+  };
 
 SwipeRevealComponent.displayName = 'SwipeReveal';
 

@@ -40,7 +40,7 @@ export interface SliderProps<Value extends number | readonly number[] = number |
 const SLIDER_ROOT_BASE_CLASS =
   'flex flex-col gap-2 w-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-40';
 
-function SliderComponentInner<Value extends number | readonly number[] = number | readonly number[]>(
+function SliderComponent<Value extends number | readonly number[] = number | readonly number[]>(
   {
     label,
     description,
@@ -67,9 +67,9 @@ function SliderComponentInner<Value extends number | readonly number[] = number 
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
     'aria-describedby': ariaDescribedBy,
+    ref,
     ...props
-  }: SliderProps<Value>,
-  ref: React.ForwardedRef<HTMLDivElement>
+  }: SliderProps<Value> & { ref?: React.Ref<HTMLDivElement> }
 ) {
   const generatedId = React.useId();
   const sliderId = id || `slider-${generatedId}`;
@@ -209,16 +209,10 @@ function SliderComponentInner<Value extends number | readonly number[] = number 
   );
 }
 
-const SliderComponent = React.forwardRef(SliderComponentInner) as (<
-  Value extends number | readonly number[] = number | readonly number[]
->(
-  props: SliderProps<Value> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
 SliderComponent.displayName = 'Slider';
 
-function SliderRootInner<Value extends number | readonly number[] = number | readonly number[]>(
-  { className, ...props }: BaseSlider.Root.Props<Value>,
-  ref: React.ForwardedRef<HTMLDivElement>
+export function SliderRoot<Value extends number | readonly number[] = number | readonly number[]>(
+  { className, ref, ...props }: BaseSlider.Root.Props<Value> & { ref?: React.Ref<HTMLDivElement> }
 ): React.JSX.Element {
   return (
     <BaseSlider.Root<Value>
@@ -230,43 +224,29 @@ function SliderRootInner<Value extends number | readonly number[] = number | rea
   );
 }
 
-export const SliderRoot = React.forwardRef(SliderRootInner) as (<
-  Value extends number | readonly number[] = number | readonly number[]
->(
-  props: BaseSlider.Root.Props<Value> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
 SliderRoot.displayName = 'SliderRoot';
 
-export const SliderLabel = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseSlider.Label>
->(({ className, ...props }, ref) => (
+export const SliderLabel = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSlider.Label> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseSlider.Label
     ref={ref}
     data-slot="slider-label"
     className={composeClassName('font-label text-sm font-semibold text-on-surface', className)}
     {...props}
   />
-));
+);
 SliderLabel.displayName = 'SliderLabel';
 
-export const SliderValue = React.forwardRef<
-  HTMLOutputElement,
-  React.ComponentPropsWithoutRef<typeof BaseSlider.Value>
->(({ className, ...props }, ref) => (
+export const SliderValue = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSlider.Value> & { ref?: React.Ref<HTMLOutputElement> }) => (
   <BaseSlider.Value
     ref={ref}
     data-slot="slider-value"
     className={composeClassName('text-on-surface-variant font-mono text-sm font-medium tabular-nums', className)}
     {...props}
   />
-));
+);
 SliderValue.displayName = 'SliderValue';
 
-export const SliderControl = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseSlider.Control>
->(({ className, ...props }, ref) => (
+export const SliderControl = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSlider.Control> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseSlider.Control
     ref={ref}
     data-slot="slider-control"
@@ -276,13 +256,10 @@ export const SliderControl = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 SliderControl.displayName = 'SliderControl';
 
-export const SliderTrack = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseSlider.Track>
->(({ className, ...props }, ref) => (
+export const SliderTrack = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSlider.Track> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseSlider.Track
     ref={ref}
     data-slot="slider-track"
@@ -292,13 +269,10 @@ export const SliderTrack = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 SliderTrack.displayName = 'SliderTrack';
 
-export const SliderIndicator = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseSlider.Indicator>
->(({ className, ...props }, ref) => (
+export const SliderIndicator = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSlider.Indicator> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseSlider.Indicator
     ref={ref}
     data-slot="slider-range"
@@ -308,13 +282,10 @@ export const SliderIndicator = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 SliderIndicator.displayName = 'SliderIndicator';
 
-export const SliderThumb = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseSlider.Thumb>
->(({ className, ...props }, ref) => (
+export const SliderThumb = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSlider.Thumb> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseSlider.Thumb
     ref={ref}
     data-slot="slider-thumb"
@@ -324,7 +295,7 @@ export const SliderThumb = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 SliderThumb.displayName = 'SliderThumb';
 
 // Compound export mapping Base UI primitives

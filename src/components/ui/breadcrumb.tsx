@@ -11,8 +11,7 @@ export interface BreadcrumbProps extends React.ComponentPropsWithoutRef<'nav'> {
   separator?: React.ReactNode;
 }
 
-export const BreadcrumbRoot = React.forwardRef<HTMLElement, BreadcrumbProps>(
-  ({ className, separator, ...props }, ref) => {
+export const BreadcrumbRoot = ({ className, separator, ref, ...props }: BreadcrumbProps & { ref?: React.Ref<HTMLElement> }) => {
     const breadcrumbContextValue = React.useMemo(
       () => ({ separator }),
       [separator]
@@ -29,14 +28,10 @@ export const BreadcrumbRoot = React.forwardRef<HTMLElement, BreadcrumbProps>(
         />
       </BreadcrumbContext.Provider>
     );
-  }
-);
+  };
 BreadcrumbRoot.displayName = 'Breadcrumb';
 
-export const BreadcrumbList = React.forwardRef<
-  HTMLOListElement,
-  React.ComponentPropsWithoutRef<'ol'>
->(({ className, ...props }, ref) => (
+export const BreadcrumbList = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<'ol'> & { ref?: React.Ref<HTMLOListElement> }) => (
   <ol
     ref={ref}
     data-slot="breadcrumb-list"
@@ -46,28 +41,24 @@ export const BreadcrumbList = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 BreadcrumbList.displayName = 'BreadcrumbList';
 
-export const BreadcrumbItem = React.forwardRef<
-  HTMLLIElement,
-  React.ComponentPropsWithoutRef<'li'>
->(({ className, ...props }, ref) => (
+export const BreadcrumbItem = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<'li'> & { ref?: React.Ref<HTMLLIElement> }) => (
   <li
     ref={ref}
     data-slot="breadcrumb-item"
     className={cn('inline-flex items-center gap-1.5 min-w-0', className)}
     {...props}
   />
-));
+);
 BreadcrumbItem.displayName = 'BreadcrumbItem';
 
 export interface BreadcrumbLinkProps extends React.ComponentPropsWithoutRef<'a'> {
   render?: useRender.RenderProp;
 }
 
-export const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
-  ({ className, render, children, ...props }, ref) => {
+export const BreadcrumbLink = ({ className, render, children, ref, ...props }: BreadcrumbLinkProps & { ref?: React.Ref<HTMLAnchorElement> }) => {
     const wrappedChildren =
       children !== undefined ? (
         <span className="truncate max-w-[200px] @sm:max-w-none">{children}</span>
@@ -88,14 +79,10 @@ export const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLink
         ...(wrappedChildren !== undefined ? { children: wrappedChildren } : {}),
       },
     });
-  }
-);
+  };
 BreadcrumbLink.displayName = 'BreadcrumbLink';
 
-export const BreadcrumbPage = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<'span'>
->(({ className, ...props }, ref) => (
+export const BreadcrumbPage = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<'span'> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <span
     ref={ref}
     aria-current="page"
@@ -103,13 +90,10 @@ export const BreadcrumbPage = React.forwardRef<
     className={cn('font-medium text-on-surface truncate max-w-[200px] @sm:max-w-none', className)}
     {...props}
   />
-));
+);
 BreadcrumbPage.displayName = 'BreadcrumbPage';
 
-export const BreadcrumbSeparator = React.forwardRef<
-  HTMLLIElement,
-  React.ComponentPropsWithoutRef<'li'>
->(({ children, className, ...props }, ref) => {
+export const BreadcrumbSeparator = ({ children, className, ref, ...props }: React.ComponentPropsWithoutRef<'li'> & { ref?: React.Ref<HTMLLIElement> }) => {
   const { separator } = React.useContext(BreadcrumbContext);
   return (
     <li
@@ -123,13 +107,12 @@ export const BreadcrumbSeparator = React.forwardRef<
       {children ?? separator ?? <Icon name="chevron_right" size="sm" directional className="text-base" />}
     </li>
   );
-});
+};
 BreadcrumbSeparator.displayName = 'BreadcrumbSeparator';
 
 export interface BreadcrumbEllipsisProps extends React.ComponentPropsWithoutRef<'span'> {}
 
-export const BreadcrumbEllipsis = React.forwardRef<HTMLSpanElement, BreadcrumbEllipsisProps>(
-  ({ className, children, ...props }, ref) => (
+export const BreadcrumbEllipsis = ({ className, children, ref, ...props }: BreadcrumbEllipsisProps & { ref?: React.Ref<HTMLSpanElement> }) => (
     <span
       ref={ref}
       data-slot="breadcrumb-ellipsis"
@@ -143,8 +126,7 @@ export const BreadcrumbEllipsis = React.forwardRef<HTMLSpanElement, BreadcrumbEl
         </>
       )}
     </span>
-  )
-);
+  );
 BreadcrumbEllipsis.displayName = 'BreadcrumbEllipsis';
 
 // Compound export mapping shadcn / Base UI style conventions

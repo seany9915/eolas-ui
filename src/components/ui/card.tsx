@@ -74,7 +74,7 @@ const sizeStyles: Record<CardSize, string> = {
   sm: 'p-4',
 };
 
-const CardComponent = React.forwardRef<HTMLDivElement, CardProps>(({
+const CardComponent = ({
   prominence,
   affordance,
   variant,
@@ -88,8 +88,9 @@ const CardComponent = React.forwardRef<HTMLDivElement, CardProps>(({
   spotlightAccent,
   className,
   children,
+  ref,
   ...props
-}, ref) => {
+}: CardProps & { ref?: React.Ref<HTMLDivElement> }) => {
   // Resolve resolvedProminence: prominence prop takes priority, else infer from variant, default to 'default'
   const resolvedProminence: CardProminence = prominence ?? (
     variant === 'selectable' || variant === 'standard' ? 'default' : (variant ?? 'default')
@@ -198,14 +199,13 @@ const CardComponent = React.forwardRef<HTMLDivElement, CardProps>(({
       </div>
     </CardContext.Provider>
   );
-});
+};
 
 CardComponent.displayName = 'Card';
 
 export interface CardHeaderProps extends React.HTMLAttributes<HTMLDivElement> {}
 
-export const CardHeader = React.forwardRef<HTMLDivElement, CardHeaderProps>(
-  ({ className, ...props }, ref) => (
+export const CardHeader = ({ className, ref, ...props }: CardHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="card-header"
@@ -215,16 +215,14 @@ export const CardHeader = React.forwardRef<HTMLDivElement, CardHeaderProps>(
       )}
       {...props}
     />
-  )
-);
+  );
 CardHeader.displayName = 'CardHeader';
 
 export interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div' | 'span';
 }
 
-export const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
-  ({ className, as: Tag = 'h3', ...props }, ref) => {
+export const CardTitle = ({ className, as: Tag = 'h3', ref, ...props }: CardTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
     const { prominence, invertedAccent } = React.useContext(CardContext);
     const isInverted = prominence === 'inverted' || prominence === 'spotlight';
     const textTone = isInverted
@@ -247,14 +245,12 @@ export const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
         {...props}
       />
     );
-  }
-);
+  };
 CardTitle.displayName = 'CardTitle';
 
 export interface CardDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {}
 
-export const CardDescription = React.forwardRef<HTMLParagraphElement, CardDescriptionProps>(
-  ({ className, ...props }, ref) => {
+export const CardDescription = ({ className, ref, ...props }: CardDescriptionProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
     const { prominence } = React.useContext(CardContext);
     const isInverted = prominence === 'inverted' || prominence === 'spotlight';
     const textTone = isInverted
@@ -275,50 +271,43 @@ export const CardDescription = React.forwardRef<HTMLParagraphElement, CardDescri
         {...props}
       />
     );
-  }
-);
+  };
 CardDescription.displayName = 'CardDescription';
 
 export interface CardActionProps extends React.HTMLAttributes<HTMLDivElement> {}
 
-export const CardAction = React.forwardRef<HTMLDivElement, CardActionProps>(
-  ({ className, ...props }, ref) => (
+export const CardAction = ({ className, ref, ...props }: CardActionProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="card-action"
       className={cn('col-start-2 row-start-1 row-span-2 self-start justify-self-end', className)}
       {...props}
     />
-  )
-);
+  );
 CardAction.displayName = 'CardAction';
 
 export interface CardContentProps extends React.HTMLAttributes<HTMLDivElement> {}
 
-export const CardContent = React.forwardRef<HTMLDivElement, CardContentProps>(
-  ({ className, ...props }, ref) => (
+export const CardContent = ({ className, ref, ...props }: CardContentProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="card-content"
       className={cn(className)}
       {...props}
     />
-  )
-);
+  );
 CardContent.displayName = 'CardContent';
 
 export interface CardFooterProps extends React.HTMLAttributes<HTMLDivElement> {}
 
-export const CardFooter = React.forwardRef<HTMLDivElement, CardFooterProps>(
-  ({ className, ...props }, ref) => (
+export const CardFooter = ({ className, ref, ...props }: CardFooterProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <div
       ref={ref}
       data-slot="card-footer"
       className={cn('flex flex-wrap items-center mt-auto gap-3', className)}
       {...props}
     />
-  )
-);
+  );
 CardFooter.displayName = 'CardFooter';
 
 export interface CardLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -330,8 +319,7 @@ export interface CardLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElem
  * Expands the clickable hit area of an anchor to cover the entire Card container via ::after,
  * while ensuring screen readers announce only the link text and nested buttons remain clickable.
  */
-export const CardLink = React.forwardRef<HTMLAnchorElement, CardLinkProps>(
-  ({ className, children, ...props }, ref) => (
+export const CardLink = ({ className, children, ref, ...props }: CardLinkProps & { ref?: React.Ref<HTMLAnchorElement> }) => (
     <a
       ref={ref}
       data-card-trigger=""
@@ -340,8 +328,7 @@ export const CardLink = React.forwardRef<HTMLAnchorElement, CardLinkProps>(
     >
       {children}
     </a>
-  )
-);
+  );
 CardLink.displayName = 'CardLink';
 
 export interface CardTriggerProps
@@ -354,8 +341,7 @@ export interface CardTriggerProps
  * Expands the interactive button hit area to cover the entire Card container via `card-link` (::after),
  * keeping the outer `<Card>` semantic so internal headings and lists stay intact for screen readers.
  */
-export const CardTrigger = React.forwardRef<HTMLButtonElement, CardTriggerProps>(
-  ({ className, render, nativeButton, ...props }, ref) => {
+export const CardTrigger = ({ className, render, nativeButton, ref, ...props }: CardTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const { prominence, isSelectable, selected } = React.useContext(CardContext);
     const isRadio = props.role === 'radio';
     const isLightSurface = prominence === 'default' || prominence === 'accent';
@@ -379,8 +365,7 @@ export const CardTrigger = React.forwardRef<HTMLButtonElement, CardTriggerProps>
         aria-checked={isRadio ? (props['aria-checked'] ?? selected) : props['aria-checked']}
       />
     );
-  }
-);
+  };
 CardTrigger.displayName = 'CardTrigger';
 
 export const Card = Object.assign(CardComponent, {

@@ -105,8 +105,7 @@ const sizeStyles: Record<ChipSize, string> = {
   lg: 'h-9 px-3.5 text-sm gap-2 [&>svg]:size-4.5 [&>[data-icon]]:size-4.5 [&_.material-symbols-outlined]:text-[19px] [&_.material-symbols-outlined]:leading-none',
 };
 
-export const Chip = React.forwardRef<HTMLElement, ChipProps>(
-  (
+export const Chip = (
     {
       variant = 'outline',
       colorRole = 'primary',
@@ -126,9 +125,9 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(
       tabIndex,
       role,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: ChipProps & { ref?: React.Ref<HTMLElement> }
   ) => {
     const normalizedVariant =
       variant === 'tonal' ? 'soft' : variant === 'outlined' ? 'outline' : variant;
@@ -346,8 +345,7 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(
         )}
       </div>
     );
-  }
-);
+  };
 
 Chip.displayName = 'Chip';
 

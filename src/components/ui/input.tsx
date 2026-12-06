@@ -60,8 +60,7 @@ export interface InputProps extends Omit<React.ComponentPropsWithoutRef<typeof B
   autoCorrect?: 'on' | 'off' | string;
 }
 
-const InputComponent = React.forwardRef<HTMLInputElement, InputProps>(
-  (
+const InputComponent = (
     {
       className,
       wrapperClassName,
@@ -76,9 +75,9 @@ const InputComponent = React.forwardRef<HTMLInputElement, InputProps>(
       disabled,
       onChange,
       'aria-invalid': ariaInvalidProp,
+      ref,
       ...props
-    },
-    ref
+    }: InputProps & { ref?: React.Ref<HTMLInputElement> }
   ) => {
     const innerRef = React.useRef<HTMLInputElement | null>(null);
     const mergedRef = useMergedRefs(innerRef, ref);
@@ -229,8 +228,7 @@ const InputComponent = React.forwardRef<HTMLInputElement, InputProps>(
         )}
       </div>
     );
-  }
-);
+  };
 InputComponent.displayName = 'Input';
 
 // Compound Base UI exports

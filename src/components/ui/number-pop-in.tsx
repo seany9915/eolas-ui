@@ -49,8 +49,7 @@ function getCachedPopInFormatter(
   return formatter;
 }
 
-export const NumberPopIn = React.forwardRef<HTMLSpanElement, NumberPopInProps>(
-  (
+export const NumberPopIn = (
     {
       value,
       prefix = '',
@@ -62,9 +61,9 @@ export const NumberPopIn = React.forwardRef<HTMLSpanElement, NumberPopInProps>(
       role,
       'aria-live': ariaLive,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: NumberPopInProps & { ref?: React.Ref<HTMLSpanElement> }
   ) => {
     const safeValue = Number.isFinite(value) ? value : 0;
 
@@ -209,8 +208,7 @@ export const NumberPopIn = React.forwardRef<HTMLSpanElement, NumberPopInProps>(
         )}
       </span>
     );
-  }
-);
+  };
 
 NumberPopIn.displayName = 'NumberPopIn';
 

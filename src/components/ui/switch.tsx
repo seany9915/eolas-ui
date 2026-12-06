@@ -49,8 +49,7 @@ const sizeConfig: Record<
   },
 };
 
-const SwitchComponent = React.forwardRef<HTMLElement, SwitchProps>(
-  (
+const SwitchComponent = (
     {
       label,
       checked,
@@ -72,9 +71,9 @@ const SwitchComponent = React.forwardRef<HTMLElement, SwitchProps>(
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelBy,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: SwitchProps & { ref?: React.Ref<HTMLElement> }
   ) => {
     const generatedId = React.useId();
     const switchId = id || generatedId;
@@ -169,14 +168,10 @@ const SwitchComponent = React.forwardRef<HTMLElement, SwitchProps>(
         {switchNode}
       </div>
     );
-  }
-);
+  };
 SwitchComponent.displayName = 'Switch';
 
-export const SwitchRoot = React.forwardRef<
-  HTMLElement,
-  React.ComponentPropsWithoutRef<typeof BaseSwitch.Root> & { size?: SwitchSize; error?: boolean }
->(({ className, size = 'md', error, ...props }, ref) => {
+export const SwitchRoot = ({ className, size = 'md', error, ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseSwitch.Root> & { size?: SwitchSize; error?: boolean }) & { ref?: React.Ref<HTMLElement> }) => {
   const currentSize = sizeConfig[size] || sizeConfig.md;
   return (
     <BaseSwitch.Root
@@ -200,13 +195,10 @@ export const SwitchRoot = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SwitchRoot.displayName = 'SwitchRoot';
 
-export const SwitchThumb = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<typeof BaseSwitch.Thumb> & { size?: SwitchSize }
->(({ className, size = 'md', ...props }, ref) => {
+export const SwitchThumb = ({ className, size = 'md', ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseSwitch.Thumb> & { size?: SwitchSize }) & { ref?: React.Ref<HTMLSpanElement> }) => {
   const currentSize = sizeConfig[size] || sizeConfig.md;
   return (
     <BaseSwitch.Thumb
@@ -223,7 +215,7 @@ export const SwitchThumb = React.forwardRef<
       {...props}
     />
   );
-});
+};
 SwitchThumb.displayName = 'SwitchThumb';
 
 // Compound export mapping Base UI primitives

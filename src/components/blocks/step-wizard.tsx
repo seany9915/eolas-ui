@@ -161,8 +161,7 @@ const StepPanel: React.FC<StepPanelProps> = ({ step, isSelected, canReveal, dire
   );
 };
 
-export const StepWizard = React.forwardRef<HTMLDivElement, StepWizardProps>(
-  (
+export const StepWizard = (
     {
       className,
       steps,
@@ -186,9 +185,9 @@ export const StepWizard = React.forwardRef<HTMLDivElement, StepWizardProps>(
       allowStepClick = false,
       hiddenUntilFound = false,
       contentClassName,
+      ref,
       ...props
-    },
-    ref
+    }: StepWizardProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const totalSteps = steps.length;
     const safeIndex = totalSteps > 0 ? Math.min(Math.max(0, currentStepIndex), totalSteps - 1) : 0;
@@ -467,7 +466,6 @@ export const StepWizard = React.forwardRef<HTMLDivElement, StepWizardProps>(
         {wizardContent}
       </Card>
     );
-  }
-);
+  };
 
 StepWizard.displayName = 'StepWizard';

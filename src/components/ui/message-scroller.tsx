@@ -452,8 +452,7 @@ export interface MessageScrollerProps extends React.HTMLAttributes<HTMLDivElemen
   className?: string;
 }
 
-const MessageScrollerContainer = React.forwardRef<HTMLDivElement, MessageScrollerProps>(
-  (
+const MessageScrollerContainer = (
     {
       variant = 'default',
       children,
@@ -464,9 +463,9 @@ const MessageScrollerContainer = React.forwardRef<HTMLDivElement, MessageScrolle
       scrollEdgeThreshold: _scrollEdgeThreshold,
       scrollMargin: _scrollMargin,
       threshold: _threshold,
+      ref,
       ...props
-    },
-    ref
+    }: MessageScrollerProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     return (
       <div
@@ -483,11 +482,10 @@ const MessageScrollerContainer = React.forwardRef<HTMLDivElement, MessageScrolle
         {children}
       </div>
     );
-  }
-);
+  };
 MessageScrollerContainer.displayName = 'MessageScrollerContainer';
 
-const MessageScrollerRoot = React.forwardRef<HTMLDivElement, MessageScrollerProps>((props, ref) => {
+const MessageScrollerRoot = ({ ref, ...props }: MessageScrollerProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const hasOuterContext = React.useContext(MessageScrollerContext) !== null;
 
   if (hasOuterContext) {
@@ -519,7 +517,7 @@ const MessageScrollerRoot = React.forwardRef<HTMLDivElement, MessageScrollerProp
       </MessageScrollerContainer>
     </MessageScrollerProvider>
   );
-});
+};
 MessageScrollerRoot.displayName = 'MessageScroller';
 
 /* -------------------------------------------------------------------------------------------------
@@ -531,16 +529,15 @@ export interface MessageScrollerViewportProps extends React.HTMLAttributes<HTMLD
   className?: string;
 }
 
-export const MessageScrollerViewport = React.forwardRef<HTMLDivElement, MessageScrollerViewportProps>(
-  (
+export const MessageScrollerViewport = (
     {
       preserveScrollOnPrepend = true,
       children,
       className,
       'aria-label': ariaLabel = 'Conversation history',
+      ref,
       ...props
-    },
-    ref
+    }: MessageScrollerViewportProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const { viewportRef, contentRef, attachViewport, pendingScroll, scrollable } = useMessageScroller();
     const prevFirstItemRef = React.useRef<{ el: HTMLElement; offsetTop: number } | null>(null);
@@ -601,8 +598,7 @@ export const MessageScrollerViewport = React.forwardRef<HTMLDivElement, MessageS
         {children}
       </ScrollArea>
     );
-  }
-);
+  };
 MessageScrollerViewport.displayName = 'MessageScrollerViewport';
 
 /* -------------------------------------------------------------------------------------------------
@@ -613,8 +609,7 @@ export interface MessageScrollerContentProps extends React.HTMLAttributes<HTMLDi
   className?: string;
 }
 
-export const MessageScrollerContent = React.forwardRef<HTMLDivElement, MessageScrollerContentProps>(
-  ({ children, className, ...props }, ref) => {
+export const MessageScrollerContent = ({ children, className, ref, ...props }: MessageScrollerContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { attachContent } = useMessageScroller();
 
     const mergedRef = useMergedRefs(attachContent, ref);
@@ -631,8 +626,7 @@ export const MessageScrollerContent = React.forwardRef<HTMLDivElement, MessageSc
         {children}
       </div>
     );
-  }
-);
+  };
 MessageScrollerContent.displayName = 'MessageScrollerContent';
 
 /* -------------------------------------------------------------------------------------------------
@@ -645,8 +639,7 @@ export interface MessageScrollerItemProps extends React.HTMLAttributes<HTMLDivEl
   className?: string;
 }
 
-export const MessageScrollerItem = React.forwardRef<HTMLDivElement, MessageScrollerItemProps>(
-  ({ messageId, scrollAnchor = false, children, className, style, ...props }, ref) => {
+export const MessageScrollerItem = ({ messageId, scrollAnchor = false, children, className, style, ref, ...props }: MessageScrollerItemProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const itemRef = React.useRef<HTMLDivElement | null>(null);
     const {
       viewportRef,
@@ -704,8 +697,7 @@ export const MessageScrollerItem = React.forwardRef<HTMLDivElement, MessageScrol
         {children}
       </div>
     );
-  }
-);
+  };
 MessageScrollerItem.displayName = 'MessageScrollerItem';
 
 /* -------------------------------------------------------------------------------------------------
@@ -717,8 +709,7 @@ export interface MessageScrollerButtonProps extends React.HTMLAttributes<HTMLDiv
   className?: string;
 }
 
-export const MessageScrollerButton = React.forwardRef<HTMLDivElement, MessageScrollerButtonProps>(
-  ({ direction = 'end', label, className, ...props }, ref) => {
+export const MessageScrollerButton = ({ direction = 'end', label, className, ref, ...props }: MessageScrollerButtonProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const { isAtBottom, scrollable, scrollToBottom, scrollToTop, unreadCount } = useMessageScroller();
 
     const isVisible = direction === 'end' ? !isAtBottom : scrollable.start;
@@ -772,8 +763,7 @@ export const MessageScrollerButton = React.forwardRef<HTMLDivElement, MessageScr
         </Tooltip>
       </div>
     );
-  }
-);
+  };
 MessageScrollerButton.displayName = 'MessageScrollerButton';
 
 /* -------------------------------------------------------------------------------------------------

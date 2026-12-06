@@ -43,10 +43,7 @@ export interface ResizablePanelGroupProps
   variant?: ResizablePanelGroupVariant;
 }
 
-export const ResizablePanelGroup = React.forwardRef<
-  HTMLDivElement,
-  ResizablePanelGroupProps
->(({ className, direction = 'horizontal', orientation, variant = 'default', ...props }, ref) => {
+export const ResizablePanelGroup = ({ className, direction = 'horizontal', orientation, variant = 'default', ref, ...props }: ResizablePanelGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const resolvedOrientation = orientation ?? direction;
 
   return (
@@ -64,7 +61,7 @@ export const ResizablePanelGroup = React.forwardRef<
       {...props}
     />
   );
-});
+};
 ResizablePanelGroup.displayName = 'ResizablePanelGroup';
 
 export interface ResizablePanelProps extends PanelProps {
@@ -72,10 +69,7 @@ export interface ResizablePanelProps extends PanelProps {
   order?: number;
 }
 
-export const ResizablePanel = React.forwardRef<
-  HTMLDivElement,
-  ResizablePanelProps
->(({ className, order: _order, ...props }, ref) => {
+export const ResizablePanel = ({ className, order: _order, ref, ...props }: ResizablePanelProps & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <Panel
       elementRef={ref}
@@ -84,17 +78,14 @@ export const ResizablePanel = React.forwardRef<
       {...props}
     />
   );
-});
+};
 ResizablePanel.displayName = 'ResizablePanel';
 
 export interface ResizableHandleProps extends SeparatorProps {
   withHandle?: boolean;
 }
 
-export const ResizableHandle = React.forwardRef<
-  HTMLDivElement,
-  ResizableHandleProps
->(({ className, withHandle = false, children, ...props }, ref) => {
+export const ResizableHandle = ({ className, withHandle = false, children, ref, ...props }: ResizableHandleProps & { ref?: React.Ref<HTMLDivElement> }) => {
   return (
     <Separator
       elementRef={ref}
@@ -157,7 +148,7 @@ export const ResizableHandle = React.forwardRef<
       {!withHandle && children}
     </Separator>
   );
-});
+};
 ResizableHandle.displayName = 'ResizableHandle';
 
 // Compound export mapping Base UI / shadcn style conventions

@@ -82,7 +82,7 @@ const otpSizeClasses: Record<OTPFieldSize, { single: string; wide: string }> = {
   lg: { single: 'w-12 min-w-12 h-14 min-h-[56px] text-2xl', wide: '@md:w-14 @sm:w-14' },
 };
 
-const OTPFieldComponent = React.forwardRef<HTMLDivElement, OTPFieldProps>(({
+const OTPFieldComponent = ({
   id,
   center = false,
   size = 'md',
@@ -115,8 +115,9 @@ const OTPFieldComponent = React.forwardRef<HTMLDivElement, OTPFieldProps>(({
   containerRef,
   children,
   className,
+  ref,
   ...props
-}, ref) => {
+}: OTPFieldProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const sepIndex = separatorIndex ?? Math.floor(length / 2);
   const hasFieldWrapper = Boolean(label || description || error);
   const isClassNameFn = typeof className === 'function';
@@ -295,27 +296,21 @@ const OTPFieldComponent = React.forwardRef<HTMLDivElement, OTPFieldProps>(({
       ) : null}
     </BaseField.Root>
   );
-});
+};
 
 OTPFieldComponent.displayName = 'OTPField';
 
-export const OTPFieldRoot = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseOTPField.Root>
->(({ className, ...props }, ref) => (
+export const OTPFieldRoot = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseOTPField.Root> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseOTPField.Root
     ref={ref}
     data-slot="otp-field"
     className={composeClassName('@container w-full flex flex-wrap max-w-full gap-1 @xs:gap-1.5 @sm:gap-2 items-center', className)}
     {...props}
   />
-));
+);
 OTPFieldRoot.displayName = 'OTPFieldRoot';
 
-export const OTPFieldInput = React.forwardRef<
-  HTMLInputElement,
-  Omit<React.ComponentPropsWithoutRef<typeof BaseOTPField.Input>, 'size'> & { size?: OTPFieldSize; error?: boolean }
->(({ className, size = 'md', error, ...props }, ref) => {
+export const OTPFieldInput = ({ className, size = 'md', error, ref, ...props }: (Omit<React.ComponentPropsWithoutRef<typeof BaseOTPField.Input>, 'size'> & { size?: OTPFieldSize; error?: boolean }) & { ref?: React.Ref<HTMLInputElement> }) => {
   const sizeConfig = otpSizeClasses[size] || otpSizeClasses.md;
   const responsiveWidthClass = size === 'md' ? '@sm:w-12' : sizeConfig.wide;
   return (
@@ -339,13 +334,10 @@ export const OTPFieldInput = React.forwardRef<
       {...props}
     />
   );
-});
+};
 OTPFieldInput.displayName = 'OTPFieldInput';
 
-export const OTPFieldSeparator = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseOTPField.Separator>
->(({ className, children, ...props }, ref) => (
+export const OTPFieldSeparator = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseOTPField.Separator> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseOTPField.Separator
     ref={ref}
     data-slot="otp-field-separator"
@@ -355,7 +347,7 @@ export const OTPFieldSeparator = React.forwardRef<
   >
     {children ?? '–'}
   </BaseOTPField.Separator>
-));
+);
 OTPFieldSeparator.displayName = 'OTPFieldSeparator';
 
 // Compound export mapping Base UI primitives

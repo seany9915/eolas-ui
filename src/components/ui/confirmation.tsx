@@ -60,8 +60,7 @@ export interface ConfirmationRootProps extends React.HTMLAttributes<HTMLDivEleme
   className?: string;
 }
 
-const ConfirmationRoot = React.forwardRef<HTMLDivElement, ConfirmationRootProps>(
-  ({ status = 'pending', approved, variant, children, className, ...props }, ref) => {
+const ConfirmationRoot = ({ status = 'pending', approved, variant, children, className, ref, ...props }: ConfirmationRootProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'card');
     const isApproved = resolveApproved(status, approved);
@@ -96,8 +95,7 @@ const ConfirmationRoot = React.forwardRef<HTMLDivElement, ConfirmationRootProps>
         </div>
       </ConfirmationContext.Provider>
     );
-  }
-);
+  };
 ConfirmationRoot.displayName = 'Confirmation.Root';
 
 export interface ConfirmationMediaProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -108,8 +106,7 @@ export interface ConfirmationMediaProps extends React.HTMLAttributes<HTMLDivElem
   className?: string;
 }
 
-const ConfirmationMedia = React.forwardRef<HTMLDivElement, ConfirmationMediaProps>(
-  ({ status: statusProp, approved: approvedProp, variant = 'badge', children, className, ...props }, ref) => {
+const ConfirmationMedia = ({ status: statusProp, approved: approvedProp, variant = 'badge', children, className, ref, ...props }: ConfirmationMediaProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const ctx = React.useContext(ConfirmationContext);
     const status = statusProp ?? ctx?.status ?? 'pending';
     const approved = approvedProp ?? ctx?.approved;
@@ -154,8 +151,7 @@ const ConfirmationMedia = React.forwardRef<HTMLDivElement, ConfirmationMediaProp
         )}
       </div>
     );
-  }
-);
+  };
 ConfirmationMedia.displayName = 'Confirmation.Media';
 
 export interface ConfirmationHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -163,8 +159,7 @@ export interface ConfirmationHeaderProps extends React.HTMLAttributes<HTMLDivEle
   className?: string;
 }
 
-const ConfirmationHeader = React.forwardRef<HTMLDivElement, ConfirmationHeaderProps>(
-  ({ children, className, ...props }, ref) => {
+const ConfirmationHeader = ({ children, className, ref, ...props }: ConfirmationHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -175,8 +170,7 @@ const ConfirmationHeader = React.forwardRef<HTMLDivElement, ConfirmationHeaderPr
         {children}
       </div>
     );
-  }
-);
+  };
 ConfirmationHeader.displayName = 'Confirmation.Header';
 
 export interface ConfirmationTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
@@ -184,8 +178,7 @@ export interface ConfirmationTitleProps extends React.HTMLAttributes<HTMLHeading
   className?: string;
 }
 
-const ConfirmationTitle = React.forwardRef<HTMLHeadingElement, ConfirmationTitleProps>(
-  ({ children, className, ...props }, ref) => {
+const ConfirmationTitle = ({ children, className, ref, ...props }: ConfirmationTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
     return (
       <h4
         ref={ref}
@@ -196,8 +189,7 @@ const ConfirmationTitle = React.forwardRef<HTMLHeadingElement, ConfirmationTitle
         {children}
       </h4>
     );
-  }
-);
+  };
 ConfirmationTitle.displayName = 'Confirmation.Title';
 
 export interface ConfirmationDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {
@@ -205,8 +197,7 @@ export interface ConfirmationDescriptionProps extends React.HTMLAttributes<HTMLP
   className?: string;
 }
 
-const ConfirmationDescription = React.forwardRef<HTMLParagraphElement, ConfirmationDescriptionProps>(
-  ({ children, className, ...props }, ref) => {
+const ConfirmationDescription = ({ children, className, ref, ...props }: ConfirmationDescriptionProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
     return (
       <p
         ref={ref}
@@ -217,8 +208,7 @@ const ConfirmationDescription = React.forwardRef<HTMLParagraphElement, Confirmat
         {children}
       </p>
     );
-  }
-);
+  };
 ConfirmationDescription.displayName = 'Confirmation.Description';
 
 export interface ConfirmationDetailsProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -226,8 +216,7 @@ export interface ConfirmationDetailsProps extends React.HTMLAttributes<HTMLDivEl
   className?: string;
 }
 
-const ConfirmationDetails = React.forwardRef<HTMLDivElement, ConfirmationDetailsProps>(
-  ({ children, className, ...props }, ref) => {
+const ConfirmationDetails = ({ children, className, ref, ...props }: ConfirmationDetailsProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -241,8 +230,7 @@ const ConfirmationDetails = React.forwardRef<HTMLDivElement, ConfirmationDetails
         {children}
       </div>
     );
-  }
-);
+  };
 ConfirmationDetails.displayName = 'Confirmation.Details';
 
 export interface ConfirmationChangesProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -250,8 +238,7 @@ export interface ConfirmationChangesProps extends React.HTMLAttributes<HTMLDivEl
   children?: React.ReactNode;
 }
 
-const ConfirmationChanges = React.forwardRef<HTMLDivElement, ConfirmationChangesProps>(
-  ({ changes, children, className, ...props }, ref) => {
+const ConfirmationChanges = ({ changes, children, className, ref, ...props }: ConfirmationChangesProps & { ref?: React.Ref<HTMLDivElement> }) => {
     if (children) {
       return (
         <div
@@ -296,8 +283,7 @@ const ConfirmationChanges = React.forwardRef<HTMLDivElement, ConfirmationChanges
         ))}
       </div>
     );
-  }
-);
+  };
 ConfirmationChanges.displayName = 'Confirmation.Changes';
 
 export interface ConfirmationActionsProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -305,8 +291,7 @@ export interface ConfirmationActionsProps extends React.HTMLAttributes<HTMLDivEl
   className?: string;
 }
 
-const ConfirmationActions = React.forwardRef<HTMLDivElement, ConfirmationActionsProps>(
-  ({ children, className, ...props }, ref) => {
+const ConfirmationActions = ({ children, className, ref, ...props }: ConfirmationActionsProps & { ref?: React.Ref<HTMLDivElement> }) => {
     return (
       <div
         ref={ref}
@@ -317,8 +302,7 @@ const ConfirmationActions = React.forwardRef<HTMLDivElement, ConfirmationActions
         {children}
       </div>
     );
-  }
-);
+  };
 ConfirmationActions.displayName = 'Confirmation.Actions';
 
 export interface ConfirmationApproveProps
@@ -329,8 +313,7 @@ export interface ConfirmationApproveProps
   children?: React.ReactNode;
 }
 
-const ConfirmationApprove = React.forwardRef<HTMLButtonElement, ConfirmationApproveProps>(
-  ({ onApprove, onClick, label = 'Approve', disabled = false, isLoading = false, className, children, ...props }, ref) => {
+const ConfirmationApprove = ({ onApprove, onClick, label = 'Approve', disabled = false, isLoading = false, className, children, ref, ...props }: ConfirmationApproveProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     return (
       <Button
         ref={ref}
@@ -357,8 +340,7 @@ const ConfirmationApprove = React.forwardRef<HTMLButtonElement, ConfirmationAppr
         )}
       </Button>
     );
-  }
-);
+  };
 ConfirmationApprove.displayName = 'Confirmation.Approve';
 
 export interface ConfirmationDenyProps
@@ -368,8 +350,7 @@ export interface ConfirmationDenyProps
   children?: React.ReactNode;
 }
 
-const ConfirmationDeny = React.forwardRef<HTMLButtonElement, ConfirmationDenyProps>(
-  ({ onDeny, onClick, label = 'Deny', disabled = false, className, children, ...props }, ref) => {
+const ConfirmationDeny = ({ onDeny, onClick, label = 'Deny', disabled = false, className, children, ref, ...props }: ConfirmationDenyProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     return (
       <Button
         ref={ref}
@@ -395,16 +376,14 @@ const ConfirmationDeny = React.forwardRef<HTMLButtonElement, ConfirmationDenyPro
         )}
       </Button>
     );
-  }
-);
+  };
 ConfirmationDeny.displayName = 'Confirmation.Deny';
 
 export interface ConfirmationActionProps extends React.ComponentPropsWithoutRef<typeof Button> {
   children: React.ReactNode;
 }
 
-export const ConfirmationAction = React.forwardRef<HTMLButtonElement, ConfirmationActionProps>(
-  ({ children, className, variant = 'outline', colorRole = 'neutral', size = 'sm', ...props }, ref) => {
+export const ConfirmationAction = ({ children, className, variant = 'outline', colorRole = 'neutral', size = 'sm', ref, ...props }: ConfirmationActionProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     return (
       <Button
         ref={ref}
@@ -418,8 +397,7 @@ export const ConfirmationAction = React.forwardRef<HTMLButtonElement, Confirmati
         {children}
       </Button>
     );
-  }
-);
+  };
 ConfirmationAction.displayName = 'Confirmation.Action';
 
 export const ConfirmationRequest = ConfirmationHeader;
@@ -431,8 +409,7 @@ export interface ConfirmationOutcomeProps extends React.HTMLAttributes<HTMLDivEl
   className?: string;
 }
 
-const ConfirmationAccepted = React.forwardRef<HTMLDivElement, ConfirmationOutcomeProps>(
-  ({ status, approved, children, className, ...props }, ref) => {
+const ConfirmationAccepted = ({ status, approved, children, className, ref, ...props }: ConfirmationOutcomeProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const ctx = React.useContext(ConfirmationContext);
     const resolvedStatus = status ?? ctx?.status;
     const resolvedApproved = approved ?? ctx?.approved;
@@ -457,12 +434,10 @@ const ConfirmationAccepted = React.forwardRef<HTMLDivElement, ConfirmationOutcom
         )}
       </div>
     );
-  }
-);
+  };
 ConfirmationAccepted.displayName = 'Confirmation.Accepted';
 
-const ConfirmationRejected = React.forwardRef<HTMLDivElement, ConfirmationOutcomeProps>(
-  ({ status, approved, children, className, ...props }, ref) => {
+const ConfirmationRejected = ({ status, approved, children, className, ref, ...props }: ConfirmationOutcomeProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const ctx = React.useContext(ConfirmationContext);
     const resolvedStatus = status ?? ctx?.status;
     const resolvedApproved = approved ?? ctx?.approved;
@@ -487,8 +462,7 @@ const ConfirmationRejected = React.forwardRef<HTMLDivElement, ConfirmationOutcom
         )}
       </div>
     );
-  }
-);
+  };
 ConfirmationRejected.displayName = 'Confirmation.Rejected';
 
 /* -------------------------------------------------------------------------------------------------
@@ -511,8 +485,7 @@ export interface ConfirmationProps {
   children?: React.ReactNode;
 }
 
-const ConfirmationComponent = React.forwardRef<HTMLDivElement, ConfirmationProps>(
-  (
+const ConfirmationComponent = (
     {
       title,
       description,
@@ -528,9 +501,9 @@ const ConfirmationComponent = React.forwardRef<HTMLDivElement, ConfirmationProps
       isLoading = false,
       className,
       children,
+      ref,
       ...props
-    },
-    ref
+    }: ConfirmationProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const chatContext = useChatMessageContext();
     const resolvedVariant = variant ?? (chatContext.inMessage ? 'ghost' : 'card');
@@ -599,8 +572,7 @@ const ConfirmationComponent = React.forwardRef<HTMLDivElement, ConfirmationProps
         )}
       </ConfirmationRoot>
     );
-  }
-);
+  };
 ConfirmationComponent.displayName = 'Confirmation';
 
 /* -------------------------------------------------------------------------------------------------

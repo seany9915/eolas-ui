@@ -59,8 +59,7 @@ export interface ThinkingOrbProps extends React.HTMLAttributes<HTMLDivElement> {
  * package with an explicit `role="status"` live region and visible or screen-reader text,
  * guaranteeing compliance with the Eolas "color is never the only cue" rule.
  */
-export const ThinkingOrb = React.forwardRef<HTMLDivElement, ThinkingOrbProps>(
-  (
+export const ThinkingOrb = (
     {
       state = 'working',
       size = 'md',
@@ -74,9 +73,9 @@ export const ThinkingOrb = React.forwardRef<HTMLDivElement, ThinkingOrbProps>(
       speed = 1,
       respectReducedMotion: _respectReducedMotion,
       className,
+      ref,
       ...props
-    },
-    ref
+    }: ThinkingOrbProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const prefersReducedMotion = usePrefersReducedMotion();
     const isPaused = prefersReducedMotion || explicitPaused === true;
@@ -124,7 +123,6 @@ export const ThinkingOrb = React.forwardRef<HTMLDivElement, ThinkingOrbProps>(
         )}
       </div>
     );
-  }
-);
+  };
 
 ThinkingOrb.displayName = 'ThinkingOrb';

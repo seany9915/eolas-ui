@@ -71,36 +71,27 @@ export type TableProps<T = unknown> =
 /* -------------------------------------------------------------------------------------------------
  * Atomic Subcomponents (Compound Architecture)
  * -----------------------------------------------------------------------------------------------*/
-export const TableHeader = React.forwardRef<
-  HTMLTableSectionElement,
-  React.HTMLAttributes<HTMLTableSectionElement>
->(({ className, ...props }, ref) => (
+export const TableHeader = ({ className, ref, ...props }: React.HTMLAttributes<HTMLTableSectionElement> & { ref?: React.Ref<HTMLTableSectionElement> }) => (
   <thead
     ref={ref}
     data-slot="table-header"
     className={cn('[&_tr]:border-b border-outline-variant bg-surface-container-high/50 text-on-surface font-label font-bold text-sm', className)}
     {...props}
   />
-));
+);
 TableHeader.displayName = 'TableHeader';
 
-export const TableBody = React.forwardRef<
-  HTMLTableSectionElement,
-  React.HTMLAttributes<HTMLTableSectionElement>
->(({ className, ...props }, ref) => (
+export const TableBody = ({ className, ref, ...props }: React.HTMLAttributes<HTMLTableSectionElement> & { ref?: React.Ref<HTMLTableSectionElement> }) => (
   <tbody
     ref={ref}
     data-slot="table-body"
     className={cn('divide-y divide-outline-variant [&_tr:last-child]:border-0', className)}
     {...props}
   />
-));
+);
 TableBody.displayName = 'TableBody';
 
-export const TableFooter = React.forwardRef<
-  HTMLTableSectionElement,
-  React.HTMLAttributes<HTMLTableSectionElement>
->(({ className, ...props }, ref) => (
+export const TableFooter = ({ className, ref, ...props }: React.HTMLAttributes<HTMLTableSectionElement> & { ref?: React.Ref<HTMLTableSectionElement> }) => (
   <tfoot
     ref={ref}
     data-slot="table-footer"
@@ -110,13 +101,10 @@ export const TableFooter = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 TableFooter.displayName = 'TableFooter';
 
-export const TableRow = React.forwardRef<
-  HTMLTableRowElement,
-  React.HTMLAttributes<HTMLTableRowElement>
->(({ className, ...props }, ref) => (
+export const TableRow = ({ className, ref, ...props }: React.HTMLAttributes<HTMLTableRowElement> & { ref?: React.Ref<HTMLTableRowElement> }) => (
   <tr
     ref={ref}
     data-slot="table-row"
@@ -126,13 +114,10 @@ export const TableRow = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 TableRow.displayName = 'TableRow';
 
-export const TableHead = React.forwardRef<
-  HTMLTableCellElement,
-  React.ThHTMLAttributes<HTMLTableCellElement>
->(({ className, scope = 'col', ...props }, ref) => (
+export const TableHead = ({ className, scope = 'col', ref, ...props }: React.ThHTMLAttributes<HTMLTableCellElement> & { ref?: React.Ref<HTMLTableCellElement> }) => (
   <th
     ref={ref}
     scope={scope}
@@ -143,13 +128,10 @@ export const TableHead = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 TableHead.displayName = 'TableHead';
 
-export const TableCell = React.forwardRef<
-  HTMLTableCellElement,
-  React.TdHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
+export const TableCell = ({ className, ref, ...props }: React.TdHTMLAttributes<HTMLTableCellElement> & { ref?: React.Ref<HTMLTableCellElement> }) => (
   <td
     ref={ref}
     data-slot="table-cell"
@@ -159,29 +141,25 @@ export const TableCell = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 TableCell.displayName = 'TableCell';
 
-export const TableCaption = React.forwardRef<
-  HTMLTableCaptionElement,
-  React.HTMLAttributes<HTMLTableCaptionElement>
->(({ className, ...props }, ref) => (
+export const TableCaption = ({ className, ref, ...props }: React.HTMLAttributes<HTMLTableCaptionElement> & { ref?: React.Ref<HTMLTableCaptionElement> }) => (
   <caption
     ref={ref}
     data-slot="table-caption"
     className={cn('mt-4 text-sm font-sans text-on-surface-variant', className)}
     {...props}
   />
-));
+);
 TableCaption.displayName = 'TableCaption';
 
 /* -------------------------------------------------------------------------------------------------
  * Root Table Component (Supports both compound children and declarative data mode)
  * -----------------------------------------------------------------------------------------------*/
-function TableInner<T = unknown>(
-  props: TableProps<T>,
-  ref: React.ForwardedRef<HTMLTableElement>
-) {
+export function TableComponent<T = unknown>(
+  props: TableProps<T> & { ref?: React.Ref<HTMLTableElement> }
+): React.JSX.Element {
   const isDataDriven = 'columns' in props && Array.isArray(props.columns) && Array.isArray(props.data);
   const responsive = props.responsive ?? 'scroll';
   const density = props.density;
@@ -194,6 +172,7 @@ function TableInner<T = unknown>(
   // Declarative data-driven mode
   if (isDataDriven) {
     const {
+      ref,
       columns,
       data,
       keyExtractor,
@@ -203,7 +182,7 @@ function TableInner<T = unknown>(
       caption,
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
-    } = props as DataDrivenTableProps<T>;
+    } = props as DataDrivenTableProps<T> & { ref?: React.Ref<HTMLTableElement> };
 
     const regionAriaLabel = ariaLabel;
     const regionAriaLabelledBy = ariaLabelledBy ?? (caption ? captionId : undefined);
@@ -332,6 +311,7 @@ function TableInner<T = unknown>(
 
   // Composable compound mode (shadcn standard anatomy)
   const {
+    ref,
     className,
     containerClassName,
     children,
@@ -341,6 +321,7 @@ function TableInner<T = unknown>(
     caption,
     ...tableProps
   } = props as React.HTMLAttributes<HTMLTableElement> & {
+    ref?: React.Ref<HTMLTableElement>;
     containerClassName?: string;
     responsive?: 'scroll' | 'stack';
     density?: TableDensity;
@@ -403,10 +384,6 @@ function TableInner<T = unknown>(
     </div>
   );
 }
-
-export const TableComponent = React.forwardRef(TableInner) as (<T = unknown>(
-  props: TableProps<T> & React.RefAttributes<HTMLTableElement>
-) => React.JSX.Element) & { displayName?: string };
 TableComponent.displayName = 'Table';
 
 /* -------------------------------------------------------------------------------------------------

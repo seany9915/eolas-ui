@@ -26,9 +26,8 @@ export const usePreviewCardContext = () => React.useContext(PreviewCardContext);
 
 export type PreviewCardTriggerProps<Payload = unknown> = BasePreviewCard.Trigger.Props<Payload>;
 
-export const PreviewCardTrigger = React.forwardRef(function PreviewCardTrigger<Payload = unknown>(
-  { className, children, delay, closeDelay, render, href, ...props }: PreviewCardTriggerProps<Payload>,
-  ref: React.ForwardedRef<HTMLAnchorElement>
+export function PreviewCardTrigger<Payload = unknown>(
+  { className, children, delay, closeDelay, render, href, ref, ...props }: PreviewCardTriggerProps<Payload> & { ref?: React.Ref<HTMLAnchorElement> }
 ) {
   const context = React.useContext(PreviewCardContext);
   const resolvedDelay = delay ?? context.delay;
@@ -62,16 +61,13 @@ export const PreviewCardTrigger = React.forwardRef(function PreviewCardTrigger<P
       {children}
     </BasePreviewCard.Trigger>
   );
-}) as (<Payload = unknown>(
-  props: PreviewCardTriggerProps<Payload> & React.RefAttributes<HTMLAnchorElement>
-) => React.JSX.Element) & { displayName?: string };
+}
 PreviewCardTrigger.displayName = 'PreviewCardTrigger';
 
 export interface PreviewCardPositionerProps
   extends React.ComponentPropsWithoutRef<typeof BasePreviewCard.Positioner> {}
 
-export const PreviewCardPositioner = React.forwardRef<HTMLDivElement, PreviewCardPositionerProps>(
-  ({ className, sideOffset = 8, collisionPadding = 8, ...props }, ref) => (
+export const PreviewCardPositioner = ({ className, sideOffset = 8, collisionPadding = 8, ref, ...props }: PreviewCardPositionerProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BasePreviewCard.Positioner
       ref={ref}
       data-slot="preview-card-positioner"
@@ -83,15 +79,13 @@ export const PreviewCardPositioner = React.forwardRef<HTMLDivElement, PreviewCar
       )}
       {...props}
     />
-  )
-);
+  );
 PreviewCardPositioner.displayName = 'PreviewCardPositioner';
 
 export interface PreviewCardArrowProps
   extends React.ComponentPropsWithoutRef<typeof BasePreviewCard.Arrow> {}
 
-export const PreviewCardArrow = React.forwardRef<HTMLDivElement, PreviewCardArrowProps>(
-  ({ className, children, ...props }, ref) => (
+export const PreviewCardArrow = ({ className, children, ref, ...props }: PreviewCardArrowProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BasePreviewCard.Arrow
       ref={ref}
       data-slot="preview-card-arrow"
@@ -116,14 +110,10 @@ export const PreviewCardArrow = React.forwardRef<HTMLDivElement, PreviewCardArro
         </svg>
       )}
     </BasePreviewCard.Arrow>
-  )
-);
+  );
 PreviewCardArrow.displayName = 'PreviewCardArrow';
 
-export const PreviewCardBackdrop = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BasePreviewCard.Backdrop>
->(({ className, ...props }, ref) => (
+export const PreviewCardBackdrop = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BasePreviewCard.Backdrop> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BasePreviewCard.Backdrop
     ref={ref}
     data-slot="preview-card-backdrop"
@@ -133,20 +123,17 @@ export const PreviewCardBackdrop = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 PreviewCardBackdrop.displayName = 'PreviewCardBackdrop';
 
-export const PreviewCardViewport = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BasePreviewCard.Viewport>
->(({ className, ...props }, ref) => (
+export const PreviewCardViewport = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BasePreviewCard.Viewport> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BasePreviewCard.Viewport
     ref={ref}
     data-slot="preview-card-viewport"
     className={composeClassName('relative size-full overflow-hidden rounded-[inherit]', className)}
     {...props}
   />
-));
+);
 PreviewCardViewport.displayName = 'PreviewCardViewport';
 
 export interface PreviewCardPopupProps
@@ -154,8 +141,7 @@ export interface PreviewCardPopupProps
   scrollable?: boolean;
 }
 
-export const PreviewCardPopup = React.forwardRef<HTMLDivElement, PreviewCardPopupProps>(
-  ({ className, children, scrollable = true, ...props }, ref) => {
+export const PreviewCardPopup = ({ className, children, scrollable = true, ref, ...props }: PreviewCardPopupProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const childArray = React.Children.toArray(children);
     const arrowChildren: React.ReactNode[] = [];
     const bodyChildren: React.ReactNode[] = [];
@@ -205,8 +191,7 @@ export const PreviewCardPopup = React.forwardRef<HTMLDivElement, PreviewCardPopu
         )}
       </BasePreviewCard.Popup>
     );
-  }
-);
+  };
 PreviewCardPopup.displayName = 'PreviewCardPopup';
 
 export interface PreviewCardProps<Payload = unknown>
@@ -236,7 +221,7 @@ export interface PreviewCardProps<Payload = unknown>
   className?: BasePreviewCard.Popup.Props['className'];
 }
 
-function PreviewCardComponentInner<Payload = unknown>(
+export function PreviewCardComponent<Payload = unknown>(
   {
     trigger,
     title,
@@ -269,9 +254,9 @@ function PreviewCardComponentInner<Payload = unknown>(
     closeDelay,
     children,
     className,
+    ref,
     ...rootProps
-  }: PreviewCardProps<Payload>,
-  ref: React.ForwardedRef<HTMLDivElement>
+  }: PreviewCardProps<Payload> & { ref?: React.Ref<HTMLDivElement> }
 ): React.JSX.Element {
   const previewCardContextValue = React.useMemo(
     () => ({ delay, closeDelay }),
@@ -368,10 +353,6 @@ function PreviewCardComponentInner<Payload = unknown>(
     </PreviewCardContext.Provider>
   );
 }
-
-export const PreviewCardComponent = React.forwardRef(PreviewCardComponentInner) as (<Payload = unknown>(
-  props: PreviewCardProps<Payload> & React.RefAttributes<HTMLDivElement>
-) => React.JSX.Element) & { displayName?: string };
 
 // Compound export mapping Base UI primitives
 export const PreviewCard = Object.assign(PreviewCardComponent, {

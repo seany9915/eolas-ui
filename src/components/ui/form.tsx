@@ -68,30 +68,27 @@ function isNativelyFocusableControl(el: HTMLElement): boolean {
   return tabIndexAttr !== null && tabIndexAttr !== '-1';
 }
 
-const FormComponent = React.forwardRef<HTMLFormElement, FormProps<Record<string, unknown>>>(
-  (
-    {
-      onSubmit,
-      onFormSubmit,
-      onInvalidCapture,
-      validationMode = 'onSubmit',
-      errors,
-      actionsRef,
-      focusFirstInvalid = true,
-      children,
-      className,
-      toolname,
-      tooldescription,
-      toolautosubmit,
-      ...props
-    },
-    ref
-  ) => {
+function FormComponent<FormValues extends Record<string, unknown> = Record<string, unknown>>({
+  onSubmit,
+  onFormSubmit,
+  onInvalidCapture,
+  validationMode = 'onSubmit',
+  errors,
+  actionsRef,
+  focusFirstInvalid = true,
+  children,
+  className,
+  toolname,
+  tooldescription,
+  toolautosubmit,
+  ref,
+  ...props
+}: FormProps<FormValues> & { ref?: React.Ref<HTMLFormElement> }): React.JSX.Element {
     const internalRef = React.useRef<HTMLFormElement | null>(null);
     const mergedRef = useMergedRefs(internalRef, ref);
 
     const handleInvalidCapture = React.useCallback(
-      (event: Parameters<NonNullable<BaseForm.Props<Record<string, unknown>>['onInvalidCapture']>>[0]) => {
+      (event: Parameters<NonNullable<BaseForm.Props<FormValues>['onInvalidCapture']>>[0]) => {
         onInvalidCapture?.(event);
         if (!focusFirstInvalid || event.defaultPrevented) return;
         window.requestAnimationFrame(() => {
@@ -149,10 +146,7 @@ const FormComponent = React.forwardRef<HTMLFormElement, FormProps<Record<string,
         {children}
       </BaseForm>
     );
-  }
-) as (<FormValues extends Record<string, unknown> = Record<string, unknown>>(
-  props: FormProps<FormValues> & { ref?: React.Ref<HTMLFormElement> }
-) => React.JSX.Element) & { displayName?: string };
+}
 FormComponent.displayName = 'Form';
 
 // Compound Base UI exports

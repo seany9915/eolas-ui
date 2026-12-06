@@ -30,10 +30,7 @@ import { ScrollArea } from './scroll-area';
 export interface CommandProps
   extends React.ComponentPropsWithoutRef<typeof CommandPrimitive> {}
 
-const CommandRoot = React.forwardRef<
-  React.ComponentRef<typeof CommandPrimitive>,
-  CommandProps
->(({ className, ...props }, ref) => (
+const CommandRoot = ({ className, ref, ...props }: CommandProps & { ref?: React.Ref<React.ComponentRef<typeof CommandPrimitive>> }) => (
   <CommandPrimitive
     ref={ref}
     data-slot="command"
@@ -43,7 +40,7 @@ const CommandRoot = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 CommandRoot.displayName = CommandPrimitive.displayName;
 
 export interface CommandDialogProps {
@@ -121,11 +118,7 @@ export interface CommandInputProps
   wrapperClassName?: string;
 }
 
-export const CommandInput = React.forwardRef<
-  React.ComponentRef<typeof CommandPrimitive.Input>,
-  CommandInputProps
->(
-  (
+export const CommandInput = (
     {
       className,
       icon,
@@ -133,9 +126,9 @@ export const CommandInput = React.forwardRef<
       enterKeyHint = 'search',
       onCompositionEnd,
       onKeyDownCapture,
+      ref,
       ...props
-    },
-    ref
+    }: CommandInputProps & { ref?: React.Ref<React.ComponentRef<typeof CommandPrimitive.Input>> }
   ) => {
     const lastCompositionEndRef = React.useRef<number>(0);
 
@@ -189,14 +182,10 @@ export const CommandInput = React.forwardRef<
         />
       </div>
     );
-  }
-);
+  };
 CommandInput.displayName = CommandPrimitive.Input.displayName;
 
-export const CommandList = React.forwardRef<
-  React.ComponentRef<typeof CommandPrimitive.List>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.List>
->(({ className, ...props }, ref) => (
+export const CommandList = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof CommandPrimitive.List> & { ref?: React.Ref<React.ComponentRef<typeof CommandPrimitive.List>> }) => (
   <ScrollArea
     className="min-h-0 flex-[0_1_auto] max-h-[min(300px,60dvh)]"
     viewportClassName="overscroll-contain scroll-py-1"
@@ -212,26 +201,20 @@ export const CommandList = React.forwardRef<
       {...props}
     />
   </ScrollArea>
-));
+);
 CommandList.displayName = CommandPrimitive.List.displayName;
 
-export const CommandEmpty = React.forwardRef<
-  React.ComponentRef<typeof CommandPrimitive.Empty>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>
->(({ className, ...props }, ref) => (
+export const CommandEmpty = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof CommandPrimitive.Empty> & { ref?: React.Ref<React.ComponentRef<typeof CommandPrimitive.Empty>> }) => (
   <CommandPrimitive.Empty
     ref={ref}
     data-slot="command-empty"
     className={cn('py-6 text-center text-sm font-sans text-on-surface-variant', className)}
     {...props}
   />
-));
+);
 CommandEmpty.displayName = CommandPrimitive.Empty.displayName;
 
-export const CommandGroup = React.forwardRef<
-  React.ComponentRef<typeof CommandPrimitive.Group>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Group>
->(({ className, ...props }, ref) => (
+export const CommandGroup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof CommandPrimitive.Group> & { ref?: React.Ref<React.ComponentRef<typeof CommandPrimitive.Group>> }) => (
   <CommandPrimitive.Group
     ref={ref}
     data-slot="command-group"
@@ -242,29 +225,23 @@ export const CommandGroup = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 CommandGroup.displayName = CommandPrimitive.Group.displayName;
 
-export const CommandSeparator = React.forwardRef<
-  React.ComponentRef<typeof CommandPrimitive.Separator>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Separator>
->(({ className, ...props }, ref) => (
+export const CommandSeparator = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof CommandPrimitive.Separator> & { ref?: React.Ref<React.ComponentRef<typeof CommandPrimitive.Separator>> }) => (
   <CommandPrimitive.Separator
     ref={ref}
     data-slot="command-separator"
     className={cn('-mx-1 my-1 h-px bg-outline-variant', className)}
     {...props}
   />
-));
+);
 CommandSeparator.displayName = CommandPrimitive.Separator.displayName;
 
 export interface CommandItemProps
   extends React.ComponentPropsWithoutRef<typeof CommandPrimitive.Item> {}
 
-export const CommandItem = React.forwardRef<
-  React.ComponentRef<typeof CommandPrimitive.Item>,
-  CommandItemProps
->(({ className, ...props }, ref) => (
+export const CommandItem = ({ className, ref, ...props }: CommandItemProps & { ref?: React.Ref<React.ComponentRef<typeof CommandPrimitive.Item>> }) => (
   <CommandPrimitive.Item
     ref={ref}
     data-slot="command-item"
@@ -275,13 +252,10 @@ export const CommandItem = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 CommandItem.displayName = CommandPrimitive.Item.displayName;
 
-export const CommandShortcut = React.forwardRef<
-  HTMLSpanElement,
-  React.HTMLAttributes<HTMLSpanElement>
->(({ className, ...props }, ref) => (
+export const CommandShortcut = ({ className, ref, ...props }: React.HTMLAttributes<HTMLSpanElement> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <span
     ref={ref}
     data-slot="command-shortcut"
@@ -291,20 +265,17 @@ export const CommandShortcut = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 CommandShortcut.displayName = 'CommandShortcut';
 
-export const CommandLoading = React.forwardRef<
-  React.ComponentRef<typeof CommandPrimitive.Loading>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Loading>
->(({ className, ...props }, ref) => (
+export const CommandLoading = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof CommandPrimitive.Loading> & { ref?: React.Ref<React.ComponentRef<typeof CommandPrimitive.Loading>> }) => (
   <CommandPrimitive.Loading
     ref={ref}
     data-slot="command-loading"
     className={cn('py-6 text-center text-sm font-sans text-on-surface-variant', className)}
     {...props}
   />
-));
+);
 CommandLoading.displayName = CommandPrimitive.Loading.displayName;
 
 export const Command = Object.assign(CommandRoot, {

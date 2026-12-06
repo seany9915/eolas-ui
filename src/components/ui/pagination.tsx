@@ -7,8 +7,7 @@ import { Icon } from './icon';
 
 export interface PaginationProps extends React.ComponentPropsWithoutRef<'nav'> {}
 
-export const PaginationRoot = React.forwardRef<HTMLElement, PaginationProps>(
-  ({ className, ...props }, ref) => (
+export const PaginationRoot = ({ className, ref, ...props }: PaginationProps & { ref?: React.Ref<HTMLElement> }) => (
     <nav
       ref={ref}
       data-slot="pagination"
@@ -17,29 +16,22 @@ export const PaginationRoot = React.forwardRef<HTMLElement, PaginationProps>(
       className={cn('@container mx-auto flex w-full justify-center', className)}
       {...props}
     />
-  )
-);
+  );
 PaginationRoot.displayName = 'Pagination';
 
-export const PaginationContent = React.forwardRef<
-  HTMLUListElement,
-  React.ComponentPropsWithoutRef<'ul'>
->(({ className, ...props }, ref) => (
+export const PaginationContent = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<'ul'> & { ref?: React.Ref<HTMLUListElement> }) => (
   <ul
     ref={ref}
     data-slot="pagination-content"
     className={cn('flex flex-row flex-wrap items-center justify-center gap-1.5 @sm:gap-2', className)}
     {...props}
   />
-));
+);
 PaginationContent.displayName = 'PaginationContent';
 
-export const PaginationItem = React.forwardRef<
-  HTMLLIElement,
-  React.ComponentPropsWithoutRef<'li'>
->(({ className, ...props }, ref) => (
+export const PaginationItem = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<'li'> & { ref?: React.Ref<HTMLLIElement> }) => (
   <li ref={ref} data-slot="pagination-item" className={cn('list-none', className)} {...props} />
-));
+);
 PaginationItem.displayName = 'PaginationItem';
 
 export type PaginationLinkProps = {
@@ -47,10 +39,7 @@ export type PaginationLinkProps = {
   href?: string;
 } & ButtonProps;
 
-export const PaginationLink = React.forwardRef<
-  HTMLButtonElement,
-  PaginationLinkProps
->(({
+export const PaginationLink = ({
   className,
   isActive,
   size = 'sm',
@@ -59,8 +48,9 @@ export const PaginationLink = React.forwardRef<
   render,
   nativeButton,
   'aria-current': ariaCurrent,
+  ref,
   ...props
-}, ref) => {
+}: PaginationLinkProps & { ref?: React.Ref<HTMLButtonElement> }) => {
   const safeHref = sanitizeUrl(href);
   // oxlint-disable-next-line jsx-a11y/anchor-has-content, jsx-a11y/control-has-associated-label -- Base UI render element receives children from <Button>
   const resolvedRender = render ?? (safeHref ? <a href={safeHref} /> : undefined);
@@ -88,17 +78,15 @@ export const PaginationLink = React.forwardRef<
       {children}
     </Button>
   );
-});
+};
 PaginationLink.displayName = 'PaginationLink';
 
-export const PaginationPrevious = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof PaginationLink>
->(({
+export const PaginationPrevious = ({
   className,
   children = 'Previous',
+  ref,
   ...props
-}, ref) => (
+}: React.ComponentPropsWithoutRef<typeof PaginationLink> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <PaginationLink
     ref={ref}
     data-slot="pagination-previous"
@@ -109,17 +97,15 @@ export const PaginationPrevious = React.forwardRef<
     <Icon name="chevron_left" size="sm" directional className="text-base" />
     <span className="hidden @md:inline">{children}</span>
   </PaginationLink>
-));
+);
 PaginationPrevious.displayName = 'PaginationPrevious';
 
-export const PaginationNext = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof PaginationLink>
->(({
+export const PaginationNext = ({
   className,
   children = 'Next',
+  ref,
   ...props
-}, ref) => (
+}: React.ComponentPropsWithoutRef<typeof PaginationLink> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <PaginationLink
     ref={ref}
     data-slot="pagination-next"
@@ -130,16 +116,14 @@ export const PaginationNext = React.forwardRef<
     <span className="hidden @md:inline">{children}</span>
     <Icon name="chevron_right" size="sm" directional className="text-base" />
   </PaginationLink>
-));
+);
 PaginationNext.displayName = 'PaginationNext';
 
-export const PaginationEllipsis = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<'span'>
->(({
+export const PaginationEllipsis = ({
   className,
+  ref,
   ...props
-}, ref) => (
+}: React.ComponentPropsWithoutRef<'span'> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <span
     ref={ref}
     data-slot="pagination-ellipsis"
@@ -152,7 +136,7 @@ export const PaginationEllipsis = React.forwardRef<
     <Icon name="more_horiz" size="md" aria-hidden="true" />
     <span className="sr-only">More pages</span>
   </span>
-));
+);
 PaginationEllipsis.displayName = 'PaginationEllipsis';
 
 // Compound export mapping shadcn / Base UI style conventions

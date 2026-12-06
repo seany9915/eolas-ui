@@ -142,8 +142,7 @@ const AppShellDestinationMenu: React.FC<AppShellDestinationMenuProps> = ({
   );
 };
 
-export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
-  (
+export const AppShell = (
     {
       destinations = [],
       activeDestinationId,
@@ -168,9 +167,9 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
       sidebarLabel = 'Application sidebar',
       closeSidebarLabel = 'Close navigation',
       className,
+      ref,
       ...props
-    },
-    ref
+    }: AppShellProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const [internalActiveId, setInternalActiveId] = React.useState<string>(
       destinations[0]?.id || ''
@@ -560,8 +559,7 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
         </Sidebar.Inset>
       </Sidebar.Provider>
     );
-  }
-);
+  };
 AppShell.displayName = 'AppShell';
 
 export default AppShell;

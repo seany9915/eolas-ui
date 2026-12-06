@@ -22,8 +22,7 @@ export interface MenuItemProps extends React.ComponentPropsWithoutRef<typeof Bas
   icon?: string;
 }
 
-export const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(
-  ({ className, destructive, icon, children, ...props }, ref) => (
+export const MenuItem = ({ className, destructive, icon, children, ref, ...props }: MenuItemProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseMenu.Item
       ref={ref}
       data-slot="menu-item"
@@ -42,15 +41,13 @@ export const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(
       {icon && <Icon name={icon} size="md" className="shrink-0" aria-hidden="true" />}
       <span className="truncate flex-1">{children}</span>
     </BaseMenu.Item>
-  )
-);
+  );
 MenuItem.displayName = 'MenuItem';
 
 export interface MenuArrowProps
   extends React.ComponentPropsWithoutRef<typeof BaseMenu.Arrow> {}
 
-export const MenuArrow = React.forwardRef<HTMLDivElement, MenuArrowProps>(
-  ({ className, children, ...props }, ref) => (
+export const MenuArrow = ({ className, children, ref, ...props }: MenuArrowProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseMenu.Arrow
       ref={ref}
       data-slot="menu-arrow"
@@ -75,8 +72,7 @@ export const MenuArrow = React.forwardRef<HTMLDivElement, MenuArrowProps>(
         </svg>
       )}
     </BaseMenu.Arrow>
-  )
-);
+  );
 MenuArrow.displayName = 'MenuArrow';
 
 const basePositionerClasses =
@@ -85,10 +81,7 @@ const basePositionerClasses =
 const basePopupClasses =
   'relative flex flex-col min-w-[200px] max-w-[min(var(--available-width),calc(100vw-1rem))] max-h-[min(24rem,var(--available-height))] rounded bg-surface border border-outline-variant shadow-ambient outline-none transition-[opacity,transform,width,height] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-medium)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-medium)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none data-[instant]:transition-none data-[instant]:transform-none';
 
-export const MenuPositioner = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.Positioner>
->(({ className, sideOffset = 4, collisionPadding = 8, ...props }, ref) => (
+export const MenuPositioner = ({ className, sideOffset = 4, collisionPadding = 8, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.Positioner> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseMenu.Positioner
     ref={ref}
     data-slot="menu-positioner"
@@ -97,26 +90,20 @@ export const MenuPositioner = React.forwardRef<
     className={composeClassName(basePositionerClasses, className)}
     {...props}
   />
-));
+);
 MenuPositioner.displayName = 'MenuPositioner';
 
-export const MenuPopup = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.Popup>
->(({ className, ...props }, ref) => (
+export const MenuPopup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.Popup> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseMenu.Popup
     ref={ref}
     data-slot="menu-content"
     className={composeClassName(basePopupClasses, className)}
     {...props}
   />
-));
+);
 MenuPopup.displayName = 'MenuPopup';
 
-export const MenuViewport = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.Viewport>
->(({ className, ...props }, ref) => (
+export const MenuViewport = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.Viewport> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseMenu.Viewport
     ref={ref}
     data-slot="menu-viewport"
@@ -126,7 +113,7 @@ export const MenuViewport = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 MenuViewport.displayName = 'MenuViewport';
 
 export interface MenuContentProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Popup> {
@@ -149,8 +136,7 @@ export interface MenuContentProps extends React.ComponentPropsWithoutRef<typeof 
   scrollable?: boolean;
 }
 
-export const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
-  (
+export const MenuContent = (
     {
       className,
       children,
@@ -171,9 +157,9 @@ export const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
       keepMounted,
       showArrow = false,
       scrollable = true,
+      ref,
       ...props
-    },
-    ref
+    }: MenuContentProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const isFilterable = React.useContext(MenuFilterScopeContext);
     const childList = React.Children.toArray(children);
@@ -232,34 +218,27 @@ export const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
         </MenuPositioner>
       </BaseMenu.Portal>
     );
-  }
-);
+  };
 MenuContent.displayName = 'MenuContent';
 
-export const MenuSeparator = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.Separator>
->(({ className, ...props }, ref) => (
+export const MenuSeparator = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.Separator> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseMenu.Separator
     ref={ref}
     data-slot="menu-separator"
     className={composeClassName('h-px my-1 bg-outline-variant/60 -mx-1', className)}
     {...props}
   />
-));
+);
 MenuSeparator.displayName = 'MenuSeparator';
 
-export const MenuShortcut = React.forwardRef<
-  HTMLSpanElement,
-  React.HTMLAttributes<HTMLSpanElement>
->(({ className, ...props }, ref) => (
+export const MenuShortcut = ({ className, ref, ...props }: React.HTMLAttributes<HTMLSpanElement> & { ref?: React.Ref<HTMLSpanElement> }) => (
   <span
     ref={ref}
     data-slot="menu-shortcut"
     className={cn('font-mono text-xs text-on-surface-variant font-medium tracking-wider ms-auto', className)}
     {...props}
   />
-));
+);
 MenuShortcut.displayName = 'MenuShortcut';
 
 export interface MenuTriggerProps<Payload = unknown>
@@ -273,9 +252,8 @@ const menuTriggerSizeClasses: Record<'sm' | 'md' | 'lg', string> = {
   lg: 'h-14 px-5 min-h-[56px] text-base',
 };
 
-export const MenuTrigger = React.forwardRef(function MenuTrigger<Payload = unknown>(
-  { className, children, size = 'sm', render, nativeButton, ...props }: MenuTriggerProps<Payload>,
-  ref: React.ForwardedRef<HTMLButtonElement>
+export function MenuTrigger<Payload = unknown>(
+  { className, children, size = 'sm', render, nativeButton, ref, ...props }: MenuTriggerProps<Payload> & { ref?: React.Ref<HTMLButtonElement> }
 ) {
   return (
     <BaseMenu.Trigger
@@ -299,9 +277,7 @@ export const MenuTrigger = React.forwardRef(function MenuTrigger<Payload = unkno
       {children}
     </BaseMenu.Trigger>
   );
-}) as (<Payload = unknown>(
-  props: MenuTriggerProps<Payload> & React.RefAttributes<HTMLButtonElement>
-) => React.JSX.Element) & { displayName?: string };
+}
 MenuTrigger.displayName = 'MenuTrigger';
 
 export interface MenuCheckboxItemProps
@@ -309,8 +285,7 @@ export interface MenuCheckboxItemProps
   icon?: string;
 }
 
-export const MenuCheckboxItem = React.forwardRef<HTMLDivElement, MenuCheckboxItemProps>(
-  ({ className, children, icon, ...props }, ref) => (
+export const MenuCheckboxItem = ({ className, children, icon, ref, ...props }: MenuCheckboxItemProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseMenu.CheckboxItem
       ref={ref}
       data-slot="menu-checkbox-item"
@@ -328,8 +303,7 @@ export const MenuCheckboxItem = React.forwardRef<HTMLDivElement, MenuCheckboxIte
         <Icon name="check" size="sm" aria-hidden="true" />
       </BaseMenu.CheckboxItemIndicator>
     </BaseMenu.CheckboxItem>
-  )
-);
+  );
 MenuCheckboxItem.displayName = 'MenuCheckboxItem';
 
 export interface MenuRadioItemProps
@@ -337,8 +311,7 @@ export interface MenuRadioItemProps
   icon?: string;
 }
 
-export const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps>(
-  ({ className, children, icon, ...props }, ref) => (
+export const MenuRadioItem = ({ className, children, icon, ref, ...props }: MenuRadioItemProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseMenu.RadioItem
       ref={ref}
       data-slot="menu-radio-item"
@@ -356,8 +329,7 @@ export const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps
         <Icon name="radio_button_checked" size="sm" aria-hidden="true" />
       </BaseMenu.RadioItemIndicator>
     </BaseMenu.RadioItem>
-  )
-);
+  );
 MenuRadioItem.displayName = 'MenuRadioItem';
 
 export interface MenuSubmenuTriggerProps
@@ -365,8 +337,7 @@ export interface MenuSubmenuTriggerProps
   icon?: string;
 }
 
-export const MenuSubmenuTrigger = React.forwardRef<HTMLDivElement, MenuSubmenuTriggerProps>(
-  ({ className, children, icon, ...props }, ref) => (
+export const MenuSubmenuTrigger = ({ className, children, icon, ref, ...props }: MenuSubmenuTriggerProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseMenu.SubmenuTrigger
       ref={ref}
       data-slot="menu-sub-trigger"
@@ -382,43 +353,30 @@ export const MenuSubmenuTrigger = React.forwardRef<HTMLDivElement, MenuSubmenuTr
       </div>
       <Icon name="chevron_right" size="sm" directional className="text-on-surface-variant shrink-0" aria-hidden="true" />
     </BaseMenu.SubmenuTrigger>
-  )
-);
+  );
 MenuSubmenuTrigger.displayName = 'MenuSubmenuTrigger';
 
-export const MenuGroupLabel = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.GroupLabel>
->(({ className, ...props }, ref) => (
+export const MenuGroupLabel = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.GroupLabel> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseMenu.GroupLabel
     ref={ref}
     data-slot="menu-label"
     className={composeClassName('px-3 py-1.5 font-label text-xs font-semibold text-on-surface-variant select-none', className)}
     {...props}
   />
-));
+);
 MenuGroupLabel.displayName = 'MenuGroupLabel';
 
-export const MenuGroup = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.Group>
->(({ className, ...props }, ref) => (
+export const MenuGroup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.Group> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseMenu.Group ref={ref} data-slot="menu-group" className={composeClassName('py-1', className)} {...props} />
-));
+);
 MenuGroup.displayName = 'MenuGroup';
 
-export const MenuRadioGroup = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.RadioGroup>
->(({ className, ...props }, ref) => (
+export const MenuRadioGroup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.RadioGroup> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseMenu.RadioGroup ref={ref} data-slot="menu-radio-group" className={composeClassName('py-1', className)} {...props} />
-));
+);
 MenuRadioGroup.displayName = 'MenuRadioGroup';
 
-export const MenuLinkItem = React.forwardRef<
-  HTMLAnchorElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.LinkItem>
->(({ className, href, ...props }, ref) => (
+export const MenuLinkItem = ({ className, href, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.LinkItem> & { ref?: React.Ref<HTMLAnchorElement> }) => (
   <BaseMenu.LinkItem
     ref={ref}
     data-slot="menu-link-item"
@@ -429,7 +387,7 @@ export const MenuLinkItem = React.forwardRef<
     )}
     {...props}
   />
-));
+);
 MenuLinkItem.displayName = 'MenuLinkItem';
 
 export interface MenuProps<Payload = unknown> {
@@ -696,8 +654,7 @@ export interface MenuInputProps extends React.ComponentPropsWithoutRef<typeof Ba
   endAddon?: React.ReactNode;
 }
 
-export const MenuInput = React.forwardRef<HTMLInputElement, MenuInputProps>(
-  ({ className, enterKeyHint = 'search', showClear = false, endAddon, ...props }, ref) => (
+export const MenuInput = ({ className, enterKeyHint = 'search', showClear = false, endAddon, ref, ...props }: MenuInputProps & { ref?: React.Ref<HTMLInputElement> }) => (
     <div className="flex items-center gap-2 px-3 py-2 border-b border-outline-variant shrink-0">
       <Icon name="search" size="md" className="text-on-surface-variant shrink-0 select-none" aria-hidden="true" />
       <BaseMenu.Input
@@ -712,14 +669,12 @@ export const MenuInput = React.forwardRef<HTMLInputElement, MenuInputProps>(
       />
       {endAddon ?? (showClear ? <MenuClear /> : null)}
     </div>
-  )
-);
+  );
 MenuInput.displayName = 'MenuInput';
 
 export interface MenuListProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.List> {}
 
-export const MenuList = React.forwardRef<HTMLDivElement, MenuListProps>(
-  ({ className, ...props }, ref) => (
+export const MenuList = ({ className, ref, ...props }: MenuListProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <ScrollArea
       className="min-h-0 flex-[0_1_auto] max-h-[min(300px,var(--available-height))]"
       viewportClassName="overscroll-contain scroll-py-1"
@@ -736,14 +691,12 @@ export const MenuList = React.forwardRef<HTMLDivElement, MenuListProps>(
         {...props}
       />
     </ScrollArea>
-  )
-);
+  );
 MenuList.displayName = 'MenuList';
 
 export interface MenuClearProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Clear> {}
 
-export const MenuClear = React.forwardRef<HTMLButtonElement, MenuClearProps>(
-  ({ className, children, render, nativeButton, 'aria-label': ariaLabel, ...props }, ref) => (
+export const MenuClear = ({ className, children, render, nativeButton, 'aria-label': ariaLabel, ref, ...props }: MenuClearProps & { ref?: React.Ref<HTMLButtonElement> }) => (
     <BaseMenu.Clear
       ref={ref}
       data-slot="menu-clear"
@@ -758,22 +711,19 @@ export const MenuClear = React.forwardRef<HTMLButtonElement, MenuClearProps>(
     >
       {children || <Icon name="close" size="sm" aria-hidden="true" />}
     </BaseMenu.Clear>
-  )
-);
+  );
 MenuClear.displayName = 'MenuClear';
 
 export interface MenuEmptyProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Empty> {}
 
-export const MenuEmpty = React.forwardRef<HTMLDivElement, MenuEmptyProps>(
-  ({ className, ...props }, ref) => (
+export const MenuEmpty = ({ className, ref, ...props }: MenuEmptyProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <BaseMenu.Empty
       ref={ref}
       data-slot="menu-empty"
       className={composeClassName('py-4 px-3 text-center font-sans text-sm text-on-surface-variant select-none', className)}
       {...props}
     />
-  )
-);
+  );
 MenuEmpty.displayName = 'MenuEmpty';
 
 export function MenuFilterProvider({ children, ...props }: BaseMenu.FilterProvider.Props): React.JSX.Element {
