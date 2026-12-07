@@ -761,8 +761,6 @@ ToastViewport.displayName = 'ToastViewport';
 
 export const ToastProvider = BaseToast.Provider;
 export const ToastPortal = BaseToast.Portal;
-export const ToastPositionerPrimitive = BaseToast.Positioner;
-export const ToastArrowPrimitive = BaseToast.Arrow;
 
 // Compound export mapping styled Eolas Toast primitives
 export const Toast = Object.assign(ToastComponent, {
@@ -781,8 +779,8 @@ export const Toast = Object.assign(ToastComponent, {
   createToastManager: BaseToast.createToastManager,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseToast };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseToast };
 export const useToastManager = BaseToast.useToastManager;
 export const createToastManager = BaseToast.createToastManager;
 export type { ToastManagerPositionerProps };

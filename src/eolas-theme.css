@@ -1673,6 +1673,10 @@ select:autofill {
   padding-bottom: max(var(--safe-bottom), 0px);
 }
 
+@utility pb-safe-keyboard {
+  padding-bottom: max(var(--safe-bottom), var(--keyboard-inset, 0px), 0px);
+}
+
 @utility pl-safe {
   padding-left: max(var(--safe-left), 0px);
 }

@@ -643,7 +643,7 @@ export const ListDetailBlock = (
                           <Item.Content>
                             <div className="flex flex-col gap-0.5 min-w-0">
                               <div className="flex items-center justify-between gap-2 min-w-0">
-                                <Item.Title>{item.title}</Item.Title>
+                                <Item.Title><bdi>{item.title}</bdi></Item.Title>
                                 {item.badge ? (
                                   <Badge
                                     variant={isSelected ? 'filled' : 'soft'}
@@ -678,7 +678,7 @@ export const ListDetailBlock = (
                                   {item.subtitle && (
                                     <div className="min-w-0 flex-1">
                                       <Item.Description>
-                                        <span className="block truncate">{item.subtitle}</span>
+                                        <span className="block truncate"><bdi>{item.subtitle}</bdi></span>
                                       </Item.Description>
                                     </div>
                                   )}
@@ -775,7 +775,7 @@ export const ListDetailBlock = (
                   <div className="flex flex-col gap-0.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 min-w-0">
                       <DetailHeadingTag className="font-heading text-base font-semibold text-on-surface truncate min-w-0">
-                        {selectedItem.title}
+                        <bdi>{selectedItem.title}</bdi>
                       </DetailHeadingTag>
                       {selectedItem.badge && (
                         <Badge
@@ -791,7 +791,7 @@ export const ListDetailBlock = (
                     {hideDetailMetaBar && (selectedItem.subtitle || selectedItem.meta) && (
                       <div className="flex items-center gap-1.5 min-w-0 text-sm font-sans text-on-surface-variant">
                         {selectedItem.subtitle && (
-                          <span className="truncate">{selectedItem.subtitle}</span>
+                          <span className="truncate"><bdi>{selectedItem.subtitle}</bdi></span>
                         )}
                         {selectedItem.subtitle && selectedItem.meta && (
                           <span aria-hidden="true" className="shrink-0">·</span>
@@ -828,7 +828,7 @@ export const ListDetailBlock = (
                       </span>
                     )}
                     {selectedItem.subtitle && (
-                      <span className="truncate">{selectedItem.subtitle}</span>
+                      <span className="truncate"><bdi>{selectedItem.subtitle}</bdi></span>
                     )}
                   </div>
                   {selectedItem.meta && (

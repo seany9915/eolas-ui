@@ -54,7 +54,7 @@ export const MenubarBackdrop = ({ className, ref, ...props }: MenubarBackdropPro
       className={composeClassName(
         cn(
           isScoped ? 'absolute inset-0' : 'fixed inset-0',
-          'z-40 bg-on-surface/40 backdrop-blur-[2px] transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none'
+          'z-40 bg-on-surface/40 transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none'
         ),
         className
       )}
@@ -685,13 +685,7 @@ export const Menubar = Object.assign(MenubarComponent, {
   Handle: BaseMenu.Handle,
 });
 
-export { BaseMenubar, BaseMenu };
-export const MenubarPortalPrimitive = BaseMenu.Portal;
-export const MenubarPositionerPrimitive = BaseMenu.Positioner;
-export const MenubarPopupPrimitive = BaseMenu.Popup;
-export const MenubarViewportPrimitive = BaseMenu.Viewport;
-export const MenubarCheckboxItemIndicatorPrimitive = BaseMenu.CheckboxItemIndicator;
-export const MenubarRadioItemIndicatorPrimitive = BaseMenu.RadioItemIndicator;
+export type { BaseMenubar, BaseMenu };
 export const createMenubarHandle = BaseMenu.createHandle;
 export const MenubarHandle = BaseMenu.Handle;
 export default Menubar;

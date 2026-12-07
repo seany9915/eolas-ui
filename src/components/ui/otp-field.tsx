@@ -357,7 +357,7 @@ export const OTPField = Object.assign(OTPFieldComponent, {
   Separator: OTPFieldSeparator,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseOTPField };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseOTPField };
 
 export default OTPField;

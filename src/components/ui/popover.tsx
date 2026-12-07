@@ -207,7 +207,7 @@ export function PopoverComponent<Payload = unknown>(
     onOpenChangeComplete,
     modal = false,
     openOnHover = false,
-    delay = 300,
+    delay = 150,
     closeDelay = 0,
     side,
     align,
@@ -322,18 +322,18 @@ export function PopoverComponent<Payload = unknown>(
             </BasePopover.Title>
           )}
           {description && (
-            <BasePopover.Description data-slot="popover-description" className="font-sans text-sm text-on-surface-variant mb-3 leading-relaxed">
+            <BasePopover.Description data-slot="popover-description" className="font-sans text-base text-on-surface-variant mb-3 leading-relaxed">
               {description}
             </BasePopover.Description>
           )}
-          <div className="font-sans text-sm text-on-surface-variant leading-relaxed">
+          <div className="font-sans text-base text-on-surface-variant leading-relaxed">
             {typeof children === 'function' ? children(renderProps) : children}
           </div>
           {showCloseButton ? (
             <div className="mt-4 pt-3 border-t border-outline-variant flex justify-end">
               <BasePopover.Close
                 data-slot="popover-close"
-                className="inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border-2 border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {closeLabel}
               </BasePopover.Close>
@@ -567,7 +567,7 @@ function PopoverTriggerComponent<Payload = unknown>({
 }: PopoverTriggerProps<Payload> & { ref?: React.Ref<HTMLButtonElement> }): React.JSX.Element {
   const context = usePopoverContext();
   const resolvedOpenOnHover = openOnHover ?? context.openOnHover;
-  const resolvedDelay = delay ?? context.delay;
+  const resolvedDelay = delay ?? context.delay ?? (resolvedOpenOnHover ? 150 : undefined);
   const resolvedCloseDelay = closeDelay ?? context.closeDelay;
 
   return (
@@ -613,7 +613,7 @@ export const PopoverDescription = ({ className, ref, ...props }: React.Component
   <BasePopover.Description
     ref={ref}
     data-slot="popover-description"
-    className={composeClassName('font-sans text-sm text-on-surface-variant mb-3 leading-relaxed', className)}
+    className={composeClassName('font-sans text-base text-on-surface-variant mb-3 leading-relaxed', className)}
     {...props}
   />
 );
@@ -629,7 +629,7 @@ export const PopoverClose = ({ className, render, nativeButton, ref, ...props }:
       render
         ? className
         : composeClassName(
-            'inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed',
+            'inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border-2 border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed',
             className
           )
     }
@@ -667,12 +667,8 @@ export const Popover = Object.assign(PopoverComponent, {
   Handle: BasePopover.Handle,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BasePopover };
-export const PopoverRootPrimitive = BasePopover.Root;
-export const PopoverPortalPrimitive = BasePopover.Portal;
-export const PopoverPositionerPrimitive = BasePopover.Positioner;
-export const PopoverPopupPrimitive = BasePopover.Popup;
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BasePopover };
 export const createPopoverHandle = BasePopover.createHandle;
 export const PopoverHandle = BasePopover.Handle;
 

@@ -162,7 +162,7 @@ const ScrollAreaComponent = ({
         cn(
           ROOT_BASE_CLASSES,
           variant === 'framed' &&
-            'rounded-lg border border-outline-variant bg-surface inverted:bg-transparent inverted:border-on-primary/25'
+            'rounded-lg border border-outline-variant bg-surface inverted:bg-transparent inverted:border-on-neutral/25'
         ),
         className
       )}
@@ -314,7 +314,7 @@ export const ScrollArea = Object.assign(ScrollAreaComponent, {
   Corner: ScrollAreaCorner,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseScrollArea };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseScrollArea };
 
 export default ScrollArea;

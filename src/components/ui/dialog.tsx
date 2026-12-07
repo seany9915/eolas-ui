@@ -524,13 +524,8 @@ export const Dialog = Object.assign(DialogComponent, {
   Handle: BaseDialog.Handle,
 });
 
-export { BaseDialog };
-export const DialogRootPrimitive = BaseDialog.Root;
-export const DialogPortalPrimitive = BaseDialog.Portal;
-export const DialogBackdropPrimitive = BaseDialog.Backdrop;
+export type { BaseDialog };
 export const DialogOverlay = DialogBackdrop;
-export const DialogViewportPrimitive = BaseDialog.Viewport;
-export const DialogPopupPrimitive = BaseDialog.Popup;
 export const createDialogHandle = BaseDialog.createHandle;
 export const DialogHandle = BaseDialog.Handle;
 

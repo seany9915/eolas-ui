@@ -795,7 +795,7 @@ export const SelectBackdrop = ({ className, ref, ...props }: React.ComponentProp
       className={composeClassName(
         cn(
           isScoped ? 'absolute inset-0' : 'fixed inset-0',
-          'z-40 bg-on-surface/40 backdrop-blur-[2px] transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none'
+          'z-40 bg-on-surface/40 transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none'
         ),
         className
       )}
@@ -938,11 +938,8 @@ export const Select = Object.assign(SelectComponent, {
   Content: SelectContent,
 });
 
-// Re-export Base UI primitives and compound components for composition
-export { BaseSelect };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseSelect };
 export const SelectRoot = BaseSelect.Root;
-export const SelectPortalPrimitive = BaseSelect.Portal;
-export const SelectItemTextPrimitive = BaseSelect.ItemText;
-export const SelectItemIndicatorPrimitive = BaseSelect.ItemIndicator;
 
 export default Select;

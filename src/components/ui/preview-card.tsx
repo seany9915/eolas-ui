@@ -368,17 +368,11 @@ export const PreviewCard = Object.assign(PreviewCardComponent, {
   Handle: BasePreviewCard.Handle,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BasePreviewCard };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BasePreviewCard };
 export const PreviewCardRoot = BasePreviewCard.Root;
 export const PreviewCardPortal = BasePreviewCard.Portal;
-export const PreviewCardArrowPrimitive = BasePreviewCard.Arrow;
-export const PreviewCardBackdropPrimitive = BasePreviewCard.Backdrop;
-export const PreviewCardViewportPrimitive = BasePreviewCard.Viewport;
 export const createPreviewCardHandle = BasePreviewCard.createHandle;
 export const PreviewCardHandle = BasePreviewCard.Handle;
-export const PreviewCardTriggerPrimitive = BasePreviewCard.Trigger;
-export const PreviewCardPositionerPrimitive = BasePreviewCard.Positioner;
-export const PreviewCardPopupPrimitive = BasePreviewCard.Popup;
 
 export default PreviewCard;

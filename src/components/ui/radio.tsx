@@ -547,7 +547,7 @@ export function RadioCard<Value = string>({
             <p
               id={descriptionId}
               data-slot="radio-card-description"
-              className="font-sans text-sm leading-relaxed text-on-surface-variant text-pretty"
+              className="font-sans text-base leading-relaxed text-on-surface-variant text-pretty"
             >
               {description}
             </p>
@@ -562,7 +562,7 @@ export function RadioCard<Value = string>({
       </div>
 
       {children && (
-        <div data-slot="radio-card-content" className="static text-sm text-on-surface-variant">
+        <div data-slot="radio-card-content" className="static text-base text-on-surface-variant">
           {children}
         </div>
       )}
@@ -606,7 +606,7 @@ export const Radio = Object.assign(RadioComponent, {
   CardGroup: RadioCardGroup,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseRadio, BaseRadioGroup };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseRadio, BaseRadioGroup };
 
 export default Radio;

@@ -109,7 +109,7 @@ export const TableRow = ({ className, ref, ...props }: React.HTMLAttributes<HTML
     ref={ref}
     data-slot="table-row"
     className={cn(
-      'border-b border-outline-variant transition-colors motion-reduce:transition-none hover:bg-state-hover data-[state=selected]:bg-surface-container-low data-[state=selected]:hover:bg-surface-container-high data-[selected]:bg-surface-container-low data-[selected]:hover:bg-surface-container-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
+      'border-b border-outline-variant transition-colors motion-reduce:transition-none hover:bg-state-hover data-[state=selected]:bg-surface-container-low data-[state=selected]:hover:bg-surface-container-high data-[selected]:bg-surface-container-low data-[selected]:hover:bg-surface-container-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring',
       className
     )}
     {...props}
@@ -192,6 +192,7 @@ export function TableComponent<T = unknown>(
       <div
         ref={scrollFadeRef}
         data-slot="table-container"
+        data-surface="default"
         data-density={density}
         role={hasAccessibleName || isScrollable ? 'region' : undefined}
         aria-label={
@@ -355,6 +356,7 @@ export function TableComponent<T = unknown>(
     <div
       ref={scrollFadeRef}
       data-slot="table-container"
+      data-surface="default"
       data-density={density}
       role={hasAccessibleName || isScrollable ? 'region' : undefined}
       aria-label={

@@ -260,11 +260,7 @@ export const Accordion = Object.assign(AccordionComponent, {
   Content: AccordionContent,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseAccordion };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseAccordion };
 export const AccordionRoot = AccordionComponent;
-export const AccordionItemPrimitive = BaseAccordion.Item;
-export const AccordionHeaderPrimitive = BaseAccordion.Header;
-export const AccordionTriggerPrimitive = BaseAccordion.Trigger;
-export const AccordionPanelPrimitive = BaseAccordion.Panel;
 export default Accordion;

@@ -317,8 +317,7 @@ export const NumberField = Object.assign(NumberFieldComponent, {
   ScrubAreaCursor: NumberFieldScrubAreaCursor,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseNumberField };
-export const NumberFieldScrubAreaCursorPrimitive = BaseNumberField.ScrubAreaCursor;
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseNumberField };
 
 export default NumberField;

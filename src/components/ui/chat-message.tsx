@@ -607,14 +607,22 @@ export const ChatMessage = (
                     </Trace.CollapsibleTrigger>
                     <Trace.CollapsibleContent>
                       <div className="pt-1 divide-y divide-outline-variant/30">
-                        {thoughtSteps!.map((step, idx) => (
-                          <Trace.Line key={idx} status="complete" className="items-start py-2">
-                            <Trace.Icon status="complete" className="mt-0.5" />
-                            <Trace.Title wrap className="font-normal font-sans text-sm text-on-surface-variant">
-                              {step}
-                            </Trace.Title>
-                          </Trace.Line>
-                        ))}
+                        {(() => {
+                          const seenSteps = new Map<string, number>();
+                          return thoughtSteps!.map((step) => {
+                            const count = (seenSteps.get(step) ?? 0) + 1;
+                            seenSteps.set(step, count);
+                            const stepKey = count === 1 ? step : `${step}__${count}`;
+                            return (
+                              <Trace.Line key={stepKey} status="complete" className="items-start py-2">
+                                <Trace.Icon status="complete" className="mt-0.5" />
+                                <Trace.Title wrap className="font-normal font-sans text-sm text-on-surface-variant">
+                                  {step}
+                                </Trace.Title>
+                              </Trace.Line>
+                            );
+                          });
+                        })()}
                       </div>
                     </Trace.CollapsibleContent>
                   </Trace.Collapsible>

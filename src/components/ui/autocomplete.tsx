@@ -908,7 +908,7 @@ export const AutocompleteBackdrop = ({ className, ref, ...props }: React.Compone
       className={composeClassName(
         cn(
           isScoped ? 'absolute inset-0' : 'fixed inset-0',
-          'z-40 bg-on-surface/40 backdrop-blur-[2px] transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none'
+          'z-40 bg-on-surface/40 transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none'
         ),
         className
       )}
@@ -1144,9 +1144,8 @@ export const Autocomplete = Object.assign(AutocompleteComponent, {
   useFilteredItems: BaseAutocomplete.useFilteredItems,
 });
 
-export { BaseAutocomplete };
+export type { BaseAutocomplete };
 export const AutocompleteRoot = BaseAutocomplete.Root;
-export const AutocompletePortalPrimitive = BaseAutocomplete.Portal;
 export const AutocompleteValue = BaseAutocomplete.Value;
 export const AutocompleteCollection = BaseAutocomplete.Collection;
 export const useAutocompleteFilter = BaseAutocomplete.useFilter;

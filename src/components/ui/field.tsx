@@ -469,7 +469,7 @@ export const Field = Object.assign(FieldComponent, {
 });
 
 // Re-export Base UI primitive and convenience aliases for Fieldset
-export { BaseField };
+export type { BaseField };
 export { Fieldset, FieldsetRoot, FieldsetLegend, FieldsetDescription, Fieldset as FieldSet, FieldsetLegend as FieldLegend } from './fieldset';
 
 export default Field;

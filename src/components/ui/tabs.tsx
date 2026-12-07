@@ -211,7 +211,7 @@ export const TabsList = (
                 ? ''
                 : isContained
                   ? cn(
-                      'p-1 rounded bg-surface-container-high border border-outline-variant gap-1 w-max max-w-full overflow-x-auto overflow-y-hidden scrollbar-none select-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:w-max data-[orientation=vertical]:max-w-full data-[orientation=vertical]:items-stretch',
+                      'p-1 rounded bg-surface-container-high border border-outline-variant inverted:bg-on-neutral/12 inverted:border-on-neutral/25 gap-1 w-max max-w-full overflow-x-auto overflow-y-hidden scrollbar-none select-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:w-max data-[orientation=vertical]:max-w-full data-[orientation=vertical]:items-stretch',
                       enableScrollCue && 'scroll-shadow-x'
                     )
                   : isPills
@@ -352,19 +352,19 @@ export const Tab = (
               ? ''
               : isContained
                 ? cn(
-                    'rounded-sm text-on-surface hover:bg-state-hover z-10 border border-transparent',
+                    'rounded-sm text-on-surface hover:bg-state-hover inverted:text-on-neutral/85 inverted:hover:text-on-neutral inverted:hover:bg-on-neutral/10 z-10 border border-transparent',
                     hasSlidingIndicator
                       ? cn(
-                          'bg-transparent hover:bg-state-hover',
+                          'bg-transparent hover:bg-state-hover inverted:hover:bg-on-neutral/10',
                           effectiveColorRole === 'secondary'
-                            ? 'data-[active]:delay-[60ms] data-[active]:text-on-secondary data-[active]:hover:bg-transparent data-[active]:hover:text-on-secondary'
-                            : 'data-[active]:delay-[60ms] data-[active]:text-on-primary data-[active]:hover:bg-transparent data-[active]:hover:text-on-primary'
+                            ? 'data-[active]:delay-[60ms] data-[active]:text-on-secondary data-[active]:hover:bg-transparent data-[active]:hover:text-on-secondary inverted:data-[active]:text-neutral inverted:data-[active]:hover:bg-transparent inverted:data-[active]:hover:text-neutral'
+                            : 'data-[active]:delay-[60ms] data-[active]:text-on-primary data-[active]:hover:bg-transparent data-[active]:hover:text-on-primary inverted:data-[active]:text-neutral inverted:data-[active]:hover:bg-transparent inverted:data-[active]:hover:text-neutral'
                         )
                       : cn(
                           'hover:bg-state-hover',
                           effectiveColorRole === 'secondary'
-                            ? 'data-[active]:bg-secondary data-[active]:text-on-secondary data-[active]:hover:text-on-secondary'
-                            : 'data-[active]:bg-primary data-[active]:text-on-primary data-[active]:hover:text-on-primary'
+                            ? 'data-[active]:bg-secondary data-[active]:text-on-secondary data-[active]:hover:text-on-secondary inverted:data-[active]:bg-on-neutral inverted:data-[active]:text-neutral inverted:data-[active]:hover:text-neutral'
+                            : 'data-[active]:bg-primary data-[active]:text-on-primary data-[active]:hover:text-on-primary inverted:data-[active]:bg-on-neutral inverted:data-[active]:text-neutral inverted:data-[active]:hover:text-neutral'
                         )
                   )
                 : isPills
@@ -398,10 +398,10 @@ export const Tab = (
               ? 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring focus-visible:z-20'
               : isContained
                 ? cn(
-                    'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary focus-visible:z-20',
+                    'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring focus-visible:z-20',
                     effectiveColorRole === 'secondary'
-                      ? 'data-[active]:focus-visible:outline-on-secondary'
-                      : 'data-[active]:focus-visible:outline-on-primary'
+                      ? 'data-[active]:focus-visible:outline-on-secondary inverted:data-[active]:focus-visible:outline-neutral'
+                      : 'data-[active]:focus-visible:outline-on-primary inverted:data-[active]:focus-visible:outline-neutral'
                   )
                 : 'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring focus-visible:z-20',
             'data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed data-[disabled]:pointer-events-none',
@@ -647,12 +647,8 @@ export const Tabs = Object.assign(TabsComponent, {
   Indicator: TabsIndicator,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseTabs };
-export const TabsListPrimitive = BaseTabs.List;
-export const TabsTabPrimitive = BaseTabs.Tab;
-export const TabsTriggerPrimitive = BaseTabs.Tab;
-export const TabsPanelPrimitive = BaseTabs.Panel;
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseTabs };
 
 // Backward-compatible named exports matching radix/shadcn conventions
 export const TabsTrigger = Tab;

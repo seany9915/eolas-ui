@@ -359,7 +359,7 @@ const PromptInputTools = ({ children, className, ref, ...props }: PromptInputToo
     <div
       ref={ref}
       data-slot="prompt-input-tools"
-      className={cn('flex flex-wrap items-center gap-1.5 min-w-0', className)}
+      className={cn('flex flex-wrap items-center gap-2 min-w-0', className)}
       {...props}
     >
       {children}

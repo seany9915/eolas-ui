@@ -264,7 +264,7 @@ export const CardDescription = ({ className, ref, ...props }: CardDescriptionPro
         ref={ref}
         data-slot="card-description"
         className={cn(
-          'min-w-0 font-sans text-sm leading-relaxed text-pretty',
+          'min-w-0 font-sans text-base leading-relaxed text-pretty',
           textTone,
           className
         )}

@@ -774,24 +774,15 @@ export const Menu = Object.assign(MenuComponent, {
   useFilter: BaseMenu.useFilter,
 });
 
-// Re-export Base UI primitives and styled components for composition
-export { BaseMenu };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseMenu };
 export const MenuRoot = BaseMenu.Root;
 export const MenuPortal = BaseMenu.Portal;
-export const MenuPositionerPrimitive = BaseMenu.Positioner;
-export const MenuPopupPrimitive = BaseMenu.Popup;
-export const MenuViewportPrimitive = BaseMenu.Viewport;
-export const MenuItemPrimitive = BaseMenu.Item;
 export const MenuSubmenuRoot = BaseMenu.SubmenuRoot;
 export const MenuCheckboxItemIndicator = BaseMenu.CheckboxItemIndicator;
 export const MenuRadioItemIndicator = BaseMenu.RadioItemIndicator;
-export const MenuArrowPrimitive = BaseMenu.Arrow;
 export const MenuBackdrop = BaseMenu.Backdrop;
 export const createMenuHandle = BaseMenu.createHandle;
 export const MenuHandle = BaseMenu.Handle;
-export const MenuInputPrimitive = BaseMenu.Input;
-export const MenuListPrimitive = BaseMenu.List;
-export const MenuClearPrimitive = BaseMenu.Clear;
-export const MenuEmptyPrimitive = BaseMenu.Empty;
 
 export default Menu;

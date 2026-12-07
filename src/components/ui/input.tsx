@@ -237,5 +237,5 @@ export const Input = Object.assign(InputComponent, {
 });
 
 export const InputRoot = BaseInput;
-export { BaseInput };
+export type { BaseInput };
 export default Input;

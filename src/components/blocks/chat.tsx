@@ -49,7 +49,7 @@ import {
 } from '@/components/ui/prompt-input';
 import { SuggestionChips, SuggestionChip, type SuggestionItem } from '@/components/ui/suggestion-chips';
 import { Empty } from '@/components/ui/empty';
-import { cn } from '@/lib/utils';
+import { cn, useMergedRefs } from '@/lib/utils';
 
 export interface ChatMessageData extends ChatMessageProps {
   id: string;
@@ -138,7 +138,7 @@ export const ChatFooter = ({ children, className, ref, ...props }: ChatFooterPro
         )}
         {...props}
       >
-        <div className="pb-safe">{children}</div>
+        <div className="pb-safe-keyboard">{children}</div>
       </div>
     );
   };
@@ -254,6 +254,8 @@ export interface ChatProps extends React.HTMLAttributes<HTMLDivElement> {
   submitLabel?: string;
   stopLabel?: string;
   autoScroll?: boolean;
+  /** Automatically adjusts bottom composer clearance when the mobile virtual keyboard overlaps the chat container. Defaults to `true`. */
+  keyboardAware?: boolean;
   className?: string;
 }
 
@@ -307,12 +309,76 @@ const ChatRoot = (
       submitLabel,
       stopLabel,
       autoScroll = true,
+      keyboardAware = true,
       className,
       ref,
       ...props
     }: ChatProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const [internalValue, setInternalValue] = React.useState('');
+    const rootRef = React.useRef<HTMLDivElement | null>(null);
+    const mergedRootRef = useMergedRefs(ref, rootRef);
+
+    React.useEffect(() => {
+      const rootEl = rootRef.current;
+      if (!keyboardAware || typeof window === 'undefined' || !rootEl) {
+        if (rootEl) {
+          rootEl.style.removeProperty('--keyboard-inset');
+        }
+        return;
+      }
+
+      const vv = window.visualViewport;
+      if (!vv) return;
+
+      const KEYBOARD_RESIZE_THRESHOLD = 60;
+      let rafId = 0;
+
+      const updateKeyboardInset = () => {
+        if (vv.scale !== 1 || rootEl.closest('[data-slot="drawer-popup"]')) {
+          rootEl.style.setProperty('--keyboard-inset', '0px');
+          return;
+        }
+        const viewportBottom = Math.min(window.innerHeight, Math.max(0, vv.offsetTop) + vv.height);
+        const rawInset = Math.max(0, window.innerHeight - viewportBottom);
+        const hasFocusedChild =
+          typeof document !== 'undefined' &&
+          document.activeElement instanceof Node &&
+          rootEl.contains(document.activeElement);
+
+        if (rawInset > KEYBOARD_RESIZE_THRESHOLD && hasFocusedChild) {
+          const occluded = Math.max(
+            0,
+            Math.ceil(Math.min(rawInset, rootEl.getBoundingClientRect().bottom - viewportBottom))
+          );
+          rootEl.style.setProperty('--keyboard-inset', `${occluded}px`);
+        } else {
+          rootEl.style.setProperty('--keyboard-inset', '0px');
+        }
+      };
+
+      const handleFocusOut = () => {
+        window.cancelAnimationFrame(rafId);
+        rafId = window.requestAnimationFrame(updateKeyboardInset);
+      };
+
+      updateKeyboardInset();
+      vv.addEventListener('resize', updateKeyboardInset);
+      vv.addEventListener('scroll', updateKeyboardInset);
+      window.addEventListener('resize', updateKeyboardInset);
+      rootEl.addEventListener('focusin', updateKeyboardInset);
+      rootEl.addEventListener('focusout', handleFocusOut);
+
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        vv.removeEventListener('resize', updateKeyboardInset);
+        vv.removeEventListener('scroll', updateKeyboardInset);
+        window.removeEventListener('resize', updateKeyboardInset);
+        rootEl.removeEventListener('focusin', updateKeyboardInset);
+        rootEl.removeEventListener('focusout', handleFocusOut);
+        rootEl.style.removeProperty('--chat-keyboard-inset');
+      };
+    }, [keyboardAware]);
 
     // Controlled only when inputValue is supplied; onInputChange alone just observes changes
     const isControlled = inputValue !== undefined;
@@ -395,7 +461,7 @@ const ChatRoot = (
     return (
       <MessageScrollerProvider autoScroll={autoScroll}>
         <div
-          ref={ref}
+          ref={mergedRootRef}
           data-slot="chat"
           className={cn(
             '@container relative flex flex-col size-full min-h-0 overflow-clip transition-colors duration-quick ease-standard motion-reduce:transition-none',
@@ -483,7 +549,7 @@ const ChatRoot = (
                       </SuggestionChips>
                     </div>
                   )}
-                  <div className="pb-safe w-full max-w-3xl">
+                  <div className="pb-safe-keyboard w-full max-w-3xl">
                     {promptInputNode}
                   </div>
                 </div>

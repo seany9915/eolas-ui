@@ -1553,7 +1553,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "taxonomy": [
       "Composable, mobile-responsive application navigation shell and collapsible rail.",
       "On desktop viewports (>= md), renders a stationary or collapsible `<aside>` navigation bar (supporting icon-rail, off-canvas, floating, and inset variants).",
-      "On mobile/tablet viewports (< md), automatically delegates to a touch-friendly Base UI modal Drawer with swipe dismissal and backdrop blur.",
+      "On mobile/tablet viewports (< md), automatically delegates to a touch-friendly Base UI modal Drawer with swipe dismissal.",
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, WCAG 2.2 SC 2.5.8 compliant touch targets (min 44x44px), and calibrated motion restraint."
     ],
     "dependencies": [

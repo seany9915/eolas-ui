@@ -100,7 +100,7 @@ export const InputGroupRoot = (
             'has-[[aria-invalid=true]]:border-error has-[[aria-invalid=true]]:has-[input:focus-visible,textarea:focus-visible]:border-error has-[[aria-invalid=true]]:has-[input:focus-visible,textarea:focus-visible]:outline-error',
             'has-[[data-invalid]]:border-error has-[[data-invalid]]:has-[input:focus-visible,textarea:focus-visible]:border-error has-[[data-invalid]]:has-[input:focus-visible,textarea:focus-visible]:outline-error',
             isFloating
-              ? 'shadow-ambient bg-surface/95 backdrop-blur-xs [&:not(:focus-within)]:hover:border-outline'
+              ? 'shadow-ambient bg-surface [&:not(:focus-within)]:hover:border-outline'
               : '[&:not(:focus-within)]:hover:border-outline/80'
           ),
       disabled && 'opacity-60 bg-surface-container-low border-outline-variant cursor-not-allowed',

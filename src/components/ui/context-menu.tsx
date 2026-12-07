@@ -489,21 +489,13 @@ export const ContextMenu = Object.assign(ContextMenuComponent, {
   Arrow: ContextMenuArrow,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseContextMenu };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseContextMenu };
 export const ContextMenuRoot = BaseContextMenu.Root;
-export const ContextMenuTriggerPrimitive = BaseContextMenu.Trigger;
-export const ContextMenuPositionerPrimitive = BaseContextMenu.Positioner;
-export const ContextMenuPopupPrimitive = BaseContextMenu.Popup;
-export const ContextMenuItemPrimitive = BaseContextMenu.Item;
 export const ContextMenuPortal = BaseContextMenu.Portal;
 export const ContextMenuBackdrop = BaseContextMenu.Backdrop;
-export const ContextMenuArrowPrimitive = BaseContextMenu.Arrow;
-export const ContextMenuGroupPrimitive = BaseContextMenu.Group;
-export const ContextMenuGroupLabelPrimitive = BaseContextMenu.GroupLabel;
 export const ContextMenuCheckboxItemIndicator = BaseContextMenu.CheckboxItemIndicator;
 export const ContextMenuRadioItemIndicator = BaseContextMenu.RadioItemIndicator;
 export const ContextMenuSubmenuRoot = BaseContextMenu.SubmenuRoot;
-export const ContextMenuLinkItemPrimitive = BaseContextMenu.LinkItem;
 
 export default ContextMenu;

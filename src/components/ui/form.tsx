@@ -154,7 +154,7 @@ export const Form = Object.assign(FormComponent, {
   Root: BaseForm,
 });
 
-export { BaseForm };
+export type { BaseForm };
 export const FormRoot = BaseForm;
 
 export default Form;

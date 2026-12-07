@@ -129,7 +129,7 @@ export const CheckboxGroup = Object.assign(CheckboxGroupComponent, {
   Checkbox: Checkbox,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseCheckboxGroup };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseCheckboxGroup };
 export const CheckboxGroupRoot = BaseCheckboxGroup;
 export default CheckboxGroup;

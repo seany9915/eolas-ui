@@ -184,10 +184,7 @@ export const Collapsible = Object.assign(CollapsibleComponent, {
   Content: CollapsibleContent,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseCollapsible };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseCollapsible };
 export const CollapsibleRoot = CollapsibleComponent;
-export const CollapsiblePrimitive = BaseCollapsible.Root;
-export const CollapsibleTriggerPrimitive = BaseCollapsible.Trigger;
-export const CollapsiblePanelPrimitive = BaseCollapsible.Panel;
 export default Collapsible;

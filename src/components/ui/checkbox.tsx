@@ -173,8 +173,8 @@ export const Checkbox = Object.assign(CheckboxComponent, {
   Indicator: BaseCheckbox.Indicator,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseCheckbox };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseCheckbox };
 export const CheckboxRoot = BaseCheckbox.Root;
 export const CheckboxIndicator = BaseCheckbox.Indicator;
 export default Checkbox;

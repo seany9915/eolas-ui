@@ -760,7 +760,7 @@ export const MessageScrollerButton = ({ direction = 'end', label, className, ref
           >
             <Icon name={direction === 'end' ? 'arrow_downward' : 'arrow_upward'} size="xs" aria-hidden="true" />
             {unreadCount > 0 && direction === 'end' && (
-              <span className="font-mono text-xs tabular-nums font-bold">
+              <span className="font-mono text-xs tabular-nums font-semibold">
                 {unreadCount}
               </span>
             )}

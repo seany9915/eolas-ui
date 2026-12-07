@@ -76,7 +76,7 @@ export const Separator = Object.assign(SeparatorComponent, {
   Root: BaseSeparator,
 });
 
-export { BaseSeparator };
+export type { BaseSeparator };
 export const SeparatorRoot = BaseSeparator;
 
 export default Separator;

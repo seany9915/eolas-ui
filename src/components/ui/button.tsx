@@ -271,7 +271,7 @@ export const Button = Object.assign(ButtonComponent, {
   Unstyled: UnstyledButton,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseButton };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseButton };
 export const ButtonRoot = BaseButton;
 export default Button;

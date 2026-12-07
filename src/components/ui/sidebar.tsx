@@ -11,7 +11,7 @@
  * - On desktop viewports (>= md), renders a stationary or collapsible `<aside>` navigation bar
  *   (supporting icon-rail, off-canvas, floating, and inset variants).
  * - On mobile/tablet viewports (< md), automatically delegates to a touch-friendly Base UI modal
- *   Drawer with swipe dismissal and backdrop blur.
+ *   Drawer with swipe dismissal.
  * - Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring,
  *   WCAG 2.2 SC 2.5.8 compliant touch targets (min 44x44px), and calibrated motion restraint.
  */
@@ -537,7 +537,7 @@ export const SidebarComponent = (
           <BaseDrawer.Portal container={drawerContainer}>
             <BaseDrawer.Backdrop
               data-slot="sidebar-backdrop"
-              className="fixed inset-0 bg-on-surface/40 z-50 opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity duration-[var(--duration-medium)] data-[ending-style]:duration-[var(--duration-fast)] data-[swiping]:duration-0 data-[instant]:transition-none data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none"
+              className="fixed inset-0 bg-on-surface/40 z-50 opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] data-[swiping]:duration-0 data-[instant]:transition-none data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none"
             />
             <BaseDrawer.Viewport
               data-slot="sidebar-viewport"
@@ -550,7 +550,7 @@ export const SidebarComponent = (
                 data-slot="sidebar-popup"
                 className={composeClassName(
                   [
-                    'w-[var(--sidebar-width-mobile,18rem)] max-w-[85vw] h-full rounded-none bg-surface shadow-modal flex flex-col justify-between overflow-hidden outline-none [transform:translateX(var(--drawer-swipe-movement-x,0px))] data-[swiping]:select-none data-[swiping]:duration-0 will-change-transform transition-transform duration-[var(--duration-medium)] data-[ending-style]:duration-[var(--duration-fast)] data-[instant]:transition-none data-[instant]:transform-none ease-[var(--ease-standard)] motion-reduce:transition-none',
+                    'w-[var(--sidebar-width-mobile,18rem)] max-w-[85vw] h-full rounded-none bg-surface shadow-modal flex flex-col justify-between overflow-hidden outline-none [transform:translateX(var(--drawer-swipe-movement-x,0px))] data-[swiping]:select-none data-[swiping]:duration-0 will-change-transform transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] data-[instant]:transition-none data-[instant]:transform-none ease-[var(--ease-standard)] motion-reduce:transition-none',
                     side === 'right' ? 'border-s-2 border-outline-variant' : 'border-e-2 border-outline-variant',
                     physicalSide === 'right'
                       ? 'data-[starting-style]:translate-x-full data-[ending-style]:translate-x-full'

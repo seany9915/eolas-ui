@@ -200,7 +200,7 @@ function SliderComponent<Value extends number | readonly number[] = number | rea
               data-slot="slider-thumb"
               getAriaValueText={getAriaValueText}
               aria-label={!hasLabel && !ariaLabelledBy ? (ariaLabel ?? 'Slider value') : undefined}
-              className="relative block size-5 rounded-full border-2 border-on-primary bg-primary data-[invalid]:bg-error forced-colors:bg-[Highlight] forced-colors:border-[HighlightText] hover:brightness-95 transition-[filter,transform,box-shadow] duration-[var(--duration-micro)] ease-[var(--ease-standard)] active:scale-110 data-[dragging]:scale-110 data-[dragging]:ring-4 data-[dragging]:ring-primary/20 motion-reduce:transition-none motion-reduce:active:scale-100 motion-reduce:data-[dragging]:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary cursor-pointer after:absolute after:-inset-3 after:content-[''] data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
+              className="relative block size-5 rounded-full border-2 border-on-primary bg-primary data-[invalid]:bg-error forced-colors:bg-[Highlight] forced-colors:border-[HighlightText] hover:brightness-95 transition-[filter,transform,box-shadow] duration-[var(--duration-micro)] ease-[var(--ease-standard)] active:scale-110 data-[dragging]:scale-110 data-[dragging]:ring-4 data-[dragging]:ring-primary/20 inverted:data-[dragging]:ring-on-neutral/25 motion-reduce:transition-none motion-reduce:active:scale-100 motion-reduce:data-[dragging]:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus-ring cursor-pointer after:absolute after:-inset-3 after:content-[''] data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
             />
           )}
         </BaseSlider.Track>
@@ -309,7 +309,7 @@ export const Slider = Object.assign(SliderComponent, {
   Thumb: SliderThumb,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseSlider };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseSlider };
 
 export default Slider;

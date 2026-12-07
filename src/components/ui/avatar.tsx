@@ -333,9 +333,6 @@ export const Avatar = Object.assign(AvatarComponent, {
   Button: AvatarButton,
 });
 
-export { BaseAvatar };
-export const AvatarPrimitive = BaseAvatar.Root;
-export const AvatarImagePrimitive = BaseAvatar.Image;
-export const AvatarFallbackPrimitive = BaseAvatar.Fallback;
+export type { BaseAvatar };
 
 export default Avatar;

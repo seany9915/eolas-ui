@@ -118,7 +118,9 @@ export function ToggleGroupItem<Value extends string = string>(
         : isSpaced
           ? 'data-[pressed]:bg-primary-container data-[pressed]:text-on-primary-container data-[pressed]:border-primary forced-colors:data-[pressed]:border-[Highlight]'
           : 'data-[pressed]:bg-surface data-[pressed]:text-on-surface data-[pressed]:shadow-toggle forced-colors:data-[pressed]:border-[Highlight]',
-      'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring focus-visible:z-10',
+      isSpaced
+        ? 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring focus-visible:z-10'
+        : 'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring focus-visible:z-10',
       'data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed data-[disabled]:pointer-events-none'
     );
 
@@ -350,7 +352,6 @@ export const ToggleGroup = Object.assign(ToggleGroupComponent, {
   Item: ToggleGroupItem,
 });
 
-export { BaseToggleGroup };
+export type { BaseToggleGroup };
 export const ToggleGroupRoot = ToggleGroupComponent;
-export const ToggleGroupPrimitive = BaseToggleGroup;
 export default ToggleGroup;

@@ -63,8 +63,6 @@ export const NavigationMenuList = ({ className, bordered = false, ref, ...props 
 };
 NavigationMenuList.displayName = 'NavigationMenuList';
 
-export const NavigationMenuItemPrimitive = BaseNavigationMenu.Item;
-
 export const NavigationMenuItemComponent = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Item> & { ref?: React.Ref<HTMLLIElement> }) => (
   <BaseNavigationMenu.Item
     ref={ref}
@@ -490,9 +488,8 @@ export const NavigationMenu = Object.assign(NavigationMenuComponent, {
   Icon: NavigationMenuIcon,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseNavigationMenu };
-export const NavigationMenuRootPrimitive = BaseNavigationMenu.Root;
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseNavigationMenu };
 export const NavigationMenuItem = NavigationMenuItemComponent;
 export const NavigationMenuPortal = BaseNavigationMenu.Portal;
 export const NavigationMenuBackdrop = BaseNavigationMenu.Backdrop;

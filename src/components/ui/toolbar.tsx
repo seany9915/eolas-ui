@@ -345,6 +345,6 @@ export const Toolbar = Object.assign(ToolbarComponent, {
   Input: ToolbarInput,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseToolbar };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseToolbar };
 export default Toolbar;

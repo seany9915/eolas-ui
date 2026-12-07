@@ -718,7 +718,7 @@ export const ComboboxTrigger = ({ className, children, showIcon = true, icon, si
                     'inline-flex items-center justify-between gap-2 rounded border border-outline bg-surface text-on-surface font-sans hover:border-on-surface-variant/80 hover:bg-state-hover focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary inverted:focus-visible:border-on-neutral inverted:focus-visible:outline-offset-2 inverted:focus-visible:outline-on-neutral transition-colors motion-reduce:transition-none cursor-pointer disabled:bg-surface-container-low disabled:border-outline-variant disabled:text-on-surface-variant/60 disabled:cursor-not-allowed',
                     triggerSizeClasses[size]
                   )
-                : 'relative self-center shrink-0 size-9 min-w-[36px] min-h-[36px] rounded-sm flex items-center justify-center after:absolute after:-inset-1 after:content-[\'\'] text-on-surface-variant hover:text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40',
+                : 'relative self-center shrink-0 size-9 min-w-[36px] min-h-[36px] rounded-sm flex items-center justify-center after:absolute after:-inset-1 after:content-[\'\'] text-on-surface-variant hover:text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-40',
               className
             )
       }
@@ -874,7 +874,7 @@ export const ComboboxClear = ({ className, children, render, nativeButton, 'aria
       render
         ? className
         : composeClassName(
-            'relative self-center shrink-0 size-9 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center after:absolute after:-inset-1 after:content-[\'\'] text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40',
+            'relative self-center shrink-0 size-9 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center after:absolute after:-inset-1 after:content-[\'\'] text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40',
             className
           )
     }
@@ -997,6 +997,7 @@ export interface ComboboxInputGroupProps
 export const ComboboxInputGroup = ({ className, size = 'md', ref, ...props }: ComboboxInputGroupProps & { ref?: React.Ref<React.ComponentRef<typeof BaseCombobox.InputGroup>> }) => (
   <BaseCombobox.InputGroup
     data-slot="combobox-input-group"
+    data-surface="default"
     ref={ref}
     className={composeClassName(
       [
@@ -1087,7 +1088,7 @@ export const ComboboxChipRemove = ({ className, children, render, nativeButton, 
       render
         ? className
         : composeClassName(
-            'relative size-6 shrink-0 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer transition-colors motion-reduce:transition-none after:absolute after:-inset-y-2.5 after:inset-x-0 after:content-[\'\']',
+            'relative size-6 shrink-0 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer transition-colors motion-reduce:transition-none after:absolute after:-inset-y-2.5 after:-inset-s-4 after:-inset-e-1 after:content-[\'\']',
             className
           )
     }
@@ -1113,7 +1114,7 @@ export const ComboboxBackdrop = ({ className, ref, ...props }: React.ComponentPr
       className={composeClassName(
         cn(
           isScoped ? 'absolute inset-0' : 'fixed inset-0',
-          'z-40 bg-on-surface/40 backdrop-blur-[2px] transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none'
+          'z-40 bg-on-surface/40 transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none'
         ),
         className
       )}
@@ -1215,9 +1216,8 @@ export const Combobox = Object.assign(ComboboxComponent, {
   createItems: BaseCombobox.createItems,
 });
 
-export { BaseCombobox };
+export type { BaseCombobox };
 export const ComboboxRoot = BaseCombobox.Root;
-export const ComboboxPortalPrimitive = BaseCombobox.Portal;
 export const ComboboxValue = BaseCombobox.Value;
 export const ComboboxCollection = BaseCombobox.Collection;
 export const useComboboxFilter = BaseCombobox.useFilter;

@@ -208,7 +208,7 @@ export const Progress = Object.assign(ProgressComponent, {
   Value: ProgressValue,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseProgress };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseProgress };
 
 export default Progress;

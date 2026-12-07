@@ -388,12 +388,10 @@ export const Tooltip = Object.assign(TooltipComponent, {
   createHandle: BaseTooltip.createHandle,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseTooltip };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseTooltip };
 export const TooltipRoot = BaseTooltip.Root;
 export const TooltipPortal = BaseTooltip.Portal;
-export const TooltipPositionerPrimitive = BaseTooltip.Positioner;
-export const TooltipPopupPrimitive = BaseTooltip.Popup;
 export const createTooltipHandle = BaseTooltip.createHandle;
 export const TooltipHandle = BaseTooltip.Handle;
 

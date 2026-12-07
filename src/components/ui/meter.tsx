@@ -195,7 +195,7 @@ export const Meter = Object.assign(MeterComponent, {
   Label: MeterLabel,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseMeter };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseMeter };
 
 export default Meter;

@@ -224,7 +224,7 @@ export const Switch = Object.assign(SwitchComponent, {
   Thumb: SwitchThumb,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseSwitch };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseSwitch };
 
 export default Switch;

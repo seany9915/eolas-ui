@@ -231,7 +231,7 @@ function AlertDialogComponent<Payload = unknown>({
                 className={className}
               >
                 <div data-slot="alert-dialog-header" className="flex items-start gap-3">
-                  <div className="size-7 rounded-sm bg-error-container text-error flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="size-7 rounded bg-error-container text-error flex items-center justify-center shrink-0 mt-0.5">
                     <Icon name="warning" size="md" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -357,7 +357,7 @@ export const AlertDialogMedia = ({ className, ref, ...props }: React.HTMLAttribu
       ref={ref}
       data-slot="alert-dialog-media"
       className={cn(
-        'inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-surface-container-high text-on-surface [&_svg:not([class*="size-"])]:size-6',
+        'inline-flex size-12 shrink-0 items-center justify-center rounded bg-surface-container-high text-on-surface [&_svg:not([class*="size-"])]:size-6',
         className
       )}
       {...props}
@@ -486,14 +486,10 @@ export const AlertDialog = Object.assign(AlertDialogComponent, {
   Handle: BaseAlertDialog.Handle,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseAlertDialog };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseAlertDialog };
 export const AlertDialogRoot = BaseAlertDialog.Root;
-export const AlertDialogPortalPrimitive = BaseAlertDialog.Portal;
-export const AlertDialogBackdropPrimitive = BaseAlertDialog.Backdrop;
 export const AlertDialogOverlay = AlertDialogBackdrop;
-export const AlertDialogViewportPrimitive = BaseAlertDialog.Viewport;
-export const AlertDialogPopupPrimitive = BaseAlertDialog.Popup;
 export const createAlertDialogHandle = BaseAlertDialog.createHandle;
 export const AlertDialogHandle = BaseAlertDialog.Handle;
 

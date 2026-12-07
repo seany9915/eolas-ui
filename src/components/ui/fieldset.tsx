@@ -106,7 +106,7 @@ export const Fieldset = Object.assign(FieldsetComponent, {
   Description: FieldsetDescription,
 });
 
-// Re-export Base UI primitives for compound composition
-export { BaseFieldset };
+// Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)
+export type { BaseFieldset };
 
 export default Fieldset;

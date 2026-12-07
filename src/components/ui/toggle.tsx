@@ -115,7 +115,6 @@ export const Toggle = Object.assign(ToggleComponent, {
   Root: BaseToggle,
 });
 
-export { BaseToggle };
+export type { BaseToggle };
 export const ToggleRoot = BaseToggle;
-export const TogglePrimitive = BaseToggle;
 export default Toggle;
