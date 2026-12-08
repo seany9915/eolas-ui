@@ -74,7 +74,7 @@ export const PreviewCardPositioner = ({ className, sideOffset = 8, collisionPadd
       sideOffset={sideOffset}
       collisionPadding={collisionPadding}
       className={composeClassName(
-        'z-50 outline-none max-w-[min(var(--available-width),calc(100vw-1rem))] transition-[top,left,right,bottom] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none',
+        'z-50 outline-none max-w-[min(var(--available-width),calc(100vw-1rem))] transition-[top,left,right,bottom,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none',
         className
       )}
       {...props}
@@ -118,7 +118,7 @@ export const PreviewCardBackdrop = ({ className, ref, ...props }: React.Componen
     ref={ref}
     data-slot="preview-card-backdrop"
     className={composeClassName(
-      'fixed inset-0 bg-on-surface/20 z-50 transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none',
+      'fixed inset-0 min-h-dvh supports-[-webkit-touch-callout:none]:absolute bg-on-surface/20 z-50 overscroll-contain transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none',
       className
     )}
     {...props}
@@ -171,7 +171,10 @@ export const PreviewCardPopup = ({ className, children, scrollable = true, ref, 
         ref={ref}
         data-slot="preview-card-content"
         className={composeClassName(
-          'relative w-72 max-w-full max-h-[var(--available-height)] p-4 rounded bg-surface border border-outline-variant shadow-ambient flex flex-col transition-[opacity,transform,width,height] duration-[var(--duration-quick)] ease-[var(--ease-standard)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[ending-style]:scale-[0.98] motion-reduce:transition-none motion-reduce:transform-none data-[instant]:transition-none data-[instant]:transform-none',
+          cn(
+            'relative w-72 max-w-full max-h-[var(--available-height)] rounded bg-surface border border-outline-variant shadow-ambient flex flex-col transition-[opacity,scale,width,height] duration-[var(--duration-quick)] ease-[var(--ease-standard)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[ending-style]:scale-[0.98] motion-reduce:transition-none motion-reduce:scale-100 data-[instant]:transition-none data-[instant]:scale-100',
+            !useScrollBody && 'p-4'
+          ),
           className
         )}
         {...props}
@@ -182,7 +185,7 @@ export const PreviewCardPopup = ({ className, children, scrollable = true, ref, 
             data-slot="preview-card-body"
             className="min-h-0 flex-[0_1_auto]"
             viewportClassName="overscroll-contain"
-            contentClassName="flex flex-col gap-2"
+            contentClassName="flex flex-col gap-2 p-4"
           >
             {bodyChildren}
           </ScrollArea>

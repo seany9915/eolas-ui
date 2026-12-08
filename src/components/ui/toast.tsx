@@ -69,7 +69,7 @@ const ToastComponent = (
           data-slot="toast"
           toast={toastObj}
           className={composeClassName(
-            'relative flex items-start gap-3 p-4 rounded-md bg-surface border border-outline-variant shadow-ambient max-w-sm w-full transition-[opacity,transform] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[starting-style]:translate-y-4 data-[ending-style]:opacity-0 data-[ending-style]:translate-y-2 ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none forced-colors:border-[Highlight]',
+            'relative flex items-start gap-3 p-4 rounded-md bg-surface border border-outline-variant shadow-ambient max-w-sm w-full transition-[opacity,translate] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[starting-style]:translate-y-4 data-[ending-style]:opacity-0 data-[ending-style]:translate-y-2 ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:translate-none forced-colors:border-[Highlight]',
             className
           )}
           {...props}
@@ -471,7 +471,7 @@ const ActiveToastItem: React.FC<{
       swipeDirection={isAnchored ? undefined : isTopPosition ? ['up', 'right', 'left'] : ['down', 'right', 'left']}
       className={
         isAnchored
-          ? 'pointer-events-auto relative flex items-start gap-3 p-4 rounded-md bg-surface border border-outline-variant shadow-ambient max-w-[min(24rem,var(--available-width))] w-full select-none forced-colors:border-[Highlight] transition-[opacity,transform] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-small)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-small)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none'
+          ? 'pointer-events-auto relative flex items-start gap-3 p-4 rounded-md bg-surface border border-outline-variant shadow-ambient max-w-[min(24rem,var(--available-width))] w-full select-none forced-colors:border-[Highlight] transition-[opacity,scale] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-small)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-small)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:scale-100'
           : cn(commonDeckClasses, isTopPosition ? topDeckClasses : bottomDeckClasses)
       }
     >
@@ -580,6 +580,17 @@ export interface ToasterProps {
   limit?: number; // default 5
   timeout?: number; // default 5000
   toastManager?: ReturnType<typeof BaseToast.createToastManager<ToastCustomData>>;
+  /** Separate toast manager for anchored toasts so they mount in their own `<Toast.Provider>` without affecting stacked deck indices or limits. */
+  anchoredToastManager?: ReturnType<typeof BaseToast.createToastManager<ToastCustomData>>;
+  container?: BaseToast.Portal.Props['container'];
+  viewportProps?: Omit<BaseToast.Viewport.Props, 'className'>;
+  className?: BaseToast.Viewport.Props['className'];
+}
+
+export interface AnchoredToasterProps {
+  limit?: number;
+  timeout?: number;
+  toastManager: ReturnType<typeof BaseToast.createToastManager<ToastCustomData>>;
   container?: BaseToast.Portal.Props['container'];
   viewportProps?: Omit<BaseToast.Viewport.Props, 'className'>;
   className?: BaseToast.Viewport.Props['className'];
@@ -633,6 +644,48 @@ const ToasterViewportContent: React.FC<{
   );
 };
 
+const AnchoredToasterViewportContent: React.FC<{
+  container?: BaseToast.Portal.Props['container'];
+  viewportProps?: Omit<BaseToast.Viewport.Props, 'className'>;
+  className?: BaseToast.Viewport.Props['className'];
+}> = ({ container, viewportProps, className }) => {
+  const { toasts } = BaseToast.useToastManager<ToastCustomData>();
+
+  return (
+    <BaseToast.Portal container={container}>
+      <BaseToast.Viewport
+        data-slot="toast-anchored-viewport"
+        {...viewportProps}
+        className={composeClassName('fixed inset-0 z-[60] pointer-events-none focus:outline-none', className)}
+      >
+        {toasts.map((t) => (
+          <ActiveToastItem key={t.id} toast={t} position="bottom-end" />
+        ))}
+      </BaseToast.Viewport>
+    </BaseToast.Portal>
+  );
+};
+
+/**
+ * Isolated provider + viewport for anchored toasts so they never mix into stacked deck counts or limits.
+ */
+export const AnchoredToaster: React.FC<AnchoredToasterProps> = ({
+  limit = 5,
+  timeout = 5000,
+  toastManager,
+  container,
+  viewportProps,
+  className,
+}) => (
+  <BaseToast.Provider toastManager={toastManager} timeout={timeout} limit={limit}>
+    <AnchoredToasterViewportContent
+      container={container}
+      viewportProps={viewportProps}
+      className={className}
+    />
+  </BaseToast.Provider>
+);
+
 /**
  * App-level Toaster component that mounts the Base UI Toast Provider and Viewport.
  */
@@ -641,19 +694,30 @@ export const Toaster: React.FC<ToasterProps> = ({
   limit = 5,
   timeout = 5000,
   toastManager = globalToastManager,
+  anchoredToastManager,
   container,
   viewportProps,
   className,
 }) => {
   return (
-    <BaseToast.Provider toastManager={toastManager} timeout={timeout} limit={limit}>
-      <ToasterViewportContent
-        position={position}
-        container={container}
-        viewportProps={viewportProps}
-        className={className}
-      />
-    </BaseToast.Provider>
+    <>
+      <BaseToast.Provider toastManager={toastManager} timeout={timeout} limit={limit}>
+        <ToasterViewportContent
+          position={position}
+          container={container}
+          viewportProps={viewportProps}
+          className={className}
+        />
+      </BaseToast.Provider>
+      {anchoredToastManager && (
+        <AnchoredToaster
+          toastManager={anchoredToastManager}
+          timeout={timeout}
+          limit={limit}
+          container={container}
+        />
+      )}
+    </>
   );
 };
 
@@ -663,7 +727,7 @@ export const ToastRoot = ({ className, toast, ref, ...props }: React.ComponentPr
     data-slot="toast"
     toast={toast}
     className={composeClassName(
-      'relative flex items-start gap-3 p-4 rounded-md bg-surface border border-outline-variant shadow-ambient max-w-sm w-full transition-[opacity,transform] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[starting-style]:translate-y-4 data-[ending-style]:opacity-0 data-[ending-style]:translate-y-2 ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none forced-colors:border-[Highlight]',
+      'relative flex items-start gap-3 p-4 rounded-md bg-surface border border-outline-variant shadow-ambient max-w-sm w-full transition-[opacity,translate] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[starting-style]:translate-y-4 data-[ending-style]:opacity-0 data-[ending-style]:translate-y-2 ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:translate-none forced-colors:border-[Highlight]',
       className
     )}
     {...props}
@@ -775,6 +839,7 @@ export const Toast = Object.assign(ToastComponent, {
   Portal: BaseToast.Portal,
   Positioner: ToastPositioner,
   Arrow: ToastArrow,
+  AnchoredToaster,
   useToastManager: BaseToast.useToastManager,
   createToastManager: BaseToast.createToastManager,
 });

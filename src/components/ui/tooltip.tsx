@@ -107,7 +107,7 @@ export const TooltipPositioner = ({ className, side = 'top', align = 'center', s
     sideOffset={sideOffset}
     collisionPadding={collisionPadding}
     className={composeClassName(
-      'z-[70] outline-none max-w-[min(var(--available-width),calc(100vw-1rem))] transition-[top,left,right,bottom] duration-[var(--duration-quick)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none',
+      'z-[70] outline-none max-w-[min(var(--available-width),calc(100vw-1rem))] transition-[top,left,right,bottom,transform] duration-[var(--duration-quick)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none',
       className
     )}
     {...props}
@@ -121,7 +121,7 @@ export const TooltipPopup = ({ className, ref, ...props }: React.ComponentPropsW
     data-slot="tooltip-content"
     data-surface="inverted"
     className={composeClassName(
-      'relative max-w-[min(20rem,var(--available-width),calc(100vw-1rem))] text-pretty px-3 py-1.5 rounded bg-on-surface text-surface font-label text-xs font-medium shadow-ambient outline-none select-none transition-[opacity,transform,width,height] duration-[var(--duration-quick)] data-[ending-style]:duration-[var(--duration-micro)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-small)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-small)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none data-[instant]:transition-none data-[instant]:transform-none',
+      'relative max-w-[min(20rem,var(--available-width),calc(100vw-1rem))] text-pretty px-3 py-1.5 rounded bg-on-surface text-surface font-label text-xs font-medium shadow-ambient outline-none select-none transition-[opacity,scale,width,height] duration-[var(--duration-quick)] data-[ending-style]:duration-[var(--duration-micro)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-small)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-small)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:scale-100 data-[instant]:transition-none data-[instant]:scale-100',
       className
     )}
     {...props}

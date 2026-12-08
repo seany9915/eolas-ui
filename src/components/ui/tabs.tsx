@@ -52,6 +52,12 @@ interface TabsContextValue {
   orientation: 'horizontal' | 'vertical';
   showIndicator: boolean;
   bordered: boolean;
+  activateOnFocus?: boolean;
+  loopFocus?: boolean;
+  renderBeforeHydration?: boolean;
+  indicatorClassName?: string;
+  hiddenUntilFound?: boolean;
+  indicatorReady?: boolean;
 }
 
 const TabsContext = React.createContext<TabsContextValue>({
@@ -62,6 +68,73 @@ const TabsContext = React.createContext<TabsContextValue>({
   showIndicator: true,
   bordered: true,
 });
+
+function getTabsIndicatorClassName({
+  variant,
+  colorRole,
+  indicatorReady,
+  className,
+}: {
+  variant: TabsVariant;
+  colorRole: TabsColorRole;
+  indicatorReady: boolean;
+  className?: string;
+}): string {
+  const isPills = variant === 'pills' || variant === 'pill';
+  const isContained =
+    variant === 'contained' || variant === 'segmented' || variant === 'segment';
+
+  const transitionClass = indicatorReady
+    ? 'transition-[translate,width,height] duration-[var(--duration-fast)] ease-[var(--ease-standard)]'
+    : 'transition-none';
+
+  if (isContained) {
+    return cn(
+      'absolute rounded-sm z-0 pointer-events-none motion-reduce:transition-none',
+      colorRole === 'secondary' ? 'bg-secondary' : 'bg-primary',
+      'inverted:bg-on-neutral',
+      transitionClass,
+      'data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:translate-x-[var(--active-tab-left)] data-[orientation=horizontal]:w-[var(--active-tab-width)] data-[orientation=horizontal]:inset-y-1',
+      'data-[orientation=vertical]:top-0 data-[orientation=vertical]:translate-y-[var(--active-tab-top)] data-[orientation=vertical]:h-[var(--active-tab-height)] data-[orientation=vertical]:inset-x-1',
+      className
+    );
+  }
+
+  if (isPills) {
+    return cn(
+      'absolute rounded-full z-0 pointer-events-none motion-reduce:transition-none',
+      colorRole === 'secondary' ? 'bg-secondary-container' : 'bg-primary-container',
+      transitionClass,
+      'data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:translate-x-[var(--active-tab-left)] data-[orientation=horizontal]:w-[var(--active-tab-width)] data-[orientation=horizontal]:inset-y-1',
+      'data-[orientation=vertical]:top-0 data-[orientation=vertical]:translate-y-[var(--active-tab-top)] data-[orientation=vertical]:h-[var(--active-tab-height)] data-[orientation=vertical]:inset-x-1',
+      className
+    );
+  }
+
+  return cn(
+    'absolute rounded-none z-10 pointer-events-none motion-reduce:transition-none forced-colors:bg-[Highlight]',
+    colorRole === 'secondary' ? 'bg-secondary' : 'bg-primary',
+    'inverted:bg-on-neutral',
+    transitionClass,
+    'data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:translate-x-[var(--active-tab-left)] data-[orientation=horizontal]:w-[var(--active-tab-width)] data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:h-[2px]',
+    'data-[orientation=vertical]:top-0 data-[orientation=vertical]:translate-y-[var(--active-tab-top)] data-[orientation=vertical]:h-[var(--active-tab-height)] data-[orientation=vertical]:end-0 data-[orientation=vertical]:w-[2px]',
+    className
+  );
+}
+
+function hasExplicitTabsIndicator(children: React.ReactNode): boolean {
+  return React.Children.toArray(children).some((child) => {
+    if (!React.isValidElement<{ children?: React.ReactNode }>(child)) return false;
+    if (child.type === React.Fragment) return hasExplicitTabsIndicator(child.props.children);
+    if (child.type === TabsIndicator || child.type === BaseTabs.Indicator) return true;
+    const displayName =
+      (typeof child.type === 'object' || typeof child.type === 'function') &&
+      'displayName' in child.type
+        ? (child.type as { displayName?: string }).displayName
+        : undefined;
+    return displayName === 'TabsIndicator';
+  });
+}
 
 export interface TabsRootProps<Value extends TabValue = TabValue>
   extends Omit<React.ComponentPropsWithoutRef<typeof BaseTabs.Root>, 'value' | 'defaultValue' | 'onValueChange'> {
@@ -74,6 +147,11 @@ export interface TabsRootProps<Value extends TabValue = TabValue>
   size?: TabsSize;
   showIndicator?: boolean;
   bordered?: boolean;
+  activateOnFocus?: boolean;
+  loopFocus?: boolean;
+  renderBeforeHydration?: boolean;
+  indicatorClassName?: string;
+  hiddenUntilFound?: boolean;
 }
 
 export const TabsRoot = (
@@ -84,6 +162,11 @@ export const TabsRoot = (
       orientation = 'horizontal',
       showIndicator = true,
       bordered = true,
+      activateOnFocus,
+      loopFocus,
+      renderBeforeHydration,
+      indicatorClassName,
+      hiddenUntilFound,
       children,
       className,
       value,
@@ -94,8 +177,32 @@ export const TabsRoot = (
     }: TabsRootProps<TabValue> & { ref?: React.Ref<HTMLDivElement> }
   ) => {
     const tabsContextValue = React.useMemo(
-      () => ({ variant, colorRole, size, orientation, showIndicator, bordered }),
-      [variant, colorRole, size, orientation, showIndicator, bordered]
+      () => ({
+        variant,
+        colorRole,
+        size,
+        orientation,
+        showIndicator,
+        bordered,
+        activateOnFocus,
+        loopFocus,
+        renderBeforeHydration,
+        indicatorClassName,
+        hiddenUntilFound,
+      }),
+      [
+        variant,
+        colorRole,
+        size,
+        orientation,
+        showIndicator,
+        bordered,
+        activateOnFocus,
+        loopFocus,
+        renderBeforeHydration,
+        indicatorClassName,
+        hiddenUntilFound,
+      ]
     );
     return (
       <TabsContext.Provider value={tabsContextValue}>
@@ -135,14 +242,14 @@ export interface TabsListProps extends React.ComponentPropsWithoutRef<typeof Bas
 export const TabsList = (
     {
       children,
-      activateOnFocus = false,
-      loopFocus = true,
+      activateOnFocus,
+      loopFocus,
       variant,
       colorRole,
       size,
       showIndicator,
       bordered,
-      renderBeforeHydration = false,
+      renderBeforeHydration,
       indicatorClassName,
       className,
       ref,
@@ -155,6 +262,11 @@ export const TabsList = (
     const effectiveSize = size ?? parentContext.size ?? 'md';
     const effectiveShowIndicator = showIndicator ?? parentContext.showIndicator ?? true;
     const effectiveBordered = bordered ?? parentContext.bordered ?? true;
+    const effectiveActivateOnFocus = activateOnFocus ?? parentContext.activateOnFocus ?? false;
+    const effectiveLoopFocus = loopFocus ?? parentContext.loopFocus ?? true;
+    const effectiveRenderBeforeHydration =
+      renderBeforeHydration ?? parentContext.renderBeforeHydration ?? false;
+    const effectiveIndicatorClassName = indicatorClassName ?? parentContext.indicatorClassName;
     const isPills = effectiveVariant === 'pills' || effectiveVariant === 'pill';
     const isContained =
       effectiveVariant === 'contained' ||
@@ -180,30 +292,39 @@ export const TabsList = (
 
     const tabsListContextValue = React.useMemo(
       () => ({
+        ...parentContext,
         variant: effectiveVariant,
         colorRole: effectiveColorRole,
         size: effectiveSize,
         orientation: parentContext.orientation,
         showIndicator: effectiveShowIndicator,
         bordered: effectiveBordered,
+        renderBeforeHydration: effectiveRenderBeforeHydration,
+        indicatorClassName: effectiveIndicatorClassName,
+        indicatorReady,
       }),
       [
+        parentContext,
         effectiveVariant,
         effectiveColorRole,
         effectiveSize,
-        parentContext.orientation,
         effectiveShowIndicator,
         effectiveBordered,
+        effectiveRenderBeforeHydration,
+        effectiveIndicatorClassName,
+        indicatorReady,
       ]
     );
+
+    const explicitIndicatorPresent = hasExplicitTabsIndicator(children);
 
     return (
       <TabsContext.Provider value={tabsListContextValue}>
         <BaseTabs.List
           ref={listRef}
           data-slot="tabs-list"
-          activateOnFocus={activateOnFocus}
-          loopFocus={loopFocus}
+          activateOnFocus={effectiveActivateOnFocus}
+          loopFocus={effectiveLoopFocus}
           className={(state) =>
             cn(
               'relative flex items-center',
@@ -236,55 +357,17 @@ export const TabsList = (
           {...props}
         >
           {children}
-          {effectiveShowIndicator && effectiveVariant !== 'unstyled' && (
-            isContained ? (
-              <BaseTabs.Indicator
-                data-slot="tabs-indicator"
-                renderBeforeHydration={renderBeforeHydration}
-                className={cn(
-                  'absolute rounded-sm z-0 pointer-events-none motion-reduce:transition-none',
-                  effectiveColorRole === 'secondary' ? 'bg-secondary' : 'bg-primary',
-                  'inverted:bg-on-neutral',
-                  indicatorReady
-                    ? 'transition-[translate,width,height] duration-[var(--duration-fast)] ease-[var(--ease-standard)]'
-                    : 'transition-none',
-                  'data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:translate-x-[var(--active-tab-left)] data-[orientation=horizontal]:w-[var(--active-tab-width)] data-[orientation=horizontal]:inset-y-1',
-                  'data-[orientation=vertical]:top-0 data-[orientation=vertical]:translate-y-[var(--active-tab-top)] data-[orientation=vertical]:h-[var(--active-tab-height)] data-[orientation=vertical]:inset-x-1',
-                  indicatorClassName
-                )}
-              />
-            ) : isPills ? (
-              <BaseTabs.Indicator
-                data-slot="tabs-indicator"
-                renderBeforeHydration={renderBeforeHydration}
-                className={cn(
-                  'absolute rounded-full z-0 pointer-events-none motion-reduce:transition-none',
-                  effectiveColorRole === 'secondary' ? 'bg-secondary-container' : 'bg-primary-container',
-                  indicatorReady
-                    ? 'transition-[translate,width,height] duration-[var(--duration-fast)] ease-[var(--ease-standard)]'
-                    : 'transition-none',
-                  'data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:translate-x-[var(--active-tab-left)] data-[orientation=horizontal]:w-[var(--active-tab-width)] data-[orientation=horizontal]:inset-y-1',
-                  'data-[orientation=vertical]:top-0 data-[orientation=vertical]:translate-y-[var(--active-tab-top)] data-[orientation=vertical]:h-[var(--active-tab-height)] data-[orientation=vertical]:inset-x-1',
-                  indicatorClassName
-                )}
-              />
-            ) : (
-              <BaseTabs.Indicator
-                data-slot="tabs-indicator"
-                renderBeforeHydration={renderBeforeHydration}
-                className={cn(
-                  'absolute rounded-none z-10 pointer-events-none motion-reduce:transition-none forced-colors:bg-[Highlight]',
-                  effectiveColorRole === 'secondary' ? 'bg-secondary' : 'bg-primary',
-                  'inverted:bg-on-neutral',
-                  indicatorReady
-                    ? 'transition-[translate,width,height] duration-[var(--duration-fast)] ease-[var(--ease-standard)]'
-                    : 'transition-none',
-                  'data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:translate-x-[var(--active-tab-left)] data-[orientation=horizontal]:w-[var(--active-tab-width)] data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:h-[2px]',
-                  'data-[orientation=vertical]:top-0 data-[orientation=vertical]:translate-y-[var(--active-tab-top)] data-[orientation=vertical]:h-[var(--active-tab-height)] data-[orientation=vertical]:end-0 data-[orientation=vertical]:w-[2px]',
-                  indicatorClassName
-                )}
-              />
-            )
+          {!explicitIndicatorPresent && effectiveShowIndicator && effectiveVariant !== 'unstyled' && (
+            <BaseTabs.Indicator
+              data-slot="tabs-indicator"
+              renderBeforeHydration={effectiveRenderBeforeHydration}
+              className={getTabsIndicatorClassName({
+                variant: effectiveVariant,
+                colorRole: effectiveColorRole,
+                indicatorReady,
+                className: effectiveIndicatorClassName,
+              })}
+            />
           )}
         </BaseTabs.List>
       </TabsContext.Provider>
@@ -433,15 +516,17 @@ export interface TabsPanelProps extends React.ComponentPropsWithoutRef<typeof Ba
   flush?: boolean;
 }
 
-export const TabsPanel = ({ value, keepMounted = false, hiddenUntilFound = false, flush = false, children, className, ref: forwardedRef, ...props }: TabsPanelProps & { ref?: React.Ref<HTMLDivElement> }) => {
+export const TabsPanel = ({ value, keepMounted = false, hiddenUntilFound, flush = false, children, className, ref: forwardedRef, ...props }: TabsPanelProps & { ref?: React.Ref<HTMLDivElement> }) => {
+    const context = React.useContext(TabsContext);
+    const resolvedHiddenUntilFound = hiddenUntilFound ?? context.hiddenUntilFound ?? false;
     const internalRef = React.useRef<HTMLDivElement>(null);
-    const resolvedKeepMounted = hiddenUntilFound || keepMounted;
+    const resolvedKeepMounted = resolvedHiddenUntilFound || keepMounted;
 
     const mergedPanelRef = useMergedRefs(internalRef, forwardedRef);
 
     React.useEffect(() => {
       const panel = internalRef.current;
-      if (!panel || !hiddenUntilFound) return;
+      if (!panel || !resolvedHiddenUntilFound) return;
 
       const syncHidden = () => {
         if (panel.hasAttribute('hidden') && panel.getAttribute('hidden') !== 'until-found') {
@@ -477,7 +562,7 @@ export const TabsPanel = ({ value, keepMounted = false, hiddenUntilFound = false
         observer.disconnect();
         panel.removeEventListener('beforematch', handleBeforeMatch);
       };
-    }, [hiddenUntilFound]);
+    }, [resolvedHiddenUntilFound]);
 
     return (
       <BaseTabs.Panel
@@ -571,6 +656,11 @@ function TabsComponent<Value extends TabValue = string>(
       size={size}
       showIndicator={showIndicator}
       bordered={bordered}
+      activateOnFocus={activateOnFocus}
+      loopFocus={loopFocus}
+      renderBeforeHydration={renderBeforeHydration}
+      indicatorClassName={indicatorClassName}
+      hiddenUntilFound={hiddenUntilFound}
       className={cn(
         inline ? 'w-max max-w-full items-start' : 'w-full',
         className
@@ -633,7 +723,31 @@ function TabsComponent<Value extends TabValue = string>(
 
 TabsComponent.displayName = 'Tabs';
 
-export const TabsIndicator = ({ ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseTabs.Indicator> & { ref?: React.Ref<HTMLSpanElement> }) => <BaseTabs.Indicator ref={ref} data-slot="tabs-indicator" {...props} />;
+export const TabsIndicator = ({ className, renderBeforeHydration, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseTabs.Indicator> & { ref?: React.Ref<HTMLSpanElement> }) => {
+  const context = React.useContext(TabsContext);
+  const resolvedRenderBeforeHydration = renderBeforeHydration ?? context.renderBeforeHydration ?? false;
+  return (
+    <BaseTabs.Indicator
+      ref={ref}
+      data-slot="tabs-indicator"
+      renderBeforeHydration={resolvedRenderBeforeHydration}
+      className={(state) =>
+        context.variant === 'unstyled'
+          ? (typeof className === 'function' ? className(state) ?? '' : className ?? '')
+          : cn(
+              getTabsIndicatorClassName({
+                variant: context.variant,
+                colorRole: context.colorRole,
+                indicatorReady: context.indicatorReady ?? true,
+                className: context.indicatorClassName,
+              }),
+              typeof className === 'function' ? className(state) : className
+            )
+      }
+      {...props}
+    />
+  );
+};
 TabsIndicator.displayName = 'TabsIndicator';
 
 // Compound export mapping Base UI primitives & wrappers

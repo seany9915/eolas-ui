@@ -2,12 +2,23 @@
 
 import * as React from 'react';
 import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog';
-import { Button } from './button';
+import { Button, buttonVariants } from './button';
 import { Icon } from './icon';
+import { ScrollArea } from './scroll-area';
 import { cn, composeClassName, resolveNativeButton } from '@/lib/utils';
-import { dialogSizeClasses, type DialogSize } from './dialog';
+
+export type AlertDialogSize = 'sm' | 'md';
+
+export const alertDialogSizeClasses: Record<AlertDialogSize, string> = {
+  sm: 'max-w-sm',
+  md: 'max-w-md',
+};
 
 const AlertDialogPortalScopeContext = React.createContext(false);
+const AlertDialogConfigContext = React.createContext<{
+  size?: AlertDialogSize;
+  scroll?: 'inside' | 'outside';
+}>({});
 
 export interface AlertDialogProps<Payload = unknown> {
   open?: boolean;
@@ -29,7 +40,7 @@ export interface AlertDialogProps<Payload = unknown> {
   cancelDisabled?: boolean;
   onConfirm?: () => void;
   closeOnConfirm?: boolean;
-  size?: DialogSize;
+  size?: AlertDialogSize;
   scroll?: 'inside' | 'outside';
   initialFocus?: BaseAlertDialog.Popup.Props['initialFocus'];
   finalFocus?: BaseAlertDialog.Popup.Props['finalFocus'];
@@ -57,8 +68,8 @@ export const AlertDialogBackdrop = ({ className, ref, ...props }: React.Componen
       data-slot="alert-dialog-overlay"
       className={composeClassName(
         cn(
-          isScoped ? 'absolute inset-0' : 'fixed inset-0',
-          'bg-on-surface/50 z-50 transition-opacity duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none'
+          isScoped ? 'absolute inset-0' : 'fixed inset-0 min-h-dvh supports-[-webkit-touch-callout:none]:absolute',
+          'bg-on-surface/50 z-50 overscroll-contain transition-opacity duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none'
         ),
         className
       )}
@@ -73,9 +84,36 @@ export interface AlertDialogViewportProps
   scroll?: 'inside' | 'outside';
 }
 
-export const AlertDialogViewport = ({ className, scroll = 'inside', ref, ...props }: AlertDialogViewportProps & { ref?: React.Ref<HTMLDivElement> }) => {
+export const AlertDialogViewport = ({ className, scroll: scrollProp, children, ref, ...props }: AlertDialogViewportProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const isScoped = React.useContext(AlertDialogPortalScopeContext);
-    const isOutsideScroll = scroll === 'outside';
+    const { scroll: contextScroll } = React.useContext(AlertDialogConfigContext);
+    const resolvedScroll = scrollProp ?? contextScroll ?? 'inside';
+    const isOutsideScroll = resolvedScroll === 'outside';
+
+    if (isOutsideScroll) {
+      return (
+        <BaseAlertDialog.Viewport
+          ref={ref}
+          data-slot="alert-dialog-viewport"
+          className={composeClassName(
+            cn(
+              'group/alert-dialog',
+              isScoped ? 'absolute inset-0 z-50' : 'fixed inset-0 z-50'
+            ),
+            className
+          )}
+          {...props}
+        >
+          <ScrollArea
+            className="h-full min-h-0 group-data-[ending-style]/alert-dialog:pointer-events-none"
+            viewportClassName="h-full overscroll-contain group-data-[ending-style]/alert-dialog:pointer-events-none"
+            contentClassName="flex min-h-full items-start justify-center p-4"
+          >
+            {children}
+          </ScrollArea>
+        </BaseAlertDialog.Viewport>
+      );
+    }
 
     return (
       <BaseAlertDialog.Viewport
@@ -83,27 +121,31 @@ export const AlertDialogViewport = ({ className, scroll = 'inside', ref, ...prop
         data-slot="alert-dialog-viewport"
         className={composeClassName(
           cn(
+            'group/alert-dialog',
             isScoped ? 'absolute inset-0 z-50 p-4' : 'fixed inset-0 z-50 p-4',
-            isOutsideScroll
-              ? 'overflow-y-auto flex min-h-full items-start justify-center'
-              : 'flex items-center justify-center'
+            'flex items-center justify-center'
           ),
           className
         )}
         {...props}
-      />
+      >
+        {children}
+      </BaseAlertDialog.Viewport>
     );
   };
 AlertDialogViewport.displayName = 'AlertDialogViewport';
 
 export interface AlertDialogPopupProps
   extends React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Popup> {
-  size?: DialogSize;
+  size?: AlertDialogSize;
   scroll?: 'inside' | 'outside';
 }
 
-export const AlertDialogPopup = ({ className, size = 'md', scroll = 'inside', ref, ...props }: AlertDialogPopupProps & { ref?: React.Ref<HTMLDivElement> }) => {
-    const isOutsideScroll = scroll === 'outside';
+export const AlertDialogPopup = ({ className, size: sizeProp, scroll: scrollProp, ref, ...props }: AlertDialogPopupProps & { ref?: React.Ref<HTMLDivElement> }) => {
+    const { size: contextSize, scroll: contextScroll } = React.useContext(AlertDialogConfigContext);
+    const resolvedSize = sizeProp ?? contextSize ?? 'md';
+    const resolvedScroll = scrollProp ?? contextScroll ?? 'inside';
+    const isOutsideScroll = resolvedScroll === 'outside';
 
     return (
       <BaseAlertDialog.Popup
@@ -111,9 +153,9 @@ export const AlertDialogPopup = ({ className, size = 'md', scroll = 'inside', re
         data-slot="alert-dialog-content"
         className={composeClassName(
           cn(
-            '@container w-full p-6 rounded-lg bg-surface border border-outline-variant shadow-modal flex flex-col gap-4 will-change-[opacity,transform] transition-[opacity,transform] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-large)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-large)] data-[nested-dialog-open]:scale-[0.97] data-[nested-dialog-open]:opacity-80 ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
+            '@container w-full p-6 rounded-lg bg-surface border border-outline-variant shadow-modal flex flex-col gap-4 will-change-[opacity,scale] transition-[opacity,scale] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-large)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-large)] data-[nested-dialog-open]:scale-[0.97] data-[nested-dialog-open]:opacity-80 ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:scale-100',
             isOutsideScroll ? 'my-auto' : 'max-h-[calc(100dvh-2rem)] overflow-y-auto',
-            dialogSizeClasses[size] || dialogSizeClasses.md
+            alertDialogSizeClasses[resolvedSize] || alertDialogSizeClasses.md
           ),
           className
         )}
@@ -178,21 +220,31 @@ function AlertDialogComponent<Payload = unknown>({
     [isConfirmLoading, onOpenChange]
   );
 
+  const compoundConfigValue = React.useMemo(
+    () => ({
+      size: 'size' in rawProps ? size : undefined,
+      scroll: 'scroll' in rawProps ? scroll : undefined,
+    }),
+    [rawProps, size, scroll]
+  );
+
   // If used as composable compound root (<AlertDialog open={...}><AlertDialogContent>...</AlertDialogContent></AlertDialog>)
   if (!isShorthand) {
     return (
-      <BaseAlertDialog.Root<Payload>
-        open={open}
-        defaultOpen={defaultOpen}
-        onOpenChange={onOpenChange}
-        onOpenChangeComplete={onOpenChangeComplete}
-        actionsRef={actionsRef}
-        handle={handle}
-        triggerId={triggerId}
-        defaultTriggerId={defaultTriggerId}
-      >
-        {children}
-      </BaseAlertDialog.Root>
+      <AlertDialogConfigContext.Provider value={compoundConfigValue}>
+        <BaseAlertDialog.Root<Payload>
+          open={open}
+          defaultOpen={defaultOpen}
+          onOpenChange={onOpenChange}
+          onOpenChangeComplete={onOpenChangeComplete}
+          actionsRef={actionsRef}
+          handle={handle}
+          triggerId={triggerId}
+          defaultTriggerId={defaultTriggerId}
+        >
+          {children}
+        </BaseAlertDialog.Root>
+      </AlertDialogConfigContext.Provider>
     );
   }
 
@@ -309,7 +361,7 @@ AlertDialogComponent.displayName = 'AlertDialog';
 
 export interface AlertDialogContentProps
   extends React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Popup> {
-  size?: DialogSize;
+  size?: AlertDialogSize;
   scroll?: 'inside' | 'outside';
   keepMounted?: boolean;
   container?: BaseAlertDialog.Portal.Props['container'];
@@ -318,7 +370,7 @@ export interface AlertDialogContentProps
 }
 
 // Standard composable compound slots
-export const AlertDialogContent = ({ className, children, size = 'md', scroll = 'inside', keepMounted, container, containerClassName, backdropClassName, ref, ...props }: AlertDialogContentProps & { ref?: React.Ref<HTMLDivElement> }) => (
+export const AlertDialogContent = ({ className, children, size, scroll, keepMounted, container, containerClassName, backdropClassName, ref, ...props }: AlertDialogContentProps & { ref?: React.Ref<HTMLDivElement> }) => (
     <AlertDialogPortal container={container} keepMounted={keepMounted}>
       <AlertDialogBackdrop className={backdropClassName} />
       <AlertDialogViewport scroll={scroll} className={containerClassName}>
@@ -405,7 +457,7 @@ export const AlertDialogAction = ({ className, render, nativeButton, ref, ...pro
       render
         ? className
         : composeClassName(
-            'inline-flex items-center justify-center font-label text-sm font-semibold rounded h-12 px-5 min-h-[48px] bg-error text-on-error hover:brightness-95 active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error transition-colors motion-reduce:transition-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+            buttonVariants({ variant: 'filled', colorRole: 'error', size: 'md' }),
             className
           )
     }
@@ -424,7 +476,7 @@ export const AlertDialogCancel = ({ className, render, nativeButton, ref, ...pro
       render
         ? className
         : composeClassName(
-            'inline-flex items-center justify-center font-label text-sm font-semibold rounded h-12 px-5 min-h-[48px] bg-surface text-on-surface border-2 border-outline hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+            buttonVariants({ variant: 'outline', colorRole: 'neutral', size: 'md' }),
             className
           )
     }

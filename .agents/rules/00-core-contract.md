@@ -18,7 +18,7 @@ Client-side **Vite + React 19** SPA with Tailwind CSS v4 and **Base UI** (`@base
 Never erode component APIs, strip `ref` / `render` props, drop compound subcomponents, or downgrade primitives (`render={<span />}`). Make surgical diffs only.
 
 ## 4. Quick Steer (Enforced by Oxlint + Hooks; Full List: [anti-patterns.md](./anti-patterns.md))
-- **Controls, Overlays & Imports:** Use Eolas primitives (`<Button>`, `<UnstyledButton>`, `<Input>`, `<Select>`, `<Textarea>`, `<Dialog>`, `<Icon>`) instead of raw HTML controls, unlabelled icon buttons, `fixed inset-0` overlays, or direct `@base-ui/react*`/`@radix-ui/*` imports outside `ui/`.
+- **Controls, Overlays & Imports:** Use Eolas primitives (`<Button>`, `<UnstyledButton>`, `<Input>`, `<Select>`, `<Textarea>`, `<Dialog>`/`<AlertDialog>`/`<Drawer>`, `<Icon>`) instead of raw HTML controls, unlabelled icon buttons, `fixed inset-0` overlays, or direct `@base-ui/react*`/`@radix-ui/*` imports outside `ui/`.
 - **Layout & Shorthands:** `className` is layout-only — no restyling, `[&_...]` reach-in selectors, `!` overrides, `size-*` over `w-X h-X`, `flex/grid gap-*` over `space-x/y-*`, `h-dvh` over `h-screen`, `truncate`, and no `<Icon>` `mr-*`/`ml-*`.
 - **Surfaces, Contrast & Motion:** Use Filled / Outline / Soft Wash (no triple-tint), `inverted:*` instead of `dark:*`, `#1C1A18` on callouts/cards, light-surface-safe colors (no `*-tertiary` accents), `outline-offset: 2px` focus vs flush `2px` selection, explicit `transition-[...]` (no `transition-all`, no spring outside `SuccessCheck`), `<ShimmerText>`/`<Skeleton>`, and never nest `<Card>`.
 - **Forms, Titles & Copy:** Wrap inputs in `<FieldGroup>` + `<Field>` + `<FieldLabel>` (`<InputGroup>` for addons), render `<DialogTitle>`/`<DrawerTitle>` without manual `z-index`, guard `Enter` with `isComposing`, use plain everyday English (1–2 nouns; no dev/DB/CSS jargon), and keep domain views out of `blocks/`.
@@ -28,7 +28,7 @@ Never erode component APIs, strip `ref` / `render` props, drop compound subcompo
 | Task | Go here |
 |---|---|
 | UI/component/styling & WCAG 2.2 AA rules | [design-system.md](./design-system.md) |
-| Component architecture, Base UI, navigation taxonomy | [component-library.md](./component-library.md) |
+| Component architecture, Base UI, navigation & overlay taxonomies | [component-library.md](./component-library.md) |
 | Banned visual/code/copy patterns | [anti-patterns.md](./anti-patterns.md) |
 | Color/type/spacing/motion tokens & component specs | project-root `DESIGN.md` |
 | Adding/installing registry items via shadcn CLI | `shadcn` CLI (`npx shadcn@latest add @eolas/...`) — **never** use generic shadcn/Lucide styling patterns; always follow `DESIGN.md` + `design-system.md` |

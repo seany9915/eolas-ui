@@ -7,6 +7,11 @@ import { ScrollArea } from './scroll-area';
 import { cn, composeClassName, resolveNativeButton, sanitizeUrl } from '@/lib/utils';
 
 const MenuFilterScopeContext = React.createContext(false);
+const MenuConfigContext = React.createContext<{
+  openOnHover?: boolean;
+  delay?: number;
+  closeDelay?: number;
+}>({});
 
 export interface MenuItemData {
   id: string;
@@ -76,10 +81,23 @@ export const MenuArrow = ({ className, children, ref, ...props }: MenuArrowProps
 MenuArrow.displayName = 'MenuArrow';
 
 const basePositionerClasses =
-  'z-50 max-w-[min(var(--available-width),calc(100vw-1rem))] outline-none transition-[top,left,right,bottom] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none';
+  'z-50 max-w-[min(var(--available-width),calc(100vw-1rem))] outline-none transition-[top,left,right,bottom,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none';
 
 const basePopupClasses =
-  'relative flex flex-col min-w-[200px] max-w-[min(var(--available-width),calc(100vw-1rem))] max-h-[min(24rem,var(--available-height))] rounded bg-surface border border-outline-variant shadow-ambient outline-none transition-[opacity,transform,width,height] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-medium)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-medium)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none data-[instant]:transition-none data-[instant]:transform-none';
+  'relative flex flex-col min-w-[200px] max-w-[min(var(--available-width),calc(100vw-1rem))] max-h-[min(24rem,var(--available-height))] rounded bg-surface border border-outline-variant shadow-ambient outline-none transition-[opacity,scale,width,height] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-medium)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-medium)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:scale-100 data-[instant]:transition-none data-[instant]:scale-100';
+
+export const MenuBackdrop = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.Backdrop> & { ref?: React.Ref<HTMLDivElement> }) => (
+  <BaseMenu.Backdrop
+    ref={ref}
+    data-slot="menu-backdrop"
+    className={composeClassName(
+      'fixed inset-0 min-h-dvh supports-[-webkit-touch-callout:none]:absolute z-50 bg-on-surface/30 overscroll-contain transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none',
+      className
+    )}
+    {...props}
+  />
+);
+MenuBackdrop.displayName = 'MenuBackdrop';
 
 export const MenuPositioner = ({ className, sideOffset = 4, collisionPadding = 8, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.Positioner> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseMenu.Positioner
@@ -253,12 +271,20 @@ const menuTriggerSizeClasses: Record<'sm' | 'md' | 'lg', string> = {
 };
 
 export function MenuTrigger<Payload = unknown>(
-  { className, children, size = 'sm', render, nativeButton, ref, ...props }: MenuTriggerProps<Payload> & { ref?: React.Ref<HTMLButtonElement> }
+  { className, children, size = 'sm', openOnHover, delay, closeDelay, render, nativeButton, ref, ...props }: MenuTriggerProps<Payload> & { ref?: React.Ref<HTMLButtonElement> }
 ) {
+  const menuConfig = React.useContext(MenuConfigContext);
+  const resolvedOpenOnHover = openOnHover ?? menuConfig.openOnHover;
+  const resolvedDelay = delay ?? menuConfig.delay;
+  const resolvedCloseDelay = closeDelay ?? menuConfig.closeDelay;
+
   return (
     <BaseMenu.Trigger
       ref={ref}
       data-slot="menu-trigger"
+      openOnHover={resolvedOpenOnHover}
+      {...(resolvedDelay !== undefined ? { delay: resolvedDelay } : {})}
+      {...(resolvedCloseDelay !== undefined ? { closeDelay: resolvedCloseDelay } : {})}
       render={render}
       nativeButton={resolveNativeButton(render, nativeButton)}
       className={
@@ -477,28 +503,35 @@ function MenuComponent<Payload = unknown>({
       : undefined;
   const resolvedTriggerId = triggerElementId ?? (label ? menuId : undefined);
 
+  const menuConfigValue = React.useMemo(
+    () => ({ openOnHover, delay, closeDelay }),
+    [openOnHover, delay, closeDelay]
+  );
+
   // If used as composable compound root (<Menu open={...}><MenuTrigger /><MenuContent /></Menu>)
   if (!trigger && !items && !label && !description) {
     return (
-      <BaseMenu.Root<Payload>
-        open={open}
-        defaultOpen={defaultOpen}
-        onOpenChange={onOpenChange}
-        onOpenChangeComplete={onOpenChangeComplete}
-        onItemHighlighted={onItemHighlighted}
-        modal={modal}
-        loopFocus={loopFocus}
-        highlightItemOnHover={highlightItemOnHover}
-        orientation={orientation}
-        disabled={disabled}
-        closeParentOnEsc={closeParentOnEsc}
-        actionsRef={actionsRef}
-        handle={handle}
-        triggerId={triggerId}
-        defaultTriggerId={defaultTriggerId}
-      >
-        {children}
-      </BaseMenu.Root>
+      <MenuConfigContext.Provider value={menuConfigValue}>
+        <BaseMenu.Root<Payload>
+          open={open}
+          defaultOpen={defaultOpen}
+          onOpenChange={onOpenChange}
+          onOpenChangeComplete={onOpenChangeComplete}
+          onItemHighlighted={onItemHighlighted}
+          modal={modal}
+          loopFocus={loopFocus}
+          highlightItemOnHover={highlightItemOnHover}
+          orientation={orientation}
+          disabled={disabled}
+          closeParentOnEsc={closeParentOnEsc}
+          actionsRef={actionsRef}
+          handle={handle}
+          triggerId={triggerId}
+          defaultTriggerId={defaultTriggerId}
+        >
+          {children}
+        </BaseMenu.Root>
+      </MenuConfigContext.Provider>
     );
   }
 
@@ -740,6 +773,30 @@ export function MenuFilterProvider({ children, ...props }: BaseMenu.FilterProvid
 }
 export const useMenuFilter = BaseMenu.useFilter;
 
+export const MenuCheckboxItemIndicator = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.CheckboxItemIndicator> & { ref?: React.Ref<HTMLSpanElement> }) => (
+  <BaseMenu.CheckboxItemIndicator
+    ref={ref}
+    data-slot="menu-checkbox-item-indicator"
+    className={composeClassName('shrink-0 text-primary flex items-center justify-center', className)}
+    {...props}
+  >
+    {children ?? <Icon name="check" size="sm" aria-hidden="true" />}
+  </BaseMenu.CheckboxItemIndicator>
+);
+MenuCheckboxItemIndicator.displayName = 'MenuCheckboxItemIndicator';
+
+export const MenuRadioItemIndicator = ({ className, children, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.RadioItemIndicator> & { ref?: React.Ref<HTMLSpanElement> }) => (
+  <BaseMenu.RadioItemIndicator
+    ref={ref}
+    data-slot="menu-radio-item-indicator"
+    className={composeClassName('shrink-0 text-primary flex items-center justify-center', className)}
+    {...props}
+  >
+    {children ?? <Icon name="radio_button_checked" size="sm" aria-hidden="true" />}
+  </BaseMenu.RadioItemIndicator>
+);
+MenuRadioItemIndicator.displayName = 'MenuRadioItemIndicator';
+
 // Compound export mapping Base UI primitives and styled composites
 export const Menu = Object.assign(MenuComponent, {
   Root: BaseMenu.Root,
@@ -757,12 +814,12 @@ export const Menu = Object.assign(MenuComponent, {
   SubmenuRoot: BaseMenu.SubmenuRoot,
   SubmenuTrigger: MenuSubmenuTrigger,
   CheckboxItem: MenuCheckboxItem,
-  CheckboxItemIndicator: BaseMenu.CheckboxItemIndicator,
+  CheckboxItemIndicator: MenuCheckboxItemIndicator,
   RadioGroup: MenuRadioGroup,
   RadioItem: MenuRadioItem,
-  RadioItemIndicator: BaseMenu.RadioItemIndicator,
+  RadioItemIndicator: MenuRadioItemIndicator,
   Arrow: MenuArrow,
-  Backdrop: BaseMenu.Backdrop,
+  Backdrop: MenuBackdrop,
   Viewport: MenuViewport,
   createHandle: BaseMenu.createHandle,
   Handle: BaseMenu.Handle,
@@ -779,9 +836,6 @@ export type { BaseMenu };
 export const MenuRoot = BaseMenu.Root;
 export const MenuPortal = BaseMenu.Portal;
 export const MenuSubmenuRoot = BaseMenu.SubmenuRoot;
-export const MenuCheckboxItemIndicator = BaseMenu.CheckboxItemIndicator;
-export const MenuRadioItemIndicator = BaseMenu.RadioItemIndicator;
-export const MenuBackdrop = BaseMenu.Backdrop;
 export const createMenuHandle = BaseMenu.createHandle;
 export const MenuHandle = BaseMenu.Handle;
 

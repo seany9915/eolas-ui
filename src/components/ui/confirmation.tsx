@@ -16,7 +16,7 @@
  *   - Clear distinction between pending, approved, and denied states.
  *   - WCAG 2.2 compliant 44x44px touch targets on decision buttons.
  *   - Floating 2px focus rings (`outline-offset: 2px`).
- *   - Concentric radius hierarchy (`rounded-xl` container with `rounded` buttons).
+ *   - Concentric radius hierarchy (`rounded-lg` container with `rounded` buttons).
  */
 import * as React from 'react';
 import { Button } from './button';
@@ -84,8 +84,8 @@ const ConfirmationRoot = ({ status = 'pending', approved, variant, children, cla
               : cn(
                   'rounded-lg border p-4',
                   !isApproved && !isDenied && 'bg-surface border-outline-variant/80',
-                  isApproved && 'bg-surface-container-low border-outline-variant/80',
-                  isDenied && 'bg-surface-container-low border-outline-variant/60 opacity-80'
+                  isApproved && 'bg-surface-container-low border-transparent forced-colors:border-[CanvasText]',
+                  isDenied && 'bg-surface-container-low border-transparent opacity-80 forced-colors:border-[CanvasText]'
                 ),
             className
           )}
@@ -174,20 +174,21 @@ const ConfirmationHeader = ({ children, className, ref, ...props }: Confirmation
 ConfirmationHeader.displayName = 'Confirmation.Header';
 
 export interface ConfirmationTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+  as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'div';
   children?: React.ReactNode;
   className?: string;
 }
 
-const ConfirmationTitle = ({ children, className, ref, ...props }: ConfirmationTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
+const ConfirmationTitle = ({ as: Heading = 'h4', children, className, ref, ...props }: ConfirmationTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
     return (
-      <h4
+      <Heading
         ref={ref}
         data-slot="confirmation-title"
         className={cn('font-heading text-sm font-semibold text-on-surface leading-snug', className)}
         {...props}
       >
         {children}
-      </h4>
+      </Heading>
     );
   };
 ConfirmationTitle.displayName = 'Confirmation.Title';
@@ -328,7 +329,6 @@ const ConfirmationApprove = ({ onApprove, onClick, label = 'Approve', disabled =
           if (!e.defaultPrevented) onApprove?.();
         }}
         expandedTouchTarget
-        aria-label={label}
         className={cn('min-h-[44px] px-3.5 text-xs font-semibold gap-1.5', className)}
         {...props}
       >
@@ -364,7 +364,6 @@ const ConfirmationDeny = ({ onDeny, onClick, label = 'Deny', disabled = false, c
           if (!e.defaultPrevented) onDeny?.();
         }}
         expandedTouchTarget
-        aria-label={label}
         className={cn('min-h-[44px] px-3.5 text-xs font-semibold gap-1.5', className)}
         {...props}
       >
@@ -400,14 +399,38 @@ export const ConfirmationAction = ({ children, className, variant = 'outline', c
   };
 ConfirmationAction.displayName = 'Confirmation.Action';
 
-export const ConfirmationRequest = ConfirmationHeader;
-
 export interface ConfirmationOutcomeProps extends React.HTMLAttributes<HTMLDivElement> {
   status?: ConfirmationStatus;
   approved?: boolean;
   children?: React.ReactNode;
   className?: string;
 }
+
+export const ConfirmationRequest = ({ status, approved, children, className, ref, ...props }: ConfirmationOutcomeProps & { ref?: React.Ref<HTMLDivElement> }) => {
+    const ctx = React.useContext(ConfirmationContext);
+    const resolvedStatus = status ?? ctx?.status;
+    const resolvedApproved = approved ?? ctx?.approved;
+
+    if (
+      resolvedStatus !== undefined &&
+      (resolveApproved(resolvedStatus, resolvedApproved) ||
+        resolveDenied(resolvedStatus, resolvedApproved))
+    ) {
+      return null;
+    }
+
+    return (
+      <div
+        ref={ref}
+        data-slot="confirmation-request"
+        className={className}
+        {...props}
+      >
+        {children}
+      </div>
+    );
+  };
+ConfirmationRequest.displayName = 'Confirmation.Request';
 
 const ConfirmationAccepted = ({ status, approved, children, className, ref, ...props }: ConfirmationOutcomeProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const ctx = React.useContext(ConfirmationContext);

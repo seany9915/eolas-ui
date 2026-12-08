@@ -20,6 +20,7 @@
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 import { cn } from '@/lib/utils';
+import { Icon } from '@/components/ui/icon';
 
 export type BadgeVariant =
   | 'filled'
@@ -87,9 +88,9 @@ const softStyles: Record<BadgeColorRole, string> = {
 };
 
 const sizeStyles: Record<BadgeSize, string> = {
-  sm: 'h-5 px-2 text-xs leading-none gap-1 [&>svg]:size-3.5 [&>[data-icon]]:size-3.5 [&_.material-symbols-outlined]:text-[14px] [&_.material-symbols-outlined]:leading-none',
-  md: 'h-6 px-2.5 text-xs leading-none gap-1.5 [&>svg]:size-3.5 [&>[data-icon]]:size-3.5 [&_.material-symbols-outlined]:text-[15px] [&_.material-symbols-outlined]:leading-none',
-  lg: 'h-7 px-3 text-sm leading-none gap-2 [&>svg]:size-4 [&>[data-icon]]:size-4 [&_.material-symbols-outlined]:text-[17px] [&_.material-symbols-outlined]:leading-none',
+  sm: 'h-5 px-2 text-xs leading-none gap-1 [&>svg]:size-3.5 [&>[data-icon]>svg]:size-3.5 [&_[data-slot=icon]]:text-[14px] [&_[data-slot=icon]]:leading-none [&_.material-symbols-outlined]:text-[14px] [&_.material-symbols-outlined]:leading-none',
+  md: 'h-6 px-2.5 text-xs leading-none gap-1.5 [&>svg]:size-3.5 [&>[data-icon]>svg]:size-3.5 [&_[data-slot=icon]]:text-[15px] [&_[data-slot=icon]]:leading-none [&_.material-symbols-outlined]:text-[15px] [&_.material-symbols-outlined]:leading-none',
+  lg: 'h-7 px-3 text-sm leading-none gap-2 [&>svg]:size-4 [&>[data-icon]>svg]:size-4 [&_[data-slot=icon]]:text-[17px] [&_[data-slot=icon]]:leading-none [&_.material-symbols-outlined]:text-[17px] [&_.material-symbols-outlined]:leading-none',
 };
 
 export function badgeVariants({
@@ -131,7 +132,7 @@ export function badgeVariants({
 
   return cn(
     'inline-flex items-center justify-center font-label font-semibold select-none shrink-0 whitespace-nowrap',
-    '[&_.material-symbols-outlined]:leading-none [&_.material-symbols-outlined]:shrink-0',
+    '[&_[data-slot=icon]]:leading-none [&_[data-slot=icon]]:shrink-0 [&_.material-symbols-outlined]:leading-none [&_.material-symbols-outlined]:shrink-0',
     shape === 'pill' ? 'rounded-full' : 'rounded-sm',
     sizeStyles[size],
     variantClass,
@@ -197,13 +198,7 @@ export const Badge = (
           />
         )}
         {typeof icon === 'string' ? (
-          <span
-            data-icon="inline-start"
-            className="material-symbols-outlined text-[1.15em] leading-none inline-flex items-center justify-center shrink-0"
-            aria-hidden="true"
-          >
-            {icon}
-          </span>
+          <Icon name={icon} data-icon="inline-start" className="text-[1.15em]" />
         ) : (
           icon && (
             <span

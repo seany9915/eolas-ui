@@ -89,7 +89,7 @@ export const IconStylingShowcase: React.FC = () => {
         <div className="border-b border-outline-variant pb-2">
           <h3 className="font-heading text-xl font-bold text-on-surface">1. Base Iconography & Accessibility (Material Symbols)</h3>
           <p className="font-sans text-xs text-on-surface-variant">
-            Font class <code className="font-mono text-primary">material-symbols-outlined</code>. Decorative icons use <code className="font-mono text-primary">aria-hidden="true"</code>; standalone/interactive icons require descriptive <code className="font-mono text-primary">.sr-only</code> text or <code className="font-mono text-primary">aria-label</code>.
+            Font class <code className="font-mono text-primary">eolas-icon</code> (Material Symbols Outlined). Decorative icons use <code className="font-mono text-primary">aria-hidden="true"</code>; standalone/interactive icons require descriptive <code className="font-mono text-primary">.sr-only</code> text or <code className="font-mono text-primary">aria-label</code>.
           </p>
         </div>
 

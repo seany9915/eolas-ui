@@ -265,7 +265,7 @@ For rendered long-form content (guides, chat messages, leaflets), map shadcn Typ
 - **Presets & Rules:** Never nest `.typeset` containers. Use `.typeset-chat` (`--typeset-flow: 1em; --typeset-leading: 1.5`), `.typeset-guide` (`--typeset-size: 1.125em; --typeset-leading: 1.55; --typeset-flow: 1.5em`), and a user-facing `.typeset-large` accessibility toggle (`--typeset-size: 1.25em; --typeset-leading: 1.8; --typeset-flow: 1.75em`). Apply `max-width: 40rem` (`measure`) on the wrapper, and mark embedded interactive components with `.not-typeset` / `data-not-typeset`.
 
 ### Material Symbols (Iconography)
-- Use `<Icon size="..." />` (`src/components/ui/icon.tsx`, `material-symbols-outlined`)—never mix icon libraries or apply raw Tailwind text utilities (`text-xs` = 12px) that drop below the `14px` `xs` floor:
+- Use `<Icon size="..." />` (`src/components/ui/icon.tsx`, `.eolas-icon` for Material Symbols Outlined)—never mix icon libraries or apply raw Tailwind text utilities (`text-xs` = 12px) that drop below the `14px` `xs` floor:
   * `xs` (`14px` / `0.875rem`): Micro triggers, inline metadata, table actions.
   * `sm` (`16px` / `1rem`): Compact chips, metadata badges, inline close triggers.
   * `md` (`20px` / `1.25rem`): Form leading icons, standard buttons, menu rows.
@@ -549,11 +549,44 @@ Built on Base UI's `Menu`/`Tabs` primitives and semantic `<nav>` elements (see `
 ### Dialogs, Drawers, Popovers & Preview Cards
 **Dialog and Drawer (Tier A — modal, blocking):** a `surface` panel with modal elevation (`shadows.modal` / `shadow-modal`) and a backdrop scrim dimming the page behind them (see Elevation & Depth). Dialogs feature `1rem` corner radius (`rounded.lg`) and a `1px` `outline-variant` border (`borderWidth.default`, matching `dialog.tsx`). Over dark modal backdrop scrims, a 1px border provides crisp edge definition without creating a heavy halo around the white dialog surface, while keeping borders visible in Windows High Contrast mode (`forced-colors: active`). Drawers carry the same weight as Dialogs but anchor to a screen edge: full-height side drawers and docked bottom sheets use `rounded-none` with a single dividing border along their open edge (`border-l-2` on right-side drawers, `border-r-2` on left-side drawers, `border-t-2` on bottom sheets) rather than curved corners, sitting flush against the screen edge without gaps.
 
-**Popover & Preview Card (Tier B — anchored, non-modal):** a `surface` panel with `0.5rem` corner radius (`rounded.DEFAULT`, matching Menus, Selects, and Comboboxes), the lighter standard `1px` `outline-variant` border (`borderWidth.default`), and ambient elevation (`shadows.ambient` / `shadow-ambient`) — no backdrop scrim. Lightweight and transient, dismisses on outside click, hover-off, or `Escape`. Never use a Popover or Preview Card to host a primary task's main content — that's what Dialog/Drawer are for.
+**Popover & Preview Card (Tier B — anchored, non-modal):** a `surface` panel with `0.5rem` corner radius (`rounded.DEFAULT`, matching Menus, Selects, and Comboboxes), the lighter standard `1px` `outline-variant` border (`borderWidth.default`), and ambient elevation (`shadows.ambient` / `shadow-ambient`) — no backdrop scrim. Lightweight and transient, dismisses on outside click, hover-off, or `Escape`. Never use a Popover or Preview Card for primary tasks or multi-field forms — graduate to a `Drawer`, `Dialog`, co-planar pane (`SupportingPaneBlock`/`ListDetailBlock`), or dedicated Page based on task scope.
 
 **Alert Dialog:** Base UI's non-light-dismissible confirmation variant (no outside-click/Escape close, forcing an explicit choice) uses the identical Tier A visual treatment as Dialog above — the difference from Dialog is behavioral only, not visual.
 
 All of these render through Base UI's portal (see `component-library.md`) and must respect `isolation: isolate` stacking.
+
+#### 1. Choosing the Right Surface (Page vs. Pane vs. Overlay)
+Before choosing `<Dialog>`, follow the **Overlay & Disclosure Taxonomy** in `.agents/rules/component-library.md` and run these four checks:
+- **Context preservation:** Only use an overlay when keeping the underlying page and scroll position visible helps the user finish their task; otherwise default to a dedicated **Page**.
+- **Background reference:** If the user needs to read, check, or compare data on the underlying screen while acting, never block it behind a dimmed centered `Dialog` — use a co-planar pane (`SupportingPaneBlock` or `ListDetailBlock`) or a non-modal `Drawer` (`modal={false}`).
+- **Task duration & complexity (~30-second rule):** Brief, self-contained tasks (1–5 fields, quick pickers, media/document lightboxes) fit `Dialog`; longer forms, record inspectors, or filter trays belong in a `Drawer`, `StepWizard`, or dedicated Page.
+- **URL & Back-button expectations:** Shareable, bookmarkable, or multi-section views must be a dedicated Page so browser navigation works naturally.
+
+#### 2. Overlay Sizing & Shape Matrix
+Pass an explicit `size` prop on `<Dialog>` / `<DialogContent>` matched to the content archetype (never rely on ad-hoc `max-w-*` restyling or leave multi-field/wide layouts at the default `md`):
+
+| Primitive | Variant / `size` | Width / Shape | Content Archetypes & Limits |
+|---|---|---|---|
+| **`AlertDialog`** | `sm` or `md` only | `max-w-sm` (`384px`) / `max-w-md` (`448px`) | Irreversible confirmations and unsaved-changes guards requiring an explicit choice. Never use for forms, read-only info, or sizes above `md`. |
+| **`Dialog`** | `sm` / `md` (default) | `max-w-sm` (`384px`) / `max-w-md` (`448px`) | Micro confirmations (`sm`) and 1–3 simple single-column fields such as rename or invite (`md`). **Never** use `md` for 2-column forms, tables, or rich previews. |
+| **`Dialog`** | `lg` / `xl` | `max-w-lg` (`512px`) / `max-w-xl` (`576px`) | Standard single-column forms (3–6 fields) and `CommandDialog` (`xl`). |
+| **`Dialog`** | `2xl` / `3xl` | `max-w-2xl` (`672px`) / `max-w-3xl` (`768px`) | 2-column forms, rich content previews, embedded `StepWizard` (`variant="embedded"`), and compact comparison tables. |
+| **`Dialog`** | `4xl` / `5xl` | `max-w-4xl` (`896px`) / `max-w-5xl` (`1024px`) | Media/document lightboxes, wide data previews, and split pickers. |
+| **`Dialog`** | `fullscreen` (+ `flush`) | Viewport modal / edge-to-edge `h-dvh` | Full-bleed media/canvas or compact mobile takeover (rare on desktop — check whether a dedicated Page fits better first). |
+| **`Drawer`** | `swipeDirection="right" \| "left"` | `max-w-sm` (`384px`) / `max-w-md` (`448px`, default) / `max-w-lg`–`max-w-2xl` (`512px`–`672px`) | Compact filters/inspectors (`384px`), standard detail panels or single-column forms (`448px`), and rich record editors, 2-column forms, or tabbed clinical inspectors (`512px`–`672px`). |
+| **`Drawer`** | `swipeDirection="down"` | Full width, up to `88dvh` (+ optional `snapPoints`) | Mobile bottom sheets for compact menus, filters, or levitated supporting panes. |
+| **`Popover` / `PreviewCard`** | Anchored floating | `w-80` (`320px`) / `w-72` (`288px`), clamped to `--available-width` | Compact anchored controls (date picker, filters, contextual help) or supplemental previews (`<Popover openOnHover>` when touch access is required). |
+
+#### 3. Scrolling, Nesting & Dismissal Discipline
+- **Single scroll owner & pinned chrome:** Keep header and footer pinned (`shrink-0`) so only the body (`<DialogBody>` / `<DrawerBody>`) scrolls — never scroll titles, close buttons, or primary actions out of view, and never stack nested scroll containers inside an overlay.
+- **Height escalation:** Heavy vertical scroll (more than ~6–8 fields or >1.5× viewport height) means the container is wrong — widen the `Dialog` (`2xl` with a 2-column grid), move to a `Drawer`, split into a `StepWizard`, or graduate to a dedicated Page.
+- **No nested modals:** Never open a `Dialog` or `Drawer` inside another `Dialog` or `Drawer`; swap views or steps in place or use inline confirmation (sole narrow exception: an `AlertDialog` guarding unsaved edits on close).
+- **Dismissal safety & copy:** Set `disablePointerDismissal` on dirty form overlays so outside clicks never silently discard typed input; keep `Escape` and a clear close button on non-destructive overlays; use specific action verbs ("Delete patient", "Save notes") instead of generic "Confirm" or "Yes".
+
+#### 4. Clean Modal Chrome
+- **Left-aligned headers:** Keep `<DialogHeader>` and `<DrawerHeader>` left-aligned — avoid centered icon-in-a-circle headers (reserve centered hero visuals strictly for `<SuccessCheck />` or `<Empty />`).
+- **Treat the overlay as the outer card:** Overlays already provide a white `surface` and `p-6` frame padding (unless `flush`). Never wrap form sections inside `<Dialog>` or `<Drawer>` in `<Card>` or tinted `p-4`/`p-6` boxes; separate sections with `<Separator />` and `<FieldGroup className="gap-4">`, reserving `surface-container-low` strictly for distinct read-only preview or summary panes.
+- **Intrinsic-width end-aligned footers:** Keep footer actions inside `<DialogFooter>`, `<AlertDialogFooter>`, and `<DrawerFooter>` (`flex justify-end gap-3`) — never stretch desktop footer buttons to `w-full`, `flex-1`, or `grid-cols-2`.
 
 ### Menus, Selects & Dropdowns
 Built on Base UI's `Menu`/`Select` primitives (see `component-library.md`). Tier B floating container (see Elevation & Depth) — `surface` background, the standard `1px` `outline-variant` border (`borderWidth.default`), `0.5rem` corner radius (`rounded.DEFAULT`), and permanent ambient elevation (`shadows.ambient` / `shadow-ambient`, no heavy drop shadow). The border stays the primary legible edge; the shadow only reinforces that it's floating above the page. Selected/active items use a `surface-container-low` fill plus `primary` text — never color alone. Destructive menu items use `error`/`on-error` styling and should be visually separated (a `Separator`, not just spacing) from neutral actions.

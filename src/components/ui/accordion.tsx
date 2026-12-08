@@ -61,33 +61,40 @@ export interface AccordionTriggerProps extends React.ComponentPropsWithoutRef<ty
   hideChevron?: boolean;
 }
 
-export const AccordionTrigger = ({ children, className, hideChevron = false, render, nativeButton, ref, ...props }: AccordionTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => (
-    <BaseAccordion.Trigger
-      ref={ref}
-      data-slot="accordion-trigger"
-      render={render}
-      nativeButton={resolveNativeButton(render, nativeButton)}
-      className={composeClassName(
-        cn(
-          'flex items-center justify-between w-full py-4 min-h-[48px] font-heading text-base font-semibold text-on-surface hover:text-primary transition-colors motion-reduce:transition-none cursor-pointer text-start group rounded',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
-          'disabled:cursor-not-allowed disabled:opacity-50'
-        ),
-        className
-      )}
-      {...props}
-    >
-      {children}
-      {!hideChevron && (
-        <Icon
-          name="expand_more"
-          size="lg"
-          className="text-on-surface-variant group-data-[panel-open]:rotate-180 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-standard)] motion-reduce:transition-none shrink-0"
-          aria-hidden="true"
-        />
-      )}
-    </BaseAccordion.Trigger>
-  );
+export const AccordionTrigger = ({ children, className, hideChevron, render, nativeButton, ref, ...props }: AccordionTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+    const shouldShowChevron = hideChevron !== undefined ? !hideChevron : !render;
+    return (
+      <BaseAccordion.Trigger
+        ref={ref}
+        data-slot="accordion-trigger"
+        render={render}
+        nativeButton={resolveNativeButton(render, nativeButton)}
+        className={
+          render
+            ? className
+            : composeClassName(
+                cn(
+                  'flex items-center justify-between w-full py-4 min-h-[48px] font-heading text-base font-semibold text-on-surface hover:text-primary transition-colors motion-reduce:transition-none cursor-pointer text-start group rounded',
+                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
+                  'disabled:cursor-not-allowed disabled:opacity-50'
+                ),
+                className
+              )
+        }
+        {...props}
+      >
+        {children}
+        {shouldShowChevron && (
+          <Icon
+            name="expand_more"
+            size="lg"
+            className="text-on-surface-variant group-data-[panel-open]:rotate-180 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-standard)] motion-reduce:transition-none shrink-0"
+            aria-hidden="true"
+          />
+        )}
+      </BaseAccordion.Trigger>
+    );
+  };
 AccordionTrigger.displayName = 'AccordionTrigger';
 
 export interface AccordionPanelProps extends React.ComponentPropsWithoutRef<typeof BaseAccordion.Panel> {

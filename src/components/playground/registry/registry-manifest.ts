@@ -594,7 +594,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Use Command for fast, accessible command palettes, spotlight search, and quick action menus.",
       "Powered by cmdk for fuzzy searching, keyboard scoring, and grouped item filtering.",
       "CommandDialog integrates Base UI Dialog (with screen-reader accessible DialogTitle and DialogDescription) while retaining complete shadcn Command API compatibility.",
-      "Follows DESIGN.md tokens: Lexend body font (font-sans), Atkinson Hyperlegible Next headings, surface-container-low wash for item selection, and strict semantic tokens."
+      "Follows DESIGN.md tokens: Lexend body font (font-sans), Atkinson Hyperlegible Next headings, primary-container wash for item selection, and strict semantic tokens."
     ],
     "dependencies": [
       "cmdk"
@@ -619,7 +619,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Clear distinction between pending, approved, and denied states.",
       "WCAG 2.2 compliant 44x44px touch targets on decision buttons.",
       "Floating 2px focus rings (`outline-offset: 2px`).",
-      "Concentric radius hierarchy (`rounded-xl` container with `rounded` buttons)."
+      "Concentric radius hierarchy (`rounded-lg` container with `rounded` buttons)."
     ],
     "importStatement": "import { Confirmation } from '@/components/ui/confirmation';",
     "shadcnCommand": "npx shadcn@latest add @eolas/confirmation",

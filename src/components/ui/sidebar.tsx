@@ -918,7 +918,7 @@ export interface SidebarGroupLabelProps extends React.HTMLAttributes<HTMLDivElem
 export const SidebarGroupLabel = ({ className, render, ref, ...props }: SidebarGroupLabelProps & { ref?: React.Ref<HTMLDivElement> }) => {
     const classes = cn(
       'duration-[var(--duration-fast)] flex h-8 max-w-full overflow-hidden shrink-0 items-center rounded-md px-2 text-xs font-semibold font-label text-on-surface-variant select-none outline-none transition-[margin,opacity] ease-[var(--ease-standard)] motion-reduce:transition-none',
-      '[&>svg]:size-4 [&>svg]:shrink-0 [&>.material-symbols-outlined]:text-base [&>.material-symbols-outlined]:shrink-0',
+      '[&>svg]:size-4 [&>svg]:shrink-0 [&>[data-slot=icon]]:text-base [&>[data-slot=icon]]:shrink-0 [&>.material-symbols-outlined]:text-base [&>.material-symbols-outlined]:shrink-0',
       'group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:w-0 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:opacity-0 group-data-[collapsible=icon]:pointer-events-none',
       className
     );
@@ -1047,11 +1047,11 @@ export function sidebarMenuButtonVariants({
     'disabled:pointer-events-none disabled:opacity-50',
     'aria-disabled:pointer-events-none aria-disabled:opacity-50',
     // Leading icon tokens: Inactive uses on-surface-variant; Active lights up in Electric Blue (primary)
-    '[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:transition-colors [&>svg]:motion-reduce:transition-none [&>.material-symbols-outlined]:text-xl [&>.material-symbols-outlined]:shrink-0 [&>.material-symbols-outlined]:transition-colors [&>.material-symbols-outlined]:motion-reduce:transition-none',
-    'data-[active=true]:[&>svg]:text-primary data-[active=true]:[&>.material-symbols-outlined]:text-primary hover:[&>svg]:text-on-surface hover:[&>.material-symbols-outlined]:text-on-surface',
+    '[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:transition-colors [&>svg]:motion-reduce:transition-none [&>[data-slot=icon]]:text-xl [&>[data-slot=icon]]:shrink-0 [&>[data-slot=icon]]:transition-colors [&>[data-slot=icon]]:motion-reduce:transition-none [&>.material-symbols-outlined]:text-xl [&>.material-symbols-outlined]:shrink-0 [&>.material-symbols-outlined]:transition-colors [&>.material-symbols-outlined]:motion-reduce:transition-none',
+    'data-[active=true]:[&>svg]:text-primary data-[active=true]:[&>[data-slot=icon]]:text-primary data-[active=true]:[&>.material-symbols-outlined]:text-primary hover:[&>svg]:text-on-surface hover:[&>[data-slot=icon]]:text-on-surface hover:[&>.material-symbols-outlined]:text-on-surface',
     sizeClasses,
     'group-data-[collapsible=icon]:size-11 group-data-[collapsible=icon]:min-h-[44px] group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center',
-    '[&>span:not(.material-symbols-outlined):last-child]:truncate [&>span:not(.material-symbols-outlined)]:group-data-[collapsible=icon]:sr-only',
+    '[&>span:not([data-slot=icon]):not(.material-symbols-outlined):last-child]:truncate [&>span:not([data-slot=icon]):not(.material-symbols-outlined)]:group-data-[collapsible=icon]:sr-only',
     'has-[+[data-slot=sidebar-menu-badge]]:pe-9 group-data-[collapsible=icon]:has-[+[data-slot=sidebar-menu-badge]]:pe-0',
     variantClasses,
     className

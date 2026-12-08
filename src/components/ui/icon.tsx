@@ -205,14 +205,52 @@ const sizeClasses: Record<IconSize, string> = {
   inline: 'text-[1.15cap] align-baseline inline-block leading-none',
 };
 
-const sizeOpsz: Record<IconSize, number> = {
-  xs: 20,
-  sm: 20,
-  md: 20,
-  lg: 24,
-  xl: 40,
-  inline: 20,
+const gridSizeClasses: Record<IconSize, string> = {
+  xs: 'text-[14px]',
+  sm: 'text-[16px]',
+  md: 'text-[20px]',
+  lg: 'text-[24px]',
+  xl: 'text-[32px]',
+  inline: 'text-[1.15cap] align-baseline leading-none',
 };
+
+interface IconGlyphProps extends React.HTMLAttributes<HTMLSpanElement> {
+  name: string;
+  size: IconSize;
+  filled: boolean;
+  directional?: boolean;
+}
+
+const IconGlyph = ({
+  name,
+  size,
+  filled,
+  directional = false,
+  className,
+  style,
+  ...props
+}: IconGlyphProps) => (
+  <span
+    className={cn(
+      'eolas-icon select-none leading-none text-[inherit]',
+      size === 'inline'
+        ? 'inline-block align-baseline'
+        : 'inline-flex size-[1em] shrink-0 items-center justify-center',
+      directional && 'icon-directional',
+      className
+    )}
+    style={
+      {
+        '--icon-fill': filled ? 1 : 0,
+        ...style,
+      } as React.CSSProperties
+    }
+    aria-hidden="true"
+    {...props}
+  >
+    {name}
+  </span>
+);
 
 const BaseIcon = ({
   name,
@@ -229,7 +267,6 @@ const BaseIcon = ({
   const hasAriaLabel = Boolean(props['aria-label']);
   const isDecorative = !srLabel && !hasAriaLabel;
   const glyphStyle: React.CSSProperties = {
-    '--icon-opsz': sizeOpsz[size],
     '--icon-fill': filled ? 1 : 0,
   } as React.CSSProperties;
   const iconStyle: React.CSSProperties = {
@@ -241,6 +278,7 @@ const BaseIcon = ({
     return (
       <span
         ref={ref}
+        data-slot="icon"
         className={cn(
           size === 'inline' ? 'inline-block align-baseline' : 'inline-flex items-center',
           sizeClasses[size],
@@ -250,19 +288,12 @@ const BaseIcon = ({
         role={role}
         {...props}
       >
-        <span
-          className={cn(
-            'material-symbols-outlined select-none leading-none text-[inherit]',
-            size === 'inline'
-              ? 'inline-block align-baseline'
-              : 'inline-flex size-[1em] shrink-0 items-center justify-center',
-            directional && 'icon-directional'
-          )}
-          style={glyphStyle}
-          aria-hidden="true"
-        >
-          {name}
-        </span>
+        <IconGlyph
+          name={name}
+          size={size}
+          filled={filled}
+          directional={directional}
+        />
         <span className="sr-only">{srLabel}</span>
       </span>
     );
@@ -271,8 +302,9 @@ const BaseIcon = ({
   return (
     <span
       ref={ref}
+      data-slot="icon"
       className={cn(
-        'material-symbols-outlined select-none leading-none',
+        'eolas-icon select-none leading-none',
         size === 'inline'
           ? 'inline-block align-baseline'
           : 'inline-flex size-[1em] shrink-0 items-center justify-center',
@@ -333,8 +365,10 @@ export const ToggleIcon = ({
   return (
     <span
       ref={ref}
+      data-slot="icon"
       className={cn(
         'inline-grid grid-cols-1 grid-rows-1 place-items-center select-none align-middle',
+        gridSizeClasses[size],
         directional && 'icon-directional',
         className
       )}
@@ -343,7 +377,7 @@ export const ToggleIcon = ({
       aria-label={props['aria-label']}
       {...props}
     >
-      <BaseIcon
+      <IconGlyph
         name={offName}
         size={size}
         filled={filled}
@@ -354,7 +388,7 @@ export const ToggleIcon = ({
             : 'opacity-100 scale-100 blur-none'
         )}
       />
-      <BaseIcon
+      <IconGlyph
         name={onName}
         size={size}
         filled={filled}
@@ -437,8 +471,10 @@ export const CrossFadeIcon = ({
   return (
     <span
       ref={ref}
+      data-slot="icon"
       className={cn(
         'inline-grid grid-cols-1 grid-rows-1 place-items-center select-none align-middle',
+        gridSizeClasses[size],
         directional && 'icon-directional',
         className
       )}
@@ -448,7 +484,7 @@ export const CrossFadeIcon = ({
       {...props}
     >
       {prevName && (
-        <BaseIcon
+        <IconGlyph
           name={prevName}
           size={size}
           filled={filled}
@@ -463,7 +499,7 @@ export const CrossFadeIcon = ({
           )}
         />
       )}
-      <BaseIcon
+      <IconGlyph
         name={currentName}
         size={size}
         filled={filled}

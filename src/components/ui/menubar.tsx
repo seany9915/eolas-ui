@@ -53,8 +53,8 @@ export const MenubarBackdrop = ({ className, ref, ...props }: MenubarBackdropPro
       data-slot="menubar-backdrop"
       className={composeClassName(
         cn(
-          isScoped ? 'absolute inset-0' : 'fixed inset-0',
-          'z-40 bg-on-surface/40 transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none'
+          isScoped ? 'absolute inset-0' : 'fixed inset-0 min-h-dvh supports-[-webkit-touch-callout:none]:absolute',
+          'z-50 bg-on-surface/40 overscroll-contain transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none'
         ),
         className
       )}
@@ -65,10 +65,10 @@ export const MenubarBackdrop = ({ className, ref, ...props }: MenubarBackdropPro
 MenubarBackdrop.displayName = 'MenubarBackdrop';
 
 const basePositionerClasses =
-  'z-50 max-w-[min(var(--available-width),calc(100vw-1rem))] outline-none transition-[top,left,right,bottom] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none';
+  'z-50 max-w-[min(var(--available-width),calc(100vw-1rem))] outline-none transition-[top,left,right,bottom,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none';
 
 const basePopupClasses =
-  'relative flex flex-col min-w-[220px] max-w-[min(var(--available-width),calc(100vw-1rem))] max-h-[min(24rem,var(--available-height))] rounded bg-surface border border-outline-variant shadow-ambient outline-none transition-[opacity,transform,width,height] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-medium)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-tiny)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none data-[instant]:transition-none data-[instant]:transform-none';
+  'relative flex flex-col min-w-[220px] max-w-[min(var(--available-width),calc(100vw-1rem))] max-h-[min(24rem,var(--available-height))] rounded bg-surface border border-outline-variant shadow-ambient outline-none transition-[opacity,scale,width,height] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-medium)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-tiny)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:scale-100 data-[instant]:transition-none data-[instant]:scale-100';
 
 export interface MenubarPositionerProps extends React.ComponentPropsWithoutRef<typeof BaseMenu.Positioner> {}
 

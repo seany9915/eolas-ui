@@ -41,6 +41,23 @@ npx shadcn@latest add @eolas/dialog @eolas/combobox @eolas/data-table --overwrit
 | **`Tabs`** | `@base-ui/react/tabs` | `role="tablist"` / `tab` / `tabpanel` | Mutually exclusive views on same page | Switching card/dashboard/profile panels | Executing commands or multi-select filters (`ToggleGroup`) |
 | **`ToggleGroup`** | `@base-ui/react/toggle-group` | `role="group"` + `aria-pressed` | Mode/filter selection without panels | Segmented controls, filter bars, Grid/List toggles | Switching entire DOM content panels (`Tabs`) or URL routing (`NavigationMenu`) |
 
+## Overlay & Disclosure Taxonomy
+
+Pick the least interruptive surface that fits the task before reaching for `<Dialog>`:
+
+| Surface / Primitive | Mode & Variant | When to Use | When NOT to Use |
+|---|---|---|---|
+| **Dedicated Page / Route** | Full view | Deep-linkable or bookmarkable views, >30s tasks, multi-section editors, long reading, complex tables | Quick 1–3 field edits where losing list/scroll position hurts |
+| **`ListDetailBlock` / `SupportingPaneBlock`** | Co-planar pane (`compactBehavior="sheet"` on mobile) | Inspecting or editing items side-by-side while reading a list or main workspace | Blocking confirmations or rare one-off actions |
+| **Inline (`Collapsible`, `Accordion`, `Confirmation`, `InlineAlert`, `StepWizard`)** | In-flow | Progressive disclosure, chat tool approvals, status feedback, multi-step flows | Interruptive choices that must halt the page |
+| **`Drawer` (`swipeDirection="right" \| "left"`)** | Side panel (`modal={true \| false}`) | Record detail/inspection, medium-to-long forms (4+ fields), filters, settings where background context helps | Short destructive confirmations (`AlertDialog`) or full multi-section workspaces (Page) |
+| **`Drawer` (`swipeDirection="down"`)** | Bottom sheet (`snapPoints` optional) | Compact/mobile equivalent of Popover, Menu, filter tray, or supporting pane | Desktop primary forms |
+| **`Dialog`** | Centered modal (`size`, `flush`, `scroll`) | Brief, self-contained tasks (1–5 fields, quick create/edit), media/document lightboxes, focused pickers | Destructive confirmations (`AlertDialog`), long scrolling forms (`Drawer`/Page), reading obscured background data |
+| **`AlertDialog`** | Non-light-dismissible modal (`sm`/`md` only) | Irreversible/destructive confirmations and unsaved-changes guards requiring an explicit choice | Forms, read-only info, multi-step flows, or sizes above `md` |
+| **`CommandDialog`** | Modal palette (`size="xl"`) | Keyboard-first search, jump-to navigation, and quick actions (`⌘K` / `Ctrl+K`) | Multi-field forms or browse-heavy catalogs |
+| **`Popover`** | Anchored non-modal (`openOnHover` for touch-safe previews) | Compact anchored controls (date picker, color/filter controls, contextual help) | Primary tasks, multi-field forms, or blocking decisions |
+| **`PreviewCard` / `Tooltip`** | Hover-only / hint | Supplemental non-essential pointer preview (`PreviewCard`) or short icon-button label (`Tooltip`) | Essential or touch-required content (`<Popover openOnHover>`), interactive actions |
+
 ## AI Chat & Base UI Authoring Notes
 - **Pending approvals outside `<Trace>`:** Render `[Approve] / [Deny]` as standalone `<Confirmation>` (or `<Questionnaire>`) blocks in the stream, collapsing into `<Trace>` only after resolution.
 - **"Behavior Wraps the Line":** Keep disclosure triggers as real `<button>`s — never pass `render={<span />}` or `render={<div />}`.
@@ -70,6 +87,7 @@ In the Eolas UI authoring repo, see `src/components/playground/registry/registry
 9. **Collapsed Panel Accessibility:** Use `hidden="until-found"` (with `beforematch` auto-expand) or `hidden`/`inert` — never `opacity-0` or `max-h-0` alone.
 10. **Keyboard Parity for Reorder & Multi-Select:** Support keyboard reordering (`Space`/`Enter` + Arrows or Move Up/Down buttons) with `aria-live` announcements.
 11. **Touch-Accessible Hover Previews:** Use `<Popover openOnHover>` instead of hover-only `<PreviewCard>` whenever iPad or touch-only users must be able to access the content (e.g. clinical guidance, cueing notes, suitability guides).
+12. **Overlay Sizing, Scroll & Nesting:** Pick the surface from the Overlay & Disclosure Taxonomy first, pass explicit `Dialog` `size` (never default `md` for 2-column forms or tables), keep header/footer pinned with one body scroll owner, set `disablePointerDismissal` on dirty forms, and never nest modals.
 
 ## Reference
 - Base UI docs: https://base-ui.com/react/overview/quick-start

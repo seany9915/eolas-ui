@@ -1,6 +1,9 @@
 /* Fonts (Atkinson Hyperlegible Next, Lexend, Roboto Mono) and Material Symbols Outlined
  * are loaded non-blocking via <link rel="stylesheet"> in index.html.
- * Consumer apps should include those <link> tags in their document <head>. */
+ * Consumer apps should include those <link> tags in their document <head>.
+ * Eolas <Icon /> uses .eolas-icon in @layer base so Google Fonts' unlayered
+ * .material-symbols-outlined rule never overrides Tailwind v4 utilities, while an
+ * unlayered revert-layer bridge below preserves utility sizing on legacy spans. */
 @import "tailwindcss";
 
 @custom-variant inverted (&:is([data-surface="inverted"] *, [data-prominence="inverted"] *));
@@ -408,6 +411,7 @@ html[data-motion="no-preference"] {
 
 @layer base {
   /* Material Symbols icon styling helper */
+  .eolas-icon,
   .material-symbols-outlined {
     font-family: 'Material Symbols Outlined';
     font-size-adjust: none;
@@ -424,7 +428,8 @@ html[data-motion="no-preference"] {
     white-space: nowrap;
     word-wrap: normal;
     direction: ltr;
-    font-variation-settings: 'FILL' var(--icon-fill, 0), 'wght' 400, 'GRAD' var(--icon-grad, 0), 'opsz' var(--icon-opsz, 24);
+    font-optical-sizing: auto;
+    font-variation-settings: 'FILL' var(--icon-fill, 0), 'wght' 400, 'GRAD' var(--icon-grad, 0);
     transition: font-variation-settings var(--duration-quick, 150ms) var(--ease-standard, ease);
     -webkit-font-feature-settings: 'liga';
     font-feature-settings: 'liga';
@@ -432,17 +437,21 @@ html[data-motion="no-preference"] {
   }
 
   /* Optical grade compensation for inverted surfaces */
+  [data-surface="inverted"] .eolas-icon,
+  [data-prominence="inverted"] .eolas-icon,
   [data-surface="inverted"] .material-symbols-outlined,
   [data-prominence="inverted"] .material-symbols-outlined {
     --icon-grad: -25;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    :root:not([data-motion="no-preference"]) .eolas-icon,
     :root:not([data-motion="no-preference"]) .material-symbols-outlined {
       transition: none;
     }
   }
 
+  :root[data-motion="reduce"] .eolas-icon,
   :root[data-motion="reduce"] .material-symbols-outlined {
     transition: none;
   }
@@ -458,6 +467,16 @@ html[data-motion="no-preference"] {
     --badge-pop-x: 4px;
     --step-dir: -1;
   }
+}
+
+/* Neutralize Google Fonts' unlayered .material-symbols-outlined rule so Tailwind v4
+ * utilities win on legacy spans; falls back to @layer base defaults above.
+ * Requires eolas-theme.css to load after the Google Fonts <link>; prefer <Icon /> (.eolas-icon). */
+.material-symbols-outlined {
+  font-size: revert-layer;
+  display: revert-layer;
+  line-height: revert-layer;
+  font-weight: revert-layer;
 }
 
 @layer base {
@@ -1649,6 +1668,8 @@ select:autofill {
     inline-size: auto;
   }
 
+  & > [data-slot="icon"],
+  & > .eolas-icon,
   & > .material-symbols-outlined {
     flex: none;
     font-size: 1.15cap;

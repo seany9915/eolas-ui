@@ -214,7 +214,7 @@ export const TraceIcon = (
         data-variant={resolvedVariant}
         data-status={resolvedStatus}
         className={cn(
-          'shrink-0 items-center justify-center select-none transition-colors inline-flex leading-none [&_.material-symbols-outlined]:text-[16px] [&_.material-symbols-outlined]:leading-none [&>svg]:size-4 [&>svg]:shrink-0',
+          'shrink-0 items-center justify-center select-none transition-colors inline-flex leading-none [&_[data-slot=icon]]:text-[16px] [&_[data-slot=icon]]:leading-none [&_.material-symbols-outlined]:text-[16px] [&_.material-symbols-outlined]:leading-none [&>svg]:size-4 [&>svg]:shrink-0',
           isBadge
             ? cn(
                 'size-6 rounded-full text-xs font-medium',

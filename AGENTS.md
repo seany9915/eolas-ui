@@ -10,7 +10,7 @@
 
 ## Oxlint-Enforced Steer
 
-- **Primitives & Imports:** Use `<Button>`/`<UnstyledButton>`, `<Input>`, `<Select>`, `<Textarea>`, `<Dialog>`, and `<Icon>` instead of raw HTML controls, unlabelled icon buttons, `fixed inset-0` overlays, or direct `@base-ui/react/*` / `@radix-ui/*` imports outside `ui/`.
+- **Primitives & Imports:** Use `<Button>`/`<UnstyledButton>`, `<Input>`, `<Select>`, `<Textarea>`, `<Dialog>`/`<AlertDialog>`/`<Drawer>`, and `<Icon>` instead of raw HTML controls, unlabelled icon buttons, `fixed inset-0` overlays, or direct `@base-ui/react/*` / `@radix-ui/*` imports outside `ui/`.
 - **Styling & Selectors:** Pass `className` for layout only — no component restyling, `[&_...]` reach-in selectors, `!` overrides, `dark:*` (`inverted:*` only), `space-x/y-*` (`gap-*`), `w-X h-X` (`size-X`), `h-screen` (`h-dvh`), `uppercase`, `transition-all`, spring easing outside `SuccessCheck`, triple-tint pills, light-surface `*-tertiary`, nested `<Card>`, sparkle icons, inline styles, or `as any` / `@ts-ignore`.
 
 ## Design & Copy

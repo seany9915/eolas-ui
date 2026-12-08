@@ -19,6 +19,16 @@ import { Icon } from './icon';
 import { ScrollArea } from './scroll-area';
 import { cn, composeClassName, resolveNativeButton, useMergedRefs } from '@/lib/utils';
 
+export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | (string & {});
+
+export const drawerSizeClasses: Record<string, string> = {
+  sm: 'max-w-sm',
+  md: 'max-w-md',
+  lg: 'max-w-lg',
+  xl: 'max-w-xl',
+  '2xl': 'max-w-2xl',
+};
+
 export interface DrawerProps<Payload = unknown>
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'children' | 'className'> {
   open?: boolean;
@@ -32,6 +42,8 @@ export interface DrawerProps<Payload = unknown>
   footer?: React.ReactNode;
   /** Physical screen edge & swipe dismissal direction matching `@base-ui/react/drawer`. */
   swipeDirection?: 'right' | 'left' | 'down' | 'up';
+  /** Width preset for side drawers (`right` / `left`). Ignored for horizontal edge-to-edge sheets (`down` / `up`). */
+  size?: DrawerSize;
   snapPoints?: BaseDrawer.Root.SnapPoint[];
   snapToSequentialPoints?: boolean;
   snapPoint?: BaseDrawer.Root.SnapPoint | null;
@@ -66,9 +78,12 @@ type DrawerSwipeDirection = 'right' | 'left' | 'down' | 'up';
 
 interface DrawerConfigContextValue {
   swipeDirection: DrawerSwipeDirection;
+  size: DrawerSize;
   modal: boolean | 'trap-focus';
   hasSnapPoints: boolean;
   flush: boolean;
+  showBackdrop?: boolean;
+  showHandle: boolean;
 }
 
 interface DrawerPopupContextValue {
@@ -79,9 +94,11 @@ interface DrawerPopupContextValue {
 
 const DrawerConfigContext = React.createContext<DrawerConfigContextValue>({
   swipeDirection: 'right',
+  size: 'md',
   modal: true,
   hasSnapPoints: false,
   flush: false,
+  showHandle: true,
 });
 
 const DrawerPopupContext = React.createContext<DrawerPopupContextValue>({});
@@ -90,21 +107,21 @@ const DrawerPortalScopeContext = React.createContext(false);
 const DrawerFlushContext = React.createContext(false);
 
 export const drawerViewportClasses: Record<'right' | 'left' | 'down' | 'up', string> = {
-  right: 'fixed inset-0 z-50 flex max-w-full ltr:justify-end rtl:justify-start',
-  left: 'fixed inset-0 z-50 flex max-w-full ltr:justify-start rtl:justify-end',
+  right: 'fixed inset-0 z-50 flex max-w-full justify-end',
+  left: 'fixed inset-0 z-50 flex max-w-full justify-start',
   down: 'fixed inset-x-0 bottom-0 top-0 z-50 flex max-h-full items-end justify-center',
   up: 'fixed inset-x-0 top-0 bottom-0 z-50 flex max-h-full items-start justify-center',
 };
 
 const drawerPopupBaseClasses: Record<DrawerSwipeDirection, string> = {
   right:
-    '@container size-full max-w-md flex flex-col rounded-none border-l-2 border-y-0 border-r-0 border-outline-variant bg-surface shadow-modal [transform:translateX(var(--drawer-swipe-movement-x,0px))] data-[starting-style]:translate-x-full data-[ending-style]:translate-x-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
+    '@container size-full flex flex-col rounded-none border-l-2 border-y-0 border-r-0 border-outline-variant bg-surface shadow-modal [transform:translateX(var(--drawer-swipe-movement-x,0px))] data-[starting-style]:[transform:translateX(100%)] data-[ending-style]:[transform:translateX(100%)] data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
   left:
-    '@container size-full max-w-md flex flex-col rounded-none border-r-2 border-y-0 border-l-0 border-outline-variant bg-surface shadow-modal [transform:translateX(var(--drawer-swipe-movement-x,0px))] data-[starting-style]:-translate-x-full data-[ending-style]:-translate-x-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
+    '@container size-full flex flex-col rounded-none border-r-2 border-y-0 border-l-0 border-outline-variant bg-surface shadow-modal [transform:translateX(var(--drawer-swipe-movement-x,0px))] data-[starting-style]:[transform:translateX(-100%)] data-[ending-style]:[transform:translateX(-100%)] data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
   down:
-    '@container w-full max-h-[88dvh] flex flex-col rounded-none border-t-2 border-x-0 border-b-0 border-outline-variant bg-surface shadow-modal [transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] data-[starting-style]:translate-y-full data-[ending-style]:translate-y-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
+    '@container w-full max-h-[88dvh] flex flex-col rounded-none border-t-2 border-x-0 border-b-0 border-outline-variant bg-surface shadow-modal [transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] data-[starting-style]:[transform:translateY(100%)] data-[ending-style]:[transform:translateY(100%)] data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
   up:
-    '@container w-full max-h-[88dvh] flex flex-col rounded-none border-b-2 border-x-0 border-t-0 border-outline-variant bg-surface shadow-modal [transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] data-[starting-style]:-translate-y-full data-[ending-style]:-translate-y-full data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
+    '@container w-full max-h-[88dvh] flex flex-col rounded-none border-b-2 border-x-0 border-t-0 border-outline-variant bg-surface shadow-modal [transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))] data-[starting-style]:[transform:translateY(-100%)] data-[ending-style]:[transform:translateY(-100%)] data-[swiping]:select-none data-[swiping]:duration-0 data-[nested-drawer-swiping]:duration-0 transition-transform duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none',
 };
 
 const drawerPopupPaddedSafeAreaClasses: Record<DrawerSwipeDirection, string> = {
@@ -112,6 +129,13 @@ const drawerPopupPaddedSafeAreaClasses: Record<DrawerSwipeDirection, string> = {
   left: 'pl-[calc(1.5rem+env(safe-area-inset-left,0px))]',
   down: 'pl-[calc(1.5rem+env(safe-area-inset-left,0px))] pr-[calc(1.5rem+env(safe-area-inset-right,0px))] pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]',
   up: 'pl-[calc(1.5rem+env(safe-area-inset-left,0px))] pr-[calc(1.5rem+env(safe-area-inset-right,0px))] pt-[calc(1.5rem+env(safe-area-inset-top,0px))]',
+};
+
+const drawerPopupBodySafeAreaResetClasses: Record<DrawerSwipeDirection, string> = {
+  right: 'has-[[data-slot=drawer-body]]:pr-[env(safe-area-inset-right,0px)]',
+  left: 'has-[[data-slot=drawer-body]]:pl-[env(safe-area-inset-left,0px)]',
+  down: 'has-[[data-slot=drawer-body]]:pl-[env(safe-area-inset-left,0px)] has-[[data-slot=drawer-body]]:pr-[env(safe-area-inset-right,0px)] has-[[data-slot=drawer-body]]:pb-[env(safe-area-inset-bottom,0px)]',
+  up: 'has-[[data-slot=drawer-body]]:pl-[env(safe-area-inset-left,0px)] has-[[data-slot=drawer-body]]:pr-[env(safe-area-inset-right,0px)] has-[[data-slot=drawer-body]]:pt-[env(safe-area-inset-top,0px)]',
 };
 
 const drawerPopupFlushSafeAreaClasses: Record<DrawerSwipeDirection, string> = {
@@ -226,8 +250,9 @@ export const DrawerHeader = ({ className, ref, ...props }: React.HTMLAttributes<
         ref={ref}
         data-slot="drawer-header"
         className={cn(
-          'grid auto-rows-min items-start gap-1.5 text-start mb-4 has-[>[data-slot=drawer-close]]:grid-cols-[minmax(0,1fr)_auto] [&>[data-slot=drawer-close]]:col-start-2 [&>[data-slot=drawer-close]]:row-start-1 [&>[data-slot=drawer-close]]:self-start [&>[data-slot=drawer-close]]:justify-self-end has-[>[data-slot=drawer-description]]:[&>[data-slot=drawer-close]]:row-span-2',
-          !flush && '[&>[data-slot=drawer-close]]:-me-3 [&>[data-slot=drawer-close]]:-mt-3',
+          'grid auto-rows-min items-start gap-1.5 text-start shrink-0 mb-4 has-[>[data-slot=drawer-close]]:grid-cols-[minmax(0,1fr)_auto] [&>[data-slot=drawer-close]]:col-start-2 [&>[data-slot=drawer-close]]:row-start-1 [&>[data-slot=drawer-close]]:self-start [&>[data-slot=drawer-close]]:justify-self-end has-[>[data-slot=drawer-description]]:[&>[data-slot=drawer-close]]:row-span-2',
+          !flush &&
+            'group-has-[[data-slot=drawer-body]]/drawer-popup:px-6 group-has-[[data-slot=drawer-body]]/drawer-popup:pt-6 group-has-[[data-slot=drawer-body]]/drawer-popup:pb-4 group-has-[[data-slot=drawer-body]]/drawer-popup:mb-0 [&>[data-slot=drawer-close]]:-me-3 [&>[data-slot=drawer-close]]:-mt-3',
           className
         )}
         {...props}
@@ -236,31 +261,39 @@ export const DrawerHeader = ({ className, ref, ...props }: React.HTMLAttributes<
   };
 DrawerHeader.displayName = 'DrawerHeader';
 
-export const DrawerBody = ({ className, children, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
-    <ScrollArea
-      ref={ref}
-      data-slot="drawer-body"
-      className="flex-1 min-h-0"
-      viewportClassName="overscroll-contain"
-      contentClassName={className}
-      {...props}
-    >
-      {children}
-    </ScrollArea>
-  );
+export const DrawerBody = ({ className, children, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
+    const flush = React.useContext(DrawerFlushContext);
+    return (
+      <ScrollArea
+        ref={ref}
+        data-slot="drawer-body"
+        className="flex-1 min-h-0"
+        viewportClassName="overscroll-contain touch-auto"
+        contentClassName={cn(!flush && 'px-6 py-2', className)}
+        {...props}
+      >
+        {children}
+      </ScrollArea>
+    );
+  };
 DrawerBody.displayName = 'DrawerBody';
 
-export const DrawerFooter = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
-    <div
-      ref={ref}
-      data-slot="drawer-footer"
-      className={cn(
-        'pt-4 pb-[var(--drawer-keyboard-inset,0px)] border-t border-outline-variant flex flex-wrap items-center justify-end gap-3 mt-4 shrink-0',
-        className
-      )}
-      {...props}
-    />
-  );
+export const DrawerFooter = ({ className, ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
+    const flush = React.useContext(DrawerFlushContext);
+    return (
+      <div
+        ref={ref}
+        data-slot="drawer-footer"
+        className={cn(
+          'pt-4 pb-[var(--drawer-keyboard-inset,0px)] border-t border-outline-variant flex flex-wrap items-center justify-end gap-3 mt-4 shrink-0',
+          !flush &&
+            'group-has-[[data-slot=drawer-body]]/drawer-popup:px-6 group-has-[[data-slot=drawer-body]]/drawer-popup:pb-[calc(1.5rem+var(--drawer-keyboard-inset,0px))] group-has-[[data-slot=drawer-body]]/drawer-popup:mt-0',
+          className
+        )}
+        {...props}
+      />
+    );
+  };
 DrawerFooter.displayName = 'DrawerFooter';
 
 export const DrawerTitle = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseDrawer.Title> & { ref?: React.Ref<HTMLHeadingElement> }) => (
@@ -291,8 +324,10 @@ export const DrawerBackdrop = ({ className, ref, ...props }: React.ComponentProp
       data-slot="drawer-overlay"
       className={composeClassName(
         cn(
-          isScoped ? 'absolute inset-0' : 'fixed inset-0 min-h-dvh',
-          'bg-on-surface/40 z-50 opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] data-[swiping]:duration-0 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none'
+          isScoped
+            ? 'absolute inset-0'
+            : 'fixed inset-0 min-h-dvh supports-[-webkit-touch-callout:none]:absolute',
+          'bg-on-surface/40 z-50 overscroll-contain opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity duration-[var(--duration-fast)] data-[ending-style]:[transition-duration:calc(var(--drawer-swipe-strength,1)*var(--duration-quick))] data-[swiping]:duration-0 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none'
         ),
         className
       )}
@@ -308,8 +343,10 @@ export const DrawerViewport = ({ className, swipeDirection, modal, ref, ...props
     swipeDirection?: DrawerSwipeDirection;
     modal?: boolean | 'trap-focus';
   }) & { ref?: React.Ref<HTMLDivElement> }) => {
-  const { swipeDirection: contextDirection, modal: contextModal } = React.useContext(DrawerConfigContext);
+  const { swipeDirection: contextDirection, modal: contextModal, hasSnapPoints } =
+    React.useContext(DrawerConfigContext);
   const isScoped = React.useContext(DrawerPortalScopeContext);
+  const resolvedDirection = swipeDirection ?? contextDirection;
   const resolvedModal = modal ?? contextModal;
   return (
     <BaseDrawer.Viewport
@@ -317,8 +354,9 @@ export const DrawerViewport = ({ className, swipeDirection, modal, ref, ...props
       data-slot="drawer-viewport"
       className={composeClassName(
         cn(
-          drawerViewportClasses[swipeDirection ?? contextDirection],
+          drawerViewportClasses[resolvedDirection],
           isScoped && 'absolute',
+          hasSnapPoints && resolvedDirection === 'down' && 'touch-none',
           resolvedModal === false && 'pointer-events-none'
         ),
         className
@@ -345,14 +383,16 @@ function composePopupClassNames(
   return cn(base, first, second);
 }
 
-export const DrawerPopup = ({ className, swipeDirection, hasSnapPoints: hasSnapPointsProp, flush: flushProp, children, ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseDrawer.Popup> & {
+export const DrawerPopup = ({ className, swipeDirection, size: sizeProp, hasSnapPoints: hasSnapPointsProp, flush: flushProp, children, ref, ...props }: (React.ComponentPropsWithoutRef<typeof BaseDrawer.Popup> & {
     swipeDirection?: DrawerSwipeDirection;
+    size?: DrawerSize;
     hasSnapPoints?: boolean;
     /** Removes the default 24px frame padding while preserving edge safe-area insets for full-bleed layouts. */
     flush?: boolean;
   }) & { ref?: React.Ref<HTMLDivElement> }) => {
   const {
     swipeDirection: contextDirection,
+    size: contextSize,
     hasSnapPoints: contextHasSnapPoints,
     flush: contextFlush,
   } = React.useContext(DrawerConfigContext);
@@ -362,20 +402,33 @@ export const DrawerPopup = ({ className, swipeDirection, hasSnapPoints: hasSnapP
     popupProps,
   } = React.useContext(DrawerPopupContext);
   const resolvedDirection = swipeDirection ?? contextDirection;
+  const resolvedSize = sizeProp ?? contextSize;
   const resolvedHasSnapPoints = hasSnapPointsProp ?? contextHasSnapPoints;
   const resolvedFlush = flushProp ?? contextFlush;
+  const isSideDrawer = resolvedDirection === 'right' || resolvedDirection === 'left';
   const isSnapBottomSheet = resolvedHasSnapPoints && resolvedDirection === 'down';
   const mergedRef = useMergedRefs(popupRef, ref);
   const baseClasses = cn(
-    'pointer-events-auto bg-surface shadow-modal flex flex-col justify-between overscroll-contain touch-auto outline-none will-change-[transform]',
-    resolvedFlush ? 'p-0' : 'p-6',
+    'group/drawer-popup pointer-events-auto bg-surface shadow-modal flex flex-col justify-between overscroll-contain outline-none will-change-[transform]',
+    isSnapBottomSheet ? 'touch-none' : 'touch-auto',
+    resolvedFlush ? 'p-0' : 'p-6 has-[[data-slot=drawer-body]]:p-0',
     !isSnapBottomSheet && 'overflow-y-auto has-[[data-slot=drawer-body]]:overflow-hidden',
     drawerPopupBaseClasses[resolvedDirection],
+    isSideDrawer && (drawerSizeClasses[resolvedSize] || drawerSizeClasses.md),
     resolvedFlush
       ? drawerPopupFlushSafeAreaClasses[resolvedDirection]
-      : drawerPopupPaddedSafeAreaClasses[resolvedDirection],
+      : cn(
+          drawerPopupPaddedSafeAreaClasses[resolvedDirection],
+          drawerPopupBodySafeAreaResetClasses[resolvedDirection]
+        ),
     isSnapBottomSheet && snapPointDownBaseClasses,
-    isSnapBottomSheet && (resolvedFlush ? snapPointDownFlushClasses : snapPointDownPaddedClasses)
+    isSnapBottomSheet &&
+      (resolvedFlush
+        ? snapPointDownFlushClasses
+        : cn(
+            snapPointDownPaddedClasses,
+            'has-[[data-slot=drawer-body]]:pb-[max(0px,calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)+env(safe-area-inset-bottom,0px)))] has-[[data-slot=drawer-body]]:data-[starting-style]:pb-0 has-[[data-slot=drawer-body]]:data-[ending-style]:pb-0'
+          ))
   );
   return (
     <BaseDrawer.Popup
@@ -411,6 +464,7 @@ export interface DrawerPanelProps
   extends Omit<React.ComponentPropsWithoutRef<typeof BaseDrawer.Popup>, 'children'> {
   children: React.ReactNode;
   swipeDirection?: DrawerSwipeDirection;
+  size?: DrawerSize;
   showBackdrop?: boolean;
   showHandle?: boolean;
   /** Removes the default 24px frame padding while preserving edge safe-area insets for full-bleed layouts. */
@@ -425,8 +479,9 @@ export const DrawerPanel = (
     {
       children,
       swipeDirection: swipeDirectionProp,
-      showBackdrop,
-      showHandle = true,
+      size: sizeProp,
+      showBackdrop: showBackdropProp,
+      showHandle: showHandleProp,
       flush,
       className,
       backdropClassName,
@@ -437,9 +492,17 @@ export const DrawerPanel = (
       ...props
     }: DrawerPanelProps & { ref?: React.Ref<HTMLDivElement> }
   ) => {
-    const { swipeDirection: contextDirection, modal } = React.useContext(DrawerConfigContext);
+    const {
+      swipeDirection: contextDirection,
+      size: contextSize,
+      modal,
+      showBackdrop: contextShowBackdrop,
+      showHandle: contextShowHandle,
+    } = React.useContext(DrawerConfigContext);
     const swipeDirection = swipeDirectionProp ?? contextDirection;
-    const shouldRenderBackdrop = showBackdrop ?? modal !== false;
+    const resolvedSize = sizeProp ?? contextSize;
+    const resolvedShowHandle = showHandleProp ?? contextShowHandle;
+    const shouldRenderBackdrop = showBackdropProp ?? contextShowBackdrop ?? modal !== false;
     return (
       <DrawerPortal container={container} keepMounted={keepMounted}>
         {shouldRenderBackdrop && <DrawerBackdrop className={backdropClassName} />}
@@ -447,12 +510,13 @@ export const DrawerPanel = (
           <DrawerPopup
             ref={ref}
             swipeDirection={swipeDirection}
+            size={resolvedSize}
             flush={flush}
             className={className}
             {...props}
           >
             <DrawerContent>
-              {showHandle && swipeDirection === 'down' && <DrawerHandlePill />}
+              {resolvedShowHandle && swipeDirection === 'down' && <DrawerHandlePill className="mb-1" />}
               {children}
             </DrawerContent>
           </DrawerPopup>
@@ -464,15 +528,16 @@ DrawerPanel.displayName = 'DrawerPanel';
 
 export function DrawerRoot<Payload = unknown>({
   swipeDirection = 'right',
+  size = 'md',
   modal = true,
   snapPoints,
   flush = false,
   ...props
-}: BaseDrawer.Root.Props<Payload> & { flush?: boolean }): React.JSX.Element {
+}: BaseDrawer.Root.Props<Payload> & { size?: DrawerSize; flush?: boolean }): React.JSX.Element {
   const hasSnapPoints = Boolean(snapPoints && snapPoints.length > 0);
   const drawerRootContextValue = React.useMemo(
-    () => ({ swipeDirection, modal, hasSnapPoints, flush }),
-    [swipeDirection, modal, hasSnapPoints, flush]
+    () => ({ swipeDirection, size, modal, hasSnapPoints, flush, showHandle: true }),
+    [swipeDirection, size, modal, hasSnapPoints, flush]
   );
 
   return (
@@ -502,7 +567,7 @@ export const DrawerIndent = ({ className, ref, ...props }: React.ComponentPropsW
     ref={ref}
     data-slot="drawer-indent"
     className={composeClassName(
-      'relative bg-surface origin-top transition-[transform,border-radius] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[active]:scale-[0.985] data-[active]:translate-y-2 data-[active]:rounded-t-lg motion-reduce:transition-none motion-reduce:transform-none',
+      'relative bg-surface origin-top transition-[scale,translate,border-radius] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[active]:scale-[0.985] data-[active]:translate-y-2 data-[active]:rounded-t-lg motion-reduce:transition-none motion-reduce:scale-100 motion-reduce:translate-none',
       className
     )}
     {...props}
@@ -532,6 +597,7 @@ function DrawerComponent<Payload = unknown>(
     children,
     footer,
     swipeDirection = 'right',
+    size = 'md',
     snapPoints,
     snapToSequentialPoints,
     snapPoint,
@@ -578,8 +644,8 @@ function DrawerComponent<Payload = unknown>(
   const isCompound = !title && !description && !trigger && footer === undefined;
   const compoundPopupProps = Object.keys(props).length > 0 ? props : undefined;
   const drawerConfigContextValue = React.useMemo<DrawerConfigContextValue>(
-    () => ({ swipeDirection, modal, hasSnapPoints, flush }),
-    [swipeDirection, modal, hasSnapPoints, flush]
+    () => ({ swipeDirection, size, modal, hasSnapPoints, flush, showBackdrop, showHandle }),
+    [swipeDirection, size, modal, hasSnapPoints, flush, showBackdrop, showHandle]
   );
   const drawerPopupContextValue = React.useMemo<DrawerPopupContextValue>(
     () => ({
@@ -592,29 +658,39 @@ function DrawerComponent<Payload = unknown>(
 
   // If used as pure headless compound root without shorthand config
   if (isCompound) {
+    const compoundRootNode = (
+      <BaseDrawer.Root<Payload>
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={onOpenChange}
+        onOpenChangeComplete={onOpenChangeComplete}
+        swipeDirection={swipeDirection}
+        snapPoints={snapPoints}
+        snapToSequentialPoints={snapToSequentialPoints}
+        snapPoint={snapPoint}
+        defaultSnapPoint={defaultSnapPoint}
+        onSnapPointChange={onSnapPointChange}
+        modal={modal}
+        disablePointerDismissal={disablePointerDismissal}
+        actionsRef={actionsRef}
+        handle={handle}
+        triggerId={triggerId}
+        defaultTriggerId={defaultTriggerId}
+      >
+        {children}
+      </BaseDrawer.Root>
+    );
+
     return (
       <DrawerConfigContext.Provider value={drawerConfigContextValue}>
         <DrawerPopupContext.Provider value={drawerPopupContextValue}>
-          <BaseDrawer.Root<Payload>
-            open={open}
-            defaultOpen={defaultOpen}
-            onOpenChange={onOpenChange}
-            onOpenChangeComplete={onOpenChangeComplete}
-            swipeDirection={swipeDirection}
-            snapPoints={snapPoints}
-            snapToSequentialPoints={snapToSequentialPoints}
-            snapPoint={snapPoint}
-            defaultSnapPoint={defaultSnapPoint}
-            onSnapPointChange={onSnapPointChange}
-            modal={modal}
-            disablePointerDismissal={disablePointerDismissal}
-            actionsRef={actionsRef}
-            handle={handle}
-            triggerId={triggerId}
-            defaultTriggerId={defaultTriggerId}
-          >
-            {children}
-          </BaseDrawer.Root>
+          {virtualKeyboardAware ? (
+            <BaseDrawer.VirtualKeyboardProvider>
+              {compoundRootNode}
+            </BaseDrawer.VirtualKeyboardProvider>
+          ) : (
+            compoundRootNode
+          )}
         </DrawerPopupContext.Provider>
       </DrawerConfigContext.Provider>
     );
@@ -652,6 +728,7 @@ function DrawerComponent<Payload = unknown>(
                 <DrawerPopup
                   ref={ref}
                   swipeDirection={swipeDirection}
+                  size={size}
                   hasSnapPoints={hasSnapPoints}
                   flush={flush}
                   initialFocus={initialFocus}
@@ -660,35 +737,27 @@ function DrawerComponent<Payload = unknown>(
                   {...props}
                 >
                   <DrawerContent className="flex flex-col h-full min-h-0">
-                    <div data-slot="drawer-header" className="flex flex-col gap-1.5 mb-4 shrink-0">
-                      {showHandle && swipeDirection === 'down' && <DrawerHandlePill className="mt-0 mb-2" />}
-                      <div className="flex items-start justify-between gap-2">
-                        <DrawerTitle className={cn(!title && 'sr-only')}>
-                          {title || 'Panel'}
-                        </DrawerTitle>
-                        {showCloseButton && (
-                          <DrawerCloseButton className={cn(!flush && '-me-3 -mt-3', 'shrink-0')} aria-label="Close drawer" />
-                        )}
-                      </div>
+                    {showHandle && swipeDirection === 'down' && (
+                      <DrawerHandlePill className={cn(flush ? 'mt-2 mb-1' : 'mt-3 mb-0')} />
+                    )}
+                    <DrawerHeader
+                      className={cn(
+                        !flush && showHandle && swipeDirection === 'down' && 'pt-2'
+                      )}
+                    >
+                      <DrawerTitle className={cn(!title && 'sr-only')}>
+                        {title || 'Panel'}
+                      </DrawerTitle>
+                      {showCloseButton && <DrawerCloseButton aria-label="Close drawer" />}
                       {description && <DrawerDescription>{description}</DrawerDescription>}
-                    </div>
+                    </DrawerHeader>
                     <DrawerBody>
                       {typeof children === 'function' ? children(renderProps) : children}
                     </DrawerBody>
                     {footer !== undefined ? (
-                      footer ? (
-                        <div
-                          data-slot="drawer-footer"
-                          className="pt-4 pb-[var(--drawer-keyboard-inset,0px)] border-t border-outline-variant mt-4 shrink-0"
-                        >
-                          {footer}
-                        </div>
-                      ) : null
+                      footer ? <DrawerFooter className="block">{footer}</DrawerFooter> : null
                     ) : (
-                      <div
-                        data-slot="drawer-footer"
-                        className="pt-4 pb-[var(--drawer-keyboard-inset,0px)] border-t border-outline-variant flex flex-wrap items-center justify-end gap-3 mt-4 shrink-0"
-                      >
+                      <DrawerFooter>
                         <BaseDrawer.Close
                           data-slot="drawer-close"
                           render={
@@ -697,7 +766,7 @@ function DrawerComponent<Payload = unknown>(
                             </Button>
                           }
                         />
-                      </div>
+                      </DrawerFooter>
                     )}
                   </DrawerContent>
                 </DrawerPopup>

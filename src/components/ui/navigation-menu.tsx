@@ -121,7 +121,7 @@ export const NavigationMenuContent = ({ className, ref, ...props }: React.Compon
         'data-[starting-style]:data-[activation-direction=down]:translate-y-[20%]',
         'data-[ending-style]:data-[activation-direction=up]:translate-y-[20%]',
         'data-[ending-style]:data-[activation-direction=down]:translate-y-[-20%]',
-        'motion-reduce:transition-none motion-reduce:transform-none'
+        'motion-reduce:transition-none motion-reduce:translate-none'
       ),
       className
     )}
@@ -178,7 +178,7 @@ export const NavigationMenuPositioner = ({ className, sideOffset = 8, collisionP
     collisionPadding={collisionPadding}
     className={composeClassName(
       cn(
-        'h-[var(--positioner-height)] w-[var(--positioner-width)] max-w-[var(--available-width)] max-h-[var(--available-height)] transition-[top,left,right,bottom] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none z-50',
+        'h-[var(--positioner-height)] w-[var(--positioner-width)] max-w-[var(--available-width)] max-h-[var(--available-height)] transition-[top,left,right,bottom,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none z-50',
         "before:absolute before:content-[''] data-[side=bottom]:before:-top-2 data-[side=bottom]:before:inset-x-0 data-[side=bottom]:before:h-2 data-[side=top]:before:-bottom-2 data-[side=top]:before:inset-x-0 data-[side=top]:before:h-2 data-[side=left]:before:-right-2 data-[side=left]:before:inset-y-0 data-[side=left]:before:w-2 data-[side=right]:before:-left-2 data-[side=right]:before:inset-y-0 data-[side=right]:before:w-2"
       ),
       className
@@ -196,10 +196,10 @@ export const NavigationMenuPopup = ({ className, ref, ...props }: React.Componen
       cn(
         'relative h-[var(--popup-height,auto)] w-[var(--popup-width,auto)] max-w-[var(--available-width)] max-h-[var(--available-height)] origin-[var(--transform-origin)]',
         'rounded bg-surface border border-outline-variant shadow-ambient outline-none',
-        'transition-[opacity,transform,width,height] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] ease-[var(--ease-standard)]',
+        'transition-[opacity,scale,width,height] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] ease-[var(--ease-standard)]',
         'data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-medium)]',
         'data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-tiny)]',
-        'motion-reduce:transition-none motion-reduce:transform-none [[data-instant]_&]:transition-none [[data-instant]_&]:transform-none'
+        'motion-reduce:transition-none motion-reduce:scale-100 [[data-instant]_&]:transition-none [[data-instant]_&]:scale-100'
       ),
       className
     )}
@@ -355,9 +355,9 @@ export function NavigationMenuComponent<Value = string>(
                       {item.icon && (
                         <Icon name={item.icon} size="sm" className="leading-none" />
                       )}
-                      <span className={cn(item.shortLabel && 'hidden xl:inline')}>{item.label}</span>
+                      <span className={cn(item.shortLabel && 'hidden @5xl:inline')}>{item.label}</span>
                       {item.shortLabel && (
-                        <span className="inline xl:hidden whitespace-nowrap">{item.shortLabel}</span>
+                        <span className="inline @5xl:hidden whitespace-nowrap">{item.shortLabel}</span>
                       )}
                       <NavigationMenuIcon />
                     </NavigationMenuTrigger>
@@ -441,9 +441,9 @@ export function NavigationMenuComponent<Value = string>(
                     {item.icon && (
                       <Icon name={item.icon} size="sm" className="leading-none" />
                     )}
-                    <span className={cn(item.shortLabel && 'hidden xl:inline')}>{item.label}</span>
+                    <span className={cn(item.shortLabel && 'hidden @5xl:inline')}>{item.label}</span>
                     {item.shortLabel && (
-                      <span className="inline xl:hidden whitespace-nowrap">{item.shortLabel}</span>
+                      <span className="inline @5xl:hidden whitespace-nowrap">{item.shortLabel}</span>
                     )}
                   </NavigationMenuLink>
                 </BaseNavigationMenu.Item>
@@ -471,6 +471,19 @@ export function NavigationMenuComponent<Value = string>(
   );
 }
 
+export const NavigationMenuBackdrop = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseNavigationMenu.Backdrop> & { ref?: React.Ref<HTMLDivElement> }) => (
+  <BaseNavigationMenu.Backdrop
+    ref={ref}
+    data-slot="navigation-menu-backdrop"
+    className={composeClassName(
+      'fixed inset-0 min-h-dvh supports-[-webkit-touch-callout:none]:absolute z-50 bg-on-surface/30 overscroll-contain transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none',
+      className
+    )}
+    {...props}
+  />
+);
+NavigationMenuBackdrop.displayName = 'NavigationMenuBackdrop';
+
 // Compound export mapping Base UI primitives
 export const NavigationMenu = Object.assign(NavigationMenuComponent, {
   Root: NavigationMenuRoot,
@@ -483,7 +496,7 @@ export const NavigationMenu = Object.assign(NavigationMenuComponent, {
   Content: NavigationMenuContent,
   Link: NavigationMenuLink,
   Viewport: NavigationMenuViewport,
-  Backdrop: BaseNavigationMenu.Backdrop,
+  Backdrop: NavigationMenuBackdrop,
   Arrow: NavigationMenuArrow,
   Icon: NavigationMenuIcon,
 });
@@ -492,6 +505,5 @@ export const NavigationMenu = Object.assign(NavigationMenuComponent, {
 export type { BaseNavigationMenu };
 export const NavigationMenuItem = NavigationMenuItemComponent;
 export const NavigationMenuPortal = BaseNavigationMenu.Portal;
-export const NavigationMenuBackdrop = BaseNavigationMenu.Backdrop;
 
 export default NavigationMenu;

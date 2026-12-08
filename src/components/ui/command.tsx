@@ -12,7 +12,7 @@
  * - CommandDialog integrates Base UI Dialog (with screen-reader accessible DialogTitle and
  *   DialogDescription) while retaining complete shadcn Command API compatibility.
  * - Follows DESIGN.md tokens: Lexend body font (font-sans), Atkinson Hyperlegible Next headings,
- *   surface-container-low wash for item selection, and strict semantic tokens.
+ *   primary-container wash for item selection, and strict semantic tokens.
  */
 import * as React from 'react';
 import { Command as CommandPrimitive } from 'cmdk';
@@ -23,12 +23,16 @@ import {
   DialogContent,
   DialogDescription,
   DialogTitle,
+  type BaseDialog,
+  type DialogSize,
 } from './dialog';
 import { Icon } from './icon';
 import { ScrollArea } from './scroll-area';
 
 export interface CommandProps
   extends React.ComponentPropsWithoutRef<typeof CommandPrimitive> {}
+
+const CommandDialogHasCloseContext = React.createContext(false);
 
 const CommandRoot = ({ className, ref, ...props }: CommandProps & { ref?: React.Ref<React.ComponentRef<typeof CommandPrimitive>> }) => (
   <CommandPrimitive
@@ -43,15 +47,21 @@ const CommandRoot = ({ className, ref, ...props }: CommandProps & { ref?: React.
 );
 CommandRoot.displayName = CommandPrimitive.displayName;
 
-export interface CommandDialogProps {
+export interface CommandDialogProps
+  extends Pick<
+    CommandProps,
+    'value' | 'onValueChange' | 'filter' | 'shouldFilter' | 'loop' | 'vimBindings' | 'label'
+  > {
   open?: boolean;
   defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
+  onOpenChange?: (open: boolean, eventDetails?: BaseDialog.Root.ChangeEventDetails) => void;
   children?: React.ReactNode;
   title?: React.ReactNode;
   description?: React.ReactNode;
+  size?: DialogSize;
   showCloseButton?: boolean;
   className?: React.ComponentPropsWithoutRef<typeof DialogContent>['className'];
+  commandClassName?: string;
   containerClassName?: React.ComponentPropsWithoutRef<typeof DialogContent>['containerClassName'];
   modal?: boolean | 'trap-focus';
   disablePointerDismissal?: boolean;
@@ -65,14 +75,23 @@ export function CommandDialog({
   onOpenChange,
   title = 'Command menu',
   description,
+  size = 'xl',
   showCloseButton = false,
   children,
   className,
+  commandClassName,
   containerClassName,
   modal = true,
   disablePointerDismissal = false,
   initialFocus,
   finalFocus,
+  value,
+  onValueChange,
+  filter,
+  shouldFilter,
+  loop,
+  vimBindings,
+  label,
 }: CommandDialogProps): React.JSX.Element {
   return (
     <Dialog
@@ -83,13 +102,14 @@ export function CommandDialog({
       disablePointerDismissal={disablePointerDismissal}
     >
       <DialogContent
-        size="xl"
+        size={size}
+        flush
         showCloseButton={false}
         data-slot="command-dialog"
         containerClassName={containerClassName}
         initialFocus={initialFocus}
         finalFocus={finalFocus}
-        className={composeClassName('relative overflow-hidden p-0', className)}
+        className={composeClassName('relative overflow-hidden', className)}
       >
         <DialogTitle className="sr-only">{title}</DialogTitle>
         {description && (
@@ -103,10 +123,12 @@ export function CommandDialog({
             <Icon name="close" size="sm" aria-hidden="true" />
           </DialogClose>
         )}
-        {/* oxlint-disable-next-line eolas/no-reach-in-selectors -- Styles cmdk internal [cmdk-*] attributes */}
-        <CommandRoot className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:font-label [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-on-surface-variant [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]]:px-3 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-3 [&_[cmdk-item]]:py-2.5 [&_[cmdk-item]]:min-h-[44px]">
-          {children}
-        </CommandRoot>
+        <CommandDialogHasCloseContext.Provider value={Boolean(showCloseButton)}>
+          {/* oxlint-disable-next-line eolas/no-reach-in-selectors -- Styles cmdk internal [cmdk-*] attributes */}
+          <CommandRoot value={value} onValueChange={onValueChange} filter={filter} shouldFilter={shouldFilter} loop={loop} vimBindings={vimBindings} label={label} className={cn('[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:font-label [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-on-surface-variant [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]]:px-3 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-3 [&_[cmdk-item]]:py-2.5 [&_[cmdk-item]]:min-h-[44px]', commandClassName)}>
+            {children}
+          </CommandRoot>
+        </CommandDialogHasCloseContext.Provider>
       </DialogContent>
     </Dialog>
   );
@@ -151,22 +173,23 @@ export const CommandInput = (
       onKeyDownCapture?.(e);
     };
 
+    const hasDialogCloseButton = React.useContext(CommandDialogHasCloseContext);
+
     return (
       <div
         data-slot="command-input-wrapper"
         className={cn(
           'flex items-center gap-2 border-b border-outline-variant px-3 transition-colors duration-[var(--duration-quick)] motion-reduce:transition-none focus-within:border-b-primary',
+          hasDialogCloseButton && 'pe-12',
           wrapperClassName
         )}
         cmdk-input-wrapper=""
       >
         {icon ?? (
-          <span
-            className="material-symbols-outlined shrink-0 text-lg text-on-surface-variant select-none"
-            aria-hidden="true"
-          >
-            search
-          </span>
+          <Icon
+            name="search"
+            className="text-lg text-on-surface-variant"
+          />
         )}
         <CommandPrimitive.Input
           ref={ref}
@@ -247,7 +270,7 @@ export const CommandItem = ({ className, ref, ...props }: CommandItemProps & { r
     data-slot="command-item"
     // oxlint-disable-next-line eolas/no-reach-in-selectors -- Sizes SVG and Material Symbols icons inside CommandItem
     className={cn(
-      'relative flex cursor-pointer select-none items-center gap-2 rounded px-3 py-2 min-h-[44px] text-sm font-sans outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-standard)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring data-[disabled=true]:pointer-events-none data-[selected=true]:bg-primary-container data-[selected=true]:text-on-primary-container aria-selected:bg-primary-container aria-selected:text-on-primary-container data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_.material-symbols-outlined]:pointer-events-none [&_.material-symbols-outlined]:text-lg [&_.material-symbols-outlined]:shrink-0',
+      'relative flex cursor-pointer select-none items-center gap-2 rounded px-3 py-2 min-h-[44px] text-sm font-sans outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-standard)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring data-[disabled=true]:pointer-events-none data-[selected=true]:bg-primary-container data-[selected=true]:text-on-primary-container aria-selected:bg-primary-container aria-selected:text-on-primary-container data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_[data-slot=icon]]:pointer-events-none [&_[data-slot=icon]]:text-lg [&_[data-slot=icon]]:shrink-0 [&_.material-symbols-outlined]:pointer-events-none [&_.material-symbols-outlined]:text-lg [&_.material-symbols-outlined]:shrink-0',
       className
     )}
     {...props}

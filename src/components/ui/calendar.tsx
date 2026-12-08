@@ -16,6 +16,7 @@
 import * as React from 'react';
 import { DayPicker, type DateRange, type DayButtonProps } from 'react-day-picker';
 import { cn } from '@/lib/utils';
+import { Icon } from '@/components/ui/icon';
 
 export type { DateRange, DayButtonProps };
 
@@ -72,10 +73,12 @@ CalendarDayButton.displayName = 'CalendarDayButton';
 function DefaultChevron({
   orientation = 'left',
   className,
+  size: _size,
   ...props
 }: {
   orientation?: 'left' | 'right' | 'up' | 'down';
   className?: string;
+  size?: number;
 }): React.JSX.Element {
   const iconName =
     orientation === 'left'
@@ -87,17 +90,15 @@ function DefaultChevron({
           : 'expand_more';
 
   return (
-    <span
+    <Icon
+      name={iconName}
+      directional={orientation === 'left' || orientation === 'right'}
       className={cn(
-        'material-symbols-outlined leading-none select-none',
-        orientation === 'down' || orientation === 'up' ? 'text-base' : 'text-lg icon-directional',
+        orientation === 'down' || orientation === 'up' ? 'text-base' : 'text-lg',
         className
       )}
-      aria-hidden="true"
       {...props}
-    >
-      {iconName}
-    </span>
+    />
   );
 }
 

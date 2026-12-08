@@ -38,6 +38,8 @@ This writes the complete Tailwind CSS v4 theme to `src/eolas-theme.css` without 
 />
 ```
 
+> **Tailwind CSS v4 Note:** Eolas `<Icon />` uses `.eolas-icon` inside `@layer base` so Google Fonts' unlayered `.material-symbols-outlined` rule never overrides utility sizing regardless of stylesheet order. `@eolas/theme` also includes an unlayered `revert-layer` bridge for legacy `.material-symbols-outlined` spans when your CSS loads after the `<link>` tag (if you wrap `@eolas/theme` in a layer or load the `<link>` later, prefer `<Icon />` / `.eolas-icon`).
+
 ### 2. Add Components on Demand
 
 ```bash

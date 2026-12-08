@@ -242,8 +242,8 @@ export interface ItemMediaProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const mediaVariantStyles: Record<ItemMediaVariant, string> = {
-  default: 'bg-transparent flex items-center justify-center shrink-0 [&_svg]:size-4 [&_.material-symbols-outlined]:text-base',
-  icon: 'size-9 rounded-md bg-surface-container-high text-on-surface group-data-[variant=selected]/item:bg-surface group-data-[variant=selected]/item:text-primary flex items-center justify-center [&_svg]:size-5 [&_.material-symbols-outlined]:text-xl transition-colors duration-[var(--duration-micro)] ease-[var(--ease-standard)] motion-reduce:transition-none',
+  default: 'bg-transparent flex items-center justify-center shrink-0 [&_svg]:size-4 [&_[data-slot=icon]]:text-base [&_.material-symbols-outlined]:text-base',
+  icon: 'size-9 rounded-md bg-surface-container-high text-on-surface group-data-[variant=selected]/item:bg-surface group-data-[variant=selected]/item:text-primary flex items-center justify-center [&_svg]:size-5 [&_[data-slot=icon]]:text-xl [&_.material-symbols-outlined]:text-xl transition-colors duration-[var(--duration-micro)] ease-[var(--ease-standard)] motion-reduce:transition-none',
   avatar: 'size-10 rounded-full overflow-hidden flex items-center justify-center shrink-0',
   image: 'size-12 rounded-md overflow-hidden object-cover flex items-center justify-center shrink-0',
 };

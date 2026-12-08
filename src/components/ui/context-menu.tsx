@@ -95,7 +95,20 @@ const basePositionerClasses =
   'z-50 max-w-[min(var(--available-width),calc(100vw-1rem))] outline-none';
 
 const basePopupClasses =
-  'relative flex flex-col min-w-[200px] max-w-[min(var(--available-width),calc(100vw-1rem))] max-h-[min(24rem,var(--available-height))] rounded bg-surface border border-outline-variant shadow-ambient outline-none transition-[opacity,transform] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-medium)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-medium)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none data-[instant]:transition-none data-[instant]:transform-none';
+  'relative flex flex-col min-w-[200px] max-w-[min(var(--available-width),calc(100vw-1rem))] max-h-[min(24rem,var(--available-height))] rounded bg-surface border border-outline-variant shadow-ambient outline-none transition-[opacity,scale] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-medium)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-medium)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:scale-100 data-[instant]:transition-none data-[instant]:scale-100';
+
+export const ContextMenuBackdrop = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseContextMenu.Backdrop> & { ref?: React.Ref<HTMLDivElement> }) => (
+  <BaseContextMenu.Backdrop
+    ref={ref}
+    data-slot="context-menu-backdrop"
+    className={composeClassName(
+      'fixed inset-0 min-h-dvh supports-[-webkit-touch-callout:none]:absolute z-50 bg-on-surface/30 overscroll-contain transition-opacity duration-[var(--duration-quick)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none',
+      className
+    )}
+    {...props}
+  />
+);
+ContextMenuBackdrop.displayName = 'ContextMenuBackdrop';
 
 export const ContextMenuPositioner = ({ className, collisionPadding = 8, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseContextMenu.Positioner> & { ref?: React.Ref<HTMLDivElement> }) => (
   <BaseContextMenu.Positioner
@@ -125,6 +138,7 @@ export interface ContextMenuContentProps
   sideOffset?: BaseContextMenu.Positioner.Props['sideOffset'];
   alignOffset?: BaseContextMenu.Positioner.Props['alignOffset'];
   anchor?: BaseContextMenu.Positioner.Props['anchor'];
+  positionMethod?: BaseContextMenu.Positioner.Props['positionMethod'];
   arrowPadding?: BaseContextMenu.Positioner.Props['arrowPadding'];
   sticky?: BaseContextMenu.Positioner.Props['sticky'];
   collisionPadding?: BaseContextMenu.Positioner.Props['collisionPadding'];
@@ -147,6 +161,7 @@ export const ContextMenuContent = (
       sideOffset,
       alignOffset,
       anchor,
+      positionMethod,
       arrowPadding,
       sticky,
       collisionPadding = 8,
@@ -182,6 +197,7 @@ export const ContextMenuContent = (
           sideOffset={sideOffset}
           alignOffset={alignOffset}
           anchor={anchor}
+          positionMethod={positionMethod}
           arrowPadding={arrowPadding}
           sticky={sticky}
           collisionPadding={collisionPadding}
@@ -485,7 +501,7 @@ export const ContextMenu = Object.assign(ContextMenuComponent, {
   RadioItemIndicator: BaseContextMenu.RadioItemIndicator,
   SubmenuRoot: BaseContextMenu.SubmenuRoot,
   SubmenuTrigger: ContextMenuSubmenuTrigger,
-  Backdrop: BaseContextMenu.Backdrop,
+  Backdrop: ContextMenuBackdrop,
   Arrow: ContextMenuArrow,
 });
 
@@ -493,7 +509,6 @@ export const ContextMenu = Object.assign(ContextMenuComponent, {
 export type { BaseContextMenu };
 export const ContextMenuRoot = BaseContextMenu.Root;
 export const ContextMenuPortal = BaseContextMenu.Portal;
-export const ContextMenuBackdrop = BaseContextMenu.Backdrop;
 export const ContextMenuCheckboxItemIndicator = BaseContextMenu.CheckboxItemIndicator;
 export const ContextMenuRadioItemIndicator = BaseContextMenu.RadioItemIndicator;
 export const ContextMenuSubmenuRoot = BaseContextMenu.SubmenuRoot;

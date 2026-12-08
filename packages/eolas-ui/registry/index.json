@@ -537,8 +537,8 @@
     "registryDependencies": [
       "https://seany9915.github.io/eolas-ui/r/button.json",
       "https://seany9915.github.io/eolas-ui/r/icon.json",
-      "https://seany9915.github.io/eolas-ui/r/utils.json",
-      "https://seany9915.github.io/eolas-ui/r/dialog.json"
+      "https://seany9915.github.io/eolas-ui/r/scroll-area.json",
+      "https://seany9915.github.io/eolas-ui/r/utils.json"
     ],
     "files": [
       {
@@ -646,7 +646,8 @@
       "@base-ui/react"
     ],
     "registryDependencies": [
-      "https://seany9915.github.io/eolas-ui/r/utils.json"
+      "https://seany9915.github.io/eolas-ui/r/utils.json",
+      "https://seany9915.github.io/eolas-ui/r/icon.json"
     ],
     "files": [
       {
@@ -792,7 +793,8 @@
       "react-day-picker@^10.0.0"
     ],
     "registryDependencies": [
-      "https://seany9915.github.io/eolas-ui/r/utils.json"
+      "https://seany9915.github.io/eolas-ui/r/utils.json",
+      "https://seany9915.github.io/eolas-ui/r/icon.json"
     ],
     "files": [
       {
@@ -1085,7 +1087,8 @@
     ],
     "registryDependencies": [
       "https://seany9915.github.io/eolas-ui/r/utils.json",
-      "https://seany9915.github.io/eolas-ui/r/contrast.json"
+      "https://seany9915.github.io/eolas-ui/r/contrast.json",
+      "https://seany9915.github.io/eolas-ui/r/icon.json"
     ],
     "files": [
       {
@@ -1249,7 +1252,7 @@
         "Use Command for fast, accessible command palettes, spotlight search, and quick action menus.",
         "Powered by cmdk for fuzzy searching, keyboard scoring, and grouped item filtering.",
         "CommandDialog integrates Base UI Dialog (with screen-reader accessible DialogTitle and DialogDescription) while retaining complete shadcn Command API compatibility.",
-        "Follows DESIGN.md tokens: Lexend body font (font-sans), Atkinson Hyperlegible Next headings, surface-container-low wash for item selection, and strict semantic tokens."
+        "Follows DESIGN.md tokens: Lexend body font (font-sans), Atkinson Hyperlegible Next headings, primary-container wash for item selection, and strict semantic tokens."
       ]
     }
   },
@@ -1283,7 +1286,7 @@
         "Clear distinction between pending, approved, and denied states.",
         "WCAG 2.2 compliant 44x44px touch targets on decision buttons.",
         "Floating 2px focus rings (`outline-offset: 2px`).",
-        "Concentric radius hierarchy (`rounded-xl` container with `rounded` buttons)."
+        "Concentric radius hierarchy (`rounded-lg` container with `rounded` buttons)."
       ]
     }
   },
@@ -1371,6 +1374,7 @@
     "registryDependencies": [
       "https://seany9915.github.io/eolas-ui/r/button.json",
       "https://seany9915.github.io/eolas-ui/r/icon.json",
+      "https://seany9915.github.io/eolas-ui/r/scroll-area.json",
       "https://seany9915.github.io/eolas-ui/r/utils.json"
     ],
     "files": [
@@ -2186,6 +2190,7 @@
       "@base-ui/react"
     ],
     "registryDependencies": [
+      "https://seany9915.github.io/eolas-ui/r/button.json",
       "https://seany9915.github.io/eolas-ui/r/scroll-area.json",
       "https://seany9915.github.io/eolas-ui/r/utils.json"
     ],

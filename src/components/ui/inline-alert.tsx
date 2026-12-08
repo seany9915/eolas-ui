@@ -87,7 +87,7 @@ InlineAlertAction.displayName = 'InlineAlertAction';
 
 export interface InlineAlertCloseProps extends React.ComponentPropsWithoutRef<typeof BaseButton> {}
 
-export const InlineAlertClose = ({ className, children, render, nativeButton, type, ref, ...props }: InlineAlertCloseProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+export const InlineAlertClose = ({ className, children, render, nativeButton, type, 'aria-label': ariaLabel, ref, ...props }: InlineAlertCloseProps & { ref?: React.Ref<HTMLButtonElement> }) => {
     const resolvedNativeButton = resolveNativeButton(render, nativeButton);
     const resolvedType = type ?? (resolvedNativeButton === false ? undefined : 'button');
     return (
@@ -97,7 +97,7 @@ export const InlineAlertClose = ({ className, children, render, nativeButton, ty
         render={render}
         nativeButton={resolvedNativeButton}
         data-slot="inline-alert-close"
-        aria-label="Dismiss alert"
+        aria-label={ariaLabel ?? (!children && !render ? 'Dismiss alert' : undefined)}
         className={composeClassName(
           'shrink-0 min-h-[44px] min-w-[44px] size-11 -me-2 -mt-2.5 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover active:bg-surface-container-high touch-manipulation transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2 cursor-pointer select-none',
           className

@@ -23,6 +23,7 @@ import * as React from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { cn, composeClassName } from '@/lib/utils';
 import { getContrastInk, isValidCustomColor } from '@/lib/contrast';
+import { Icon } from '@/components/ui/icon';
 
 export type ChipVariant =
   | 'filled'
@@ -100,9 +101,9 @@ const softStyles: Record<ChipColorRole, string> = {
 };
 
 const sizeStyles: Record<ChipSize, string> = {
-  sm: 'h-7 px-2.5 text-xs gap-1.5 [&>svg]:size-3.5 [&>[data-icon]]:size-3.5 [&_.material-symbols-outlined]:text-[15px] [&_.material-symbols-outlined]:leading-none',
-  md: 'h-8 px-3 text-xs gap-2 [&>svg]:size-4 [&>[data-icon]]:size-4 [&_.material-symbols-outlined]:text-[17px] [&_.material-symbols-outlined]:leading-none',
-  lg: 'h-9 px-3.5 text-sm gap-2 [&>svg]:size-4.5 [&>[data-icon]]:size-4.5 [&_.material-symbols-outlined]:text-[19px] [&_.material-symbols-outlined]:leading-none',
+  sm: 'h-7 px-2.5 text-xs gap-1.5 [&>svg]:size-3.5 [&>[data-icon]>svg]:size-3.5 [&_[data-slot=icon]:not([data-chip-remove-icon])]:text-[15px] [&_[data-slot=icon]]:leading-none [&_.material-symbols-outlined:not([data-chip-remove-icon])]:text-[15px] [&_.material-symbols-outlined]:leading-none',
+  md: 'h-8 px-3 text-xs gap-2 [&>svg]:size-4 [&>[data-icon]>svg]:size-4 [&_[data-slot=icon]:not([data-chip-remove-icon])]:text-[17px] [&_[data-slot=icon]]:leading-none [&_.material-symbols-outlined:not([data-chip-remove-icon])]:text-[17px] [&_.material-symbols-outlined]:leading-none',
+  lg: 'h-9 px-3.5 text-sm gap-2 [&>svg]:size-4.5 [&>[data-icon]>svg]:size-4.5 [&_[data-slot=icon]:not([data-chip-remove-icon])]:text-[19px] [&_[data-slot=icon]]:leading-none [&_.material-symbols-outlined:not([data-chip-remove-icon])]:text-[19px] [&_.material-symbols-outlined]:leading-none',
 };
 
 export const Chip = (
@@ -187,15 +188,11 @@ export const Chip = (
       <>
         {avatar && <span className="shrink-0 -ms-1 me-1">{avatar}</span>}
         {isCurrentlySelected && (
-          <span className="material-symbols-outlined shrink-0 font-bold -ms-0.5" aria-hidden="true">
-            check
-          </span>
+          <Icon name="check" className="-ms-0.5" />
         )}
         {!isCurrentlySelected && icon && (
           typeof icon === 'string' ? (
-            <span className="material-symbols-outlined shrink-0 -ms-0.5" aria-hidden="true">
-              {icon}
-            </span>
+            <Icon name={icon} className="-ms-0.5" />
           ) : (
             <span className="inline-flex items-center shrink-0 -ms-0.5">{icon}</span>
           )
@@ -213,7 +210,7 @@ export const Chip = (
     const sharedBaseClasses = cn(
       'inline-flex items-center max-w-full rounded-full font-label font-semibold select-none shrink-0 whitespace-nowrap',
       'transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none',
-      '[&_.material-symbols-outlined]:leading-none [&_.material-symbols-outlined]:shrink-0',
+      '[&_[data-slot=icon]]:leading-none [&_[data-slot=icon]]:shrink-0 [&_.material-symbols-outlined]:leading-none [&_.material-symbols-outlined]:shrink-0',
       sizeStyles[size],
       patternClass,
       validCustomColor && 'contrast-auto'
@@ -269,9 +266,7 @@ export const Chip = (
               className="relative ms-0.5 -me-1.5 size-6 min-w-[24px] min-h-[24px] hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer touch-manipulation inline-flex items-center justify-center rounded-full text-current shrink-0 after:absolute after:-inset-y-2.5 after:inset-x-0 after:content-['']"
               aria-label={removeLabel ?? (labelText ? `Remove ${labelText}` : 'Remove')}
             >
-              <span className="material-symbols-outlined text-[14px] leading-none font-bold" aria-hidden="true">
-                close
-              </span>
+              <Icon name="close" size="xs" data-chip-remove-icon="" />
             </BaseButton>
           )}
         </div>
@@ -338,9 +333,7 @@ export const Chip = (
             className="relative ms-0.5 -me-1.5 size-6 min-w-[24px] min-h-[24px] hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer touch-manipulation inline-flex items-center justify-center rounded-full text-current shrink-0 after:absolute after:-inset-y-2.5 after:-inset-s-4 after:-inset-e-1 after:content-['']"
             aria-label={removeLabel ?? (labelText ? `Remove ${labelText}` : 'Remove')}
           >
-            <span className="material-symbols-outlined text-[14px] leading-none font-bold" aria-hidden="true">
-              close
-            </span>
+            <Icon name="close" size="xs" data-chip-remove-icon="" />
           </BaseButton>
         )}
       </div>

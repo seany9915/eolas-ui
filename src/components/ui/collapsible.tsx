@@ -63,7 +63,7 @@ export const CollapsiblePanel = ({ children, className, contentClassName, unstyl
           className={cn(
             unstyled
               ? ''
-              : 'pt-3 border-t border-outline-variant/40 font-sans text-sm text-on-surface-variant leading-relaxed',
+              : 'pt-3 border-t border-outline-variant/40 font-sans text-base text-on-surface-variant leading-relaxed',
             contentClassName
           )}
         >

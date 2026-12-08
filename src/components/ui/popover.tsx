@@ -2,8 +2,18 @@
 
 import * as React from 'react';
 import { Popover as BasePopover } from '@base-ui/react/popover';
+import { buttonVariants } from './button';
 import { ScrollArea } from './scroll-area';
 import { cn, composeClassName, resolveNativeButton } from '@/lib/utils';
+
+export type PopoverSize = 'auto' | 'sm' | 'md' | 'lg';
+
+export const popoverSizeClasses: Record<PopoverSize, string> = {
+  auto: 'w-auto',
+  sm: 'w-64',
+  md: 'w-80',
+  lg: 'w-96',
+};
 
 interface PopoverContextValue {
   openOnHover?: boolean;
@@ -11,6 +21,12 @@ interface PopoverContextValue {
   closeDelay?: number;
   modal?: boolean | 'trap-focus';
   anchor?: BasePopover.Positioner.Props['anchor'];
+  size?: PopoverSize;
+  side?: BasePopover.Positioner.Props['side'];
+  align?: BasePopover.Positioner.Props['align'];
+  sideOffset?: BasePopover.Positioner.Props['sideOffset'];
+  alignOffset?: BasePopover.Positioner.Props['alignOffset'];
+  showBackdrop?: boolean;
 }
 
 const PopoverContext = React.createContext<PopoverContextValue>({});
@@ -53,6 +69,7 @@ export interface PopoverProps<Payload = unknown> {
   showArrow?: boolean;
   showCloseButton?: boolean;
   showBackdrop?: boolean;
+  size?: PopoverSize;
   closeLabel?: string;
   portal?: boolean;
   container?: BasePopover.Portal.Props['container'];
@@ -97,10 +114,10 @@ function hasPopoverCompoundChild(children: React.ReactNode): boolean {
 }
 
 const basePositionerClasses =
-  'z-50 max-w-[min(var(--available-width),calc(100vw-1rem))] outline-none transition-[top,left,right,bottom] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none';
+  'z-50 max-w-[min(var(--available-width),calc(100vw-1rem))] outline-none transition-[top,left,right,bottom,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] data-[instant]:transition-none motion-reduce:transition-none';
 
 const basePopupClasses =
-  'relative flex flex-col w-80 max-w-full max-h-[var(--available-height)] rounded bg-surface border border-outline-variant shadow-ambient focus:outline-none transition-[opacity,transform,width,height] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-medium)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-medium)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:transform-none data-[instant]:transition-none data-[instant]:transform-none';
+  'relative flex flex-col max-w-full max-h-[var(--available-height)] rounded bg-surface border border-outline-variant shadow-ambient focus:outline-none transition-[opacity,scale,width,height] duration-[var(--duration-fast)] data-[ending-style]:duration-[var(--duration-quick)] origin-[var(--transform-origin)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[var(--scale-medium)] data-[ending-style]:opacity-0 data-[ending-style]:scale-[var(--scale-medium)] ease-[var(--ease-standard)] motion-reduce:transition-none motion-reduce:scale-100 data-[instant]:transition-none data-[instant]:scale-100';
 
 const PopoverPortalComponent = ({
   container,
@@ -126,8 +143,8 @@ export const PopoverBackdrop = ({ className, ref, ...props }: React.ComponentPro
       data-slot="popover-backdrop"
       className={composeClassName(
         cn(
-          isScoped ? 'absolute inset-0' : 'fixed inset-0',
-          'bg-on-surface/30 z-50 transition-opacity duration-[var(--duration-fast)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none'
+          isScoped ? 'absolute inset-0' : 'fixed inset-0 min-h-dvh supports-[-webkit-touch-callout:none]:absolute',
+          'bg-on-surface/30 z-50 overscroll-contain transition-opacity duration-[var(--duration-fast)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 ease-[var(--ease-standard)] motion-reduce:transition-none'
         ),
         className
       )}
@@ -167,18 +184,27 @@ export const PopoverPositioner = Object.assign(PopoverPositionerComponent, {
 
 const PopoverPopupComponent = ({
   className,
+  size,
   ref,
   ...props
 }: React.ComponentPropsWithoutRef<typeof BasePopover.Popup> & {
+  size?: PopoverSize;
   ref?: React.Ref<HTMLDivElement>;
-}) => (
-  <BasePopover.Popup
-    ref={ref}
-    data-slot="popover-content"
-    className={composeClassName(basePopupClasses, className)}
-    {...props}
-  />
-);
+}) => {
+  const { size: contextSize } = usePopoverContext();
+  const resolvedSize = size ?? contextSize ?? 'md';
+  return (
+    <BasePopover.Popup
+      ref={ref}
+      data-slot="popover-content"
+      className={composeClassName(
+        cn(basePopupClasses, popoverSizeClasses[resolvedSize]),
+        className
+      )}
+      {...props}
+    />
+  );
+};
 PopoverPopupComponent.displayName = 'PopoverPopup';
 export const PopoverPopup = Object.assign(PopoverPopupComponent, { [POPOVER_PART]: true });
 
@@ -230,6 +256,7 @@ export function PopoverComponent<Payload = unknown>(
     showArrow = true,
     showCloseButton = false,
     showBackdrop,
+    size = 'md',
     closeLabel = 'Close',
     portal = true,
     container,
@@ -253,8 +280,20 @@ export function PopoverComponent<Payload = unknown>(
   }, [trigger, anchor, title, description, children]);
 
   const popoverContextValue = React.useMemo(
-    () => ({ openOnHover, delay, closeDelay, modal, anchor }),
-    [openOnHover, delay, closeDelay, modal, anchor]
+    () => ({
+      openOnHover,
+      delay,
+      closeDelay,
+      modal,
+      anchor,
+      size,
+      side,
+      align,
+      sideOffset,
+      alignOffset,
+      showBackdrop,
+    }),
+    [openOnHover, delay, closeDelay, modal, anchor, size, side, align, sideOffset, alignOffset, showBackdrop]
   );
 
   const triggerElementId =
@@ -305,6 +344,7 @@ export function PopoverComponent<Payload = unknown>(
     >
       <PopoverPopup
         ref={ref}
+        size={size}
         initialFocus={initialFocus}
         finalFocus={finalFocus}
         className={className}
@@ -333,7 +373,7 @@ export function PopoverComponent<Payload = unknown>(
             <div className="mt-4 pt-3 border-t border-outline-variant flex justify-end">
               <BasePopover.Close
                 data-slot="popover-close"
-                className="inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border-2 border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed"
+                className={buttonVariants({ variant: 'outline', colorRole: 'neutral', size: 'sm' })}
               >
                 {closeLabel}
               </BasePopover.Close>
@@ -449,6 +489,7 @@ export interface PopoverContentProps
   disableAnchorTracking?: BasePopover.Positioner.Props['disableAnchorTracking'];
   showArrow?: boolean;
   showBackdrop?: boolean;
+  size?: PopoverSize;
   scrollable?: boolean;
   backdropClassName?: BasePopover.Backdrop.Props['className'];
   containerClassName?: BasePopover.Positioner.Props['className'];
@@ -462,7 +503,7 @@ const PopoverContentComponent = ({
   children,
   side,
   align,
-  sideOffset = 8,
+  sideOffset,
   alignOffset,
   anchor,
   positionMethod,
@@ -474,6 +515,7 @@ const PopoverContentComponent = ({
   disableAnchorTracking,
   showArrow = true,
   showBackdrop,
+  size,
   scrollable = true,
   backdropClassName,
   containerClassName,
@@ -483,8 +525,17 @@ const PopoverContentComponent = ({
   ref,
   ...props
 }: PopoverContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
-      const { modal } = usePopoverContext();
-      const shouldRenderBackdrop = showBackdrop ?? modal === true;
+      const {
+        modal,
+        side: contextSide,
+        align: contextAlign,
+        sideOffset: contextSideOffset,
+        alignOffset: contextAlignOffset,
+        showBackdrop: contextShowBackdrop,
+        size: contextSize,
+      } = usePopoverContext();
+      const resolvedShowBackdrop = showBackdrop ?? contextShowBackdrop ?? modal === true;
+      const resolvedSize = size ?? contextSize ?? 'md';
       const childList = React.Children.toArray(children);
       const arrowChildren: React.ReactNode[] = [];
       const bodyChildren: React.ReactNode[] = [];
@@ -503,10 +554,10 @@ const PopoverContentComponent = ({
       const content = (
         <PopoverPositioner
           anchor={anchor}
-          side={side}
-          align={align}
-          sideOffset={sideOffset}
-          alignOffset={alignOffset}
+          side={side ?? contextSide}
+          align={align ?? contextAlign}
+          sideOffset={sideOffset ?? contextSideOffset ?? 8}
+          alignOffset={alignOffset ?? contextAlignOffset}
           positionMethod={positionMethod}
           sticky={sticky}
           collisionPadding={collisionPadding}
@@ -518,6 +569,7 @@ const PopoverContentComponent = ({
         >
           <PopoverPopup
             ref={ref}
+            size={resolvedSize}
             className={className}
             {...props}
           >
@@ -544,7 +596,7 @@ const PopoverContentComponent = ({
 
       return (
         <PopoverPortal container={container} keepMounted={keepMounted}>
-          {shouldRenderBackdrop && <PopoverBackdrop className={backdropClassName} />}
+          {resolvedShowBackdrop && <PopoverBackdrop className={backdropClassName} />}
           {content}
         </PopoverPortal>
       );
@@ -629,7 +681,7 @@ export const PopoverClose = ({ className, render, nativeButton, ref, ...props }:
       render
         ? className
         : composeClassName(
-            'inline-flex items-center justify-center h-11 min-h-[44px] px-4 rounded bg-surface text-on-surface border-2 border-outline font-label text-sm font-semibold cursor-pointer hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed',
+            buttonVariants({ variant: 'outline', colorRole: 'neutral', size: 'sm' }),
             className
           )
     }
