@@ -114,8 +114,8 @@ const NumberFieldComponent = ({
           numberFieldSizeStyles[size].group,
           'transition-[border-color,box-shadow] motion-reduce:transition-none',
           error
-            ? 'border-error focus-within:border-error has-[:focus-visible]:border-error has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-1 has-[:focus-visible]:outline-error'
-            : 'border-outline hover:border-on-surface-variant/80 has-[:focus-visible]:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-1 has-[:focus-visible]:outline-primary inverted:has-[:focus-visible]:border-on-neutral inverted:has-[:focus-visible]:outline-offset-2 inverted:has-[:focus-visible]:outline-on-neutral',
+            ? 'border-error has-[input:focus-visible]:border-error has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-error'
+            : 'border-outline hover:border-on-surface-variant/80 has-[input:focus-visible]:border-primary has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-primary inverted:has-[input:focus-visible]:border-on-neutral inverted:has-[input:focus-visible]:outline-offset-2 inverted:has-[input:focus-visible]:outline-on-neutral',
           'data-[disabled]:opacity-50 data-[disabled]:bg-surface-container-low data-[disabled]:pointer-events-none'
         )}
       >
@@ -124,7 +124,7 @@ const NumberFieldComponent = ({
           aria-label="Decrease value"
           className={cn(
             numberFieldSizeStyles[size].button,
-            'flex items-center justify-center text-on-surface-variant hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high active:scale-[0.96] motion-reduce:active:scale-100 transition-colors motion-reduce:transition-none disabled:opacity-40 data-[disabled]:opacity-40 border-e border-outline-variant focus-visible:outline-none focus-visible:bg-surface-container-low focus-visible:text-primary forced-colors:border-[ButtonText] cursor-pointer select-none'
+            'flex items-center justify-center text-on-surface-variant hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high active:scale-[0.96] motion-reduce:active:scale-100 transition-colors motion-reduce:transition-none disabled:opacity-40 data-[disabled]:opacity-40 border-e border-outline-variant focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring focus-visible:bg-surface-container-low focus-visible:text-primary forced-colors:border-[ButtonText] cursor-pointer select-none'
           )}
         >
           <Icon name="remove" size="sm" aria-hidden="true" />
@@ -143,7 +143,7 @@ const NumberFieldComponent = ({
           aria-label="Increase value"
           className={cn(
             numberFieldSizeStyles[size].button,
-            'flex items-center justify-center text-on-surface-variant hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high active:scale-[0.96] motion-reduce:active:scale-100 transition-colors motion-reduce:transition-none disabled:opacity-40 data-[disabled]:opacity-40 border-s border-outline-variant focus-visible:outline-none focus-visible:bg-surface-container-low focus-visible:text-primary forced-colors:border-[ButtonText] cursor-pointer select-none'
+            'flex items-center justify-center text-on-surface-variant hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high active:scale-[0.96] motion-reduce:active:scale-100 transition-colors motion-reduce:transition-none disabled:opacity-40 data-[disabled]:opacity-40 border-s border-outline-variant focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring focus-visible:bg-surface-container-low focus-visible:text-primary forced-colors:border-[ButtonText] cursor-pointer select-none'
           )}
         >
           <Icon name="add" size="sm" aria-hidden="true" />
@@ -182,8 +182,8 @@ export const NumberFieldGroup = ({ className, size = 'md', error, ref, ...props 
         numberFieldSizeStyles[size].group,
         'transition-[border-color,box-shadow] motion-reduce:transition-none',
         error
-          ? 'border-error focus-within:border-error has-[:focus-visible]:border-error has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-1 has-[:focus-visible]:outline-error'
-          : 'border-outline hover:border-on-surface-variant/80 has-[:focus-visible]:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-1 has-[:focus-visible]:outline-primary inverted:has-[:focus-visible]:border-on-neutral inverted:has-[:focus-visible]:outline-offset-2 inverted:has-[:focus-visible]:outline-on-neutral',
+          ? 'border-error has-[input:focus-visible]:border-error has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-error'
+          : 'border-outline hover:border-on-surface-variant/80 has-[input:focus-visible]:border-primary has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-primary inverted:has-[input:focus-visible]:border-on-neutral inverted:has-[input:focus-visible]:outline-offset-2 inverted:has-[input:focus-visible]:outline-on-neutral',
         'data-[disabled]:opacity-50 data-[disabled]:bg-surface-container-low data-[disabled]:pointer-events-none'
       ),
       className
@@ -222,7 +222,7 @@ export const NumberFieldDecrement = ({ className, size = 'md', children, render,
         : composeClassName(
             cn(
               numberFieldSizeStyles[size].button,
-              'flex items-center justify-center text-on-surface-variant hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high active:scale-[0.96] motion-reduce:active:scale-100 transition-colors motion-reduce:transition-none disabled:opacity-40 data-[disabled]:opacity-40 border-e border-outline-variant focus-visible:outline-none focus-visible:bg-surface-container-low focus-visible:text-primary forced-colors:border-[ButtonText] cursor-pointer select-none'
+              'flex items-center justify-center text-on-surface-variant hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high active:scale-[0.96] motion-reduce:active:scale-100 transition-colors motion-reduce:transition-none disabled:opacity-40 data-[disabled]:opacity-40 border-e border-outline-variant focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring focus-visible:bg-surface-container-low focus-visible:text-primary forced-colors:border-[ButtonText] cursor-pointer select-none'
             ),
             className
           )
@@ -251,7 +251,7 @@ export const NumberFieldIncrement = ({ className, size = 'md', children, render,
         : composeClassName(
             cn(
               numberFieldSizeStyles[size].button,
-              'flex items-center justify-center text-on-surface-variant hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high active:scale-[0.96] motion-reduce:active:scale-100 transition-colors motion-reduce:transition-none disabled:opacity-40 data-[disabled]:opacity-40 border-s border-outline-variant focus-visible:outline-none focus-visible:bg-surface-container-low focus-visible:text-primary forced-colors:border-[ButtonText] cursor-pointer select-none'
+              'flex items-center justify-center text-on-surface-variant hover:bg-state-hover hover:text-on-surface active:bg-surface-container-high active:scale-[0.96] motion-reduce:active:scale-100 transition-colors motion-reduce:transition-none disabled:opacity-40 data-[disabled]:opacity-40 border-s border-outline-variant focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring focus-visible:bg-surface-container-low focus-visible:text-primary forced-colors:border-[ButtonText] cursor-pointer select-none'
             ),
             className
           )

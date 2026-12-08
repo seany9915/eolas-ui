@@ -134,7 +134,7 @@ const defaultCalendarClassNames: NonNullable<CalendarProps['classNames']> = {
   dropdown:
     'absolute inset-0 size-full opacity-0 cursor-pointer appearance-none z-[5] focus-visible:outline-none',
   dropdown_root:
-    'relative inline-flex items-center rounded border border-outline bg-surface px-1.5 h-9 hover:bg-state-hover transition-colors motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary has-[:focus-visible]:border-primary',
+    'relative inline-flex items-center rounded border border-outline bg-surface px-1.5 h-9 hover:bg-state-hover transition-colors motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus-ring has-[:focus-visible]:border-primary',
   months_dropdown: '',
   years_dropdown: '',
 };

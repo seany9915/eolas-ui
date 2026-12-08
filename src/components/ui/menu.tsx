@@ -693,14 +693,14 @@ export interface MenuInputProps extends React.ComponentPropsWithoutRef<typeof Ba
 }
 
 export const MenuInput = ({ className, enterKeyHint = 'search', showClear = false, endAddon, ref, ...props }: MenuInputProps & { ref?: React.Ref<HTMLInputElement> }) => (
-    <div className="flex items-center gap-2 px-3 py-2 border-b border-outline-variant shrink-0">
+    <div className="flex items-center gap-2 px-3 py-2 border-b border-outline-variant shrink-0 transition-colors duration-[var(--duration-quick)] motion-reduce:transition-none has-[input:focus-visible]:border-b-primary">
       <Icon name="search" size="md" className="text-on-surface-variant shrink-0 select-none" aria-hidden="true" />
       <BaseMenu.Input
         ref={ref}
         data-slot="menu-input"
         enterKeyHint={enterKeyHint}
         className={composeClassName(
-          'w-full min-w-0 bg-transparent font-sans text-base sm:text-sm text-on-surface placeholder:text-on-surface-variant/80 outline-none disabled:cursor-not-allowed disabled:opacity-50',
+          'w-full min-w-0 bg-transparent font-sans text-base sm:text-sm text-on-surface placeholder:text-on-surface-variant/80 outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
           className
         )}
         {...props}

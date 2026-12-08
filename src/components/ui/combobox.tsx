@@ -531,7 +531,7 @@ function ComboboxComponent<
           size={size}
           className={composeClassName(
             [
-              error && 'border-error focus-within:outline-error',
+              error && 'border-error has-[input:focus-visible]:border-error has-[input:focus-visible]:outline-error',
               disabled && 'bg-surface-container-low border-outline-variant text-on-surface-variant/60 cursor-not-allowed',
             ],
             inputGroupClassName
@@ -1006,9 +1006,9 @@ export const ComboboxInputGroup = ({ className, size = 'md', ref, ...props }: Co
         size === 'md' && 'min-h-12',
         size === 'lg' && 'min-h-14',
         'data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary inverted:data-[popup-open]:border-on-neutral inverted:data-[popup-open]:outline-offset-2 inverted:data-[popup-open]:outline-on-neutral',
-        'focus-within:border-primary focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-primary inverted:focus-within:border-on-neutral inverted:focus-within:outline-offset-2 inverted:focus-within:outline-on-neutral',
+        'has-[input:focus-visible]:border-primary has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-primary inverted:has-[input:focus-visible]:border-on-neutral inverted:has-[input:focus-visible]:outline-offset-2 inverted:has-[input:focus-visible]:outline-on-neutral',
         'data-[disabled]:bg-surface-container-low data-[disabled]:border-outline-variant data-[disabled]:text-on-surface-variant/60 data-[disabled]:cursor-not-allowed',
-        'data-[invalid]:border-error data-[invalid]:focus-within:border-error data-[invalid]:focus-within:outline-error',
+        'data-[invalid]:border-error data-[invalid]:has-[input:focus-visible]:border-error data-[invalid]:has-[input:focus-visible]:outline-error',
       ],
       className
     )}

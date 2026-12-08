@@ -326,7 +326,7 @@ export const AppShell = (
         {!embedded && (
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 focus:inline-flex focus:items-center focus:min-h-11 focus:px-4 focus:rounded focus:bg-primary focus:text-on-primary focus:font-label focus:text-sm focus:font-semibold focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 focus:inline-flex focus:items-center focus:min-h-11 focus:px-4 focus:rounded focus:bg-primary focus:text-on-primary focus:font-label focus:text-sm focus:font-semibold focus:outline-2 focus:outline-offset-2 focus:outline-focus-ring"
           >
             {skipToContentLabel}
           </a>

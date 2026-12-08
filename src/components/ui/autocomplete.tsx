@@ -500,7 +500,7 @@ export function AutocompleteComponent<ItemValue = AutocompleteOption>(
       size={size}
       className={composeClassName(
         [
-          error && 'border-error focus-within:border-error focus-within:outline-error',
+          error && 'border-error has-[input:focus-visible]:border-error has-[input:focus-visible]:outline-error',
           disabled && 'bg-surface-container-low border-outline-variant text-on-surface-variant/60 cursor-not-allowed',
         ],
         inputGroupClassName
@@ -718,9 +718,9 @@ export const AutocompleteInputGroup = ({ className, size = 'md', ref, ...props }
         size === 'md' && 'min-h-12',
         size === 'lg' && 'min-h-14',
         'hover:border-on-surface-variant/80 data-[popup-open]:border-primary data-[popup-open]:outline-2 data-[popup-open]:-outline-offset-1 data-[popup-open]:outline-primary inverted:data-[popup-open]:border-on-neutral inverted:data-[popup-open]:outline-offset-2 inverted:data-[popup-open]:outline-on-neutral',
-        'focus-within:border-primary focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-primary inverted:focus-within:border-on-neutral inverted:focus-within:outline-offset-2 inverted:focus-within:outline-on-neutral',
+        'has-[input:focus-visible]:border-primary has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-primary inverted:has-[input:focus-visible]:border-on-neutral inverted:has-[input:focus-visible]:outline-offset-2 inverted:has-[input:focus-visible]:outline-on-neutral',
         'data-[disabled]:bg-surface-container-low data-[disabled]:border-outline-variant data-[disabled]:text-on-surface-variant/60 data-[disabled]:cursor-not-allowed',
-        'data-[invalid]:border-error data-[invalid]:focus-within:border-error data-[invalid]:focus-within:outline-error',
+        'data-[invalid]:border-error data-[invalid]:has-[input:focus-visible]:border-error data-[invalid]:has-[input:focus-visible]:outline-error',
       ],
       className
     )}
@@ -767,7 +767,7 @@ export const AutocompleteTrigger = ({ className, children, render, nativeButton,
         ? className
         : composeClassName(
             [
-              'relative self-center shrink-0 size-8 min-w-[32px] min-h-[32px] rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer flex items-center justify-center after:absolute after:-inset-y-1.5 after:-inset-x-0.5 after:content-[\'\']',
+              'relative self-center shrink-0 size-8 min-w-[32px] min-h-[32px] rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer flex items-center justify-center after:absolute after:-inset-y-1.5 after:-inset-x-0.5 after:content-[\'\']',
               'data-[popup-open]:rotate-180 transition-transform duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none',
               'data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed',
             ],
@@ -808,7 +808,7 @@ export const AutocompleteClear = ({ className, children, render, nativeButton, '
         ? className
         : composeClassName(
             [
-              'relative self-center shrink-0 size-8 min-w-[32px] min-h-[32px] rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer flex items-center justify-center after:absolute after:-inset-y-1.5 after:-inset-x-0.5 after:content-[\'\']',
+              'relative self-center shrink-0 size-8 min-w-[32px] min-h-[32px] rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer flex items-center justify-center after:absolute after:-inset-y-1.5 after:-inset-x-0.5 after:content-[\'\']',
               'transition-opacity duration-[var(--duration-quick)] ease-[var(--ease-standard)] motion-reduce:transition-none',
               'data-[starting-style]:opacity-0 data-[ending-style]:opacity-0',
               'data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed',

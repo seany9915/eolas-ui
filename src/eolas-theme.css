@@ -513,7 +513,7 @@ html[data-motion="no-preference"] {
   [data-slot="select-trigger"]:focus-visible,
   [data-slot="combobox-input-group"]:has(input:focus-visible),
   [data-slot="autocomplete-input-group"]:has(input:focus-visible),
-  [data-slot="number-field-group"]:has(:focus-visible),
+  [data-slot="number-field-group"]:has(input:focus-visible),
   [data-slot="input-group"]:has(input:focus-visible, textarea:focus-visible),
   [data-slot="prompt-input"]:has(textarea:focus-visible, input:focus-visible) {
     border-color: var(--primary);
@@ -529,7 +529,7 @@ html[data-motion="no-preference"] {
     [data-slot="select-trigger"]:focus-visible,
     [data-slot="combobox-input-group"]:has(input:focus-visible),
     [data-slot="autocomplete-input-group"]:has(input:focus-visible),
-    [data-slot="number-field-group"]:has(:focus-visible),
+    [data-slot="number-field-group"]:has(input:focus-visible),
     [data-slot="input-group"]:has(input:focus-visible, textarea:focus-visible),
     [data-slot="prompt-input"]:has(textarea:focus-visible, input:focus-visible)
   ) {
@@ -561,7 +561,7 @@ html[data-motion="no-preference"] {
     box-shadow: none;
   }
   [data-slot="number-field-group"] button:focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--focus-ring-color);
     outline-offset: -2px;
     box-shadow: none;
   }
@@ -575,7 +575,7 @@ html[data-motion="no-preference"] {
   [data-slot="select-trigger"]:is([aria-invalid="true"], [data-invalid], .border-error):focus-visible,
   [data-slot="combobox-input-group"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(input:focus-visible),
   [data-slot="autocomplete-input-group"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(input:focus-visible),
-  [data-slot="number-field-group"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(:focus-visible),
+  [data-slot="number-field-group"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(input:focus-visible),
   [data-slot="input-group"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(input:focus-visible, textarea:focus-visible),
   [data-slot="prompt-input"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(textarea:focus-visible, input:focus-visible) {
     border-color: var(--error);

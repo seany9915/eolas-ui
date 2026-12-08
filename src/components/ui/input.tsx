@@ -118,7 +118,7 @@ const InputComponent = (
           onClear?.();
         }}
         className={cn(
-          'rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors motion-reduce:transition-none cursor-pointer touch-manipulation flex items-center justify-center select-none',
+          'rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring transition-colors motion-reduce:transition-none cursor-pointer touch-manipulation flex items-center justify-center select-none',
           size === 'sm'
             ? 'relative size-7 min-w-[28px] min-h-[28px] after:absolute after:-inset-2 after:content-[\'\']'
             : 'relative size-8 min-w-[32px] min-h-[32px] after:absolute after:-inset-1.5 after:content-[\'\']'
