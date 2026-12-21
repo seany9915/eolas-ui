@@ -363,6 +363,12 @@ html[data-motion="no-preference"] {
     display: none;
   }
 
+  /* Suppress native Edge password reveal/clear icons so PasswordField.Toggle is the sole toggle control */
+  [data-slot="password-field-input"]::-ms-reveal,
+  [data-slot="password-field-input"]::-ms-clear {
+    display: none;
+  }
+
   /* Eliminate 300ms double-tap delay on interactive controls & links without blocking pinch-zoom */
   button,
   a,
@@ -514,6 +520,7 @@ html[data-motion="no-preference"] {
   [data-slot="combobox-input-group"]:has(input:focus-visible),
   [data-slot="autocomplete-input-group"]:has(input:focus-visible),
   [data-slot="number-field-group"]:has(input:focus-visible),
+  [data-slot="password-field-group"]:has(input:focus-visible),
   [data-slot="input-group"]:has(input:focus-visible, textarea:focus-visible),
   [data-slot="prompt-input"]:has(textarea:focus-visible, input:focus-visible) {
     border-color: var(--primary);
@@ -530,6 +537,7 @@ html[data-motion="no-preference"] {
     [data-slot="combobox-input-group"]:has(input:focus-visible),
     [data-slot="autocomplete-input-group"]:has(input:focus-visible),
     [data-slot="number-field-group"]:has(input:focus-visible),
+    [data-slot="password-field-group"]:has(input:focus-visible),
     [data-slot="input-group"]:has(input:focus-visible, textarea:focus-visible),
     [data-slot="prompt-input"]:has(textarea:focus-visible, input:focus-visible)
   ) {
@@ -543,7 +551,8 @@ html[data-motion="no-preference"] {
   [data-slot="prompt-input"] :where(input, textarea),
   [data-slot="combobox-input-group"] :where(input),
   [data-slot="autocomplete-input-group"] :where(input),
-  [data-slot="number-field-group"] :where(input) {
+  [data-slot="number-field-group"] :where(input),
+  [data-slot="password-field-group"] :where(input) {
     outline: none;
     box-shadow: none;
   }
@@ -556,7 +565,9 @@ html[data-motion="no-preference"] {
   [data-slot="autocomplete-input-group"] :where(input):focus,
   [data-slot="autocomplete-input-group"] :where(input):focus-visible,
   [data-slot="number-field-group"] :where(input):focus,
-  [data-slot="number-field-group"] :where(input):focus-visible {
+  [data-slot="number-field-group"] :where(input):focus-visible,
+  [data-slot="password-field-group"] :where(input):focus,
+  [data-slot="password-field-group"] :where(input):focus-visible {
     outline: none;
     box-shadow: none;
   }
@@ -576,6 +587,7 @@ html[data-motion="no-preference"] {
   [data-slot="combobox-input-group"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(input:focus-visible),
   [data-slot="autocomplete-input-group"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(input:focus-visible),
   [data-slot="number-field-group"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(input:focus-visible),
+  [data-slot="password-field-group"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(input:focus-visible),
   [data-slot="input-group"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(input:focus-visible, textarea:focus-visible),
   [data-slot="prompt-input"]:is([data-invalid], .border-error, :has(:is([aria-invalid="true"], :user-invalid, [data-invalid]))):has(textarea:focus-visible, input:focus-visible) {
     border-color: var(--error);

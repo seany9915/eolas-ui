@@ -164,7 +164,7 @@
             "message": "Tabs manage their own selection wash and active borders. Do not override backgrounds or apply uppercase styling."
           },
           {
-            "pattern": "^(Input|Textarea|Select|SelectTrigger|Select\\.Trigger|Combobox|ComboboxInput|ComboboxInputGroup|ComboboxTrigger|Combobox\\.Input|Combobox\\.InputGroup|Combobox\\.Trigger|Autocomplete|AutocompleteInput|AutocompleteInputGroup|AutocompleteTrigger|Autocomplete\\.Input|Autocomplete\\.InputGroup|Autocomplete\\.Trigger|NumberField|NumberFieldGroup|NumberFieldInput|NumberField\\.Group|NumberField\\.Input|OTPField|OTPFieldInput|OTPField\\.Input|PromptInput|PromptInputTextarea|PromptInput\\.Textarea|InputGroup|InputGroupInput|InputGroupTextarea|InputGroup\\.Input|InputGroup\\.Textarea)$",
+            "pattern": "^(Input|Textarea|Select|SelectTrigger|Select\\.Trigger|Combobox|ComboboxInput|ComboboxInputGroup|ComboboxTrigger|Combobox\\.Input|Combobox\\.InputGroup|Combobox\\.Trigger|Autocomplete|AutocompleteInput|AutocompleteInputGroup|AutocompleteTrigger|Autocomplete\\.Input|Autocomplete\\.InputGroup|Autocomplete\\.Trigger|NumberField|NumberFieldGroup|NumberFieldInput|NumberField\\.Group|NumberField\\.Input|OTPField|OTPFieldInput|OTPField\\.Input|PasswordField|PasswordFieldGroup|PasswordFieldInput|PasswordField\\.Group|PasswordField\\.Input|PromptInput|PromptInputTextarea|PromptInput\\.Textarea|InputGroup|InputGroupInput|InputGroupTextarea|InputGroup\\.Input|InputGroup\\.Textarea)$",
             "allow": ["layout", "w-*"],
             "deny": ["h-*", "min-h-*"],
             "message": "Inputs own their touch floors (44px/48px standard). Do not override height dimensions directly."

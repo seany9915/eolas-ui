@@ -16,6 +16,8 @@ import {
 import { Fieldset, FieldsetLegend, FieldsetDescription } from '@/components/ui/fieldset';
 import { Form } from '@/components/ui/form';
 import { Select } from '@/components/ui/select';
+import { Listbox } from '@/components/ui/listbox';
+import { PasswordField } from '@/components/ui/password-field';
 import { Combobox } from '@/components/ui/combobox';
 import { Autocomplete } from '@/components/ui/autocomplete';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -306,13 +308,27 @@ const PRACTICE_MODULES: Record<string, string> = {
   consonants: 'Consonant Repetition',
 };
 
+const FILTERABLE_TARGETS = [
+  { value: 'r-vocalic', label: 'Vocalic /r/ Words' },
+  { value: 's-initial', label: 'Initial /s/ Blends' },
+  { value: 'th-voiced', label: 'Voiced /th/ Pairs' },
+  { value: 'ch-affricate', label: 'Affricate /ch/ Drills' },
+  { value: 'sh-final', label: 'Final /sh/ Phrases' },
+  { value: 'l-cluster', label: 'Initial /l/ Clusters' },
+  { value: 'vowels-long', label: 'Long Vowel Prolongation' },
+  { value: 'p-plosive', label: 'Bilabial /p/ Onsets' },
+];
+
 export const SelectDemo: React.FC<ComponentDemoProps> = () => {
   const [val, setVal] = React.useState('r-sound');
+  const [filteredVal, setFilteredVal] = React.useState<string>('r-vocalic');
+  const { contains } = Select.useFilter();
+
   return (
-    <div className="flex flex-col gap-4 w-full max-w-md mx-auto">
+    <div className="flex flex-col gap-6 w-full max-w-md mx-auto">
       <div className="flex flex-col gap-1.5">
-        <label className="font-label text-xs font-bold text-on-surface block">Practice Module</label>
         <Select.Root items={PRACTICE_MODULES} value={val} onValueChange={(v) => v && setVal(v)}>
+          <Select.Label>Practice Module</Select.Label>
           <Select.Trigger className="w-full">
             <Select.Value placeholder="Select practice module..." />
           </Select.Trigger>
@@ -321,7 +337,7 @@ export const SelectDemo: React.FC<ComponentDemoProps> = () => {
               <Select.Popup>
                 <Select.List>
                   <Select.Group>
-                    <Select.GroupLabel className="px-3 py-1.5 text-[11px] font-bold text-on-surface-variant">
+                    <Select.GroupLabel>
                       Target Sound Modules
                     </Select.GroupLabel>
                     <Select.Item value="r-sound">Vocalic /r/ Practice</Select.Item>
@@ -334,8 +350,171 @@ export const SelectDemo: React.FC<ComponentDemoProps> = () => {
             </Select.Positioner>
           </Select.Portal>
         </Select.Root>
+        <p className="font-mono text-xs text-on-surface-variant">Selected module: {val}</p>
       </div>
-      <p className="font-mono text-xs text-on-surface-variant">Selected module: {val}</p>
+
+      <div className="flex flex-col gap-1.5 pt-4 border-t border-outline-variant/50">
+        <Select.FilterProvider filter={(text, query) => contains(text, query)}>
+          <Select.Root
+            items={FILTERABLE_TARGETS}
+            value={filteredVal}
+            onValueChange={(v) => v && setFilteredVal(v)}
+          >
+            <Select.Label>Filterable Sound Target</Select.Label>
+            <Select.Trigger className="w-full">
+              <Select.Value placeholder="Choose a sound target..." />
+            </Select.Trigger>
+            <Select.Content>
+              <Select.Input placeholder="Filter sound targets..." showClear />
+              <Select.Empty>No matching sound targets</Select.Empty>
+              <Select.List>
+                <Select.Group>
+                  <Select.GroupLabel>Available Targets</Select.GroupLabel>
+                  {FILTERABLE_TARGETS.map((item) => (
+                    <Select.Item key={item.value} value={item.value} label={item.label}>
+                      {item.label}
+                    </Select.Item>
+                  ))}
+                </Select.Group>
+              </Select.List>
+            </Select.Content>
+          </Select.Root>
+        </Select.FilterProvider>
+        <p className="font-mono text-xs text-on-surface-variant">Filtered target: {filteredVal}</p>
+      </div>
+    </div>
+  );
+};
+
+export const ListboxDemo: React.FC<ComponentDemoProps> = () => {
+  const [singleValue, setSingleValue] = React.useState<string>('minimal-pairs');
+  const [multiValue, setMultiValue] = React.useState<string[]>(['initial-s', 'final-r']);
+
+  return (
+    <div className="flex flex-col gap-6 w-full max-w-md mx-auto">
+      <div className="flex flex-col gap-1.5">
+        <Listbox
+          label="Practice Mode"
+          description="Always-visible single-select list with arrow-key navigation"
+          value={singleValue}
+          onChange={(v) => v && setSingleValue(v)}
+          options={[
+            {
+              value: 'minimal-pairs',
+              label: 'Minimal Pairs',
+              description: 'Contrast words differing by one sound',
+            },
+            {
+              value: 'word-repetition',
+              label: 'Word Repetition',
+              description: 'Guided single-word articulation drills',
+            },
+            {
+              value: 'sentence-reading',
+              label: 'Sentence Reading',
+              description: 'Carryover practice in short phrases',
+            },
+            {
+              value: 'free-speech',
+              label: 'Conversation Practice',
+              description: 'Unavailable for this session tier',
+              disabled: true,
+            },
+          ]}
+        />
+        <p className="font-mono text-xs text-on-surface-variant">Selected mode: {singleValue}</p>
+      </div>
+
+      <div className="flex flex-col gap-1.5 pt-4 border-t border-outline-variant/50">
+        <Listbox
+          multiple
+          scrollable
+          label="Target Sound Groups"
+          description="Multi-select grouped list (supports Shift+Click range selection)"
+          value={multiValue}
+          onChange={setMultiValue}
+          groups={[
+            {
+              label: 'Consonant Blends',
+              options: [
+                { value: 'initial-s', label: 'Initial /s/ Blends' },
+                { value: 'initial-l', label: 'Initial /l/ Clusters' },
+                { value: 'initial-r', label: 'Initial /r/ Blends' },
+              ],
+            },
+            {
+              label: 'Final Sounds',
+              options: [
+                { value: 'final-r', label: 'Vocalic /r/ Endings' },
+                { value: 'final-sh', label: 'Final /sh/ Sounds' },
+              ],
+            },
+          ]}
+        />
+        <p className="font-mono text-xs text-on-surface-variant">
+          Selected targets: {multiValue.length > 0 ? multiValue.join(', ') : 'none'}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export const PasswordFieldDemo: React.FC<ComponentDemoProps> = () => {
+  const [revealed, setRevealed] = React.useState(false);
+
+  return (
+    <div className="flex flex-col gap-6 w-full max-w-md mx-auto">
+      <FieldGroup className="gap-4">
+        <Field>
+          <FieldLabel>Current Account Passphrase</FieldLabel>
+          <PasswordField
+            autoComplete="current-password"
+            placeholder="Enter passphrase"
+            leadingIcon={<Icon name="lock" size="sm" aria-hidden="true" />}
+          />
+          <FieldDescription>Toggle visibility to confirm what you typed</FieldDescription>
+        </Field>
+
+        <Field>
+          <FieldLabel>New Passphrase (Controlled Visibility)</FieldLabel>
+          <PasswordField
+            autoComplete="new-password"
+            placeholder="Create a new passphrase"
+            revealed={revealed}
+            onRevealedChange={setRevealed}
+          />
+          <FieldDescription>
+            Visibility state: {revealed ? 'Visible (autocomplete paused)' : 'Hidden'}
+          </FieldDescription>
+        </Field>
+
+        <Field invalid>
+          <FieldLabel>Confirm Passphrase</FieldLabel>
+          <PasswordField
+            autoComplete="new-password"
+            placeholder="Re-enter passphrase"
+          />
+          <FieldError>Passphrases do not match</FieldError>
+        </Field>
+      </FieldGroup>
+
+      <div className="flex flex-col gap-3 pt-4 border-t border-outline-variant/50">
+        <span className="font-heading text-xs font-bold text-on-surface-variant">Size Tiers</span>
+        <FieldGroup className="gap-3">
+          <Field>
+            <FieldLabel>Small (44px)</FieldLabel>
+            <PasswordField size="sm" placeholder="Compact tier" />
+          </Field>
+          <Field>
+            <FieldLabel>Medium (48px)</FieldLabel>
+            <PasswordField size="md" placeholder="Default tier" />
+          </Field>
+          <Field>
+            <FieldLabel>Large (56px)</FieldLabel>
+            <PasswordField size="lg" placeholder="Large tier" />
+          </Field>
+        </FieldGroup>
+      </div>
     </div>
   );
 };

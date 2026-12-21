@@ -32,7 +32,6 @@ const PRIMITIVE_SYNONYMS = {
   popup: ['popover', 'dialog', 'tooltip'],
   dropdown: ['menu', 'select', 'combobox'],
   'dropdown-menu': ['menu', 'select', 'combobox'],
-  listbox: ['select', 'combobox', 'autocomplete'],
   textbox: ['input', 'textarea', 'field'],
   textfield: ['input', 'textarea', 'field'],
   'text-field': ['input', 'textarea', 'field'],

@@ -14,6 +14,7 @@ export const CATEGORY_MAP = {
   fieldset: 'inputs',
   form: 'inputs',
   select: 'inputs',
+  listbox: 'inputs',
   combobox: 'inputs',
   autocomplete: 'inputs',
   checkbox: 'inputs',
@@ -25,6 +26,7 @@ export const CATEGORY_MAP = {
   slider: 'inputs',
   'number-field': 'inputs',
   'otp-field': 'inputs',
+  'password-field': 'inputs',
   calendar: 'inputs',
 
   // Overlays
@@ -227,8 +229,12 @@ export const DESCRIPTION_OVERRIDES = {
     'Non-modal anchored floating panel for contextual forms, filters, or rich details, built on Base UI Popover.',
   'preview-card':
     'Hover- and focus-triggered floating card previewing linked content without navigating away, built on Base UI PreviewCard.',
+  listbox:
+    'Always-visible single- and multi-select option list supporting range selection, keyboard navigation, and grouped items on Base UI Listbox.',
+  'password-field':
+    'Accessible password input with built-in show/hide visibility toggle, automatic form-reset masking, and Field integration on Base UI PasswordField.',
   select:
-    'Accessible dropdown selector with grouped items, scroll arrows, and 44px/48px touch floors on Base UI Select.',
+    'Accessible dropdown selector with inline option filtering, grouped items, scroll arrows, and 44px/48px touch floors on Base UI Select.',
   skeleton:
     'Loading placeholder with reduced-motion-safe shimmer and SkeletonReveal cross-fade into hydrated content.',
   sortable:

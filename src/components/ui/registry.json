@@ -10,7 +10,7 @@
         "navigation"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -40,7 +40,7 @@
         "overlays"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/button",
@@ -65,7 +65,7 @@
         "layout"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -90,7 +90,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/icon",
@@ -121,7 +121,7 @@
         "layout"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -151,7 +151,7 @@
         "feedback"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -211,7 +211,7 @@
         "navigation"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -234,7 +234,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -266,7 +266,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -329,7 +329,7 @@
         "layout"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -351,7 +351,7 @@
         "layout"
       ],
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "embla-carousel-react"
       ],
       "registryDependencies": [
@@ -495,7 +495,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/checkbox",
@@ -527,7 +527,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -591,7 +591,7 @@
         "feedback"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -678,7 +678,7 @@
         "layout"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -708,7 +708,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/icon",
@@ -807,7 +807,7 @@
         "overlays"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/icon",
@@ -831,7 +831,7 @@
         "system"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "files": [
         {
@@ -877,7 +877,7 @@
         "overlays"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/button",
@@ -902,7 +902,7 @@
         "system"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "files": [
         {
@@ -921,7 +921,7 @@
         "overlays"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/button",
@@ -1007,7 +1007,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/icon",
@@ -1039,7 +1039,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -1068,7 +1068,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -1116,7 +1116,7 @@
         "feedback"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -1176,7 +1176,7 @@
         "clinical-ai"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/button",
@@ -1213,7 +1213,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/button",
@@ -1247,7 +1247,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/icon",
@@ -1281,7 +1281,7 @@
         "layout"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -1312,7 +1312,7 @@
         "layout"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -1334,6 +1334,37 @@
       }
     },
     {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "Always-visible single- and multi-select option list supporting range selection, keyboard navigation, and grouped items on Base UI Listbox.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "seany9915/eolas-ui/icon",
+        "seany9915/eolas-ui/scroll-area",
+        "seany9915/eolas-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "listbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/listbox.tsx"
+        }
+      ],
+      "meta": {
+        "taxonomy": [
+          "Use Listbox for always-visible single- or multi-select option lists (`multiple={true | 'opt-in'}`), supporting Shift+Click / Shift+Arrow range selection, `activateOnFocus`, orientation, and typeahead.",
+          "Inside standard HTML forms, prefer `<Select>` or `<Combobox>` instead — `Listbox` does not natively submit form values or integrate directly with `<Field>`.",
+          "Follows DESIGN.md Tier B interactive controls: concentric `rounded-sm` options inside `rounded` `p-1` containers, 44px touch targets, AAA primary-container selection state, and reduced-motion fallbacks."
+        ]
+      }
+    },
+    {
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
@@ -1342,7 +1373,7 @@
         "overlays"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/icon",
@@ -1366,7 +1397,7 @@
         "overlays"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -1426,7 +1457,7 @@
         "feedback"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -1487,7 +1518,7 @@
         "navigation"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/badge",
@@ -1524,7 +1555,7 @@
         "navigation"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -1566,7 +1597,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -1614,7 +1645,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -1658,6 +1689,37 @@
       ]
     },
     {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password Field",
+      "description": "Accessible password input with built-in show/hide visibility toggle, automatic form-reset masking, and Field integration on Base UI PasswordField.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "seany9915/eolas-ui/icon",
+        "seany9915/eolas-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "password-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/password-field.tsx"
+        }
+      ],
+      "meta": {
+        "taxonomy": [
+          "Use PasswordField for password and passphrase entry requiring an accessible show/hide visibility toggle.",
+          "Automatically resets visibility on form reset, hides plain text on form submit (`form.requestSubmit()`), and switches `autocomplete` to `\"off\"` while revealed so browsers do not store unmasked secrets in autofill history.",
+          "Integrates natively with Base UI Field context (`<Field>` + `<FieldLabel>` + `<FieldDescription>` + `<FieldError>`). For sign-up or change-password flows, pass `autoComplete=\"new-password\"`; defaults to `\"current-password\"`.",
+          "Follows DESIGN.md Tier B interactive controls: outer group owns height tier (`sm` 44px, `md` 48px, `lg` 56px), flush 2px focus indicator with `-1px` offset, 44x44px effective toggle hit target, and reduced-motion fallbacks."
+        ]
+      }
+    },
+    {
       "name": "plan",
       "type": "registry:ui",
       "title": "Plan",
@@ -1695,7 +1757,7 @@
         "overlays"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/button",
@@ -1719,7 +1781,7 @@
         "overlays"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -1750,7 +1812,7 @@
         "feedback"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -1780,7 +1842,7 @@
         "feedback"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -1874,7 +1936,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/icon",
@@ -1905,7 +1967,7 @@
         "feedback"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -2001,7 +2063,7 @@
         "navigation"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -2056,12 +2118,12 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "Accessible dropdown selector with grouped items, scroll arrows, and 44px/48px touch floors on Base UI Select.",
+      "description": "Accessible dropdown selector with inline option filtering, grouped items, scroll arrows, and 44px/48px touch floors on Base UI Select.",
       "categories": [
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/icon",
@@ -2085,7 +2147,7 @@
         "layout"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -2133,7 +2195,7 @@
         "navigation"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/tooltip",
@@ -2172,7 +2234,7 @@
         "feedback"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -2195,7 +2257,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -2411,7 +2473,7 @@
         "layout"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/icon",
@@ -2443,7 +2505,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/icon",
@@ -2500,7 +2562,7 @@
         "navigation"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -2613,7 +2675,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -2689,7 +2751,7 @@
         "feedback"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -2712,7 +2774,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils",
@@ -2746,7 +2808,7 @@
         "inputs"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -2810,7 +2872,7 @@
         "layout"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/tooltip",
@@ -2844,7 +2906,7 @@
         "overlays"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/utils"
@@ -2866,7 +2928,7 @@
         "clinical-ai"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/icon",
@@ -2900,7 +2962,7 @@
         "motion"
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "seany9915/eolas-ui/view-transitions",

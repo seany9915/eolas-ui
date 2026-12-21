@@ -340,9 +340,9 @@ export const ContextMenuGroup = ({ className, ref, ...props }: React.ComponentPr
 );
 ContextMenuGroup.displayName = 'ContextMenuGroup';
 
-export const ContextMenuRadioGroup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseContextMenu.RadioGroup> & { ref?: React.Ref<HTMLDivElement> }) => (
-  <BaseContextMenu.RadioGroup ref={ref} data-slot="context-menu-radio-group" className={composeClassName('py-1', className)} {...props} />
-);
+export function ContextMenuRadioGroup<Value = unknown>({ className, ref, ...props }: BaseContextMenu.RadioGroup.Props<Value> & { ref?: React.Ref<HTMLDivElement> }) {
+  return <BaseContextMenu.RadioGroup ref={ref} data-slot="context-menu-radio-group" className={composeClassName('py-1', className)} {...props} />;
+}
 ContextMenuRadioGroup.displayName = 'ContextMenuRadioGroup';
 
 export const ContextMenuLinkItem = ({ className, href, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseContextMenu.LinkItem> & { ref?: React.Ref<HTMLAnchorElement> }) => (

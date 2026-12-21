@@ -8,6 +8,7 @@ import { cn, composeClassName, resolveNativeButton, useMergedRefs } from '@/lib/
 
 const SelectPositionerModeContext = React.createContext<boolean>(false);
 const SelectPortalScopeContext = React.createContext<boolean>(false);
+const SelectFilterScopeContext = React.createContext<boolean>(false);
 
 export interface SelectOption {
   value: string;
@@ -43,6 +44,7 @@ export interface SelectProps<Value = string, Multiple extends boolean | undefine
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean, eventDetails: BaseSelect.Root.OpenChangeEventDetails) => void;
   onOpenChangeComplete?: (open: boolean) => void;
+  onItemHighlighted?: BaseSelect.Root.Props<Value, Multiple>['onItemHighlighted'];
   multiple?: Multiple;
   modal?: boolean;
   actionsRef?: React.RefObject<BaseSelect.Root.Actions | null>;
@@ -87,6 +89,24 @@ export interface SelectProps<Value = string, Multiple extends boolean | undefine
   popupClassName?: BaseSelect.Popup.Props['className'];
   listClassName?: BaseSelect.List.Props['className'];
   withScrollArrows?: boolean;
+  /** Enables inline option filtering via Base UI `Select.FilterProvider`. */
+  filterable?: boolean;
+  /** Custom filter predicate matching item label text against the trimmed query. Pass `null` when filtering externally. */
+  filter?: BaseSelect.FilterProvider.Props['filter'];
+  /** Whether filtering automatically highlights the first matching option. */
+  autoHighlight?: BaseSelect.FilterProvider.Props['autoHighlight'];
+  /** Locale used by the default filter matcher. */
+  locale?: BaseSelect.FilterProvider.Props['locale'];
+  /** Controlled filter query string (distinct from selected `value`). */
+  filterValue?: string;
+  /** Initial uncontrolled filter query string. */
+  defaultFilterValue?: string;
+  /** Callback fired when the filter query changes. */
+  onFilterValueChange?: BaseSelect.FilterProvider.Props['onValueChange'];
+  /** Placeholder text for the inline filter input when `filterable` is enabled. */
+  filterPlaceholder?: string;
+  /** Message displayed when no options match the current filter query. */
+  emptyMessage?: React.ReactNode;
   size?: 'sm' | 'md' | 'lg';
   children?: React.ReactNode;
   className?: string;
@@ -109,6 +129,7 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
     defaultOpen,
     onOpenChange,
     onOpenChangeComplete,
+    onItemHighlighted,
     multiple,
     modal = false,
     actionsRef,
@@ -151,6 +172,15 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
     popupClassName,
     listClassName,
     withScrollArrows,
+    filterable = false,
+    filter,
+    autoHighlight,
+    locale,
+    filterValue,
+    defaultFilterValue,
+    onFilterValueChange,
+    filterPlaceholder = 'Filter options...',
+    emptyMessage = 'No matching options found',
     size = 'md',
     children,
     className,
@@ -196,7 +226,7 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
 
   // If children are provided, this is a compound Select (e.g. <Select><SelectTrigger/><SelectContent/></Select>)
   if (children) {
-    return (
+    const compoundRoot = (
       <SelectTriggerRefContext.Provider value={ref ?? null}>
         <BaseSelect.Root<Value, Multiple>
           id={id}
@@ -207,6 +237,7 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
           defaultOpen={defaultOpen}
           onOpenChange={onOpenChange}
           onOpenChangeComplete={onOpenChangeComplete}
+          onItemHighlighted={onItemHighlighted}
           multiple={multiple}
           disabled={disabled}
           readOnly={readOnly}
@@ -227,12 +258,29 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
         </BaseSelect.Root>
       </SelectTriggerRefContext.Provider>
     );
+
+    if (filterable) {
+      return (
+        <SelectFilterProvider
+          filter={filter}
+          autoHighlight={autoHighlight}
+          locale={locale}
+          value={filterValue}
+          defaultValue={defaultFilterValue}
+          onValueChange={onFilterValueChange}
+        >
+          {compoundRoot}
+        </SelectFilterProvider>
+      );
+    }
+
+    return compoundRoot;
   }
 
-  const isItemAligned = alignItemWithTrigger ?? (position === 'item-aligned');
+  const isItemAligned = !filterable && (alignItemWithTrigger ?? position === 'item-aligned');
   const showScrollArrows = withScrollArrows ?? isItemAligned;
 
-  return (
+  const selectRootNode = (
     <BaseSelect.Root<Value, Multiple>
       id={selectId}
       value={value}
@@ -242,6 +290,7 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
       defaultOpen={defaultOpen}
       onOpenChange={onOpenChange}
       onOpenChangeComplete={onOpenChangeComplete}
+      onItemHighlighted={onItemHighlighted}
       multiple={multiple}
       disabled={disabled}
       readOnly={readOnly}
@@ -272,10 +321,10 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
         <BaseSelect.Trigger
           ref={ref}
           data-slot="select-trigger"
-          aria-label={ariaLabel}
-          aria-labelledby={ariaLabelledBy}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy}
+          {...(ariaLabel !== undefined ? { 'aria-label': ariaLabel } : {})}
+          {...(ariaLabelledBy !== undefined ? { 'aria-labelledby': ariaLabelledBy } : {})}
+          {...(error ? { 'aria-invalid': true } : {})}
+          {...(describedBy !== undefined ? { 'aria-describedby': describedBy } : {})}
           className={cn(
             'inline-flex items-center justify-between gap-2 w-full rounded border bg-surface text-on-surface font-sans text-sm hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer',
             error
@@ -320,6 +369,15 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
               finalFocus={finalFocus}
               className={popupClassName}
             >
+              {filterable && (
+                <SelectInput
+                  placeholder={filterPlaceholder}
+                  showClear
+                />
+              )}
+              {filterable && (
+                <SelectEmpty>{emptyMessage}</SelectEmpty>
+              )}
               {showScrollArrows && <SelectScrollUpArrow />}
               <SelectList
                 scrollable={!isItemAligned && !showScrollArrows}
@@ -330,7 +388,7 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
               >
                 {groups ? (
                   groups.map((group) => (
-                    <BaseSelect.Group key={group.label} data-slot="select-group" className="flex flex-col gap-1 py-1">
+                    <BaseSelect.Group key={group.label} data-slot="select-group" className="flex flex-col gap-1 py-1 [&[hidden]]:hidden">
                       {group.label && (
                         <BaseSelect.GroupLabel data-slot="select-group-label" className="sticky top-0 bg-surface z-10 px-3 py-1 font-label text-xs font-semibold text-on-surface-variant border-b border-outline-variant/40 select-none">
                           {group.label}
@@ -340,6 +398,7 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
                         <SelectItem
                           key={opt.value}
                           value={opt.value}
+                          label={opt.label}
                           disabled={opt.disabled}
                         >
                           {opt.label}
@@ -348,11 +407,12 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
                     </BaseSelect.Group>
                   ))
                 ) : options ? (
-                  <BaseSelect.Group data-slot="select-group" className="flex flex-col gap-1">
+                  <BaseSelect.Group data-slot="select-group" className="flex flex-col gap-1 [&[hidden]]:hidden">
                     {options.map((opt) => (
                       <SelectItem
                         key={opt.value}
                         value={opt.value}
+                        label={opt.label}
                         disabled={opt.disabled}
                       >
                         {opt.label}
@@ -360,17 +420,26 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
                     ))}
                   </BaseSelect.Group>
                 ) : Array.isArray(items) ? (
-                  <BaseSelect.Group data-slot="select-group" className="flex flex-col gap-1">
+                  <BaseSelect.Group data-slot="select-group" className="flex flex-col gap-1 [&[hidden]]:hidden">
                     {(items as Array<{ value: Value; label?: React.ReactNode; disabled?: boolean }>).map((item) => (
-                      <SelectItem key={String(item.value)} value={item.value} disabled={item.disabled}>
+                      <SelectItem
+                        key={String(item.value)}
+                        value={item.value}
+                        label={typeof item.label === 'string' ? item.label : undefined}
+                        disabled={item.disabled}
+                      >
                         {item.label ?? String(item.value)}
                       </SelectItem>
                     ))}
                   </BaseSelect.Group>
                 ) : items ? (
-                  <BaseSelect.Group data-slot="select-group" className="flex flex-col gap-1">
+                  <BaseSelect.Group data-slot="select-group" className="flex flex-col gap-1 [&[hidden]]:hidden">
                     {Object.entries(items as Record<string, React.ReactNode>).map(([itemValue, itemLabel]) => (
-                      <SelectItem key={itemValue} value={itemValue as Value}>
+                      <SelectItem
+                        key={itemValue}
+                        value={itemValue as Value}
+                        label={typeof itemLabel === 'string' ? itemLabel : undefined}
+                      >
                         {itemLabel}
                       </SelectItem>
                     ))}
@@ -384,6 +453,23 @@ export function SelectComponent<Value = string, Multiple extends boolean | undef
       </div>
     </BaseSelect.Root>
   );
+
+  if (filterable) {
+    return (
+      <SelectFilterProvider
+        filter={filter}
+        autoHighlight={autoHighlight}
+        locale={locale}
+        value={filterValue}
+        defaultValue={defaultFilterValue}
+        onValueChange={onFilterValueChange}
+      >
+        {selectRootNode}
+      </SelectFilterProvider>
+    );
+  }
+
+  return selectRootNode;
 }
 
 SelectComponent.displayName = 'Select';
@@ -517,20 +603,25 @@ export interface SelectContentProps
 export interface SelectPositionerProps
   extends React.ComponentPropsWithoutRef<typeof BaseSelect.Positioner> {}
 
-export const SelectPositioner = ({ className, side = 'bottom', align = 'start', sideOffset = 4, collisionPadding = 8, alignItemWithTrigger = false, ref, ...props }: SelectPositionerProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Positioner>> }) => (
-  <SelectPositionerModeContext.Provider value={alignItemWithTrigger}>
-    <BaseSelect.Positioner
-      ref={ref}
-      side={side}
-      align={align}
-      sideOffset={sideOffset}
-      collisionPadding={collisionPadding}
-      alignItemWithTrigger={alignItemWithTrigger}
-      className={composeClassName('z-50 outline-none', className)}
-      {...props}
-    />
-  </SelectPositionerModeContext.Provider>
-);
+export const SelectPositioner = ({ className, side = 'bottom', align = 'start', sideOffset = 4, collisionPadding = 8, alignItemWithTrigger, ref, ...props }: SelectPositionerProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Positioner>> }) => {
+  const isFilterable = React.useContext(SelectFilterScopeContext);
+  const resolvedAlignItem = isFilterable ? false : (alignItemWithTrigger ?? false);
+
+  return (
+    <SelectPositionerModeContext.Provider value={resolvedAlignItem}>
+      <BaseSelect.Positioner
+        ref={ref}
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        collisionPadding={collisionPadding}
+        alignItemWithTrigger={resolvedAlignItem}
+        className={composeClassName('z-50 outline-none', className)}
+        {...props}
+      />
+    </SelectPositionerModeContext.Provider>
+  );
+};
 SelectPositioner.displayName = 'SelectPositioner';
 
 export interface SelectPopupProps
@@ -570,7 +661,7 @@ export const SelectList = ({ className, scrollable, scrollAreaClassName, ref, ..
         ref={ref}
         data-slot="select-list"
         className={composeClassName(
-          'relative flex flex-col gap-1 min-h-0 flex-1 max-h-[min(20rem,calc(var(--available-height)-0.75rem))] overflow-y-auto overscroll-contain p-1 outline-none [scrollbar-width:thin]',
+          'relative flex flex-col gap-1 min-h-0 flex-1 max-h-[min(20rem,calc(var(--available-height)-0.75rem))] overflow-y-auto overscroll-contain p-0 has-[[role=option]]:p-1 outline-none [scrollbar-width:thin]',
           className
         )}
         {...props}
@@ -594,7 +685,7 @@ export const SelectList = ({ className, scrollable, scrollAreaClassName, ref, ..
         ref={ref}
         data-slot="select-list"
         className={composeClassName(
-          'relative flex flex-col gap-1 p-1 pe-1.5 outline-none',
+          'relative flex flex-col gap-1 p-0 has-[[role=option]]:p-1 has-[[role=option]]:pe-1.5 outline-none',
           className
         )}
         {...props}
@@ -635,8 +726,42 @@ export const SelectContent = (
       ...props
     }: SelectContentProps & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Popup>> }
   ) => {
-    const isItemAligned = alignItemWithTrigger ?? (position === 'item-aligned');
-    const showScrollArrows = withScrollArrows ?? isItemAligned;
+    const isFilterable = React.useContext(SelectFilterScopeContext);
+    const hasFilterOrCustomList = React.useMemo(() => {
+      if (isFilterable) return true;
+      return React.Children.toArray(children).some((child) => {
+        if (!React.isValidElement(child)) return false;
+        const type = child.type;
+        const elementProps =
+          typeof child.props === 'object' && child.props !== null
+            ? (child.props as Record<string, unknown>)
+            : null;
+        const displayName =
+          type !== null && (typeof type === 'object' || typeof type === 'function') && 'displayName' in type
+            ? (type as { displayName?: string }).displayName
+            : undefined;
+        return (
+          type === SelectList ||
+          type === BaseSelect.List ||
+          type === SelectInput ||
+          type === BaseSelect.Input ||
+          type === SelectEmpty ||
+          type === BaseSelect.Empty ||
+          type === SelectClear ||
+          type === BaseSelect.Clear ||
+          displayName === 'SelectList' ||
+          displayName === 'SelectInput' ||
+          displayName === 'SelectEmpty' ||
+          displayName === 'SelectClear' ||
+          elementProps?.['data-slot'] === 'select-list' ||
+          elementProps?.['data-slot'] === 'select-input' ||
+          elementProps?.['data-slot'] === 'select-empty' ||
+          elementProps?.['data-slot'] === 'select-clear'
+        );
+      });
+    }, [isFilterable, children]);
+    const isItemAligned = alignItemWithTrigger ?? (position === 'item-aligned' && !hasFilterOrCustomList);
+    const showScrollArrows = withScrollArrows ?? (isItemAligned && !hasFilterOrCustomList);
     const resolvedPositionerClassName =
       typeof containerClassName === 'function' || typeof positionerClassName === 'function'
         ? (state: BaseSelect.Positioner.State) =>
@@ -671,17 +796,23 @@ export const SelectContent = (
             {...props}
           >
             {hasArrow && <SelectArrow />}
-            {showScrollArrows && <SelectScrollUpArrow />}
-            <SelectList
-              scrollable={scrollable ?? (!isItemAligned && !showScrollArrows)}
-              className={composeClassName(
-                showScrollArrows ? 'scroll-py-6' : 'scroll-py-1',
-                listClassName
-              )}
-            >
-              {children}
-            </SelectList>
-            {showScrollArrows && <SelectScrollDownArrow />}
+            {hasFilterOrCustomList ? (
+              children
+            ) : (
+              <>
+                {showScrollArrows && <SelectScrollUpArrow />}
+                <SelectList
+                  scrollable={scrollable ?? (!isItemAligned && !showScrollArrows)}
+                  className={composeClassName(
+                    showScrollArrows ? 'scroll-py-6' : 'scroll-py-1',
+                    listClassName
+                  )}
+                >
+                  {children}
+                </SelectList>
+                {showScrollArrows && <SelectScrollDownArrow />}
+              </>
+            )}
           </SelectPopup>
         </SelectPositioner>
       </SelectPortal>
@@ -816,7 +947,7 @@ export const SelectLabel = ({ className, ref, ...props }: React.ComponentPropsWi
 SelectLabel.displayName = 'SelectLabel';
 
 export const SelectGroup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseSelect.Group> & { ref?: React.Ref<React.ComponentRef<typeof BaseSelect.Group>> }) => (
-  <BaseSelect.Group ref={ref} data-slot="select-group" className={composeClassName('flex flex-col gap-1 py-1', className)} {...props} />
+  <BaseSelect.Group ref={ref} data-slot="select-group" className={composeClassName('flex flex-col gap-1 py-1 [&[hidden]]:hidden', className)} {...props} />
 );
 SelectGroup.displayName = 'SelectGroup';
 
@@ -914,6 +1045,119 @@ export const SelectIcon = ({ className, children, ref, ...props }: React.Compone
 );
 SelectIcon.displayName = 'SelectIcon';
 
+export interface SelectInputProps extends React.ComponentPropsWithoutRef<typeof BaseSelect.Input> {
+  showClear?: boolean;
+  endAddon?: React.ReactNode;
+  wrapperClassName?: string;
+}
+
+export const SelectInput = ({
+  className,
+  wrapperClassName,
+  enterKeyHint = 'search',
+  showClear = false,
+  endAddon,
+  ref,
+  ...props
+}: SelectInputProps & { ref?: React.Ref<HTMLInputElement> }) => (
+  <div
+    data-slot="select-input-wrapper"
+    className={cn(
+      'flex items-center gap-2 px-3 py-2 -mx-1 -mt-1 mb-1 border-b border-outline-variant shrink-0 transition-colors duration-[var(--duration-quick)] motion-reduce:transition-none has-[input[data-highlighted]]:border-b-primary',
+      wrapperClassName
+    )}
+  >
+    <Icon name="search" size="md" className="text-on-surface-variant shrink-0 select-none" aria-hidden="true" />
+    <BaseSelect.Input
+      ref={ref}
+      data-slot="select-input"
+      enterKeyHint={enterKeyHint}
+      className={composeClassName(
+        'w-full min-w-0 bg-transparent font-sans text-base sm:text-sm text-on-surface placeholder:text-on-surface-variant/80 outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+        className
+      )}
+      {...props}
+    />
+    {endAddon ?? (showClear ? <SelectClear /> : null)}
+  </div>
+);
+SelectInput.displayName = 'SelectInput';
+
+export interface SelectClearProps extends React.ComponentPropsWithoutRef<typeof BaseSelect.Clear> {}
+
+export const SelectClear = ({
+  className,
+  children,
+  render,
+  nativeButton,
+  'aria-label': ariaLabel,
+  ref,
+  ...props
+}: SelectClearProps & { ref?: React.Ref<HTMLButtonElement> }) => (
+  <BaseSelect.Clear
+    ref={ref}
+    data-slot="select-clear"
+    render={render}
+    nativeButton={resolveNativeButton(render, nativeButton)}
+    aria-label={ariaLabel ?? (children ? undefined : 'Clear filter')}
+    className={
+      render
+        ? className
+        : composeClassName(
+            "relative inline-flex items-center justify-center size-6 shrink-0 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring after:absolute after:-inset-2.5 after:content-[''] data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed data-[disabled]:hover:bg-transparent",
+            className
+          )
+    }
+    {...props}
+  >
+    {children !== undefined ? (
+      children
+    ) : render ? undefined : (
+      <Icon name="close" size="sm" aria-hidden="true" />
+    )}
+  </BaseSelect.Clear>
+);
+SelectClear.displayName = 'SelectClear';
+
+export interface SelectEmptyProps extends React.ComponentPropsWithoutRef<typeof BaseSelect.Empty> {}
+
+export const SelectEmpty = ({
+  className,
+  children,
+  ref,
+  ...props
+}: SelectEmptyProps & { ref?: React.Ref<HTMLDivElement> }) => (
+  <BaseSelect.Empty
+    ref={ref}
+    data-slot="select-empty"
+    className={composeClassName(
+      [
+        'py-4 px-3 text-center font-sans text-sm text-on-surface-variant select-none',
+        'empty:p-0 empty:m-0 empty:h-0 empty:min-h-0 empty:border-0 overflow-hidden',
+      ],
+      className
+    )}
+    {...props}
+  >
+    {children ?? 'No matching options found'}
+  </BaseSelect.Empty>
+);
+SelectEmpty.displayName = 'SelectEmpty';
+
+export function SelectFilterProvider({
+  children,
+  ...props
+}: BaseSelect.FilterProvider.Props): React.JSX.Element {
+  return (
+    <SelectFilterScopeContext.Provider value={true}>
+      <BaseSelect.FilterProvider {...props}>{children}</BaseSelect.FilterProvider>
+    </SelectFilterScopeContext.Provider>
+  );
+}
+SelectFilterProvider.displayName = 'SelectFilterProvider';
+
+export const useSelectFilter = BaseSelect.useFilter;
+
 // Compound export mapping Base UI primitives & composite wrappers
 export const Select = Object.assign(SelectComponent, {
   Root: BaseSelect.Root,
@@ -936,6 +1180,11 @@ export const Select = Object.assign(SelectComponent, {
   GroupLabel: SelectGroupLabel,
   Separator: SelectSeparator,
   Content: SelectContent,
+  Input: SelectInput,
+  Clear: SelectClear,
+  Empty: SelectEmpty,
+  FilterProvider: SelectFilterProvider,
+  useFilter: BaseSelect.useFilter,
 });
 
 // Type-only Base UI namespace re-export (use styled compound subcomponents at runtime)

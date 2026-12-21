@@ -16,7 +16,7 @@
         "system"
       ],
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "clsx",
         "tailwind-merge"
       ],

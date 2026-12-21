@@ -397,9 +397,9 @@ export const MenuGroup = ({ className, ref, ...props }: React.ComponentPropsWith
 );
 MenuGroup.displayName = 'MenuGroup';
 
-export const MenuRadioGroup = ({ className, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.RadioGroup> & { ref?: React.Ref<HTMLDivElement> }) => (
-  <BaseMenu.RadioGroup ref={ref} data-slot="menu-radio-group" className={composeClassName('py-1', className)} {...props} />
-);
+export function MenuRadioGroup<Value = unknown>({ className, ref, ...props }: BaseMenu.RadioGroup.Props<Value> & { ref?: React.Ref<HTMLDivElement> }) {
+  return <BaseMenu.RadioGroup ref={ref} data-slot="menu-radio-group" className={composeClassName('py-1', className)} {...props} />;
+}
 MenuRadioGroup.displayName = 'MenuRadioGroup';
 
 export const MenuLinkItem = ({ className, href, ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.LinkItem> & { ref?: React.Ref<HTMLAnchorElement> }) => (
@@ -693,7 +693,7 @@ export interface MenuInputProps extends React.ComponentPropsWithoutRef<typeof Ba
 }
 
 export const MenuInput = ({ className, enterKeyHint = 'search', showClear = false, endAddon, ref, ...props }: MenuInputProps & { ref?: React.Ref<HTMLInputElement> }) => (
-    <div className="flex items-center gap-2 px-3 py-2 border-b border-outline-variant shrink-0 transition-colors duration-[var(--duration-quick)] motion-reduce:transition-none has-[input:focus-visible]:border-b-primary">
+    <div className="flex items-center gap-2 px-3 py-2 border-b border-outline-variant shrink-0 transition-colors duration-[var(--duration-quick)] motion-reduce:transition-none has-[input[data-highlighted]]:border-b-primary">
       <Icon name="search" size="md" className="text-on-surface-variant shrink-0 select-none" aria-hidden="true" />
       <BaseMenu.Input
         ref={ref}
@@ -742,7 +742,7 @@ export const MenuClear = ({ className, children, render, nativeButton, 'aria-lab
       nativeButton={resolveNativeButton(render, nativeButton)}
       aria-label={ariaLabel ?? (children ? undefined : 'Clear filter')}
       className={composeClassName(
-        "relative inline-flex items-center justify-center size-6 shrink-0 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring after:absolute after:-inset-2.5 after:content-['']",
+        "relative inline-flex items-center justify-center size-6 shrink-0 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-state-hover transition-colors motion-reduce:transition-none cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring after:absolute after:-inset-2.5 after:content-[''] data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed data-[disabled]:hover:bg-transparent",
         className
       )}
       {...props}

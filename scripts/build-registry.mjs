@@ -74,6 +74,7 @@ function formatTitle(name) {
 }
 
 const NPM_DEP_VERSION_RANGES = {
+  '@base-ui/react': '^1.10.0',
   '@tanstack/react-table': '^9.0.0',
   'react-resizable-panels': '^4.0.0',
   'react-day-picker': '^10.0.0',

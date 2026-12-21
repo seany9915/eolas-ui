@@ -550,7 +550,9 @@ export const MenubarGroupLabel = ({ className, ref, ...props }: React.ComponentP
 );
 MenubarGroupLabel.displayName = 'MenubarGroupLabel';
 
-export const MenubarRadioGroup = ({ ref, ...props }: React.ComponentPropsWithoutRef<typeof BaseMenu.RadioGroup> & { ref?: React.Ref<HTMLDivElement> }) => <BaseMenu.RadioGroup ref={ref} data-slot="menubar-radio-group" {...props} />;
+export function MenubarRadioGroup<Value = unknown>({ ref, ...props }: BaseMenu.RadioGroup.Props<Value> & { ref?: React.Ref<HTMLDivElement> }) {
+  return <BaseMenu.RadioGroup ref={ref} data-slot="menubar-radio-group" {...props} />;
+}
 MenubarRadioGroup.displayName = 'MenubarRadioGroup';
 
 export const MenubarSubmenu = BaseMenu.SubmenuRoot;

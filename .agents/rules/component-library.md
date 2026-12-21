@@ -15,7 +15,7 @@ Standardizes on **Base UI** (`@base-ui/react`) across 3 strict one-way layers: `
 
 ## Primitive-Check-First Workflow (Mandatory)
 - **Button `colorRole` vs `variant`:** `Button` separates emphasis (`variant="filled" | "soft" | "outline" | "text"`) from palette role (`colorRole`); Emerald (`#00796B`) needs explicit `colorRole="secondary"`, while secondary exit actions ("Cancel", "Back") use `colorRole="neutral"`.
-- **Base UI primitives:** Accordion, Alert Dialog, Autocomplete, Avatar, Button, Checkbox, Checkbox Group, Collapsible, Combobox, Context Menu, Dialog, Drawer, Field, Fieldset, Form, Input, Menu, Menubar, Meter, Navigation Menu, Number Field, OTP Field, Popover, Preview Card, Progress, Radio (`RadioCard`, `RadioCardGroup`), Scroll Area, Select, Separator, Slider, Switch, Tabs, Toast, Toggle, Toggle Group, Toolbar, Tooltip.
+- **Base UI primitives:** Accordion, Alert Dialog, Autocomplete, Avatar, Button, Checkbox, Checkbox Group, Collapsible, Combobox, Context Menu, Dialog, Drawer, Field, Fieldset, Form, Input, Listbox, Menu, Menubar, Meter, Navigation Menu, Number Field, OTP Field, Password Field, Popover, Preview Card, Progress, Radio (`RadioCard`, `RadioCardGroup`), Scroll Area, Select (filterable via `Select.FilterProvider`), Separator, Slider, Switch, Tabs, Toast, Toggle, Toggle Group, Toolbar, Tooltip.
 - **Custom `ui/` primitives:** Card, Badge, Chip, InlineAlert, Icon, ClinicianTip, ThinkingOrb, BotAvatar, Avatar.Button, Breadcrumb, Pagination, Empty, Resizable, Attachment, Trace, InputGroup, Confirmation, and motion primitives (`Skeleton`, `TextSwap`, `NotificationBadge`, `TextsReveal`, `NumberPopIn`, `SpinningCounter`, `ShimmerText`, `ErrorShake`, `SuccessCheck`).
 
 1. **Inventory** `src/components/ui/` and `src/components/blocks/` first.
@@ -68,8 +68,8 @@ In the Eolas UI authoring repo, see `src/components/playground/registry/registry
 
 | Tier | Category | Directory | Representative Components |
 |---|---|---|---|
-| **Tier 1** | **Primitives** | `src/components/ui/` | `Button`, `Badge`, `Chip`, `Toggle`, `ToggleGroup`, `Input`, `Select`, `Switch`, `Slider`, `Tabs`, `Icon`, `Spinner` |
-| **Tier 2** | **Fields** | `src/components/ui/` | `Field`, `Fieldset`, `InputGroup`, `Combobox`, `Autocomplete`, `OTPField`, `NumberField`, `Calendar` |
+| **Tier 1** | **Primitives** | `src/components/ui/` | `Button`, `Badge`, `Chip`, `Toggle`, `ToggleGroup`, `Input`, `Select`, `Listbox`, `Switch`, `Slider`, `Tabs`, `Icon`, `Spinner` |
+| **Tier 2** | **Fields** | `src/components/ui/` | `Field`, `Fieldset`, `InputGroup`, `Combobox`, `Autocomplete`, `OTPField`, `PasswordField`, `NumberField`, `Calendar` |
 | **Tier 3** | **Composed** | `src/components/ui/` & `blocks/` | `Card`, `Table`, `Avatar`, `InlineAlert`, `Empty`, `Accordion`, `Collapsible`, `Toast`, `Chart`, `ClinicianTip` |
 | **Tier 4** | **Overlays** | `src/components/ui/` | `Dialog`, `AlertDialog`, `Drawer`, `Popover`, `Tooltip`, `Menu`, `ContextMenu`, `PreviewCard` |
 | **Tier 5** | **Shell** | `src/components/ui/` | `Sidebar`, `Breadcrumb`, `Pagination`, `NavigationMenu`, `Toolbar` |

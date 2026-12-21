@@ -8,7 +8,7 @@
     "clinical-ai"
   ],
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@^1.10.0"
   ],
   "registryDependencies": [
     "https://seany9915.github.io/eolas-ui/r/icon.json",

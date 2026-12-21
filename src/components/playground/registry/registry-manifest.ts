@@ -12,7 +12,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "Eolas Utility Module",
     "sourcePath": "src/lib/utils.ts",
     "dependencies": [
-      "@base-ui/react",
+      "@base-ui/react@^1.10.0",
       "clsx",
       "tailwind-merge"
     ],
@@ -100,7 +100,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, WCAG 2.2 SC 2.5.8 compliant 44x44px/48x48px touch targets, and motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Accordion } from '@/components/ui/accordion';",
     "shadcnCommand": "npx shadcn@latest add @eolas/accordion",
@@ -116,7 +116,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/alert-dialog",
     "sourcePath": "src/components/ui/alert-dialog.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { AlertDialog } from '@/components/ui/alert-dialog';",
     "shadcnCommand": "npx shadcn@latest add @eolas/alert-dialog",
@@ -132,7 +132,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/use-render",
     "sourcePath": "src/components/ui/attachment.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Attachment } from '@/components/ui/attachment';",
     "shadcnCommand": "npx shadcn@latest add @eolas/attachment",
@@ -153,7 +153,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, flush selection indicator, and WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Autocomplete } from '@/components/ui/autocomplete';",
     "shadcnCommand": "npx shadcn@latest add @eolas/autocomplete",
@@ -174,7 +174,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, WCAG 2.2 SC 2.5.8 compliant touch targets, and sentence case typography."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Avatar } from '@/components/ui/avatar';",
     "shadcnCommand": "npx shadcn@latest add @eolas/avatar",
@@ -201,7 +201,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Polymorphic composition powered by Base UI's `useRender` hook."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Badge } from '@/components/ui/badge';",
     "shadcnCommand": "npx shadcn@latest add @eolas/badge",
@@ -233,7 +233,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/use-render",
     "sourcePath": "src/components/ui/breadcrumb.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Breadcrumb } from '@/components/ui/breadcrumb';",
     "shadcnCommand": "npx shadcn@latest add @eolas/breadcrumb",
@@ -255,7 +255,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, and WCAG 2.2 touch target compliance."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { ButtonGroup } from '@/components/ui/button-group';",
     "shadcnCommand": "npx shadcn@latest add @eolas/button-group",
@@ -278,7 +278,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Never uses Sunny Amber (tertiary) text on light surfaces without dark container background."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Button } from '@/components/ui/button';",
     "shadcnCommand": "npx shadcn@latest add @eolas/button",
@@ -316,7 +316,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/button",
     "sourcePath": "src/components/ui/card.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Card } from '@/components/ui/card';",
     "shadcnCommand": "npx shadcn@latest add @eolas/card",
@@ -338,7 +338,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Supports Google-style paired bottom controls with progress bars or floating side navigation."
     ],
     "dependencies": [
-      "@base-ui/react",
+      "@base-ui/react@^1.10.0",
       "embla-carousel-react"
     ],
     "importStatement": "import { Carousel } from '@/components/ui/carousel';",
@@ -432,7 +432,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, and WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { CheckboxGroup } from '@/components/ui/checkbox-group';",
     "shadcnCommand": "npx shadcn@latest add @eolas/checkbox-group",
@@ -454,7 +454,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius (rounded-xs / 4px on box, rounded 8px on row), floating 2px focus ring, flush primary fill on check, and WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Checkbox } from '@/components/ui/checkbox';",
     "shadcnCommand": "npx shadcn@latest add @eolas/checkbox",
@@ -501,7 +501,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Floating 2px focus ring (outline-offset: 2px) on keyboard focus."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Chip } from '@/components/ui/chip';",
     "shadcnCommand": "npx shadcn@latest add @eolas/chip",
@@ -553,7 +553,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets, and motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Collapsible } from '@/components/ui/collapsible';",
     "shadcnCommand": "npx shadcn@latest add @eolas/collapsible",
@@ -575,7 +575,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, flush selection indicator, and WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Combobox } from '@/components/ui/combobox';",
     "shadcnCommand": "npx shadcn@latest add @eolas/combobox",
@@ -635,7 +635,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/context-menu",
     "sourcePath": "src/components/ui/context-menu.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { ContextMenu } from '@/components/ui/context-menu';",
     "shadcnCommand": "npx shadcn@latest add @eolas/context-menu",
@@ -651,7 +651,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/csp-provider",
     "sourcePath": "src/components/ui/csp-provider.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { CSPProvider } from '@/components/ui/csp-provider';",
     "shadcnCommand": "npx shadcn@latest add @eolas/csp-provider",
@@ -686,7 +686,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/dialog",
     "sourcePath": "src/components/ui/dialog.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Dialog } from '@/components/ui/dialog';",
     "shadcnCommand": "npx shadcn@latest add @eolas/dialog",
@@ -702,7 +702,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/direction-provider",
     "sourcePath": "src/components/ui/direction-provider.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { DirectionProvider } from '@/components/ui/direction-provider';",
     "shadcnCommand": "npx shadcn@latest add @eolas/direction-provider",
@@ -723,7 +723,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets, and motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Drawer } from '@/components/ui/drawer';",
     "shadcnCommand": "npx shadcn@latest add @eolas/drawer",
@@ -784,7 +784,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, and WCAG 2.2 SC 2.5.8 touch target compliance."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Field } from '@/components/ui/field';",
     "shadcnCommand": "npx shadcn@latest add @eolas/field",
@@ -805,7 +805,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, and WCAG 2.2 SC 2.5.8 touch target compliance."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Fieldset } from '@/components/ui/fieldset';",
     "shadcnCommand": "npx shadcn@latest add @eolas/fieldset",
@@ -825,7 +825,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, and WCAG 2.2 SC 2.5.8 touch target compliance."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Form } from '@/components/ui/form';",
     "shadcnCommand": "npx shadcn@latest add @eolas/form",
@@ -861,7 +861,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md tokens: Atkinson Hyperlegible Next headings (font-heading), Lexend body (font-sans), and semantic color roles."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { InlineAlert } from '@/components/ui/inline-alert';",
     "shadcnCommand": "npx shadcn@latest add @eolas/inline-alert",
@@ -903,7 +903,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Full keyboard accessibility and prefers-reduced-motion safety."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { InlineCitation } from '@/components/ui/inline-citation';",
     "shadcnCommand": "npx shadcn@latest add @eolas/inline-citation",
@@ -927,7 +927,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, and WCAG 2.2 SC 2.5.8 touch target compliance."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { InputGroup } from '@/components/ui/input-group';",
     "shadcnCommand": "npx shadcn@latest add @eolas/input-group",
@@ -952,7 +952,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "For complex input layouts with toolbars, prefixes, suffixes, or multiple buttons, compose with <InputGroup> (@/components/ui/input-group)."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Input } from '@/components/ui/input';",
     "shadcnCommand": "npx shadcn@latest add @eolas/input",
@@ -975,7 +975,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md tokens: Lexend body/description font, Lexend label headers, floating 2px focus ring, and strict semantic tokens with zero artificial elevation on list rows."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Item } from '@/components/ui/item';",
     "shadcnCommand": "npx shadcn@latest add @eolas/item",
@@ -997,11 +997,32 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md tokens: Roboto Mono font (font-mono), surface-container-high wash, subtle outline-variant border, and strict semantic tokens."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Kbd } from '@/components/ui/kbd';",
     "shadcnCommand": "npx shadcn@latest add @eolas/kbd",
     "eolasCommand": "npx @seany9915/eolas-ui add kbd"
+  },
+  {
+    "id": "listbox",
+    "name": "listbox",
+    "title": "Listbox",
+    "description": "Always-visible single- and multi-select option list supporting range selection, keyboard navigation, and grouped items on Base UI Listbox.",
+    "category": "inputs",
+    "tier": "primitive",
+    "basePrimitive": "@base-ui/react/listbox",
+    "sourcePath": "src/components/ui/listbox.tsx",
+    "taxonomy": [
+      "Use Listbox for always-visible single- or multi-select option lists (`multiple={true | 'opt-in'}`), supporting Shift+Click / Shift+Arrow range selection, `activateOnFocus`, orientation, and typeahead.",
+      "Inside standard HTML forms, prefer `<Select>` or `<Combobox>` instead — `Listbox` does not natively submit form values or integrate directly with `<Field>`.",
+      "Follows DESIGN.md Tier B interactive controls: concentric `rounded-sm` options inside `rounded` `p-1` containers, 44px touch targets, AAA primary-container selection state, and reduced-motion fallbacks."
+    ],
+    "dependencies": [
+      "@base-ui/react@^1.10.0"
+    ],
+    "importStatement": "import { Listbox } from '@/components/ui/listbox';",
+    "shadcnCommand": "npx shadcn@latest add @eolas/listbox",
+    "eolasCommand": "npx @seany9915/eolas-ui add listbox"
   },
   {
     "id": "menu",
@@ -1013,7 +1034,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/menu",
     "sourcePath": "src/components/ui/menu.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Menu } from '@/components/ui/menu';",
     "shadcnCommand": "npx shadcn@latest add @eolas/menu",
@@ -1029,7 +1050,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/menubar",
     "sourcePath": "src/components/ui/menubar.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Menubar } from '@/components/ui/menubar';",
     "shadcnCommand": "npx shadcn@latest add @eolas/menubar",
@@ -1072,7 +1093,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, semantic tokens, and motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Meter } from '@/components/ui/meter';",
     "shadcnCommand": "npx shadcn@latest add @eolas/meter",
@@ -1120,7 +1141,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Mandatory `prefers-reduced-motion: reduce` dampening."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { NavigationBar } from '@/components/ui/navigation-bar';",
     "shadcnCommand": "npx shadcn@latest add @eolas/navigation-bar",
@@ -1136,7 +1157,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/navigation-menu",
     "sourcePath": "src/components/ui/navigation-menu.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { NavigationMenu } from '@/components/ui/navigation-menu';",
     "shadcnCommand": "npx shadcn@latest add @eolas/navigation-menu",
@@ -1170,7 +1191,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets, and motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { NumberField } from '@/components/ui/number-field';",
     "shadcnCommand": "npx shadcn@latest add @eolas/number-field",
@@ -1205,7 +1226,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, WCAG 2.2 SC 2.5.8 compliant 44x44px/48x48px touch targets, and motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { OTPField } from '@/components/ui/otp-field';",
     "shadcnCommand": "npx shadcn@latest add @eolas/otp-field",
@@ -1223,6 +1244,28 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "importStatement": "import { Pagination } from '@/components/ui/pagination';",
     "shadcnCommand": "npx shadcn@latest add @eolas/pagination",
     "eolasCommand": "npx @seany9915/eolas-ui add pagination"
+  },
+  {
+    "id": "password-field",
+    "name": "password-field",
+    "title": "Password Field",
+    "description": "Accessible password input with built-in show/hide visibility toggle, automatic form-reset masking, and Field integration on Base UI PasswordField.",
+    "category": "inputs",
+    "tier": "primitive",
+    "basePrimitive": "@base-ui/react/password-field",
+    "sourcePath": "src/components/ui/password-field.tsx",
+    "taxonomy": [
+      "Use PasswordField for password and passphrase entry requiring an accessible show/hide visibility toggle.",
+      "Automatically resets visibility on form reset, hides plain text on form submit (`form.requestSubmit()`), and switches `autocomplete` to `\"off\"` while revealed so browsers do not store unmasked secrets in autofill history.",
+      "Integrates natively with Base UI Field context (`<Field>` + `<FieldLabel>` + `<FieldDescription>` + `<FieldError>`). For sign-up or change-password flows, pass `autoComplete=\"new-password\"`; defaults to `\"current-password\"`.",
+      "Follows DESIGN.md Tier B interactive controls: outer group owns height tier (`sm` 44px, `md` 48px, `lg` 56px), flush 2px focus indicator with `-1px` offset, 44x44px effective toggle hit target, and reduced-motion fallbacks."
+    ],
+    "dependencies": [
+      "@base-ui/react@^1.10.0"
+    ],
+    "importStatement": "import { PasswordField } from '@/components/ui/password-field';",
+    "shadcnCommand": "npx shadcn@latest add @eolas/password-field",
+    "eolasCommand": "npx @seany9915/eolas-ui add password-field"
   },
   {
     "id": "plan",
@@ -1252,7 +1295,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/popover",
     "sourcePath": "src/components/ui/popover.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Popover } from '@/components/ui/popover';",
     "shadcnCommand": "npx shadcn@latest add @eolas/popover",
@@ -1272,7 +1315,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Because PreviewCard is hover-only, use `<Popover openOnHover>` instead whenever iPad or touch-only users must be able to access the content."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { PreviewCard } from '@/components/ui/preview-card';",
     "shadcnCommand": "npx shadcn@latest add @eolas/preview-card",
@@ -1294,7 +1337,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: semantic tokens, concentric geometry, and motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { ProgressRing } from '@/components/ui/progress-ring';",
     "shadcnCommand": "npx shadcn@latest add @eolas/progress-ring",
@@ -1315,7 +1358,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, semantic tokens, and motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Progress } from '@/components/ui/progress';",
     "shadcnCommand": "npx shadcn@latest add @eolas/progress",
@@ -1375,7 +1418,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, flush primary indicator, and WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Radio } from '@/components/ui/radio';",
     "shadcnCommand": "npx shadcn@latest add @eolas/radio",
@@ -1397,7 +1440,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: semantic tokens, concentric geometry, and motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { ReadingProgress } from '@/components/ui/reading-progress';",
     "shadcnCommand": "npx shadcn@latest add @eolas/reading-progress",
@@ -1463,7 +1506,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "When using `scrollbarVisibility=\"always\"`, set `scrollbarGutter` (or add matching end-padding on `contentClassName`) so overlay scrollbars do not cover trailing badges or controls."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { ScrollArea } from '@/components/ui/scroll-area';",
     "shadcnCommand": "npx shadcn@latest add @eolas/scroll-area",
@@ -1494,13 +1537,13 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "id": "select",
     "name": "select",
     "title": "Select",
-    "description": "Accessible dropdown selector with grouped items, scroll arrows, and 44px/48px touch floors on Base UI Select.",
+    "description": "Accessible dropdown selector with inline option filtering, grouped items, scroll arrows, and 44px/48px touch floors on Base UI Select.",
     "category": "inputs",
     "tier": "primitive",
     "basePrimitive": "@base-ui/react/select",
     "sourcePath": "src/components/ui/select.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Select } from '@/components/ui/select';",
     "shadcnCommand": "npx shadcn@latest add @eolas/select",
@@ -1521,7 +1564,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B tokens: border-outline-variant."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Separator } from '@/components/ui/separator';",
     "shadcnCommand": "npx shadcn@latest add @eolas/separator",
@@ -1557,7 +1600,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, WCAG 2.2 SC 2.5.8 compliant touch targets (min 44x44px), and calibrated motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Sidebar } from '@/components/ui/sidebar';",
     "shadcnCommand": "npx shadcn@latest add @eolas/sidebar",
@@ -1574,7 +1617,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "platformReference": "https://transitions.dev/library.html",
     "sourcePath": "src/components/ui/skeleton.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Skeleton } from '@/components/ui/skeleton';",
     "shadcnCommand": "npx shadcn@latest add @eolas/skeleton",
@@ -1595,7 +1638,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, WCAG 2.2 SC 2.5.8 compliant touch targets, and motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Slider } from '@/components/ui/slider';",
     "shadcnCommand": "npx shadcn@latest add @eolas/slider",
@@ -1747,7 +1790,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, 44px minimum hit-targets, and floating 2px focus rings."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { SwipeReveal } from '@/components/ui/swipe-reveal';",
     "shadcnCommand": "npx shadcn@latest add @eolas/swipe-reveal",
@@ -1768,7 +1811,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, flush primary track fill, smooth thumb sliding, and WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Switch } from '@/components/ui/switch';",
     "shadcnCommand": "npx shadcn@latest add @eolas/switch",
@@ -1810,7 +1853,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Enforces WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets on interactive tabs."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Tabs } from '@/components/ui/tabs';",
     "shadcnCommand": "npx shadcn@latest add @eolas/tabs",
@@ -1888,7 +1931,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "For complex multi-line prompt composers with attachment toolbars, compose with <InputGroup> (@/components/ui/input-group) or <PromptInput> (@/components/ui/prompt-input)."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Textarea } from '@/components/ui/textarea';",
     "shadcnCommand": "npx shadcn@latest add @eolas/textarea",
@@ -1934,7 +1977,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/toast",
     "sourcePath": "src/components/ui/toast.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Toast } from '@/components/ui/toast';",
     "shadcnCommand": "npx shadcn@latest add @eolas/toast",
@@ -1958,7 +2001,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Enforces WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets on interactive items."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { ToggleGroup } from '@/components/ui/toggle-group';",
     "shadcnCommand": "npx shadcn@latest add @eolas/toggle-group",
@@ -1980,7 +2023,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: floating 2px focus ring, 2px `outline` resting border -> 2px `primary` border + `primary-container` pressed state, zero box-shadow, and WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Toggle } from '@/components/ui/toggle';",
     "shadcnCommand": "npx shadcn@latest add @eolas/toggle",
@@ -2025,7 +2068,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, floating 2px focus ring, WCAG 2.2 SC 2.5.8 compliant 44x44px touch targets, and motion restraint."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Toolbar } from '@/components/ui/toolbar';",
     "shadcnCommand": "npx shadcn@latest add @eolas/toolbar",
@@ -2041,7 +2084,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
     "basePrimitive": "@base-ui/react/tooltip",
     "sourcePath": "src/components/ui/tooltip.tsx",
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Tooltip } from '@/components/ui/tooltip';",
     "shadcnCommand": "npx shadcn@latest add @eolas/tooltip",
@@ -2063,7 +2106,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Strictly follows DESIGN.md tokens: floating 2px focus ring (outline-offset: 2px), concentric radius (rounded-2xl containers), and semantic high-contrast colors without monochrome triple-tints."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { Trace } from '@/components/ui/trace';",
     "shadcnCommand": "npx shadcn@latest add @eolas/trace",
@@ -2087,7 +2130,7 @@ export const REGISTRY_ENTRIES: RegistryEntry[] = [
       "Follows DESIGN.md Tier B interactive controls: concentric radius, 44px minimum hit targets, and floating 2px focus ring."
     ],
     "dependencies": [
-      "@base-ui/react"
+      "@base-ui/react@^1.10.0"
     ],
     "importStatement": "import { ViewTransition } from '@/components/ui/view-transition';",
     "shadcnCommand": "npx shadcn@latest add @eolas/view-transition",
