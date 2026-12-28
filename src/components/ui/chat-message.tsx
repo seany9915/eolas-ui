@@ -18,7 +18,7 @@
 import * as React from 'react';
 import { Button } from './button';
 import { Icon } from './icon';
-import { Avatar } from './avatar';
+import { Avatar, extractAvatarContainerProps } from './avatar';
 import { BotAvatar, type BotAvatarType, type BotAvatarState } from './bot-avatar';
 import { Trace } from './trace';
 import { Reasoning } from './reasoning';
@@ -369,7 +369,7 @@ const ChatMessageAvatar = ({ role, botType, src, name, fallback, children, class
           ref={ref as React.Ref<HTMLDivElement>}
           data-slot="message-avatar"
           className={cn('shrink-0 flex items-start', className)}
-          {...(props as React.HTMLAttributes<HTMLDivElement>)}
+          {...extractAvatarContainerProps(props)}
         >
           {children}
         </div>

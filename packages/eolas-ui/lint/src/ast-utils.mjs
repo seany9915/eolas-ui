@@ -37,14 +37,42 @@ export function isRawBaseReExportName(name) {
   return typeof name === 'string' && (/^Base[A-Z]/.test(name) || /Primitive$/.test(name));
 }
 
-export function getFileLayer(filename) {
-  const norm = String(filename || '').replace(/\\/g, '/');
-  if (/(?:^|\/)(?:src\/)?(?:components\/ui|ui)\//i.test(norm)) return 'ui';
-  if (/(?:^|\/)(?:src\/)?components\/blocks\//i.test(norm)) return 'blocks';
-  if (
-    /(?:^|\/)(?:src\/)?components\/[^/]+\.[cm]?[jt]sx?$/i.test(norm) &&
-    !/\/(?:playground|showcase)\//i.test(norm)
-  ) {
+export function getCwd(context) {
+  return context.cwd ?? context.getCwd?.() ?? process.cwd();
+}
+
+export function getFileLayer(filename, cwd) {
+  const raw = String(filename || '');
+  if (!raw) return null;
+
+  let candidate = raw;
+  if (cwd && path.isAbsolute(raw)) {
+    const rel = path.relative(String(cwd), raw);
+    if (rel && !path.isAbsolute(rel) && !rel.startsWith('..')) {
+      candidate = rel;
+    } else {
+      const normalizedRaw = raw.replace(/\\/g, '/');
+      const srcIdx = normalizedRaw.toLowerCase().lastIndexOf('/src/');
+      if (srcIdx !== -1) {
+        candidate = normalizedRaw.slice(srcIdx + 1);
+      }
+    }
+  }
+
+  let relNorm = candidate.replace(/\\/g, '/').replace(/^(?:\.\/|\/)+/, '');
+  relNorm = relNorm.replace(/^(?:packages|apps)\/[^/]+\//i, '');
+  relNorm = relNorm.replace(/^src\//i, '');
+
+  const parts = relNorm.split('/').filter(Boolean);
+  const lower = parts.map((p) => p.toLowerCase());
+
+  if ((lower[0] === 'components' && lower[1] === 'ui' && lower.length >= 3) || (lower[0] === 'ui' && lower.length >= 2)) {
+    return 'ui';
+  }
+  if (lower[0] === 'components' && lower[1] === 'blocks' && lower.length >= 3) {
+    return 'blocks';
+  }
+  if (lower[0] === 'components' && lower.length === 2 && /\.[cm]?[jt]sx?$/i.test(parts[1])) {
     return 'components-root';
   }
   return null;

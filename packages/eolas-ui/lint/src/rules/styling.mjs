@@ -11,6 +11,7 @@ import {
   extractClassBranchesFromExpr,
   extractClassGroupsFromExpr,
   findTripleTintHueInTokens,
+  getCwd,
   getFileLayer,
   getFilename,
   getFunctionExpressionFromInit,
@@ -273,7 +274,7 @@ export const stylingRules = {
       schema: [],
     },
     create(context) {
-      const isUiFile = getFileLayer(getFilename(context)) === 'ui';
+      const isUiFile = getFileLayer(getFilename(context), getCwd(context)) === 'ui';
       const openingIsComponentStack = [];
 
       return createClassRuleVisitor(context, {

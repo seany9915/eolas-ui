@@ -337,6 +337,9 @@ const AGENT_RULE_SOURCES = [
   { src: '.agents/scripts/check-primitive-inventory.mjs', regPath: 'scripts/check-primitive-inventory.mjs', target: '~/.agents/scripts/check-primitive-inventory.mjs', required: false },
   { src: '.agents/scripts/check-secrets.mjs', regPath: 'scripts/check-secrets.mjs', target: '~/.agents/scripts/check-secrets.mjs', required: false },
   { src: '.agents/scripts/check-oxlint-on-stop.mjs', regPath: 'scripts/check-oxlint-on-stop.mjs', target: '~/.agents/scripts/check-oxlint-on-stop.mjs', required: false },
+  { src: '.agents/scripts/README.md', regPath: 'scripts/README.md', target: '~/.agents/scripts/README.md', required: false },
+  { src: '.agents/agents/baseui-refactor/agent.md', regPath: 'agents/baseui-refactor/agent.md', target: '~/.agents/agents/baseui-refactor/agent.md', required: false },
+  { src: '.agents/agents/design-md-refactor/agent.md', regPath: 'agents/design-md-refactor/agent.md', target: '~/.agents/agents/design-md-refactor/agent.md', required: false },
   { src: 'AGENTS.md', regPath: 'AGENTS.md', target: '~/AGENTS.md', required: false },
 ];
 
@@ -572,7 +575,7 @@ function mapRegistryFilePathToRepoSource(regFilePath) {
   if (regFilePath === 'hooks.json') {
     return '.agents/hooks.json';
   }
-  if (regFilePath.startsWith('rules/') || regFilePath.startsWith('scripts/')) {
+  if (regFilePath.startsWith('rules/') || regFilePath.startsWith('scripts/') || regFilePath.startsWith('agents/')) {
     return `.agents/${regFilePath}`;
   }
   if (regFilePath.startsWith('lint/')) {

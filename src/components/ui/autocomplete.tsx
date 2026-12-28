@@ -268,6 +268,9 @@ export function AutocompleteComponent<ItemValue = AutocompleteOption>(
     children,
     className,
     ref,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
     ...props
   }: AutocompleteProps<ItemValue> & { ref?: React.Ref<HTMLDivElement> }
 ): React.JSX.Element {
@@ -275,7 +278,7 @@ export function AutocompleteComponent<ItemValue = AutocompleteOption>(
   const autocompleteId = id || `autocomplete-${generatedId}`;
   const descriptionId = description ? `${autocompleteId}-desc` : undefined;
   const errorId = typeof error === 'string' && error ? `${autocompleteId}-error` : undefined;
-  const describedBy = [descriptionId, errorId].filter(Boolean).join(' ') || undefined;
+  const describedBy = [ariaDescribedBy, descriptionId, errorId].filter(Boolean).join(' ') || undefined;
 
   // Normalize flat options while preserving any caller metadata fields
   const normalizedOptions = React.useMemo<readonly AutocompleteOption[]>(() => {
@@ -371,9 +374,16 @@ export function AutocompleteComponent<ItemValue = AutocompleteOption>(
   };
 
   const wrapCompoundRoot = (rootNode: React.JSX.Element) => {
-    if (ref != null || className !== undefined || Object.keys(props).length > 0) {
+    const compoundAriaProps = props.role
+      ? {
+          ...(ariaLabel !== undefined ? { 'aria-label': ariaLabel } : {}),
+          ...(ariaLabelledBy !== undefined ? { 'aria-labelledby': ariaLabelledBy } : {}),
+          ...(ariaDescribedBy !== undefined ? { 'aria-describedby': ariaDescribedBy } : {}),
+        }
+      : {};
+    if (ref != null || className !== undefined || Object.keys(props).length > 0 || Object.keys(compoundAriaProps).length > 0) {
       return (
-        <div ref={ref} className={className} {...props}>
+        <div ref={ref} className={className} {...compoundAriaProps} {...props}>
           {rootNode}
         </div>
       );
@@ -527,6 +537,8 @@ export function AutocompleteComponent<ItemValue = AutocompleteOption>(
         autoComplete={autoComplete}
         enterKeyHint="search"
         aria-invalid={Boolean(error)}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         aria-describedby={describedBy}
         className={composeClassName(
           [

@@ -1,6 +1,6 @@
 # Enforcement hook scripts
 
-These are [Antigravity lifecycle hooks](https://antigravity.google/docs/hooks) wired up in `.agents/hooks.json`. Structural code checks live in Oxlint (`packages/eolas-ui/lint/index.mjs` + `.oxlintrc.json`) so they run identically in editors, CI, and for human contributors, while these hooks provide pre-write text/secret/primitive safety and end-of-turn Oxlint feedback for agents.
+These are [Antigravity lifecycle hooks](https://antigravity.google/docs/hooks) wired up in `.agents/hooks.json`. Structural code checks live in Oxlint (`lint/index.mjs` + `.oxlintrc.json`) so they run identically in editors, CI, and for human contributors, while these hooks provide pre-write text/secret/primitive safety and end-of-turn Oxlint feedback for agents.
 
 ## What each script does
 

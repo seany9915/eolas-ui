@@ -55,7 +55,7 @@ function mapRegistryFilePathToRepoSource(regFilePath) {
   if (regFilePath === 'hooks.json') {
     return '.agents/hooks.json';
   }
-  if (regFilePath.startsWith('rules/') || regFilePath.startsWith('scripts/')) {
+  if (regFilePath.startsWith('rules/') || regFilePath.startsWith('scripts/') || regFilePath.startsWith('agents/')) {
     return `.agents/${regFilePath}`;
   }
   if (regFilePath.startsWith('lint/')) {
@@ -322,6 +322,16 @@ for (const file of itemFiles) {
             srcParityErrors.push(`${item.name}: public/r/${file} (${f.path}) is stale vs "${repoSourceRel}"`);
           }
         }
+      }
+
+      if (
+        (item.name === 'agent-rules' || item.name === 'design-md') &&
+        typeof f.path === 'string' &&
+        f.path.endsWith('.md') &&
+        typeof f.content === 'string' &&
+        /packages\/eolas-ui\//i.test(f.content)
+      ) {
+        errs.push(`Bundled consumer doc "${f.path}" contains authoring-only path "packages/eolas-ui/"`);
       }
 
       if (typeof f.content === 'string' && /\.(tsx?|jsx?)$/.test(f.path || '') && isSourceModuleItem) {

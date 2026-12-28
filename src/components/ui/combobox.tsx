@@ -229,6 +229,9 @@ function ComboboxComponent<
     size = 'md',
     children,
     className,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
     ...props
   } = rawProps;
 
@@ -245,7 +248,7 @@ function ComboboxComponent<
   const comboboxId = id || `combobox-${generatedId}`;
   const descriptionId = description ? `${comboboxId}-desc` : undefined;
   const errorId = typeof error === 'string' && error ? `${comboboxId}-error` : undefined;
-  const describedBy = [descriptionId, errorId].filter(Boolean).join(' ') || undefined;
+  const describedBy = [ariaDescribedBy, descriptionId, errorId].filter(Boolean).join(' ') || undefined;
 
   // Normalize flat options only when caller passes `options` shorthand
   const normalizedOptions: ComboboxOption[] | null = React.useMemo(() => {
@@ -284,13 +287,13 @@ function ComboboxComponent<
   // Build memoized createItems collection only for `options` / `groups` shorthands; preserve raw `items` untouched
   const itemCollection = React.useMemo(() => {
     if (normalizedGroups && normalizedGroups.length > 0) {
-      return BaseCombobox.createItems(normalizedGroups, {
+      return BaseCombobox.createItems<ComboboxOption, string>(normalizedGroups, {
         getValue: (item: ComboboxOption) => item.value,
         getLabel: (item: ComboboxOption) => item.label,
       });
     }
     if (normalizedOptions) {
-      return BaseCombobox.createItems(normalizedOptions, {
+      return BaseCombobox.createItems<ComboboxOption, string>(normalizedOptions, {
         getValue: (item: ComboboxOption) => item.value,
         getLabel: (item: ComboboxOption) => item.label,
       });
@@ -383,9 +386,16 @@ function ComboboxComponent<
       </BaseCombobox.Root>
     );
 
-    if (ref != null || 'className' in rawProps || Object.keys(props).length > 0) {
+    const compoundAriaProps = props.role
+      ? {
+          ...(ariaLabel !== undefined ? { 'aria-label': ariaLabel } : {}),
+          ...(ariaLabelledBy !== undefined ? { 'aria-labelledby': ariaLabelledBy } : {}),
+          ...(ariaDescribedBy !== undefined ? { 'aria-describedby': ariaDescribedBy } : {}),
+        }
+      : {};
+    if (ref != null || 'className' in rawProps || Object.keys(props).length > 0 || Object.keys(compoundAriaProps).length > 0) {
       return (
-        <div ref={ref} data-slot="combobox" className={className} {...props}>
+        <div ref={ref} data-slot="combobox" className={className} {...compoundAriaProps} {...props}>
           {rootNode}
         </div>
       );
@@ -546,8 +556,9 @@ function ComboboxComponent<
                 disabled={disabled}
                 readOnly={readOnly}
                 aria-invalid={!!error}
+                aria-label={ariaLabel}
                 aria-describedby={describedBy}
-                aria-labelledby={label ? `${comboboxId}-label` : undefined}
+                aria-labelledby={label ? `${comboboxId}-label` : ariaLabelledBy}
                 className={composeClassName(
                   [
                     'flex-1 min-w-0 self-stretch h-auto bg-transparent border-0 text-on-surface font-sans text-sm placeholder:text-on-surface-variant/80 outline-none',

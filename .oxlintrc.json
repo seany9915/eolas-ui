@@ -14,7 +14,6 @@
         "shadcn/no-arbitrary-values": "off",
         "shadcn/no-inline-styles": "off",
         "shadcn/require-static-classes": "off",
-        "shadcn/no-raw-colors": ["error", { "scanAllStrings": false }],
         "eolas/no-raw-html-controls": "off",
         "eolas/no-static-clickable-elements": "off",
         "eolas/wrapped-libraries": "off",

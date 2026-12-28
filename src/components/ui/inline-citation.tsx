@@ -59,9 +59,52 @@ function useInlineCitation() {
 /* -------------------------------------------------------------------------------------------------
  * InlineCitation (Root)
  * -----------------------------------------------------------------------------------------------*/
+export type InlineCitationHandle<Payload = unknown> =
+  | BasePreviewCard.Handle<Payload>
+  | BasePopover.Handle<Payload>;
+
+export type InlineCitationChangeEventDetails =
+  | BasePreviewCard.Root.ChangeEventDetails
+  | BasePopover.Root.ChangeEventDetails;
+
+function isPopoverHandle<Payload>(
+  handle: InlineCitationHandle<Payload> | undefined
+): handle is BasePopover.Handle<Payload> {
+  if (!handle) return false;
+  if (handle instanceof BasePopover.Handle) return true;
+  return Reflect.get(handle, 'componentName') === 'Popover';
+}
+
+function isPreviewCardHandle<Payload>(
+  handle: InlineCitationHandle<Payload> | undefined
+): handle is BasePreviewCard.Handle<Payload> {
+  if (!handle) return false;
+  if (handle instanceof BasePreviewCard.Handle) return true;
+  return Reflect.get(handle, 'componentName') === 'PreviewCard';
+}
+
+export function createInlineCitationHandle<Payload = unknown>(options: {
+  interactive: true;
+}): BasePopover.Handle<Payload>;
+export function createInlineCitationHandle<Payload = unknown>(options?: {
+  interactive?: false;
+}): BasePreviewCard.Handle<Payload>;
+export function createInlineCitationHandle<Payload = unknown>(options?: {
+  interactive?: boolean;
+}): InlineCitationHandle<Payload>;
+export function createInlineCitationHandle<Payload = unknown>(options?: {
+  interactive?: boolean;
+}): InlineCitationHandle<Payload> {
+  return options?.interactive
+    ? BasePopover.createHandle<Payload>()
+    : BasePreviewCard.createHandle<Payload>();
+}
+
 export interface InlineCitationProps<Payload = unknown>
-  extends BasePreviewCard.Root.Props<Payload> {
+  extends Omit<BasePreviewCard.Root.Props<Payload>, 'handle' | 'onOpenChange'> {
   children?: BasePreviewCard.Root.Props<Payload>['children'];
+  handle?: InlineCitationHandle<Payload>;
+  onOpenChange?: (open: boolean, eventDetails: InlineCitationChangeEventDetails) => void;
   delay?: number;
   closeDelay?: number;
   /**
@@ -77,6 +120,8 @@ function InlineCitationRoot<Payload = unknown>({
   delay = 200,
   closeDelay = 150,
   interactive = false,
+  handle,
+  onOpenChange,
   ...props
 }: InlineCitationProps<Payload>): React.JSX.Element {
   const mode = interactive ? 'popover' : 'preview';
@@ -89,10 +134,8 @@ function InlineCitationRoot<Payload = unknown>({
     const {
       open,
       defaultOpen,
-      onOpenChange,
       onOpenChangeComplete,
       actionsRef,
-      handle,
       triggerId,
       defaultTriggerId,
     } = props;
@@ -101,22 +144,14 @@ function InlineCitationRoot<Payload = unknown>({
         <BasePopover.Root<Payload>
           open={open}
           defaultOpen={defaultOpen}
-          onOpenChange={
-            onOpenChange
-              ? (nextOpen, eventDetails) =>
-                  onOpenChange(
-                    nextOpen,
-                    eventDetails as BasePreviewCard.Root.ChangeEventDetails
-                  )
-              : undefined
-          }
+          onOpenChange={onOpenChange}
           onOpenChangeComplete={onOpenChangeComplete}
           actionsRef={actionsRef}
-          handle={handle as BasePopover.Root.Props<Payload>['handle']}
+          handle={isPopoverHandle(handle) ? handle : undefined}
           triggerId={triggerId}
           defaultTriggerId={defaultTriggerId}
         >
-          {children as BasePopover.Root.Props<Payload>['children']}
+          {children}
         </BasePopover.Root>
       </InlineCitationContext.Provider>
     );
@@ -124,7 +159,11 @@ function InlineCitationRoot<Payload = unknown>({
 
   return (
     <InlineCitationContext.Provider value={contextValue}>
-      <BasePreviewCard.Root<Payload> {...props}>
+      <BasePreviewCard.Root<Payload>
+        {...props}
+        handle={isPreviewCardHandle(handle) ? handle : undefined}
+        onOpenChange={onOpenChange}
+      >
         {children}
       </BasePreviewCard.Root>
     </InlineCitationContext.Provider>
@@ -159,8 +198,42 @@ InlineCitationText.displayName = 'InlineCitationText';
 /* -------------------------------------------------------------------------------------------------
  * InlineCitationCardTrigger (Interactive citation pill)
  * -----------------------------------------------------------------------------------------------*/
+type AnchorOnlyTriggerPropKey = Exclude<
+  keyof React.AnchorHTMLAttributes<HTMLAnchorElement>,
+  keyof React.ButtonHTMLAttributes<HTMLButtonElement>
+>;
+
+const ANCHOR_ONLY_TRIGGER_PROP_KEYS: Record<AnchorOnlyTriggerPropKey, true> = {
+  download: true,
+  href: true,
+  hrefLang: true,
+  media: true,
+  ping: true,
+  referrerPolicy: true,
+  target: true,
+};
+
+type PopoverTriggerRestProps<Payload> = Omit<
+  BasePopover.Trigger.Props<Payload>,
+  'ref' | 'style' | 'className' | 'render' | 'nativeButton' | 'openOnHover' | 'delay' | 'closeDelay' | 'children' | 'handle'
+>;
+
+function extractPopoverTriggerProps<Payload>(
+  props: Omit<InlineCitationCardTriggerProps<Payload>, 'children' | 'index' | 'label' | 'href' | 'delay' | 'closeDelay' | 'className' | 'render' | 'handle'>
+): PopoverTriggerRestProps<Payload> {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(props)) {
+    if (key in ANCHOR_ONLY_TRIGGER_PROP_KEYS) continue;
+    if (key === 'style') continue;
+    if (key === 'type' && value !== 'button' && value !== 'submit' && value !== 'reset') continue;
+    out[key] = value;
+  }
+  return out as PopoverTriggerRestProps<Payload>;
+}
+
 export interface InlineCitationCardTriggerProps<Payload = unknown>
-  extends Omit<BasePreviewCard.Trigger.Props<Payload>, 'children' | 'ref'> {
+  extends Omit<BasePreviewCard.Trigger.Props<Payload>, 'children' | 'ref' | 'handle'> {
+  handle?: InlineCitationHandle<Payload>;
   children?: React.ReactNode;
   index?: number | string;
   label?: string;
@@ -176,6 +249,7 @@ function InlineCitationCardTrigger<Payload = unknown>(
     index,
     label,
     href,
+    handle,
     delay: propDelay,
     closeDelay: propCloseDelay,
     className,
@@ -213,14 +287,12 @@ function InlineCitationCardTrigger<Payload = unknown>(
   if (isPopover) {
     const popoverClassName = className as BasePopover.Trigger.Props['className'];
     const popoverStyle = props.style as BasePopover.Trigger.Props['style'];
-    const popoverRestProps = props as Omit<
-      BasePopover.Trigger.Props<Payload>,
-      'ref' | 'style' | 'className' | 'render' | 'nativeButton' | 'openOnHover' | 'delay' | 'closeDelay' | 'children'
-    >;
+    const popoverRestProps = extractPopoverTriggerProps<Payload>(props);
     return (
       <BasePopover.Trigger<Payload>
         {...popoverRestProps}
         ref={setTriggerRef}
+        handle={isPopoverHandle(handle) ? handle : undefined}
         style={popoverStyle}
         openOnHover
         delay={delay}
@@ -242,6 +314,7 @@ function InlineCitationCardTrigger<Payload = unknown>(
   return (
     <BasePreviewCard.Trigger
       ref={setTriggerRef}
+      handle={isPreviewCardHandle(handle) ? handle : undefined}
       delay={delay}
       closeDelay={closeDelay}
       aria-label={defaultLabel}
@@ -718,6 +791,7 @@ export const InlineCitation = Object.assign(InlineCitationRoot, {
   Quote: InlineCitationQuote,
   Badge: InlineCitationBadge,
   Skeleton: InlineCitationSkeleton,
+  createHandle: createInlineCitationHandle,
 });
 
 export {

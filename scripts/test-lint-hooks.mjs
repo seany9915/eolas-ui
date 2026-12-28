@@ -884,6 +884,93 @@ try {
         return String(Boolean(useNavigate && create && X));
       }
     `,
+    'src/features/patients/components/PatientCard.tsx': `
+      import { fetchPatient } from '@/services/patients';
+      import { patientState } from '@/features/patients/state';
+      export function PatientCard() {
+        return String(Boolean(fetchPatient && patientState));
+      }
+    `,
+    'src/features/patients/ui/StatusPill.tsx': `
+      import { patientState } from '@/features/patients/state';
+      export function StatusPill() {
+        return String(Boolean(patientState));
+      }
+    `,
+    'src/domains/billing/components/InvoiceRow.tsx': `
+      import { fetchInvoices } from '@/services/billing';
+      export function InvoiceRow() {
+        return String(Boolean(fetchInvoices));
+      }
+    `,
+    'src/icon-button-render-ok.tsx': `
+      const TooltipTrigger = (_p: { render?: unknown; children?: unknown }) => null;
+      const Button = (_p: { 'aria-label'?: string; children?: unknown }) => null;
+      const Icon = (_p: { name: string }) => null;
+      const customButton = <Button aria-label="Custom" />;
+      export function GoodRenderTriggers() {
+        return (
+          <div>
+            <TooltipTrigger render={<Button aria-label="Edit" />}>
+              <Icon name="edit" />
+            </TooltipTrigger>
+            <TooltipTrigger render={(props: Record<string, unknown>) => <Button {...props} aria-label="Edit" />}>
+              <Icon name="edit" />
+            </TooltipTrigger>
+            <TooltipTrigger render={<Button>Edit</Button>} />
+            <TooltipTrigger render={customButton}>
+              <Icon name="edit" />
+            </TooltipTrigger>
+          </div>
+        );
+      }
+    `,
+    'src/icon-button-render-bad.tsx': `
+      const TooltipTrigger = (_p: { render?: unknown; children?: unknown }) => null;
+      const Icon = (_p: { name: string }) => null;
+      export function BadRenderTriggers() {
+        return (
+          <div>
+            <TooltipTrigger render={<a href="/x" />}>
+              <Icon name="edit" />
+            </TooltipTrigger>
+            <TooltipTrigger render={(props: Record<string, unknown>) => <a {...props} href="/x" />}>
+              <Icon name="edit" />
+            </TooltipTrigger>
+            <TooltipTrigger render={<a href="/x">Edit</a>}>
+              <Icon name="edit" />
+            </TooltipTrigger>
+          </div>
+        );
+      }
+    `,
+    'src/data/prompts.ts': `
+      export const PROMPT = 'Complete the words in fill-in sentences with [blank] slots.';
+    `,
+    'src/chart-d3.tsx': `
+      interface D3Sel {
+        attr(name: string, value: string | number): D3Sel;
+      }
+      export function styleLine(sel: D3Sel) {
+        return sel
+          .attr('stroke-dasharray', '4 2')
+          .attr('stroke-width', 2)
+          .attr('text-anchor', 'middle');
+      }
+    `,
+    'src/scan-strings-still-caught-bad.tsx': `
+      const cn = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(' ');
+      export function BadStillCaught() {
+        const cls = 'bg-red-500';
+        return (
+          <div>
+            <div className="bg-blue-500 p-[13px]" />
+            <div className={cls} />
+            <div className={cn('text-emerald-600')} />
+          </div>
+        );
+      }
+    `,
   };
 
   for (const [relPath, content] of Object.entries(fixtures)) {
@@ -1290,6 +1377,54 @@ try {
       (c) => c === 'eolas(one-way-imports)'
     );
     assert.equal(blockDiags.length, 3, `expected 3 one-way-imports diagnostics on bad-router-block, got ${blockDiags.length}`);
+  });
+
+  test('one-way-imports ignores feature/domain-private components and ui folders', () => {
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/features/patients/components/PatientCard.tsx').includes('eolas(one-way-imports)'),
+      'expected src/features/patients/components/PatientCard.tsx to be ignored by one-way-imports'
+    );
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/features/patients/ui/StatusPill.tsx').includes('eolas(one-way-imports)'),
+      'expected src/features/patients/ui/StatusPill.tsx to be ignored by one-way-imports'
+    );
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/domains/billing/components/InvoiceRow.tsx').includes('eolas(one-way-imports)'),
+      'expected src/domains/billing/components/InvoiceRow.tsx to be ignored by one-way-imports'
+    );
+  });
+
+  test('icon-button-label checks Base UI render props, spread provenance, and children precedence', () => {
+    assert.ok(
+      !rulesForFile(diagnostics, 'src/icon-button-render-ok.tsx').includes('eolas(icon-button-label)'),
+      'expected labeled render elements, inner label without outer children, and opaque render bailout to pass'
+    );
+    const badRenderCodes = rulesForFile(diagnostics, 'src/icon-button-render-bad.tsx').filter(
+      (c) => c === 'eolas(icon-button-label)'
+    );
+    assert.equal(
+      badRenderCodes.length,
+      3,
+      `expected 3 icon-button-label diagnostics on src/icon-button-render-bad.tsx, got ${badRenderCodes.length}`
+    );
+  });
+
+  test('scanAllStrings: false ignores prose and D3 attributes while still catching className, vars, and cn()', () => {
+    const promptRules = rulesForFile(diagnostics, 'src/data/prompts.ts');
+    assert.ok(
+      !promptRules.includes('shadcn(no-raw-colors)') && !promptRules.includes('shadcn(no-arbitrary-values)'),
+      `expected prose string in src/data/prompts.ts to pass, got ${promptRules}`
+    );
+    const d3Rules = rulesForFile(diagnostics, 'src/chart-d3.tsx');
+    assert.ok(
+      !d3Rules.includes('shadcn(no-raw-colors)') && !d3Rules.includes('shadcn(no-arbitrary-values)'),
+      `expected D3 attributes in src/chart-d3.tsx to pass, got ${d3Rules}`
+    );
+    const badScanRules = rulesForFile(diagnostics, 'src/scan-strings-still-caught-bad.tsx');
+    const rawColorCount = badScanRules.filter((c) => c === 'shadcn(no-raw-colors)').length;
+    const arbitraryCount = badScanRules.filter((c) => c === 'shadcn(no-arbitrary-values)').length;
+    assert.equal(rawColorCount, 3, `expected 3 shadcn(no-raw-colors) errors in scan-strings-still-caught-bad.tsx, got ${rawColorCount}`);
+    assert.equal(arbitraryCount, 1, `expected 1 shadcn(no-arbitrary-values) error in scan-strings-still-caught-bad.tsx, got ${arbitraryCount}`);
   });
 } finally {
   cleanupTempDir(lintTmp);

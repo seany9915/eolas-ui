@@ -1,5 +1,6 @@
 import { BANNED_DOMAIN_LAYER_DIRS } from '../constants.mjs';
 import {
+  getCwd,
   getFileLayer,
   getFilename,
   getImportTargetLayer,
@@ -72,7 +73,7 @@ export const architectureRules = {
     },
     create(context) {
       const filename = getFilename(context);
-      const fileLayer = getFileLayer(filename);
+      const fileLayer = getFileLayer(filename, getCwd(context));
       if (!fileLayer) return {};
       const extraBannedDirs = Array.isArray(context.options?.[0]?.extraBannedDirs)
         ? context.options[0].extraBannedDirs

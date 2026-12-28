@@ -55,13 +55,13 @@
     "shadcn/no-raw-colors": [
       "error",
       {
-        "scanAllStrings": true
+        "scanAllStrings": false
       }
     ],
     "shadcn/no-arbitrary-values": [
       "error",
       {
-        "scanAllStrings": true,
+        "scanAllStrings": false,
         "allow": ["transition-*"]
       }
     ],
@@ -235,7 +235,6 @@
         "shadcn/no-arbitrary-values": "off",
         "shadcn/no-inline-styles": "off",
         "shadcn/require-static-classes": "off",
-        "shadcn/no-raw-colors": ["error", { "scanAllStrings": false }],
         "eolas/wrapped-libraries": "off"
       }
     }

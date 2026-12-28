@@ -24,11 +24,13 @@ You must strictly obey and reference these documents for every decision:
 1. **Design System Specification**: Project root `DESIGN.md` (Colors, Typography, Elevation, Spacing, Radii, Borders, Components, Motion)
 2. **Anti-Pattern Gate**: `.agents/rules/anti-patterns.md` (Catalogue of banned patterns and mandatory alternatives)
 3. **Design System Architecture**: `.agents/rules/design-system.md` (Structural containment, surface contrast, accessibility laws)
-4. **Tailwind Theme Tokens**: `src/globals.css` (`@theme` definitions matching `DESIGN.md`)
+4. **Tailwind Theme Tokens**: `src/eolas-theme.css` (or `src/globals.css`) (`@theme` definitions matching `DESIGN.md`)
 
 ---
 
 ## 2. Zero-Deviation Anti-Pattern Gate
+
+> Single source of truth: consult `.agents/rules/anti-patterns.md` and project-root `DESIGN.md` for all detailed token, component, and accessibility rules.
 
 Every refactored component MUST pass this checklist with 100% compliance:
 
@@ -53,7 +55,7 @@ Every refactored component MUST pass this checklist with 100% compliance:
   3. **High Prominence (`prominence="inverted"` / `prominence="filled"`)**: Dark Stone `#2F2E2B` (`bg-neutral`, `[data-surface="inverted"]`) or solid brand fills for focal milestones.
 - **No Card Soup**: Do not wrap every piece of content in individual cards or nest cards inside cards.
 - **No `surface-container-low` on canvas without a border, or low-contrast `outline-variant` boundaries on interactive controls**: Interactive inputs/controls must use `outline` (`#706E6B`) for 3:1+ non-text contrast (WCAG SC 1.4.11).
-- **No Asymmetric Card Borders**: Never use single-sided accent borders on rounded cards (`rounded-lg`/`rounded-md`). Reserve asymmetric `rounded-s-none rounded-e` + `4px` start bar (`border-s-4` / `start-0 w-1`) strictly for `<InlineAlert />` (`src/components/ui/inline-alert.tsx`) and `<Toast />`; use `<ClinicianTip />` (`src/components/ui/clinician-tip.tsx`) for routine tips.
+- **No Single-Sided Accent Borders**: Never use single-sided accent borders on rounded cards, alerts, or toasts. Use borderless white cards (`border border-transparent shadow-card`), symmetric `rounded-md` soft washes (`appearance="wash"`), or neutral-bordered `surface` containers (`border border-outline-variant`) paired with a tinted semantic icon badge (`appearance="surface"` on `<InlineAlert />` and floating `<Toast />`); use `<ClinicianTip />` for routine tips.
 
 ### D. Typography & Spacing Hierarchy
 - **Strict Font Stacks**:

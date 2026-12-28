@@ -371,6 +371,21 @@
           "target": "~/.agents/scripts/check-oxlint-on-stop.mjs"
         },
         {
+          "path": ".agents/scripts/README.md",
+          "type": "registry:file",
+          "target": "~/.agents/scripts/README.md"
+        },
+        {
+          "path": ".agents/agents/baseui-refactor/agent.md",
+          "type": "registry:file",
+          "target": "~/.agents/agents/baseui-refactor/agent.md"
+        },
+        {
+          "path": ".agents/agents/design-md-refactor/agent.md",
+          "type": "registry:file",
+          "target": "~/.agents/agents/design-md-refactor/agent.md"
+        },
+        {
           "path": "AGENTS.md",
           "type": "registry:file",
           "target": "~/AGENTS.md"

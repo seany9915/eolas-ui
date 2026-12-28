@@ -299,6 +299,9 @@ export const a11yRules = {
       schema: [],
     },
     create(context) {
+      const sourceCode = context.sourceCode ?? context.getSourceCode();
+      const visitorKeys = sourceCode.visitorKeys || {};
+
       const isNonEmptyLabelValue = (valNode) => {
         if (!valNode) return false;
         if (valNode.type === 'Literal') {
@@ -312,11 +315,14 @@ export const a11yRules = {
         return staticVal === null || staticVal.trim().length > 0;
       };
 
-      const hasLabelAttr = (attrs, jsxNode) => {
+      const hasLabelAttr = (attrs, jsxNode, excludedSpreadNames = null) => {
         for (const attr of attrs) {
           if (attr.type === 'JSXSpreadAttribute') {
             const arg = unwrapTypeExpr(attr.argument);
             if (arg?.type === 'Identifier') {
+              if (excludedSpreadNames?.has(arg.name)) {
+                continue;
+              }
               if (REST_PROP_SPREAD_NAMES.has(arg.name) || isRestParamBoundIdentifier(jsxNode, arg.name)) {
                 return true;
               }
@@ -547,6 +553,137 @@ export const a11yRules = {
         }
       };
 
+      const collectRenderParamNames = (fnNode) => {
+        const names = new Set();
+        const firstParam = fnNode?.params?.[0];
+        if (!firstParam) return names;
+        if (firstParam.type === 'Identifier') {
+          names.add(firstParam.name);
+        } else if (firstParam.type === 'ObjectPattern') {
+          for (const prop of firstParam.properties || []) {
+            if (prop?.type === 'RestElement' && prop.argument?.type === 'Identifier') {
+              names.add(prop.argument.name);
+            }
+          }
+        }
+        return names;
+      };
+
+      const collectReturnedRootJsxElements = (exprNode, outElements, stateFlags, excludedSpreadNames = null) => {
+        const expr = unwrapTypeExpr(exprNode);
+        if (!expr) {
+          stateFlags.hasOpaque = true;
+          return;
+        }
+        if (expr.type === 'JSXElement') {
+          outElements.push({ element: expr, excludedSpreadNames });
+          return;
+        }
+        if (expr.type === 'JSXFragment') {
+          return;
+        }
+        if (expr.type === 'ConditionalExpression') {
+          collectReturnedRootJsxElements(expr.consequent, outElements, stateFlags, excludedSpreadNames);
+          collectReturnedRootJsxElements(expr.alternate, outElements, stateFlags, excludedSpreadNames);
+          return;
+        }
+        if (expr.type === 'LogicalExpression') {
+          if (expr.operator === '&&') {
+            collectReturnedRootJsxElements(expr.right, outElements, stateFlags, excludedSpreadNames);
+          } else {
+            collectReturnedRootJsxElements(expr.left, outElements, stateFlags, excludedSpreadNames);
+            collectReturnedRootJsxElements(expr.right, outElements, stateFlags, excludedSpreadNames);
+          }
+          return;
+        }
+        if (expr.type === 'ArrowFunctionExpression' || expr.type === 'FunctionExpression') {
+          if (!expr.body) {
+            stateFlags.hasOpaque = true;
+            return;
+          }
+          const paramNames = collectRenderParamNames(expr);
+          const mergedExcluded = new Set([...(excludedSpreadNames || []), ...paramNames]);
+          if (expr.body.type !== 'BlockStatement') {
+            collectReturnedRootJsxElements(expr.body, outElements, stateFlags, mergedExcluded);
+            return;
+          }
+          const visitBlockNode = (curr) => {
+            if (!curr || typeof curr !== 'object') return;
+            if (
+              curr.type === 'FunctionDeclaration' ||
+              curr.type === 'FunctionExpression' ||
+              curr.type === 'ArrowFunctionExpression' ||
+              curr.type === 'ClassDeclaration' ||
+              curr.type === 'ClassExpression'
+            ) {
+              return;
+            }
+            if (curr.type === 'ReturnStatement') {
+              if (curr.argument) {
+                collectReturnedRootJsxElements(curr.argument, outElements, stateFlags, mergedExcluded);
+              }
+              return;
+            }
+            const keys = visitorKeys[curr.type] || Object.keys(curr);
+            for (const key of keys) {
+              if (key === 'parent' || key === 'loc' || key === 'range' || key === 'tokens' || key === 'comments') {
+                continue;
+              }
+              const child = curr[key];
+              if (Array.isArray(child)) {
+                for (const item of child) {
+                  if (item && typeof item.type === 'string') visitBlockNode(item);
+                }
+              } else if (child && typeof child.type === 'string') {
+                visitBlockNode(child);
+              }
+            }
+          };
+          visitBlockNode(expr.body);
+          return;
+        }
+        stateFlags.hasOpaque = true;
+      };
+
+      const hasMeaningfulChildren = (children) => {
+        for (const child of children) {
+          if (child.type === 'JSXText') {
+            if (child.value.trim().length > 0) return true;
+            continue;
+          }
+          if (child.type === 'JSXElement' || child.type === 'JSXFragment') {
+            return true;
+          }
+          if (child.type === 'JSXExpressionContainer') {
+            const expr = unwrapTypeExpr(child.expression);
+            if (!expr || expr.type === 'JSXEmptyExpression') continue;
+            if (expr.type === 'Literal' && (expr.value === null || expr.value === false || expr.value === '')) {
+              continue;
+            }
+            if (expr.type === 'Identifier' && expr.name === 'undefined') {
+              continue;
+            }
+            return true;
+          }
+        }
+        return false;
+      };
+
+      const hasPairedResponsiveLabels = (state) => {
+        if (
+          !state.hasAccessibleContent &&
+          state.shownFromBreakpoints.size > 0 &&
+          state.hiddenFromBreakpoints.size > 0
+        ) {
+          for (const bp of state.shownFromBreakpoints) {
+            if (state.hiddenFromBreakpoints.has(bp)) {
+              return true;
+            }
+          }
+        }
+        return state.hasAccessibleContent;
+      };
+
       return {
         JSXElement(node) {
           const tagFull = getJsxTagParts(node.openingElement?.name).full;
@@ -564,6 +701,38 @@ export const a11yRules = {
             if (hasRender || !hasNonEmptyChildren) return;
           }
 
+          const outerHasChildren = hasMeaningfulChildren(node.children || []);
+          const renderAttr = attrs.find((a) => a.type === 'JSXAttribute' && a.name?.name === 'render');
+          if (renderAttr?.value?.type === 'JSXExpressionContainer') {
+            const returnedElements = [];
+            const stateFlags = { hasOpaque: false };
+            collectReturnedRootJsxElements(renderAttr.value.expression, returnedElements, stateFlags);
+            if (stateFlags.hasOpaque && returnedElements.length === 0) {
+              return;
+            }
+            if (returnedElements.length > 0 && !stateFlags.hasOpaque) {
+              const allBranchesLabeled = returnedElements.every(({ element, excludedSpreadNames }) => {
+                if (hasLabelAttr(element.openingElement?.attributes || [], element, excludedSpreadNames)) {
+                  return true;
+                }
+                if (outerHasChildren) {
+                  return false;
+                }
+                const innerState = {
+                  hasIconChild: false,
+                  hasAccessibleContent: false,
+                  shownFromBreakpoints: new Set(),
+                  hiddenFromBreakpoints: new Set(),
+                };
+                analyzeChildren(element.children || [], innerState);
+                return hasPairedResponsiveLabels(innerState);
+              });
+              if (allBranchesLabeled) {
+                return;
+              }
+            }
+          }
+
           const state = {
             hasIconChild: false,
             hasAccessibleContent: false,
@@ -572,17 +741,8 @@ export const a11yRules = {
           };
           analyzeChildren(node.children || [], state);
 
-          if (
-            !state.hasAccessibleContent &&
-            state.shownFromBreakpoints.size > 0 &&
-            state.hiddenFromBreakpoints.size > 0
-          ) {
-            for (const bp of state.shownFromBreakpoints) {
-              if (state.hiddenFromBreakpoints.has(bp)) {
-                state.hasAccessibleContent = true;
-                break;
-              }
-            }
+          if (hasPairedResponsiveLabels(state)) {
+            state.hasAccessibleContent = true;
           }
 
           if (state.hasIconChild && !state.hasAccessibleContent) {

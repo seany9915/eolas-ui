@@ -235,6 +235,38 @@ export interface AvatarProps extends React.ComponentPropsWithoutRef<typeof BaseA
   children?: React.ReactNode;
 }
 
+type AvatarOnlyPropKey = Exclude<keyof AvatarProps, keyof React.ComponentPropsWithoutRef<'div'>>;
+
+const AVATAR_ONLY_PROP_KEYS: Record<AvatarOnlyPropKey, true> = {
+  src: true,
+  alt: true,
+  fallback: true,
+  delay: true,
+  size: true,
+  keepMounted: true,
+  fetchPriority: true,
+  loading: true,
+  onLoadingStatusChange: true,
+  customColor: true,
+  render: true,
+};
+
+/**
+ * Strips Avatar-only and Base UI-only props (plus functional Base UI `style`) so safe
+ * HTML/ARIA/data-* container attributes can be forwarded to a wrapper `<div>` cleanly.
+ */
+export function extractAvatarContainerProps(
+  props: Partial<AvatarProps>
+): React.HTMLAttributes<HTMLDivElement> {
+  const containerProps: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(props)) {
+    if (key in AVATAR_ONLY_PROP_KEYS) continue;
+    if (key === 'style' && typeof value === 'function') continue;
+    containerProps[key] = value;
+  }
+  return containerProps as React.HTMLAttributes<HTMLDivElement>;
+}
+
 const AvatarComponent = ({
   src,
   alt = '',
